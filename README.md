@@ -1,16 +1,27 @@
 # Evidence Aperture
 
-**[Interactive Companion & Visual Explainer](https://samwalrus.github.io/evidence-aperture/)** &middot; **[Companion Suite: `soft-bias-sd`](https://samwalrus.github.io/soft-bias-sd/) &middot; [`gocam-sd`](https://samwalrus.github.io/gocam-sd/) &middot; [`RelSQ`](https://samwalrus.github.io/transformer_propositionalization/)**
+### **[Launch Interactive Website & Visual Explainer → samwalrus.github.io/evidence-aperture](https://samwalrus.github.io/evidence-aperture/)**
+
+> **Interactive Companion:** Explore the **Mona Lisa redundant vs. diverse comparison**, live **rU<sub>θ</sub> concavity lab**, **Soft-Bias Lens Switcher**, and **SYNERGY+ / frontier-LLM benchmark tables** at **[https://samwalrus.github.io/evidence-aperture/](https://samwalrus.github.io/evidence-aperture/)**.
+>
+> **Companion Suite:** [`soft-bias-sd`](https://samwalrus.github.io/soft-bias-sd/) &middot; [`gocam-sd`](https://samwalrus.github.io/gocam-sd/) &middot; [`RelSQ`](https://samwalrus.github.io/transformer_propositionalization/)
 
 **Budgeted, diversity-aware evidence selection under explicit soft search bias.**
 
-> *An aperture controls how much gets through a lens. In a rapid evidence review, you have a fixed budget of time, money, or attention—and you need a diverse, bias-audited slice of the available evidence through an explicit decision lens.*
+*An aperture controls how much gets through a lens. In a rapid evidence review, you have a fixed budget of time, money, or attention—and you need a diverse, bias-audited slice of the available evidence through an explicit decision lens.*
 
 ---
 
 ## 1. Motivation: The "Mona Lisa" Problem in Rapid Evidence Reviews
 
 If you run an image search for *"Mona Lisa"*, you don't want 20 near-identical copies of the painting in the Louvre—you want a diverse overview: the original, a sketch, a cartoon, a Banksy, a Van Gogh remix.
+
+| Greedy Top-*k* (Pure `rAUC` Monoculture) | Evidence Aperture (Diverse Coverage & Explicit Lens) |
+| :---: | :---: |
+| ![Redundant Mona Lisa search results](docs/assets/mona_lisa_redundant.jpg) | ![Diverse Mona Lisa search results](docs/assets/mona_lisa_diverse.jpg) |
+| *9/9 relevant hits, 1/9 perspectives — tunnel vision* | *9/9 relevant hits, 9/9 distinct subgroups — full breadth* |
+
+*(See the full interactive walkthrough on the [Evidence Aperture website](https://samwalrus.github.io/evidence-aperture/).)*
 
 Rapid evidence reviews face the same problem across every deadline-driven domain:
 * **Medicine & public health:** rapid reviews during an outbreak (e.g., COVID-19's 1–2 week policy deadlines amid an infodemic of duplicated small observational studies).
