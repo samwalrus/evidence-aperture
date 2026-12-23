@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Evidence Aperture — Budgeted, Diversity-Aware Rapid Reviews Under Explicit Soft Search Bias</title>
+<style>
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface-2: #f4f2ee;
+    --ink: #181c24;
+    --muted: #555e6e;
+    --border: #e2dfd8;
+    --teal: #0f766e;
+    --teal-soft: #e6f6f4;
+    --teal-dark: #115e59;
+    --indigo: #4338ca;
+    --indigo-soft: #eef2ff;
+    --amber: #b45309;
+    --amber-soft: #fef6e4;
+    --rose: #be123c;
+    --rose-soft: #fff0f3;
+    --emerald: #047857;
+    --emerald-soft: #e6f6f0;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --radius: 12px;
+    --shadow: 0 4px 20px rgba(24, 28, 36, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.87em;
+    background: var(--surface-2);
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+
+  /* Navigation */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 249, 247, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.04rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .brand-aperture {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    flex-wrap: wrap;
+  }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--teal); text-decoration: none; }
+  .nav-cta { display: flex; gap: 8px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--teal); color: var(--teal); text-decoration: none; }
+  .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .btn-primary:hover { background: var(--teal-dark); color: #fff; }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(circle at 12% 20%, rgba(15, 118, 110, 0.09), transparent 46%),
+      radial-gradient(circle at 86% 24%, rgba(67, 56, 202, 0.08), transparent 46%),
+      var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 58px 24px 48px;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .hero .container { max-width: 1000px; }
+  .kicker {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 0.77rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.1vw, 3.05rem);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+  }
+  .subtitle {
+    font-size: 1.11rem;
+    color: var(--muted);
+    max-width: 820px;
+    margin: 0 0 22px;
+  }
+  .meta-row {
+    font-size: 0.89rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+    align-items: center;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .stat-num { font-size: 1.52rem; font-weight: 800; letter-spacing: -0.02em; }
+  .stat-num.teal { color: var(--teal); }
+  .stat-num.indigo { color: var(--indigo); }
+  .stat-num.amber { color: var(--amber); }
+  .stat-num.rose { color: var(--rose); }
+  .stat-label { font-size: 0.81rem; color: var(--muted); margin-top: 4px; line-height: 1.38; }
+
+  /* Sections */
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 72px; }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.88rem;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+  }
+  h3 { font-size: 1.08rem; margin: 0 0 10px; }
+  .sec-lead { color: var(--muted); max-width: 840px; margin: 0 0 28px; font-size: 1.02rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+  /* Browser Search Mockup for Mona Lisa comparison */
+  .browser-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .browser-card.bad { border-top: 4px solid var(--rose); }
+  .browser-card.good { border-top: 4px solid var(--teal); }
+  .browser-top {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dots { display: flex; gap: 5px; }
+  .dots span { width: 9px; height: 9px; border-radius: 50%; background: #d6d3cc; display: inline-block; }
+  .search-pill {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.81rem;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-pill .q { font-weight: 600; }
+  .search-pill .budget-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .browser-img-wrap {
+    background: #f8fafc;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .browser-img-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .browser-caption { padding: 16px 20px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); }
+  .badge.teal { background: var(--teal-soft); color: var(--teal); }
+  .badge.indigo { background: var(--indigo-soft); color: var(--indigo); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); }
+
+  .metric-row-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .mini-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .mini-box .k { font-size: 0.69rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .mini-box .v { font-family: var(--mono); font-size: 0.98rem; font-weight: 800; margin-top: 2px; }
+  .mini-box.rose-hi { background: var(--rose-soft); border-color: #fecdd3; }
+  .mini-box.rose-hi .v { color: var(--rose); }
+  .mini-box.teal-hi { background: var(--teal-soft); border-color: #99f6e4; }
+  .mini-box.teal-hi .v { color: var(--teal); }
+
+  /* Tabs & Pills */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .tab:hover { border-color: var(--teal); color: var(--teal); }
+  .tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  /* Formula & Code Boxes */
+  .formula-box {
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    background: #171b26;
+    color: #e6ebf5;
+    padding: 15px 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 14px 0 18px;
+    line-height: 1.6;
+  }
+  .le-box {
+    font-family: var(--serif);
+    font-size: 0.96rem;
+    line-height: 1.55;
+    background: var(--emerald-soft);
+    border: 1px solid #a7f3d0;
+    color: #064e3b;
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .prolog-box {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    background: #171b26;
+    color: #dbeafe;
+    padding: 12px 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+  }
+  .callout {
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .callout.amber { background: var(--amber-soft); border-color: #fcd34d; color: #78350f; }
+  .callout.teal { background: var(--teal-soft); border-color: #99f6e4; color: #134e4a; }
+  .callout.rose { background: var(--rose-soft); border-color: #fecdd3; color: #881337; }
+
+  /* Controls & Sliders */
+  .controls-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.83rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .ctrl label span { font-family: var(--mono); color: var(--teal); }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+  .ctrl-note { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+  /* SVG Chart container */
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  .chart-wrap svg { display: block; width: 100%; height: auto; }
+
+  /* Shelf UI for Interactive Lens Switcher */
+  .shelf-list { display: flex; flex-direction: column; gap: 12px; }
+  .shelf {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    background: var(--bg);
+  }
+  .shelf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .shelf-title { font-weight: 700; font-size: 0.92rem; }
+  .shelf-bar-track {
+    height: 9px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .shelf-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 10px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: var(--surface-2);
+    font-weight: 700;
+  }
+  td.num, th.num { text-align: right; font-family: var(--mono); }
+  tr.hi-row { background: var(--teal-soft); font-weight: 600; }
+  tr.warn-row { background: var(--rose-soft); }
+
+  /* Status Roadmap cards */
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--border);
+  }
+  .phase-card.done { border-top-color: var(--emerald); }
+  .phase-card.next { border-top-color: var(--amber); }
+  .phase-card.planned { border-top-color: var(--indigo); }
+  .phase-card ul { padding-left: 18px; margin: 10px 0 0; font-size: 0.87rem; color: var(--muted); }
+  .phase-card li { margin-bottom: 5px; }
+
+  footer {
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    padding: 36px 24px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Sticky Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-aperture" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0f766e" stroke-width="2.1">
+          <circle cx="12" cy="12" r="9.5"/>
+          <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
+          <line x1="9.69" y1="8" x2="21.17" y2="8"/>
+          <line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
+          <line x1="9.69" y1="16" x2="3.95" y2="6.06"/>
+          <line x1="14.31" y1="16" x2="2.83" y2="16"/>
+          <line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
+        </svg>
+      </span>
+      Evidence Aperture
+    </a>
+    <div class="nav-links">
+      <a href="#mona-lisa">The Mona Lisa Problem</a>
+      <a href="#objective">Objective (rU<sub>&theta;</sub>)</a>
+      <a href="#lenses">Soft-Bias Lenses</a>
+      <a href="#benchmarks">First Results</a>
+      <a href="#status">Where We Are</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://github.com/samwalrus/evidence-aperture" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header id="top" class="hero">
+  <div class="container">
+    <div class="kicker">Rate-Constrained Diverse Evidence Synthesis</div>
+    <h1>Stop reading 20 copies of the same Mona Lisa in a rapid review.</h1>
+    <p class="subtitle">
+      When a medical crisis, legal deadline, or policy decision gives you a fixed budget of time or money to review evidence, standard relevance ranking creates tunnel vision and hidden selection bias. <strong>Evidence Aperture</strong> opens a controlled, bias-audited window onto the full breadth of available evidence through explicit <em>soft-bias lenses</em>.
+    </p>
+    <div class="meta-row">
+      <span><strong>Samuel R. Neaves</strong> (Cardiff University &middot; <a href="https://orcid.org/0000-0002-4064-3794" target="_blank" rel="noopener">ORCID</a>)</span>
+      <span>Companion suite:
+        <a href="https://samwalrus.github.io/soft-bias-sd/" target="_blank" rel="noopener">soft-bias-sd</a> &middot;
+        <a href="https://samwalrus.github.io/gocam-sd/" target="_blank" rel="noopener">gocam-sd</a> &middot;
+        <a href="https://samwalrus.github.io/transformer_propositionalization/" target="_blank" rel="noopener">RelSQ</a>
+      </span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#mona-lisa">See the Intuition</a>
+      <a class="btn" href="#objective">Try the rU<sub>&theta;</sub> Lab</a>
+      <a class="btn" href="#lenses">Switch Soft-Bias Lenses</a>
+      <a class="btn" href="#status">Project Status</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-card">
+        <div class="stat-num rose">96.9% vs 0.0%</div>
+        <div class="stat-label">Greedy ML @ 10% budget on our real 3-review SYNERGY+ umbrella test: 96.9% of the dominant review, <strong>0%</strong> of both minority reviews.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num amber">0.28&times; lift</div>
+        <div class="stat-label">Post-hoc audit on <code>Appenzeller-Herzog_2019</code>: short abstracts (&lt;150 words) are 3.5&times; under-sampled by greedy screening.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num teal">2.5&times; faster</div>
+        <div class="stat-label">Budget to discover all 4 evidence subgroups on our synthetic suite (<strong>4.0%</strong> vs 9.9%) and <strong>26% faster</strong> on unseen SYNERGY+ sub-reviews.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num indigo">10 / 10</div>
+        <div class="stat-label">Unit tests verified: exact <code>rAUC</code> identity, rU<sub>&theta;</sub> nesting theorem, exact LURE IPW debiasing, and lens controllability.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Section 1: The Mona Lisa Problem -->
+<section id="mona-lisa">
+  <div class="container">
+    <h2>1. The "Mona Lisa" Problem in Budgeted Evidence Review</h2>
+    <p class="sec-lead">
+      Imagine you have space for only <strong>9 search results</strong>. Standard active-learning and priority-screening tools optimize pointwise relevance—great if you intend to screen 100% of the corpus, but dangerous when you must stop at 5% or 10% to make a decision. You end up spending your entire budget on near-identical copies of the dominant, best-reported cluster.
+    </p>
+
+    <div class="grid-2">
+      <!-- Redundant Card -->
+      <div class="browser-card bad">
+        <div class="browser-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="search-pill">
+            <span class="q">"Mona Lisa" &mdash; Greedy Top-k</span>
+            <span class="budget-tag">Budget: 9 items</span>
+          </div>
+        </div>
+        <div class="browser-img-wrap">
+          <img src="assets/mona_lisa_redundant.jpg" alt="3x3 grid showing nine nearly identical traditional Mona Lisa paintings representing redundant greedy search results" />
+        </div>
+        <div class="browser-caption">
+          <div>
+            <span class="badge rose">Relevance Monoculture (Pure rAUC)</span>
+            <h3>High hit rate, severe tunnel vision</h3>
+            <p style="margin:0; font-size:0.91rem; color:var(--muted);">
+              Every slot is technically "relevant," so raw recall looks great—yet you only saw one style, one population, or one well-reported cluster. Whole sub-topics, conflicting findings, and less-polished studies are silently pushed past your budget cutoff.
+            </p>
+          </div>
+          <div class="metric-row-mini">
+            <div class="mini-box"><div class="k">Raw Hits</div><div class="v">9 / 9</div></div>
+            <div class="mini-box rose-hi"><div class="k">Subgroups</div><div class="v">1 / 9</div></div>
+            <div class="mini-box rose-hi"><div class="k">Blind Spots</div><div class="v">88.9%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diverse Card -->
+      <div class="browser-card good">
+        <div class="browser-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="search-pill">
+            <span class="q">"Mona Lisa" &mdash; Evidence Aperture</span>
+            <span class="budget-tag">Budget: 9 items</span>
+          </div>
+        </div>
+        <div class="browser-img-wrap">
+          <img src="assets/mona_lisa_diverse.jpg" alt="3x3 grid showing nine distinct artistic styles of the Mona Lisa: Renaissance oil, Pop Art, cartoon, Banksy stencil, Van Gogh starry night, Cubist, 8-bit pixel art, Japanese woodblock, and origami" />
+        </div>
+        <div class="browser-caption">
+          <div>
+            <span class="badge teal">Diverse Coverage + Explicit Lens (rU<sub>&theta;</sub>)</span>
+            <h3>Same 9-item budget, full conceptual breadth</h3>
+            <p style="margin:0; font-size:0.91rem; color:var(--muted);">
+              Within the exact same screening budget, diminishing-returns coverage and an explicit soft-bias lens pull exemplars from every distinct subgroup—Renaissance, Pop Art, cartoon, Banksy, Van Gogh, Cubist, pixel art, woodblock, origami—while auditing what remains unseen.
+            </p>
+          </div>
+          <div class="metric-row-mini">
+            <div class="mini-box"><div class="k">Raw Hits</div><div class="v">9 / 9</div></div>
+            <div class="mini-box teal-hi"><div class="k">Subgroups</div><div class="v">9 / 9</div></div>
+            <div class="mini-box teal-hi"><div class="k">Blind Spots</div><div class="v">0.0%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cross-domain mapper -->
+    <div class="card" style="margin-top: 26px;">
+      <h3>The exact same budgeted-decision structure appears across domains</h3>
+      <div class="tabs" id="domainTabs" style="margin-top:12px;">
+        <button class="tab active" data-domain="covid">Pandemic &amp; Clinical Rapid Reviews</button>
+        <button class="tab" data-domain="shop">Shopping &amp; Streaming Pages</button>
+        <button class="tab" data-domain="legal">Legal e-Discovery (ECA)</button>
+        <button class="tab" data-domain="journalism">Investigative Journalism</button>
+      </div>
+      <div id="domainPanel" style="font-size:0.95rem; color:var(--ink);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Interactive rU_theta Lab -->
+<section id="objective">
+  <div class="container">
+    <h2>2. Formalizing What Is Optimised: From <code>rAUC</code> to rU<sub>&theta;</sub></h2>
+    <p class="sec-lead">
+      Millard, Flach, &amp; Higgins (2014) introduced <strong>Rate-Weighted AUC (<code>rAUC</code>)</strong> to evaluate rapid-review rankers over an uncertain budget distribution <em>p(r)</em>. We generalize it to <strong>Rate-Weighted Diversified Utility (rU<sub>&theta;</sub>)</strong> so the objective explicitly rewards subgroup breadth (or calibrated representativeness) while nesting <code>rAUC</code> as an exact special case.
+    </p>
+
+    <div class="formula-box">
+      rU_&theta;(&pi;) = &int;<sub>0</sub><sup>1</sup> U_&theta;(S_r(&pi;)) &middot; p(r) dr
+      <br/>
+      &bull; Coverage regime:    U_cov(S_r) = &Sigma;<sub>g &isin; G</sub> w_g(&theta;) &middot; cov_g(S_r)<sup>&gamma;</sup>   &nbsp;(when &gamma; = 1 &amp; proportional w_g &rArr; exact rAUC)
+      <br/>
+      &bull; Calibrated regime:  U_cal(S_r) = Recall(S_r) &middot; exp(&minus;&lambda; &middot; D_KL(q*<sub>&theta;</sub> || q&#770;(S_r)))  &nbsp;(cf. Steck, Netflix RecSys 2018)
+    </div>
+
+    <div class="card">
+      <h3>Interactive Lab: Why <code>rAUC</code> Is Blind to Monoculture</h3>
+      <p style="margin:0 0 16px; font-size:0.92rem; color:var(--muted);">
+        Below are two rankings over 100 candidate papers containing 12 relevant studies across 4 unbalanced subgroups (<strong>A: 6</strong>, <strong>B: 2</strong>, <strong>C: 2</strong>, <strong>D: 2</strong>). Both rankings find the <em>exact same number of relevant papers at every cutoff</em>—so their <strong>rAUC is 100% identical</strong>. Drag concavity <strong>&gamma;</strong> and max budget <strong>r<sub>max</sub></strong> to see how rU<sub>&theta;</sub> separates monoculture from diversity.
+      </p>
+
+      <div class="controls-bar">
+        <div class="ctrl">
+          <label for="gammaSlider">Concavity exponent &gamma; <span id="gammaVal">0.35</span></label>
+          <input id="gammaSlider" type="range" min="0.15" max="1.00" step="0.05" value="0.35" />
+          <div class="ctrl-note">&gamma; = 1.00 is linear recall (exact rAUC); smaller &gamma; rewards "Mona Lisa" breadth.</div>
+        </div>
+        <div class="ctrl">
+          <label for="rmaxSlider">Rapid-review budget r<sub>max</sub> <span id="rmaxVal">12%</span></label>
+          <input id="rmaxSlider" type="range" min="0.04" max="0.30" step="0.02" value="0.12" />
+          <div class="ctrl-note">Uniform rate distribution p(r) over [0, r<sub>max</sub>].</div>
+        </div>
+        <div class="ctrl">
+          <label for="weightMode">Subgroup weighting w<sub>g</sub> <span id="weightLabel">Equal</span></label>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button class="tab active" id="wEqualBtn" style="padding:5px 11px; font-size:0.8rem;">Equal (Mona Lisa)</button>
+            <button class="tab" id="wPropBtn" style="padding:5px 11px; font-size:0.8rem;">Proportional</button>
+          </div>
+          <div class="ctrl-note">Set Proportional + &gamma; = 1.00 to watch rU<sub>&theta;</sub> collapse identically onto rAUC.</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <svg id="ruChart" viewBox="0 0 820 290" role="img" aria-label="Comparison curve of cumulative utility for monoculture versus diverse rankings"></svg>
+      </div>
+
+      <div class="grid-4" style="margin-top:16px;" id="ruMetricsRow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Soft-Bias Lenses & Selection-Bias Guardrail -->
+<section id="lenses">
+  <div class="container">
+    <h2>3. Explicit Search Bias via Soft-Bias Lenses</h2>
+    <p class="sec-lead">
+      Rapid reviews today combine brittle <strong>hard filters</strong> (e.g., "drop preprints", "English only"—which have 0% surprise override when crucial evidence sits outside the filter) with <strong>hidden algorithmic bias</strong> inside black-box active learning. Building on <a href="https://samwalrus.github.io/soft-bias-sd/" target="_blank" rel="noopener"><code>soft-bias-sd</code></a> and <a href="https://samwalrus.github.io/gocam-sd/" target="_blank" rel="noopener"><code>gocam-sd</code></a>, Evidence Aperture makes search bias explicit, inspectable, and mathematically overridable.
+    </p>
+
+    <div class="formula-box">
+      J(S; &lambda;_cost, &lambda;_Z, &lambda;_path) = Q<sub>&perp;Z</sub>(S) &minus; &lambda;_cost &middot; Cost(S) &minus; &lambda;_Z &middot; Dep(S, Z) &minus; &lambda;_path &middot; PathCost_G(S)
+      <br/>
+      &bull; Exact Override (Prop. 1): penalized evidence overrides preferred evidence iff &lambda;_cost &lt; &lambda;* = (Q_pen &minus; Q_pref) / (Cost_pen &minus; Cost_pref)
+      <br/>
+      &bull; Within-Relevance Refinement (T &and; M): discover orthogonal subgroups inside plausible relevant pool T, with LRT/MDL abstention on homogeneous reviews
+    </div>
+
+    <div class="card">
+      <h3>Interactive Lens Switcher (Synthetic "Mona Lisa" Suite, N = 2,000, 5 Seeds)</h3>
+      <p style="margin:0 0 14px; font-size:0.91rem; color:var(--muted);">
+        Switch lenses on the exact same 2,000-paper corpus (4% relevant across 4 unbalanced subgroups, with held-out conflicting-outcome labels hidden from search). Observe how the <strong>Whole-Page Evidence Shelves</strong>, deterministic <strong>Logical English</strong> descriptions, and <strong>Naive vs. LURE IPW</strong> pooled effect error shift.
+      </p>
+
+      <div class="tabs" id="lensTabs">
+        <button class="tab active" data-lens="greedy">Greedy Baseline (Hidden Bias)</button>
+        <button class="tab" data-lens="coverage">Balanced Coverage Lens</button>
+        <button class="tab" data-lens="quality">Clinical Quality / Low-RoB Lens</button>
+        <button class="tab" data-lens="equity">Equity / LMIC Lens</button>
+        <button class="tab" data-lens="calibrated">Calibrated Lens</button>
+      </div>
+
+      <div class="grid-2" id="lensView"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: First Empirical Results -->
+<section id="benchmarks">
+  <div class="container">
+    <h2>4. First Empirical Findings (Real SYNERGY+ &amp; Synthetic Benchmarks)</h2>
+    <p class="sec-lead">
+      Before building complex neural pipelines, we built a measurement harness and audited standard active learning on real systematic reviews from ASReview's <strong>SYNERGY+</strong> corpus enriched with external OpenAlex metadata. Every number below comes directly from reproducible scripts in this repository.
+    </p>
+
+    <div class="card">
+      <div class="tabs" id="benchTabs">
+        <button class="tab active" data-bench="umbrella">SYNERGY+ 3-Review Umbrella (N = 3,580)</button>
+        <button class="tab" data-bench="single">Reporting Bias Audit (Appenzeller-Herzog_2019)</button>
+        <button class="tab" data-bench="synth">Synthetic Mona Lisa Suite (5 Seeds)</button>
+      </div>
+      <div id="benchPanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Where We Are Now -->
+<section id="status">
+  <div class="container">
+    <h2>5. Where We Are Now &amp; Next Milestones</h2>
+    <p class="sec-lead">
+      Phases 1 and 2 (Tier 1) are implemented, unit-tested, and live on GitHub. Our real-data SYNERGY+ runs already surfaced both the live "Mona Lisa" failure mode and the exact design requirement for Phase 3.
+    </p>
+
+    <div class="grid-4">
+      <div class="phase-card done">
+        <span class="badge emerald">Phase 1 &middot; Complete</span>
+        <h3>Formalization &amp; Core Math</h3>
+        <ul>
+          <li>Exact analytical <code>rAUC</code> &amp; <code>rU_theta</code> (coverage + Steck calibration) over Beta/uniform/discrete rate priors.</li>
+          <li>Exact without-replacement <strong>LURE IPW</strong> debiasing (Farquhar et al., 2021).</li>
+          <li>Balanced post-hoc selection-bias auditor &amp; synthetic Mona Lisa simulator.</li>
+          <li><strong>10 / 10</strong> pytest unit tests passing.</li>
+        </ul>
+      </div>
+
+      <div class="phase-card done">
+        <span class="badge emerald">Phase 2a &middot; Complete</span>
+        <h3>Tier 1 SYNERGY+ Audit</h3>
+        <ul>
+          <li>Baselines: <code>random</code>, <code>greedy_max</code>, <code>max_random</code>, <code>cluster_rr</code>, <code>embedding_mmr</code>, and v0 <code>aperture</code>.</li>
+          <li>OpenAlex facet extractor + 3-review <strong>Umbrella Rapid Review</strong> stress test.</li>
+          <li>Confirmed live tunnel vision (96.9% vs 0.0%) and short-abstract bias (0.28&times; lift).</li>
+        </ul>
+      </div>
+
+      <div class="phase-card next">
+        <span class="badge amber">Phase 2b &amp; 3 &middot; Next Up</span>
+        <h3>Real Soft-Bias Engine &amp; Clinical Facets</h3>
+        <ul>
+          <li>Replace v0 flat facet weights with real within-relevance <code>soft-bias-sd</code> (<em>Q<sub>&perp;Z</sub></em>, Prop. 1 &lambda;*, orthogonal subgroups).</li>
+          <li>Add <code>gocam-sd</code> LRT/MDL abstention so narrow homogeneous reviews keep full <code>rAUC</code>.</li>
+          <li>Add Tier 2 clinical benchmarks (<code>MS^2</code> / Evidence Inference polarity + Cochrane RoB).</li>
+        </ul>
+      </div>
+
+      <div class="phase-card planned">
+        <span class="badge indigo">Phase 4 &middot; Planned</span>
+        <h3>Whole-Page Slate &amp; RelSQ</h3>
+        <ul>
+          <li>Deterministic Logical English subgroup shelves &amp; exportable <strong>Search Bias Cards</strong>.</li>
+          <li>Cohort/trial pseudoreplication grouping (preventing multi-paper cohort inflation).</li>
+          <li>Optional <code>RelSQ</code> multi-table relational encoding for deep citation/PICO graphs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>Evidence Aperture</strong> &mdash; Inspired by Millard, Flach, &amp; Higgins (2014, 2016), Millard et al. (2023), van Leeuwen &amp; Knobbe (2012), Steck (2018), Farquhar et al. (2021), and Spiero et al. (2025).
+    </div>
+    <div>
+      <a href="https://github.com/samwalrus/evidence-aperture" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://github.com/samwalrus/soft-bias-sd" target="_blank" rel="noopener">soft-bias-sd</a> &middot;
+      <a href="https://github.com/samwalrus/gocam-sd" target="_blank" rel="noopener">gocam-sd</a> &middot;
+      <a href="https://github.com/samwalrus/transformer_propositionalization" target="_blank" rel="noopener">RelSQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ==================== 1. Cross-Domain Tabs ====================
+const DOMAINS = {
+  covid: {
+    badge: "Medicine & Public Health",
+    title: "Urgent disease & pandemic rapid reviews (e.g., COVID-19)",
+    body: "During COVID-19, WHO and national guideline panels faced 1–2 week decision deadlines amid an infodemic of duplicated small observational studies and preprints (Glasziou et al., 2020; Tricco et al., 2020). Greedy relevance screening floods a 10% screening budget with the most canonically phrased, high-income clinical studies while silently missing LMIC trials, adverse-event reports, or poorly structured abstracts (Spiero et al., 2025). Evidence Aperture gives policymakers an anytime, subgroup-diverse evidence map plus calibrated bias auditing."
+  },
+  shop: {
+    badge: "E-Commerce & Streaming",
+    title: "Amazon shopping slates, Netflix calibration, & YouTube DPPs",
+    body: "Amazon (Teo et al., 2016; Ding et al., 2019), Netflix (Gomez-Uribe & Hunt, 2015; Steck, 2018), and YouTube (Wilhelm et al., 2018) solved fixed-screen-budget redundancy using submodular diversification, Determinantal Point Processes, and Calibrated Recommendations. Product review selection (Tsaparas et al., 2011) is structurally identical to rapid evidence review—covering both product aspects and opposing viewpoints within a tiny reading budget. Evidence Aperture adapts these tools to sparse, unstructured scientific corpora where 95–99% of candidates are irrelevant noise."
+  },
+  legal: {
+    badge: "Legal e-Discovery",
+    title: "Proportionality budgets & Early Case Assessment (ECA)",
+    body: "Under proportionality rules (e.g., FRCP Rule 26), litigation teams operate under fixed time and fee caps. Before committing to exhaustive review, Early Case Assessment needs a diverse overview across custodians, time windows, themes, and contradictory claims—not 500 near-duplicate emails from a single thread."
+  },
+  journalism: {
+    badge: "Investigative Reporting",
+    title: "Sensemaking on document leaks under publication deadlines",
+    body: "Tools like Overview (Brehmer, Ingram, Stray, & Munzner, 2014) showed that investigative journalists facing hard deadlines on massive FOIA or leak dumps cannot read linearly down a keyword-ranked list—they need structurally distinct document clusters surfaced early, with clear visibility into what remains unread."
+  }
+};
+
+function renderDomain(key) {
+  const d = DOMAINS[key];
+  document.getElementById("domainPanel").innerHTML = `
+    <span class="badge indigo">${d.badge}</span>
+    <h3 style="margin:4px 0 8px;">${d.title}</h3>
+    <p style="margin:0; color:var(--muted);">${d.body}</p>
+  `;
+}
+document.querySelectorAll("#domainTabs .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#domainTabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderDomain(btn.dataset.domain);
+  });
+});
+renderDomain("covid");
+
+// ==================== 2. Interactive rU_theta Curve Lab ====================
+// 100 items, 12 positives: A(6), B(2), C(2), D(2)
+const N_LAB = 100;
+const SUB_TOTALS = [6, 2, 2, 2];
+// Monoculture order of the first 12 hits: 6 of A, then 2 B, 2 C, 2 D
+const MONO_HITS = [0,0,0,0,0,0, 1,1, 2,2, 3,3];
+// Diverse (Mona Lisa) order of the first 12 hits: round-robin A,B,C,D, A,B,C,D, A,A,A,A
+const DIV_HITS  = [0,1,2,3, 0,1,2,3, 0,0,0,0];
+
+let weightMode = "equal";
+
+function computeCurve(hitOrder, gamma, wMode) {
+  const w = wMode === "equal" ? [0.25, 0.25, 0.25, 0.25] : SUB_TOTALS.map(v => v / 12);
+  const c = [0, 0, 0, 0];
+  const uCurve = [0];
+  const rCurve = [0];
+  let totalFound = 0;
+  for (let k = 1; k <= N_LAB; k++) {
+    if (k <= hitOrder.length) {
+      c[hitOrder[k - 1]] += 1;
+      totalFound += 1;
+    }
+    let u = 0;
+    for (let g = 0; g < 4; g++) {
+      u += w[g] * Math.pow(c[g] / SUB_TOTALS[g], gamma);
+    }
+    uCurve.push(u);
+    rCurve.push(totalFound / 12);
+  }
+  return { uCurve, rCurve };
+}
+
+function integrateUniform(curve, rMax) {
+  // Exact piecewise-linear integral on [0, rMax] normalized by rMax
+  let area = 0;
+  for (let k = 0; k < N_LAB; k++) {
+    const r0 = k / N_LAB;
+    const r1 = (k + 1) / N_LAB;
+    if (r0 >= rMax) break;
+    const hi = Math.min(r1, rMax);
+    const t = (hi - r0) / (r1 - r0);
+    const fHi = curve[k] + t * (curve[k + 1] - curve[k]);
+    area += 0.5 * (curve[k] + fHi) * (hi - r0);
+  }
+  return area / rMax;
+}
+
+function updateRuLab() {
+  const gamma = parseFloat(document.getElementById("gammaSlider").value);
+  const rMax = parseFloat(document.getElementById("rmaxSlider").value);
+  document.getElementById("gammaVal").textContent = gamma.toFixed(2);
+  document.getElementById("rmaxVal").textContent = `${Math.round(rMax * 100)}%`;
+  document.getElementById("weightLabel").textContent = weightMode === "equal" ? "Equal" : "Proportional";
+
+  const mono = computeCurve(MONO_HITS, gamma, weightMode);
+  const div  = computeCurve(DIV_HITS, gamma, weightMode);
+
+  const raucMono = integrateUniform(mono.rCurve, rMax);
+  const raucDiv  = integrateUniform(div.rCurve, rMax);
+  const ruMono   = integrateUniform(mono.uCurve, rMax);
+  const ruDiv    = integrateUniform(div.uCurve, rMax);
+
+  // Render SVG over [0, 0.30]
+  const W = 820, H = 290, padL = 58, padR = 24, padT = 22, padB = 46;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const xMaxRate = 0.30;
+  const xOf = r => padL + (r / xMaxRate) * plotW;
+  const yOf = u => padT + (1 - u) * plotH;
+
+  const maxK = Math.round(xMaxRate * N_LAB);
+  function toPath(arr) {
+    let d = "";
+    for (let k = 0; k <= maxK; k++) {
+      const cmd = k === 0 ? "M" : "L";
+      d += `${cmd}${xOf(k / N_LAB).toFixed(1)},${yOf(arr[k]).toFixed(1)} `;
+    }
+    return d;
+  }
+
+  let gridSvg = "";
+  for (let yv = 0; yv <= 1.001; yv += 0.25) {
+    const yy = yOf(yv);
+    gridSvg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#e5e7eb" stroke-width="1"/>`;
+    gridSvg += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#6b7280" font-family="ui-monospace,monospace">${yv.toFixed(2)}</text>`;
+  }
+  for (let rv = 0; rv <= 0.301; rv += 0.05) {
+    const xx = xOf(rv);
+    gridSvg += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H - padB}" stroke="#f1f5f9" stroke-width="1"/>`;
+    gridSvg += `<text x="${xx}" y="${H - padB + 18}" text-anchor="middle" font-size="11" fill="#6b7280" font-family="ui-monospace,monospace">${Math.round(rv * 100)}%</text>`;
+  }
+
+  const xCut = xOf(rMax);
+  const svg = document.getElementById("ruChart");
+  svg.innerHTML = `
+    <rect x="${padL}" y="${padT}" width="${xCut - padL}" height="${plotH}" fill="rgba(15, 118, 110, 0.06)"/>
+    ${gridSvg}
+    <line x1="${xCut}" y1="${padT}" x2="${xCut}" y2="${H - padB}" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.6"/>
+    <text x="${xCut + 6}" y="${padT + 14}" font-size="11" font-weight="700" fill="#0f766e">r_max = ${Math.round(rMax*100)}%</text>
+
+    <path d="${toPath(mono.rCurve)}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+    <path d="${toPath(mono.uCurve)}" fill="none" stroke="#be123c" stroke-width="3"/>
+    <path d="${toPath(div.uCurve)}" fill="none" stroke="#0f766e" stroke-width="3"/>
+
+    <text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="#374151">Screening Budget Rate r (% of corpus reviewed)</text>
+    <text x="16" y="${padT + plotH / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="#374151" transform="rotate(-90 16 ${padT + plotH / 2})">Utility U(S_r)</text>
+
+    <g transform="translate(${W - 290}, ${H - padB - 76})">
+      <rect x="0" y="0" width="258" height="68" rx="8" fill="#ffffff" stroke="#e2dfd8"/>
+      <line x1="12" y1="18" x2="34" y2="18" stroke="#0f766e" stroke-width="3"/>
+      <text x="42" y="22" font-size="11.5" font-weight="600" fill="#181c24">Diverse ("Mona Lisa") U_&theta;(r)</text>
+      <line x1="12" y1="38" x2="34" y2="38" stroke="#be123c" stroke-width="3"/>
+      <text x="42" y="42" font-size="11.5" font-weight="600" fill="#181c24">Monoculture (Greedy) U_&theta;(r)</text>
+      <line x1="12" y1="56" x2="34" y2="56" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="42" y="60" font-size="11" fill="#555e6e">Raw Recall TPR(r) &mdash; identical for both!</text>
+    </g>
+  `;
+
+  const delta = ruDiv - ruMono;
+  document.getElementById("ruMetricsRow").innerHTML = `
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--muted);">${raucMono.toFixed(3)} = ${raucDiv.toFixed(3)}</div>
+      <div class="stat-label"><strong>rAUC</strong> up to ${Math.round(rMax*100)}%: completely blind to diversity.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num rose">${ruMono.toFixed(3)}</div>
+      <div class="stat-label"><strong>Monoculture rU<sub>&theta;</sub></strong> (needs <strong>11%</strong> budget to see all 4 subgroups).</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num teal">${ruDiv.toFixed(3)}</div>
+      <div class="stat-label"><strong>Diverse rU<sub>&theta;</sub></strong> (sees all 4 subgroups in just <strong>4%</strong> budget).</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num indigo">${delta >= 0 ? "+" : ""}${delta.toFixed(3)}</div>
+      <div class="stat-label"><strong>rU<sub>&theta;</sub> Separation</strong> (&Delta; = 0.000 iff Proportional + &gamma; = 1.00).</div>
+    </div>
+  `;
+}
+
+document.getElementById("gammaSlider").addEventListener("input", updateRuLab);
+document.getElementById("rmaxSlider").addEventListener("input", updateRuLab);
+document.getElementById("wEqualBtn").addEventListener("click", () => {
+  weightMode = "equal";
+  document.getElementById("wEqualBtn").classList.add("active");
+  document.getElementById("wPropBtn").classList.remove("active");
+  updateRuLab();
+});
+document.getElementById("wPropBtn").addEventListener("click", () => {
+  weightMode = "proportional";
+  document.getElementById("wPropBtn").classList.add("active");
+  document.getElementById("wEqualBtn").classList.remove("active");
+  updateRuLab();
+});
+updateRuLab();
+
+// ==================== 3. Interactive Soft-Bias Lens Switcher ====================
+const LENSES = {
+  greedy: {
+    name: "Greedy Exploitation (ASReview max — No Explicit Lens)",
+    badge: "rose",
+    le: "No explicit soft-bias lens declared. The classifier implicitly over-samples studies in high-income settings using randomized controlled designs with structured abstracts (lift 1.63x) while under-sampling case series and high/unclear risk-of-bias studies (lift 0.65x).",
+    prolog: "implicit_bias(X) :- setting(X, hic), design(X, rct), reporting(X, structured).  % WRAcc = +0.017",
+    metrics: { rauc: "0.604", rucov: "0.618", worst: "10.0%", conflict: "24.0%", budgetAll: "9.9%", naiveErr: "0.089", lureErr: "N/A (det.)" },
+    shelves: [
+      { label: "Dominant HIC RCTs (effect +0.45)", pct: 86, color: "#0f766e" },
+      { label: "Secondary HIC Cohorts (effect +0.25)", pct: 48, color: "#4338ca" },
+      { label: "Minority LMIC Conflicting (effect -0.10)", pct: 21, color: "#b45309" },
+      { label: "Elusive Poorly Reported (effect -0.25)", pct: 28, color: "#be123c" }
+    ],
+    noteKind: "rose",
+    note: "Hidden selection bias: greedy exploitation leaves 76% of conflicting/harmful studies unseen at 10% budget, and deterministic selection breaks IPW positivity."
+  },
+  coverage: {
+    name: "Balanced Coverage Lens (mode = coverage, gamma = 0.30, eps = 0.05)",
+    badge: "teal",
+    le: "Prioritize plausible relevant studies that add diminishing-returns coverage across all observed setting, design, risk-of-bias, and reporting subgroups, with a 5% tracked exploration floor for unbiased LURE IPW.",
+    prolog: "lens(balanced_cov) :- mode(coverage), gamma(0.30), exploration_floor(0.05), equal_subgroup_weights.",
+    metrics: { rauc: "0.487", rucov: "0.670", worst: "23.3%", conflict: "38.7%", budgetAll: "4.0%", naiveErr: "0.049", lureErr: "0.121" },
+    shelves: [
+      { label: "Dominant HIC RCTs (effect +0.45)", pct: 55, color: "#0f766e" },
+      { label: "Secondary HIC Cohorts (effect +0.25)", pct: 42, color: "#4338ca" },
+      { label: "Minority LMIC Conflicting (effect -0.10)", pct: 32, color: "#b45309" },
+      { label: "Elusive Poorly Reported (effect -0.25)", pct: 60, color: "#be123c" }
+    ],
+    noteKind: "teal",
+    note: "Highest overall rU_cov (0.670), 2.3x higher worst-subgroup recall, and discovers every subgroup 2.5x faster (4.0% vs 9.9% budget)—while cutting max audit |WRAcc| in half."
+  },
+  quality: {
+    name: "Clinical Quality / Low-RoB Lens (soft preference for Low RoB & RCTs)",
+    badge: "indigo",
+    le: "Softly prefer randomized controlled trials with low risk of bias (Millard et al., 2016) while still allowing strong evidence from observational or conflicting subgroups to override under concave coverage.",
+    prolog: "lens(quality_rob) :- cost(rob_low, 0.0), cost(rct, 0.0), cost(high_rob, 0.5), gamma(0.30).",
+    metrics: { rauc: "0.605", rucov: "0.657", worst: "18.9%", conflict: "44.0%", budgetAll: "6.6%", naiveErr: "0.068", lureErr: "0.159" },
+    shelves: [
+      { label: "Dominant HIC RCTs (effect +0.45)", pct: 80, color: "#0f766e" },
+      { label: "Secondary HIC Cohorts (effect +0.25)", pct: 50, color: "#4338ca" },
+      { label: "Minority LMIC Conflicting (effect -0.10)", pct: 44, color: "#b45309" },
+      { label: "Elusive Poorly Reported (effect -0.25)", pct: 44, color: "#be123c" }
+    ],
+    noteKind: "teal",
+    note: "Best-of-both-worlds trade-off: matches greedy_max on raw rAUC (0.605 vs 0.604) while nearly doubling held-out conflicting-outcome recall (44% vs 24%) and worst-subgroup recall!"
+  },
+  equity: {
+    name: "Equity / LMIC Lens (soft preference for underrepresented & sparse studies)",
+    badge: "amber",
+    le: "Actively tilt acquisition toward low- and middle-income settings and sparse abstracts to uncover underrepresented populations and adverse/null findings—paired with LURE IPW for any pooled quantitative summary.",
+    prolog: "lens(equity_lmic) :- cost(lmic, 0.0), cost(sparse, 0.0), cost(hic_structured, 0.6), gamma(0.30).",
+    metrics: { rauc: "0.327", rucov: "0.642", worst: "7.8%", conflict: "68.0%", budgetAll: "7.3%", naiveErr: "0.094", lureErr: "0.075" },
+    shelves: [
+      { label: "Dominant HIC RCTs (effect +0.45)", pct: 25, color: "#0f766e" },
+      { label: "Secondary HIC Cohorts (effect +0.25)", pct: 22, color: "#4338ca" },
+      { label: "Minority LMIC Conflicting (effect -0.10)", pct: 68, color: "#b45309" },
+      { label: "Elusive Poorly Reported (effect -0.25)", pct: 68, color: "#be123c" }
+    ],
+    noteKind: "amber",
+    note: "Selection-Bias Guardrail in action: tilting toward LMIC/sparse studies jumps conflicting-study recall to 68%—and because exact step probabilities q_t are tracked, LURE IPW reduces pooled effect bias (0.094 -> 0.075)!"
+  },
+  calibrated: {
+    name: "Calibrated Lens (Steck-style KL alignment to corpus prevalence)",
+    badge: "emerald",
+    le: "Maintain a rapid-review sample whose subgroup mix tracks the estimated underlying composition of relevant evidence, avoiding monoculture without over-sampling rare strata.",
+    prolog: "lens(calibrated) :- mode(calibrated), lambda_cal(1.5), target(empirical_prevalence), eps(0.05).",
+    metrics: { rauc: "0.577", rucov: "0.639", worst: "14.0%", conflict: "25.3%", budgetAll: "7.4%", naiveErr: "0.084", lureErr: "0.137" },
+    shelves: [
+      { label: "Dominant HIC RCTs (effect +0.45)", pct: 76, color: "#0f766e" },
+      { label: "Secondary HIC Cohorts (effect +0.25)", pct: 47, color: "#4338ca" },
+      { label: "Minority LMIC Conflicting (effect -0.10)", pct: 22, color: "#b45309" },
+      { label: "Elusive Poorly Reported (effect -0.25)", pct: 36, color: "#be123c" }
+    ],
+    noteKind: "teal",
+    note: "Preserves 95% of greedy_max raw recall while smoothly improving subgroup coverage and reducing budget-to-all-subgroups from 9.9% to 7.4%."
+  }
+};
+
+function renderLens(key) {
+  const L = LENSES[key];
+  const shelvesHtml = L.shelves.map(s => `
+    <div class="shelf">
+      <div class="shelf-head">
+        <span class="shelf-title">${s.label}</span>
+        <span style="font-family:var(--mono); font-size:0.83rem; font-weight:700; color:${s.color};">${s.pct}% @ 10% budget</span>
+      </div>
+      <div class="shelf-bar-track">
+        <div class="shelf-bar-fill" style="width:${s.pct}%; background:${s.color};"></div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("lensView").innerHTML = `
+    <div>
+      <span class="badge ${L.badge}">${L.name}</span>
+      <div class="le-box"><strong>Logical English Lens / Audit Summary:</strong><br/>${L.le}</div>
+      <div class="prolog-box">${L.prolog}</div>
+      <div class="metric-row-mini" style="grid-template-columns: repeat(3, 1fr); margin-top:14px;">
+        <div class="mini-box"><div class="k">rAUC@0.20</div><div class="v">${L.metrics.rauc}</div></div>
+        <div class="mini-box teal-hi"><div class="k">rU_cov@0.20</div><div class="v">${L.metrics.rucov}</div></div>
+        <div class="mini-box"><div class="k">Conflict Rec</div><div class="v">${L.metrics.conflict}</div></div>
+        <div class="mini-box"><div class="k">Budget All Sub</div><div class="v">${L.metrics.budgetAll}</div></div>
+        <div class="mini-box"><div class="k">Naive Eff Err</div><div class="v">${L.metrics.naiveErr}</div></div>
+        <div class="mini-box"><div class="k">LURE IPW Err</div><div class="v">${L.metrics.lureErr}</div></div>
+      </div>
+      <div class="callout ${L.noteKind}">${L.note}</div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px;">Evidence Shelves @ 10% Screening Budget</h3>
+      <div class="shelf-list">${shelvesHtml}</div>
+    </div>
+  `;
+}
+
+document.querySelectorAll("#lensTabs .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#lensTabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderLens(btn.dataset.lens);
+  });
+});
+renderLens("greedy");
+
+// ==================== 4. Benchmark Results Tabs ====================
+const BENCH_VIEWS = {
+  umbrella: `
+    <span class="badge rose">Live "Mona Lisa" Failure Mode on Real Systematic Reviews</span>
+    <h3>3-Review SYNERGY+ Umbrella Test (<code>Appenzeller-Herzog_2019</code> + <code>Bos_2018</code> + <code>Walker_2018</code>)</h3>
+    <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
+      We merged 3 real systematic reviews (<strong>N = 3,580</strong>, 78 positives: 64 Walker, 8 Appenzeller-Herzog, 6 Bos) and <strong>hid the review identity from every algorithm</strong>. At 10% budget, <code>greedy_max</code> scored 80.1% raw recall—yet found <strong>96.9% of Walker_2018</strong> and <strong>0.0% of both minority reviews</strong>. Without ever seeing <code>source_review</code>, <code>aperture:openalex_cov</code> achieved the highest <code>rU_cov</code> and hit all 3 hidden reviews <strong>26% faster</strong>.
+    </p>
+    <div class="grid-2">
+      <div>
+        <h4 style="margin:0 0 6px; font-size:0.9rem;">Screening Comparison (2 seeds, hidden <code>source_review</code>)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Strategy</th><th class="num">rAUC@0.20</th><th class="num">rU_cov@0.20</th><th class="num">Budget All 3</th></tr></thead>
+            <tbody>
+              <tr><td>random</td><td class="num">0.0818</td><td class="num">0.2584</td><td class="num">19.44%</td></tr>
+              <tr class="warn-row"><td>greedy_max (ASReview max)</td><td class="num">0.7259</td><td class="num">0.4324</td><td class="num">16.08%</td></tr>
+              <tr><td>max_random (5%)</td><td class="num">0.7217</td><td class="num">0.4175</td><td class="num">16.72%</td></tr>
+              <tr><td>cluster_rr</td><td class="num">0.4102</td><td class="num">0.3811</td><td class="num">17.85%</td></tr>
+              <tr><td>embedding_mmr (0.65)</td><td class="num">0.6622</td><td class="num">0.4124</td><td class="num">16.84%</td></tr>
+              <tr class="hi-row"><td>aperture:openalex_cov (v0)</td><td class="num">0.5557</td><td class="num"><strong>0.4480</strong></td><td class="num"><strong>11.89%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin:0 0 6px; font-size:0.9rem;">Post-Hoc Audit of <code>greedy_max</code> @ 10% (Automatic Blind-Spot Detection)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Discovered Biased Subgroup</th><th class="num">Pool</th><th class="num">Screened</th><th class="num">Lift</th></tr></thead>
+            <tbody>
+              <tr><td><code>language=en AND primary_topic=other</code></td><td class="num">67.1%</td><td class="num">94.4%</td><td class="num">1.41&times;</td></tr>
+              <tr class="warn-row"><td><code>pub_era=&gt; 2012 AND topic_field=Medicine</code></td><td class="num">20.2%</td><td class="num">1.7%</td><td class="num"><strong>0.08&times;</strong></td></tr>
+              <tr class="warn-row"><td><code>pub_era=&gt; 2012</code></td><td class="num">31.1%</td><td class="num">6.4%</td><td class="num"><strong>0.21&times;</strong></td></tr>
+              <tr><td><code>primary_topic=other AND region=US</code></td><td class="num">22.7%</td><td class="num">41.3%</td><td class="num">1.82&times;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `,
+  single: `
+    <span class="badge amber">Reproducing Spiero et al. (2025) Reporting Bias Automatically</span>
+    <h3>Single-Review Audit: <code>Appenzeller-Herzog_2019</code> (N = 582) &amp; Why Phase 3 Needs Abstention</h3>
+    <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
+      On <code>Appenzeller-Herzog_2019</code>, our post-hoc auditor on <code>greedy_max</code> @ 10% immediately flagged <strong>short abstracts (&lt;150 words)</strong> as 3.5&times; under-represented (0.28&times; lift), directly mirroring Spiero et al. (2025). Meanwhile, on narrow homogeneous reviews (<code>Bos_2018</code> with 6 positives; <code>Walker_2018</code> with 64 single-topic positives), blindly diversifying across all raw bibliographic columns diluted recall—motivating <code>gocam-sd</code>'s <strong>LRT/MDL abstention</strong> and within-relevance <code>soft-bias-sd</code> refinement in Phase 3.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Biased Subgroup in <code>greedy_max</code> @ 10% (Appenzeller-Herzog_2019)</th><th class="num">Pool Share</th><th class="num">Screened Share</th><th class="num">Lift</th><th class="num">WRAcc</th><th>Direction</th></tr></thead>
+        <tbody>
+          <tr class="warn-row"><td><code>abstract_len=short(&lt;150w) AND language=en</code></td><td class="num">30.6%</td><td class="num">8.6%</td><td class="num"><strong>0.28&times;</strong></td><td class="num">-0.022</td><td>under_represented</td></tr>
+          <tr><td><code>citations=mid(10-49) AND region=Rest_of_World</code></td><td class="num">18.2%</td><td class="num">36.2%</td><td class="num">1.99&times;</td><td class="num">+0.018</td><td>over_represented</td></tr>
+          <tr><td><code>abstract_len=medium(150-279w) AND work_type=article</code></td><td class="num">38.1%</td><td class="num">55.2%</td><td class="num">1.45&times;</td><td class="num">+0.017</td><td>over_represented</td></tr>
+          <tr class="warn-row"><td><code>citations=low(&lt;10) AND language=en</code></td><td class="num">30.4%</td><td class="num">19.0%</td><td class="num">0.62&times;</td><td class="num">-0.011</td><td>under_represented</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `,
+  synth: `
+    <span class="badge teal">Controlled 5-Seed Synthetic Benchmark (N = 2,000, 4% Prevalence)</span>
+    <h3>All 9 Strategies Head-to-Head</h3>
+    <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
+      Seeded strictly inside the dominant well-reported subgroup (<code>dominant_hic_rct</code>). <code>conflicting_rec@10%</code> measures recall on a <strong>held-out</strong> clinical outcome polarity label never shown to any algorithm.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th class="num">rAUC@0.20</th>
+            <th class="num">rU_cov@0.20</th>
+            <th class="num">Worst Sub@10%</th>
+            <th class="num">Conflict Rec@10%</th>
+            <th class="num">Budget All Sub</th>
+            <th class="num">Elusive Rec@10%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>random</td><td class="num">0.0895</td><td class="num">0.3414</td><td class="num">0.0200</td><td class="num">0.1067</td><td class="num">15.52%</td><td class="num">0.080</td></tr>
+          <tr><td>greedy_max</td><td class="num">0.6044</td><td class="num">0.6180</td><td class="num">0.1000</td><td class="num">0.2400</td><td class="num">9.92%</td><td class="num">0.280</td></tr>
+          <tr><td>max_random (5%)</td><td class="num">0.5974</td><td class="num">0.6148</td><td class="num">0.1000</td><td class="num">0.2400</td><td class="num">9.84%</td><td class="num">0.280</td></tr>
+          <tr><td>cluster_rr</td><td class="num">0.5818</td><td class="num">0.6129</td><td class="num">0.0844</td><td class="num">0.2400</td><td class="num">10.08%</td><td class="num">0.240</td></tr>
+          <tr><td>embedding_mmr (0.65)</td><td class="num">0.5673</td><td class="num">0.6195</td><td class="num">0.1600</td><td class="num">0.2800</td><td class="num">6.98%</td><td class="num">0.360</td></tr>
+          <tr class="hi-row"><td>aperture:coverage_balanced</td><td class="num">0.4865</td><td class="num"><strong>0.6701</strong></td><td class="num"><strong>0.2333</strong></td><td class="num">0.3867</td><td class="num"><strong>3.99%</strong></td><td class="num">0.600</td></tr>
+          <tr><td>aperture:calibrated</td><td class="num">0.5767</td><td class="num">0.6389</td><td class="num">0.1400</td><td class="num">0.2533</td><td class="num">7.36%</td><td class="num">0.360</td></tr>
+          <tr><td>aperture:lens_equity_lmic</td><td class="num">0.3273</td><td class="num">0.6415</td><td class="num">0.0778</td><td class="num"><strong>0.6800</strong></td><td class="num">7.34%</td><td class="num"><strong>0.680</strong></td></tr>
+          <tr class="hi-row"><td>aperture:lens_quality_rob</td><td class="num"><strong>0.6052</strong></td><td class="num">0.6572</td><td class="num">0.1889</td><td class="num">0.4400</td><td class="num">6.57%</td><td class="num">0.440</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `
+};
+
+function renderBench(key) {
+  document.getElementById("benchPanel").innerHTML = BENCH_VIEWS[key];
+}
+document.querySelectorAll("#benchTabs .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#benchTabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderBench(btn.dataset.bench);
+  });
+});
+renderBench("umbrella");
+</script>
+</body>
+</html>

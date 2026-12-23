@@ -1,5 +1,7 @@
 # Evidence Aperture
 
+**[Interactive Companion & Visual Explainer](https://samwalrus.github.io/evidence-aperture/)** &middot; **[Companion Suite: `soft-bias-sd`](https://samwalrus.github.io/soft-bias-sd/) &middot; [`gocam-sd`](https://samwalrus.github.io/gocam-sd/) &middot; [`RelSQ`](https://samwalrus.github.io/transformer_propositionalization/)**
+
 **Budgeted, diversity-aware evidence selection under explicit soft search bias.**
 
 > *An aperture controls how much gets through a lens. In a rapid evidence review, you have a fixed budget of time, money, or attention—and you need a diverse, bias-audited slice of the available evidence through an explicit decision lens.*
