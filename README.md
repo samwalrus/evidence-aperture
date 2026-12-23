@@ -178,16 +178,39 @@ To validate whether explicit, propositionalized subgroup diversity outperforms s
 
 ---
 
-## 9. Roadmap
+## 9. Quickstart
 
-- [ ] **Phase 1 — Formalization & Metrics:** Implement $\text{rU}_\theta$ (coverage, calibrated, and `rAUC` special case), synthetic multi-subgroup simulator, and post-hoc DSSD selection-bias auditor.
-- [ ] **Phase 2 — Offline Benchmark Harness:** Plug in SYNERGY + Cochrane datasets; quantify subgroup selection bias of standard active learning baselines (`max`, `max_random`, `cluster`, MMR/DPP).
-- [ ] **Phase 3 — Propositionalization + Soft-Bias Search Engine:** Connect `transformer_propositionalization`, `ga_gpu_dssd`, and `soft-bias-sd` into an anytime expected-gain acquisition loop with tracked $\pi_d$.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev,synergy]"
+
+# Run unit tests (exact rAUC identity, rU_theta nesting, LURE unbiasedness, bias audit, baselines)
+pytest
+
+# Run the synthetic 'Mona Lisa' benchmark (baselines, soft-bias lenses, LURE IPW, bias audit)
+python experiments/run_synthetic_demo.py --n-total 2000 --n-seeds 5
+
+# Run the Tier 1 SYNERGY+ OpenAlex diagnostic audit (individual reviews + 3-review umbrella stress test)
+python experiments/run_synergy_audit.py \
+  --datasets Appenzeller-Herzog_2019 Bos_2018 Walker_2018 \
+  --run-default-umbrella \
+  --n-seeds 2
+```
+
+---
+
+## 10. Roadmap
+
+- [x] **Phase 1 — Formalization & Metrics:** Implemented `rAUC`, $\text{rU}_\theta$ (concave coverage & Steck-calibrated modes with exact Beta/uniform rate integration), exact LURE IPW estimator (Farquhar et al., 2021), synthetic "Mona Lisa" simulator, and post-hoc DSSD-style selection-bias auditor (`src/evidence_aperture/`).
+- [x] **Phase 2 — Offline Benchmark Harness (Tier 1):** Built screening baselines (`random`, `greedy_max`, `max_random`, `cluster_rr`, `embedding_mmr`, `aperture`) and Tier 1 SYNERGY+ OpenAlex single-review & Umbrella Rapid Review audit (`experiments/run_synergy_audit.py`).
+- [ ] **Phase 2b — Tier 2 Clinical Facet Benchmarks:** Add `MS^2` / `Evidence Inference` (directional outcome polarity) and `CLEF eHealth TAR` / Cochrane Risk-of-Bias benchmarks.
+- [ ] **Phase 3 — Propositionalization + Soft-Bias Search Engine:** Connect `transformer_propositionalization`, `ga_gpu_dssd`, and `soft-bias-sd` into an anytime expected-gain acquisition loop over relevance-informative conjunctive subgroups.
 - [ ] **Phase 4 — Whole-Page Slate & Bias Audit UI:** Build an interactive presentation prototype with subgroup shelves, coverage/gap map, lens switching, and exportable Search Bias Cards.
 
 ---
 
-## 10. Selected References
+## 11. Selected References
 
 ### Systematic Reviews, Rapid Reviews, & Screening Bias
 * Affengruber, L., et al. (2022). *Characteristics and recovery methods of studies falsely excluded during literature screening—a systematic review*. *Systematic Reviews*.
