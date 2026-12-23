@@ -35,6 +35,7 @@ This project synthesizes two lines of work:
   * Millard, L. A. C. Doctoral thesis, University of Bristol. [EThOS 690900](https://ethos.bl.uk/concern/thesis_or_dissertations/690900)
   * Millard, L. A. C., Fernández-Sanlés, A., Carter, A. R., et al. (2023). *Exploring the impact of selection bias in observational studies of COVID-19: a simulation study*. *International Journal of Epidemiology*, 52(1), 44–57. [IJE](https://academic.oup.com/ije/article/52/1/44/6874795)
 * **Diverse subgroup discovery, propositionalization, and soft inductive bias:**
+  * van Leeuwen, M., & Knobbe, A. (2012). *Diverse subgroup set discovery*. *Data Mining and Knowledge Discovery*, 25, 208–242. [Springer](https://link.springer.com/article/10.1007/s10618-012-0273-y) — foundational origin of DSSD, moving from redundant top-*k* pattern mining to diverse sets of subgroups.
   * [`UKDRI/ga_gpu_dssd`](https://github.com/UKDRI/ga_gpu_dssd) — GPU-accelerated genetic algorithms for Diverse Subgroup Set Discovery (DSSD).
   * [`samwalrus/transformer_propositionalization`](https://github.com/samwalrus/transformer_propositionalization) — projecting complex/unstructured data into interpretable propositional representations with transformers.
   * [`samwalrus/soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd) — soft-bias subgroup discovery, providing explicit, swappable **lenses** over the search space.
@@ -228,6 +229,6 @@ To validate whether explicit, propositionalized subgroup diversity outperforms s
 * Steck, H. (2018). *Calibrated Recommendations*. *ACM RecSys*.
 * Teo, C. H., Nassif, H., Hill, D. N., et al. (2016). *Adaptive, Personalized Diversity for Visual Discovery*. *ACM RecSys*.
 * Tsaparas, P., Ntoulas, A., & Terzi, E. (2011). *Selecting a Comprehensive Set of Reviews*. *ACM KDD*.
-* van Leeuwen, M., & Knobbe, A. (2012). *Diverse Subgroup Set Discovery*. *Data Mining and Knowledge Discovery*.
+* van Leeuwen, M., & Knobbe, A. (2012). *Diverse subgroup set discovery*. *Data Mining and Knowledge Discovery*, 25, 208–242. [Springer](https://link.springer.com/article/10.1007/s10618-012-0273-y)
 * van Leuken, R. H., Garcia Pueyo, L., Olivares, X., & van Zwol, R. (2009). *Visual Diversification of Image Search Results*. *WWW*.
 * Wilhelm, M., Ramanathan, A., Bonomo, A., et al. (2018). *Practical Diversified Recommendations on YouTube with Determinantal Point Processes*. *ACM CIKM*.
