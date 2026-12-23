@@ -489,6 +489,7 @@
     </a>
     <div class="nav-links">
       <a href="#mona-lisa">The Mona Lisa Problem</a>
+      <a href="#practice">Current Practice vs. LLMs</a>
       <a href="#objective">Objective (rU<sub>&theta;</sub>)</a>
       <a href="#lenses">Soft-Bias Lenses</a>
       <a href="#benchmarks">First Results</a>
@@ -537,8 +538,8 @@
         <div class="stat-label">Budget to discover all 4 evidence subgroups on our synthetic suite (<strong>4.0%</strong> vs 9.9%) and <strong>26% faster</strong> on unseen SYNERGY+ sub-reviews.</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num indigo">10 / 10</div>
-        <div class="stat-label">Unit tests verified: exact <code>rAUC</code> identity, rU<sub>&theta;</sub> nesting theorem, exact LURE IPW debiasing, and lens controllability.</div>
+        <div class="stat-num indigo">11 / 11</div>
+        <div class="stat-label">Unit tests verified: exact <code>rAUC</code> identity, rU<sub>&theta;</sub> nesting, LURE IPW debiasing, practice baselines, and external LLM auditing.</div>
       </div>
     </div>
   </div>
@@ -624,10 +625,92 @@
   </div>
 </section>
 
+<!-- Section 1b: Current Practice vs Frontier Models -->
+<section id="practice">
+  <div class="container">
+    <h2>2. Current Practice: Formal Tools vs. "Just Prompt Claude or Gemini"</h2>
+    <p class="sec-lead">
+      Rapid reviews in 2025&ndash;2026 live in two separate worlds: protocol-bound systematic review platforms (governed by Cochrane / Campbell / JBI's <strong>RAISE</strong> framework) and informal prompting of frontier LLMs or Deep Research agents. <strong>Evidence Aperture benchmarks directly against both</strong>&mdash;and uses LLMs where they excel (extracting structured facets) while solving the selection-bias and auditability layer they cannot.
+    </p>
+
+    <div class="grid-3" style="margin-bottom:22px;">
+      <div class="card" style="border-top:4px solid var(--indigo);">
+        <span class="badge indigo">Formal Protocol Practice</span>
+        <h3>Covidence, Rayyan, ASReview, EPPI-Reviewer, DistillerSR</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin:0 0 10px;">
+          The standard for Cochrane, NICE, WHO, and regulatory/HTA reviews (alongside extraction aids like Laser AI &amp; Nested Knowledge). Preserves a locked PRISMA denominator and human-in-the-loop audit trails.
+        </p>
+        <p style="font-size:0.86rem; color:var(--rose); margin:0;">
+          <strong>Where it breaks under a budget:</strong> hard rapid-review cutoffs (date, language, study design) create <strong>0%-override blind spots</strong>, and truncating greedy active learning silently under-samples sparse or minority subgroups.
+        </p>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--amber);">
+        <span class="badge amber">Informal Frontier-Model Practice</span>
+        <h3>Claude, Gemini Deep Research, Elicit, Undermind</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin:0 0 10px;">
+          Widely used for fast informal briefings and data extraction (~88&ndash;90% extraction accuracy with human checks). Fast, zero-setup semantic reading across broad topics.
+        </p>
+        <p style="font-size:0.86rem; color:var(--rose); margin:0;">
+          <strong>Where it breaks for rigorous reviews:</strong> shifting search paths (no locked denominator or reproducibility), strong hidden <strong>citation/popularity/mainstream bias</strong>, informal prompt "vibing", and zero selection-bias audit.
+        </p>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--teal);">
+        <span class="badge teal">Evidence Aperture (Governance Layer)</span>
+        <h3>LLMs Read &amp; Extract; Soft-Bias SD Governs Selection</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin:0 0 10px;">
+          Operates over a <strong>locked, reproducible pool</strong> (RAISE/PRISMA compatible). Uses LLMs or lightweight encoders to extract PICO/RoB facets, then enforces explicit overridable lenses (&lambda;*) and LURE IPW.
+        </p>
+        <p style="font-size:0.86rem; color:var(--teal); margin:0;">
+          <strong>Bonus capability:</strong> <code>audit_external_shortlist()</code> audits the exact DOIs returned by Gemini Deep Research, Claude, or Elicit against the full pool to expose hidden blind spots.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Four Benchmark Comparator Families Built Into This Repo</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Comparator Family</th>
+              <th>What It Models in Practice</th>
+              <th>Implemented / Planned Benchmarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Formal Hard-Filter Shortcuts</strong></td>
+              <td>Cochrane rapid-review date, language, abstract, or study-design cutoffs + priority screening</td>
+              <td><code>hard_filter_max</code> (0%-override blind-spot baseline)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Formal Active Learning</strong></td>
+              <td>ASReview / Rayyan / Covidence priority screening truncated at rapid budget <em>r</em></td>
+              <td><code>greedy_max</code>, <code>max_random</code>, <code>cluster_rr</code></td>
+            </tr>
+            <tr>
+              <td><strong>3. Informal Frontier LLMs &amp; AI Search</strong></td>
+              <td>Prompting Claude / Gemini Deep Research / Elicit / Undermind (mainstream salience + "please diversify" prompts)</td>
+              <td><code>llm_popularity_proxy</code> (reproducible offline salience proxy) + <code>audit_external_shortlist</code> for live LLM/Deep Research runs</td>
+            </tr>
+            <tr class="hi-row">
+              <td><strong>4. Evidence Aperture (Soft-Bias SD)</strong></td>
+              <td>Explicit, auditable soft-bias lenses + LRT/MDL abstention + LURE IPW over a locked denominator</td>
+              <td><code>aperture</code> (coverage, calibrated, quality/RoB, equity/LMIC; Phase 3: within-relevance <code>soft-bias-sd</code> + LLM propositionalizer)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Section 2: Interactive rU_theta Lab -->
 <section id="objective">
   <div class="container">
-    <h2>2. Formalizing What Is Optimised: From <code>rAUC</code> to rU<sub>&theta;</sub></h2>
+    <h2>3. Formalizing What Is Optimised: From <code>rAUC</code> to rU<sub>&theta;</sub></h2>
     <p class="sec-lead">
       Millard, Flach, &amp; Higgins (2014) introduced <strong>Rate-Weighted AUC (<code>rAUC</code>)</strong> to evaluate rapid-review rankers over an uncertain budget distribution <em>p(r)</em>. We generalize it to <strong>Rate-Weighted Diversified Utility (rU<sub>&theta;</sub>)</strong> so the objective explicitly rewards subgroup breadth (or calibrated representativeness) while nesting <code>rAUC</code> as an exact special case.
     </p>
@@ -679,7 +762,7 @@
 <!-- Section 3: Soft-Bias Lenses & Selection-Bias Guardrail -->
 <section id="lenses">
   <div class="container">
-    <h2>3. Explicit Search Bias via Soft-Bias Lenses</h2>
+    <h2>4. Explicit Search Bias via Soft-Bias Lenses</h2>
     <p class="sec-lead">
       Rapid reviews today combine brittle <strong>hard filters</strong> (e.g., "drop preprints", "English only"—which have 0% surprise override when crucial evidence sits outside the filter) with <strong>hidden algorithmic bias</strong> inside black-box active learning. Building on <a href="https://samwalrus.github.io/soft-bias-sd/" target="_blank" rel="noopener"><code>soft-bias-sd</code></a> and <a href="https://samwalrus.github.io/gocam-sd/" target="_blank" rel="noopener"><code>gocam-sd</code></a>, Evidence Aperture makes search bias explicit, inspectable, and mathematically overridable.
     </p>
@@ -714,7 +797,7 @@
 <!-- Section 4: First Empirical Results -->
 <section id="benchmarks">
   <div class="container">
-    <h2>4. First Empirical Findings (Real SYNERGY+ &amp; Synthetic Benchmarks)</h2>
+    <h2>5. First Empirical Findings (Real SYNERGY+ &amp; Synthetic Benchmarks)</h2>
     <p class="sec-lead">
       Before building complex neural pipelines, we built a measurement harness and audited standard active learning on real systematic reviews from ASReview's <strong>SYNERGY+</strong> corpus enriched with external OpenAlex metadata. Every number below comes directly from reproducible scripts in this repository.
     </p>
@@ -733,7 +816,7 @@
 <!-- Section 5: Where We Are Now -->
 <section id="status">
   <div class="container">
-    <h2>5. Where We Are Now &amp; Next Milestones</h2>
+    <h2>6. Where We Are Now &amp; Next Milestones</h2>
     <p class="sec-lead">
       Phases 1 and 2 (Tier 1) are implemented, unit-tested, and live on GitHub. Our real-data SYNERGY+ runs already surfaced both the live "Mona Lisa" failure mode and the exact design requirement for Phase 3.
     </p>
@@ -746,7 +829,7 @@
           <li>Exact analytical <code>rAUC</code> &amp; <code>rU_theta</code> (coverage + Steck calibration) over Beta/uniform/discrete rate priors.</li>
           <li>Exact without-replacement <strong>LURE IPW</strong> debiasing (Farquhar et al., 2021).</li>
           <li>Balanced post-hoc selection-bias auditor &amp; synthetic Mona Lisa simulator.</li>
-          <li><strong>10 / 10</strong> pytest unit tests passing.</li>
+          <li><strong>11 / 11</strong> pytest unit tests passing.</li>
         </ul>
       </div>
 
@@ -1133,6 +1216,8 @@ const BENCH_VIEWS = {
             <thead><tr><th>Strategy</th><th class="num">rAUC@0.20</th><th class="num">rU_cov@0.20</th><th class="num">Budget All 3</th></tr></thead>
             <tbody>
               <tr><td>random</td><td class="num">0.0818</td><td class="num">0.2584</td><td class="num">19.44%</td></tr>
+              <tr><td>hard_filter_max (formal cutoff)</td><td class="num">0.6002</td><td class="num">0.4416</td><td class="num">16.03%</td></tr>
+              <tr><td>llm_popularity_proxy (citation+OA)*</td><td class="num">0.6875</td><td class="num">0.6818</td><td class="num">3.83%</td></tr>
               <tr class="warn-row"><td>greedy_max (ASReview max)</td><td class="num">0.7259</td><td class="num">0.4324</td><td class="num">16.08%</td></tr>
               <tr><td>max_random (5%)</td><td class="num">0.7217</td><td class="num">0.4175</td><td class="num">16.72%</td></tr>
               <tr><td>cluster_rr</td><td class="num">0.4102</td><td class="num">0.3811</td><td class="num">17.85%</td></tr>
@@ -1141,6 +1226,7 @@ const BENCH_VIEWS = {
             </tbody>
           </table>
         </div>
+        <p style="font-size:0.78rem; color:var(--muted); margin:8px 0 0;">*Note the telling nuance: citation salience accidentally helped on this umbrella because <code>Bos_2018</code> is high-citation, yet collapsed on low-citation single reviews (<code>Appenzeller-Herzog_2019</code>: 63% budget) and scored <strong>0%</strong> on elusive/conflicting studies in the synthetic suite—proving why hidden popularity bias is unreliable compared to an explicit lens.</p>
       </div>
       <div>
         <h4 style="margin:0 0 6px; font-size:0.9rem;">Post-Hoc Audit of <code>greedy_max</code> @ 10% (Automatic Blind-Spot Detection)</h4>
@@ -1197,7 +1283,9 @@ const BENCH_VIEWS = {
         </thead>
         <tbody>
           <tr><td>random</td><td class="num">0.0895</td><td class="num">0.3414</td><td class="num">0.0200</td><td class="num">0.1067</td><td class="num">15.52%</td><td class="num">0.080</td></tr>
-          <tr><td>greedy_max</td><td class="num">0.6044</td><td class="num">0.6180</td><td class="num">0.1000</td><td class="num">0.2400</td><td class="num">9.92%</td><td class="num">0.280</td></tr>
+          <tr class="warn-row"><td>hard_filter_max (formal cutoff)</td><td class="num">0.6055</td><td class="num">0.4153</td><td class="num"><strong>0.0000</strong></td><td class="num"><strong>0.0000</strong></td><td class="num">48.04%</td><td class="num"><strong>0.000</strong></td></tr>
+          <tr class="warn-row"><td>llm_popularity_proxy (salience)</td><td class="num">0.6038</td><td class="num">0.4045</td><td class="num"><strong>0.0000</strong></td><td class="num"><strong>0.0000</strong></td><td class="num">54.65%</td><td class="num"><strong>0.000</strong></td></tr>
+          <tr><td>greedy_max (ASReview max)</td><td class="num">0.6044</td><td class="num">0.6180</td><td class="num">0.1000</td><td class="num">0.2400</td><td class="num">9.92%</td><td class="num">0.280</td></tr>
           <tr><td>max_random (5%)</td><td class="num">0.5974</td><td class="num">0.6148</td><td class="num">0.1000</td><td class="num">0.2400</td><td class="num">9.84%</td><td class="num">0.280</td></tr>
           <tr><td>cluster_rr</td><td class="num">0.5818</td><td class="num">0.6129</td><td class="num">0.0844</td><td class="num">0.2400</td><td class="num">10.08%</td><td class="num">0.240</td></tr>
           <tr><td>embedding_mmr (0.65)</td><td class="num">0.5673</td><td class="num">0.6195</td><td class="num">0.1600</td><td class="num">0.2800</td><td class="num">6.98%</td><td class="num">0.360</td></tr>

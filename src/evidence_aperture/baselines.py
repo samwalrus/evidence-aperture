@@ -358,6 +358,127 @@ def run_embedding_mmr(
     )
 
 
+def run_hard_filter_priority(
+    X: Union[np.ndarray, sparse.spmatrix],
+    y: Sequence[int] | np.ndarray,
+    hard_exclude_mask: Sequence[bool] | np.ndarray,
+    *,
+    budget: Optional[int] = None,
+    seed_pos: Optional[Sequence[int]] = None,
+    seed_neg: Optional[Sequence[int]] = None,
+    batch_size: int = 10,
+    seed: int = 42,
+    strategy_name: str = "hard_filter_max",
+) -> ScreeningResult:
+    """Formal rapid-review shortcut baseline: hard-exclude records (e.g. non-English, date/design cutoff)
+    before running greedy priority screening on the remaining pool.
+
+    Excluded records are only visited after the entire unexcluded pool is exhausted, mirroring
+    Cochrane rapid-review hard cutoffs and Hard Language Bias (0% surprise override within budget).
+    """
+    y_arr = np.asarray(y, dtype=int)
+    excl = np.asarray(hard_exclude_mask, dtype=bool)
+    n = y_arr.size
+    if excl.shape != (n,):
+        raise ValueError("hard_exclude_mask must match length of y")
+    k = n if budget is None else min(n, int(budget))
+    rng = np.random.default_rng(seed)
+
+    # Keep seeds inside the unexcluded pool if not explicitly supplied
+    if seed_pos is None:
+        allowed_pos = np.flatnonzero((y_arr == 1) & (~excl))
+        fallback_pos = np.flatnonzero(y_arr == 1)
+        pool_pos = allowed_pos if allowed_pos.size > 0 else fallback_pos
+        seed_pos = [int(rng.choice(pool_pos))]
+    if seed_neg is None:
+        allowed_neg = np.flatnonzero((y_arr == 0) & (~excl))
+        fallback_neg = np.flatnonzero(y_arr == 0)
+        pool_neg = allowed_neg if allowed_neg.size > 0 else fallback_neg
+        seed_neg = [int(rng.choice(pool_neg))] if pool_neg.size > 0 else []
+
+    order, probs, seen = _init_screening_state(n, y_arr, seed_pos, seed_neg, rng)
+
+    while len(order) < k:
+        # First exhaust all unexcluded records; only fall back to excluded records if budget exceeds allowed pool
+        unlabeled_allowed = np.flatnonzero((~seen) & (~excl))
+        unlabeled = unlabeled_allowed if unlabeled_allowed.size > 0 else np.flatnonzero(~seen)
+        labeled = np.array(order, dtype=int)
+        p_rel = _fit_relevance_probs(X, labeled, y_arr[labeled], unlabeled)
+        ranked = unlabeled[np.argsort(-p_rel, kind="mergesort")]
+
+        steps = min(batch_size, k - len(order), ranked.size)
+        for idx in ranked[:steps]:
+            seen[int(idx)] = True
+            order.append(int(idx))
+            probs.append(1.0)
+
+    order_arr = np.array(order, dtype=int)
+    return ScreeningResult(
+        order=order_arr,
+        step_probs=np.array(probs, dtype=float),
+        labels=y_arr[order_arr],
+        strategy_name=strategy_name,
+        n_total=n,
+        has_valid_ipw=False,
+    )
+
+
+def run_popularity_semantic_agent(
+    X: Union[np.ndarray, sparse.spmatrix],
+    y: Sequence[int] | np.ndarray,
+    salience_scores: Sequence[float] | np.ndarray,
+    *,
+    salience_weight: float = 0.45,
+    budget: Optional[int] = None,
+    seed_pos: Optional[Sequence[int]] = None,
+    seed_neg: Optional[Sequence[int]] = None,
+    batch_size: int = 10,
+    seed: int = 42,
+    strategy_name: str = "llm_popularity_proxy",
+) -> ScreeningResult:
+    """Offline proxy for informal AI search / Deep Research agents that blend semantic relevance with
+    visibility/salience (citations, open-access, abstract verbosity, mainstream reporting).
+
+    Models the empirical tendency of open web/citation-graph LLM agents to surface high-visibility,
+    well-reported mainstream literature while silently under-sampling sparse or low-citation studies.
+    """
+    y_arr = np.asarray(y, dtype=int)
+    sal = np.asarray(salience_scores, dtype=float)
+    n = y_arr.size
+    if sal.shape != (n,):
+        raise ValueError("salience_scores must match length of y")
+    # Normalize salience into [0, 1]
+    s_min, s_max = float(np.min(sal)), float(np.max(sal))
+    sal_norm = (sal - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+
+    k = n if budget is None else min(n, int(budget))
+    rng = np.random.default_rng(seed)
+    order, probs, seen = _init_screening_state(n, y_arr, seed_pos, seed_neg, rng)
+
+    while len(order) < k:
+        unlabeled = np.flatnonzero(~seen)
+        labeled = np.array(order, dtype=int)
+        p_rel = _fit_relevance_probs(X, labeled, y_arr[labeled], unlabeled, prior_prevalence=0.5)
+        combined = (1.0 - salience_weight) * p_rel + salience_weight * sal_norm[unlabeled]
+        ranked = unlabeled[np.argsort(-combined, kind="mergesort")]
+
+        steps = min(batch_size, k - len(order), ranked.size)
+        for idx in ranked[:steps]:
+            seen[int(idx)] = True
+            order.append(int(idx))
+            probs.append(1.0)
+
+    order_arr = np.array(order, dtype=int)
+    return ScreeningResult(
+        order=order_arr,
+        step_probs=np.array(probs, dtype=float),
+        labels=y_arr[order_arr],
+        strategy_name=strategy_name,
+        n_total=n,
+        has_valid_ipw=False,
+    )
+
+
 def run_aperture_search(
     X: Union[np.ndarray, sparse.spmatrix],
     y: Sequence[int] | np.ndarray,

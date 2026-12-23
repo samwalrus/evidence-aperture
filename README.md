@@ -27,6 +27,28 @@ Existing machine-learning tools for systematic reviews (e.g., active-learning pr
 
 ---
 
+## 1b. Current Rapid Review Practice & How Evidence Aperture Compares
+
+In practice today, rapid evidence reviews split into **two very different worlds**—and our benchmarks explicitly evaluate against *both*:
+
+1. **Formal protocol-driven practice (Cochrane, NICE, HTA, & RAISE governance):**
+   * **Tools:** **Covidence**, **Rayyan**, **ASReview**, **EPPI-Reviewer**, **DistillerSR**, plus extraction assistants like **Laser AI** and **Nested Knowledge**.
+   * **Workflow:** Lock a reproducible database search denominator (PRISMA), take operational shortcuts under deadlines (**hard cutoffs** on date, language, or study design; single-reviewer screening), and run relevance-maximizing active learning (`max` / `max_random`) with human verification under **RAISE** (*Responsible AI in Evidence Synthesis*; Cochrane/Campbell/JBI/CEE).
+   * **Gap:** Hard cutoffs create **0%-override blind spots**, and truncating greedy active learning silently induces reporting-quality and cluster selection bias.
+2. **Informal frontier-model & AI-search practice ("Just prompt Claude / Gemini / Deep Research"):**
+   * **Tools:** **Claude**, **Gemini Deep Research**, **ChatGPT Deep Research**, **Elicit**, and **Undermind**.
+   * **Strengths:** Zero setup, fast orientation, and genuinely strong structured PICO/data extraction from text (~88–90% accuracy with human verification).
+   * **Gap:** Open/shifting search paths (no locked denominator, low reproducibility), strong hidden **popularity/citation/open-access/mainstream bias**, informal prompt "vibing" instead of auditable search bias, and no statistical debiasing when summarizing a skewed sample.
+
+| Dimension | Formal Rapid Review Tools (Covidence / Rayyan / ASReview) | Informal Frontier Models (Claude / Gemini Deep Research / Elicit) | **Evidence Aperture** |
+|---|---|---|---|
+| **Locked denominator & reproducibility** | High (PRISMA / RAISE compliant) | Low (shifting web/agent paths, drift) | **High** (operates over any locked pool $N$) |
+| **Hard vs. soft search bias** | Rigid hard cutoffs (0% override) + hidden AL bias | Informal prompt "vibing" | **Explicit soft-bias lenses** ($\lambda_{\text{cost}}, \lambda_Z, \lambda^*$) |
+| **Blind-spot / selection-bias audit** | Recall-focused; rarely audits *which* subgroups were missed | Opaque behind fluent narrative prose | **Automated calibrated audit** (can even audit external LLM citation lists via `audit_external_shortlist`) |
+| **Role of frontier LLMs** | Optional screening / extraction add-on | Autonomous black-box researcher | **Stage-1 propositionalizer & warm-start scorer**, governed by deterministic auditable selection |
+
+---
+
 ## 2. Origins & Building Blocks
 
 This project synthesizes two lines of work:
@@ -172,10 +194,11 @@ To validate whether explicit, propositionalized subgroup diversity outperforms s
   * **SYNERGY** (26 open systematic review benchmarks from the ASReview ecosystem).
   * **Cochrane meta-analysis datasets** (where ground-truth PICO covariates, Risk-of-Bias assessments, subgroup tags, and study effect sizes are available).
   * **Cross-domain benchmark** (e.g., product reviews or legal/news collections) to verify domain generality.
-* **Baselines:**
-  * Random screening.
-  * Standard active learning (`max`, `max_random`, `cluster`, model switching).
-  * Embedding-only diversification (MMR, Determinantal Point Processes).
+* **Baselines (explicitly benchmarking both formal and informal practice):**
+  * **Formal rapid-review practice:** hard-filter shortcuts (`hard_filter_max`, e.g., English-only / abstract-length / design cutoffs) + priority screening (`greedy_max` / ASReview `max`, `max_random`, `cluster_rr`, model switching).
+  * **Informal frontier-model / AI-search practice:** offline salience/popularity-biased semantic retrieval proxy (`llm_popularity_proxy`, weighting citations/OA/reporting salience), live prompted LLM top-$k$ & "please diversify" prompting adapters, plus direct post-hoc auditing of external Claude/Gemini/Elicit citation shortlists (`audit_external_shortlist`).
+  * **IR diversification & reference baselines:** `random`, embedding MMR (`embedding_mmr`), Determinantal Point Processes (DPP).
+  * **Hybrid target:** frontier LLM as Stage-1 propositionalizer + `evidence-aperture` as Stage-2 soft-bias governance layer.
 * **Metrics at realistic rapid-review budgets ($r \in \{0.02, 0.05, 0.10, 0.20\}$):**
   1. **$\text{rU}_\theta$** (and standard `rAUC` to quantify any raw-recall trade-off).
   2. **Held-out subgroup coverage** (do we recover ground-truth clinical/methodological subgroups *not* directly fed to the algorithm?).

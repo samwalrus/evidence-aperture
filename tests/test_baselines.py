@@ -10,11 +10,14 @@ from evidence_aperture.baselines import (
     run_cluster_round_robin,
     run_embedding_mmr,
     run_greedy_max,
+    run_hard_filter_priority,
     run_max_random,
+    run_popularity_semantic_agent,
     run_random,
 )
 from evidence_aperture.metrics import (
     RateDistribution,
+    audit_external_shortlist,
     budget_to_all_subgroups,
     ru_theta,
     subgroup_recall_at_rate,
@@ -195,3 +198,64 @@ def test_aperture_beats_greedy_on_diverse_coverage_and_lens_is_controllable() ->
     lmic_target_recall = rec_lmic["minority_lmic_conflicting"] + rec_lmic["elusive_poorly_reported"]
     hic_target_recall = rec_hic["minority_lmic_conflicting"] + rec_hic["elusive_poorly_reported"]
     assert lmic_target_recall > hic_target_recall
+
+
+def test_practice_baselines_and_external_shortlist_auditor() -> None:
+    """Verify formal hard-filter shortcut, popularity-biased AI agent proxy, and external shortlist audit."""
+    corpus = generate_mona_lisa_corpus(n_total=600, prevalence=0.06, seed=19)
+    dom_pos = np.flatnonzero(corpus.subgroup_labels == "dominant_hic_rct")[:2]
+    neg_seed = np.flatnonzero(corpus.y == 0)[:4]
+
+    # Formal rapid-review hard shortcut: drop sparse/CaseSeries studies completely
+    hard_excl = (
+        (corpus.observed_propositions["reporting"] == "Sparse")
+        | (corpus.observed_propositions["design"] == "CaseSeries")
+    ).to_numpy()
+    allowed_neg = np.flatnonzero((corpus.y == 0) & (~hard_excl))[:4]
+    res_hard = run_hard_filter_priority(
+        corpus.embeddings,
+        corpus.y,
+        hard_excl,
+        budget=120,
+        seed_pos=dom_pos,
+        seed_neg=allowed_neg,
+        batch_size=10,
+        seed=19,
+    )
+    assert res_hard.order.size == 120
+    # Hard cutoff creates a 0%-override blind spot for excluded items while unexcluded pool remains
+    assert not np.any(hard_excl[res_hard.order])
+
+    # Popularity/visibility-biased LLM/search agent proxy
+    salience = (
+        (corpus.observed_propositions["setting"] == "HIC").astype(float)
+        + (corpus.observed_propositions["reporting"] == "Structured").astype(float)
+    ).to_numpy()
+    res_pop = run_popularity_semantic_agent(
+        corpus.embeddings,
+        corpus.y,
+        salience,
+        salience_weight=0.45,
+        budget=120,
+        seed_pos=dom_pos,
+        seed_neg=neg_seed,
+        batch_size=10,
+        seed=19,
+    )
+    assert res_pop.order.size == 120
+
+    # External shortlist audit (e.g., auditing papers cited by Gemini Deep Research / Claude / Elicit)
+    selected_mask = np.zeros(corpus.y.size, dtype=bool)
+    selected_mask[res_hard.order[:60]] = True
+    report = audit_external_shortlist(
+        selected_mask,
+        corpus.y,
+        corpus.subgroup_matrix,
+        corpus.observed_propositions,
+        subgroup_names=corpus.subgroup_names,
+        min_support=15,
+    )
+    assert report["n_selected"] == 60
+    assert report["recall"] > 0.0
+    assert not report["bias_audit"].empty
+    assert "elusive_poorly_reported" in report["subgroups_missed"]

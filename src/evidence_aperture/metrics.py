@@ -602,3 +602,74 @@ def audit_selection_bias(
     combined = over_rows + under_rows
     combined.sort(key=lambda r: abs(float(r["wracc"])), reverse=True)
     return pd.DataFrame(combined)
+
+
+def audit_external_shortlist(
+    selected_mask: Sequence[bool] | np.ndarray,
+    y: Sequence[int] | np.ndarray,
+    subgroups: Union[np.ndarray, Sequence[object], pd.Series],
+    facets_df: pd.DataFrame,
+    *,
+    subgroup_names: Optional[Sequence[str]] = None,
+    min_support: int = 10,
+    top_k: int = 10,
+) -> Dict[str, object]:
+    """Audit any external shortlist (e.g., papers cited by Claude, Gemini Deep Research, Elicit, or Undermind)
+    against a locked reference pool.
+
+    Returns overall recall, per-subgroup recall, worst-subgroup recall, calibration KL/TV divergence,
+    and a balanced DSSD-style post-hoc selection-bias audit table.
+    """
+    sel = np.asarray(selected_mask, dtype=bool)
+    y_arr = np.asarray(y, dtype=int)
+    n = y_arr.size
+    if sel.shape != (n,):
+        raise ValueError("selected_mask length must match y length")
+
+    n_selected = int(sel.sum())
+    n_pos = int(y_arr.sum())
+    if n_pos == 0:
+        raise ValueError("y must contain at least one positive label")
+
+    m_mat, inferred_names = encode_subgroups(subgroups)
+    names = list(subgroup_names) if subgroup_names is not None else inferred_names
+    rel_all = m_mat * y_arr[:, None]
+    totals = rel_all.sum(axis=0)
+    found = rel_all[sel].sum(axis=0)
+
+    sub_recalls = {
+        names[j]: float(found[j] / totals[j])
+        for j in range(m_mat.shape[1])
+        if totals[j] > 0.0
+    }
+    active = totals > 0.0
+    q_star = totals[active] / totals[active].sum()
+    if found[active].sum() > 0.0:
+        q_hat = found[active] / found[active].sum()
+    else:
+        q_hat = np.zeros_like(q_star)
+    q_tilde = 0.99 * q_hat + 0.01 * q_star
+    cal_kl = float(np.sum(q_star * np.log(q_star / q_tilde)))
+    cal_tv = float(0.5 * np.sum(np.abs(q_star - q_hat)))
+
+    bias_table = audit_selection_bias(
+        sel,
+        facets_df,
+        include_pairs=True,
+        min_support=min_support,
+        top_k=top_k,
+    )
+
+    return {
+        "n_pool": n,
+        "n_selected": n_selected,
+        "selection_rate": float(n_selected / n),
+        "precision": float(y_arr[sel].mean()) if n_selected > 0 else 0.0,
+        "recall": float(y_arr[sel].sum() / n_pos),
+        "subgroup_recalls": sub_recalls,
+        "worst_subgroup_recall": float(min(sub_recalls.values())),
+        "subgroups_missed": [name for name, rec in sub_recalls.items() if rec <= 0.0],
+        "calibration_kl": cal_kl,
+        "calibration_tv": cal_tv,
+        "bias_audit": bias_table,
+    }

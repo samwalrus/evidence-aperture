@@ -14,7 +14,9 @@ from evidence_aperture.baselines import (
     run_cluster_round_robin,
     run_embedding_mmr,
     run_greedy_max,
+    run_hard_filter_priority,
     run_max_random,
+    run_popularity_semantic_agent,
     run_random,
 )
 from evidence_aperture.metrics import (
@@ -72,8 +74,34 @@ def evaluate_synergy_dataset(
         # Run to 25% budget (padded for tail beyond 25%) — fast even on large reviews and exact on [0, 0.20]
         budget = min(n, max(50, int(np.ceil(0.25 * n))))
 
+        # Practice comparator 1: Formal rapid-review hard filter (e.g., English-only + drop missing/short abstracts)
+        hard_excl = np.zeros(n, dtype=bool)
+        if "language" in ds.facets_df.columns:
+            hard_excl |= (ds.facets_df["language"] != "en").to_numpy()
+        if "abstract_len" in ds.facets_df.columns:
+            hard_excl |= ds.facets_df["abstract_len"].isin(["missing", "short(<150w)"]).to_numpy()
+
+        # Practice comparator 2: Informal AI/Deep-Research salience proxy (log citations + OA + abstract completeness)
+        cits = (
+            pd.to_numeric(ds.raw_df["cited_by_count"], errors="coerce").fillna(0).to_numpy(dtype=float)
+            if "cited_by_count" in ds.raw_df.columns
+            else np.zeros(n, dtype=float)
+        )
+        oa_bonus = (
+            (ds.facets_df["open_access"] == "OA").to_numpy(dtype=float)
+            if "open_access" in ds.facets_df.columns
+            else np.zeros(n, dtype=float)
+        )
+        salience = np.log1p(np.maximum(cits, 0.0)) + 0.8 * oa_bonus
+
         runs = [
             run_random(ds.y, budget=budget, seed=seed),
+            run_hard_filter_priority(
+                ds.X_tfidf, ds.y, hard_excl, budget=budget, seed_pos=seed_pos, seed_neg=seed_neg, batch_size=batch_size, seed=seed
+            ),
+            run_popularity_semantic_agent(
+                ds.X_tfidf, ds.y, salience, salience_weight=0.40, budget=budget, seed_pos=seed_pos, seed_neg=seed_neg, batch_size=batch_size, seed=seed
+            ),
             run_greedy_max(ds.X_tfidf, ds.y, budget=budget, seed_pos=seed_pos, seed_neg=seed_neg, batch_size=batch_size, seed=seed),
             run_max_random(ds.X_tfidf, ds.y, budget=budget, seed_pos=seed_pos, seed_neg=seed_neg, batch_size=batch_size, seed=seed),
             run_cluster_round_robin(ds.X_tfidf, ds.y, n_clusters=8, budget=budget, seed_pos=seed_pos, seed_neg=seed_neg, batch_size=batch_size, seed=seed),

@@ -14,7 +14,9 @@ from evidence_aperture.baselines import (
     run_cluster_round_robin,
     run_embedding_mmr,
     run_greedy_max,
+    run_hard_filter_priority,
     run_max_random,
+    run_popularity_semantic_agent,
     run_random,
 )
 from evidence_aperture.metrics import (
@@ -52,8 +54,26 @@ def run_benchmark(n_total: int = 2500, prevalence: float = 0.04, n_seeds: int = 
             for name in corpus.observed_prop_names
         }
 
+        # Practice comparator 1: Formal rapid-review hard filter (exclude sparse/CaseSeries upfront)
+        hard_excl = (
+            (corpus.observed_propositions["reporting"] == "Sparse")
+            | (corpus.observed_propositions["design"] == "CaseSeries")
+        ).to_numpy()
+        # Practice comparator 2: Informal AI/Deep-Research salience proxy (favours HIC + structured + Low RoB)
+        salience = (
+            (corpus.observed_propositions["setting"] == "HIC").astype(float)
+            + (corpus.observed_propositions["reporting"] == "Structured").astype(float)
+            + 0.5 * (corpus.observed_propositions["rob"] == "Low").astype(float)
+        ).to_numpy()
+
         runs = [
             run_random(corpus.y, seed=seed),
+            run_hard_filter_priority(
+                corpus.embeddings, corpus.y, hard_excl, seed_pos=dom_pos, seed_neg=neg_seed, batch_size=10, seed=seed
+            ),
+            run_popularity_semantic_agent(
+                corpus.embeddings, corpus.y, salience, salience_weight=0.45, seed_pos=dom_pos, seed_neg=neg_seed, batch_size=10, seed=seed
+            ),
             run_greedy_max(corpus.embeddings, corpus.y, seed_pos=dom_pos, seed_neg=neg_seed, batch_size=10, seed=seed),
             run_max_random(corpus.embeddings, corpus.y, seed_pos=dom_pos, seed_neg=neg_seed, batch_size=10, seed=seed),
             run_cluster_round_robin(corpus.embeddings, corpus.y, n_clusters=8, seed_pos=dom_pos, seed_neg=neg_seed, batch_size=10, seed=seed),
