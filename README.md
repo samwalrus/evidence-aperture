@@ -34,11 +34,12 @@ This project synthesizes two lines of work:
   * Millard, L. A. C., Flach, P. A., & Higgins, J. P. T. (2016). *Machine learning to assist risk-of-bias assessments in systematic reviews*. *International Journal of Epidemiology*, 45(1), 266–277. [IJE](https://academic.oup.com/ije/article/45/1/266/2363602)
   * Millard, L. A. C. Doctoral thesis, University of Bristol. [EThOS 690900](https://ethos.bl.uk/concern/thesis_or_dissertations/690900)
   * Millard, L. A. C., Fernández-Sanlés, A., Carter, A. R., et al. (2023). *Exploring the impact of selection bias in observational studies of COVID-19: a simulation study*. *International Journal of Epidemiology*, 52(1), 44–57. [IJE](https://academic.oup.com/ije/article/52/1/44/6874795)
-* **Diverse subgroup discovery, propositionalization, and soft inductive bias:**
+* **Diverse subgroup discovery, relational propositionalization, and soft scientific language bias:**
   * van Leeuwen, M., & Knobbe, A. (2012). *Diverse subgroup set discovery*. *Data Mining and Knowledge Discovery*, 25, 208–242. [Springer](https://link.springer.com/article/10.1007/s10618-012-0273-y) — foundational origin of DSSD, moving from redundant top-*k* pattern mining to diverse sets of subgroups.
-  * [`UKDRI/ga_gpu_dssd`](https://github.com/UKDRI/ga_gpu_dssd) — GPU-accelerated genetic algorithms for Diverse Subgroup Set Discovery (DSSD).
-  * [`samwalrus/transformer_propositionalization`](https://github.com/samwalrus/transformer_propositionalization) — projecting complex/unstructured data into interpretable propositional representations with transformers.
-  * [`samwalrus/soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd) — soft-bias subgroup discovery, providing explicit, swappable **lenses** over the search space.
+  * [`UKDRI/ga_gpu_dssd`](https://github.com/UKDRI/ga_gpu_dssd) — early GPU genetic-algorithm exploration of DSSD *(historical motivation; superseded here by lightweight symbolic/differentiable soft-bias search)*.
+  * [`samwalrus/transformer_propositionalization`](https://github.com/samwalrus/transformer_propositionalization) (`RelSQ`) — relational subgroup discovery showing that fast symbolic propositionalization dominates on 1–2 hop tables while atomic witemization + schema-masked Transformers / Row-Entity GNNs scale cleanly to deeper multi-table relational graphs.
+  * [`samwalrus/soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd) — pure-Python **Soft Scientific Language Bias** engine ($Q_{\perp Z}$, Proposition 1 exact override threshold $\lambda^*$, nuisance dependence $\text{Dep}(S, Z)$, FACE path cost, and calibrated conditional residual permutation).
+  * [`samwalrus/gocam-sd`](https://github.com/samwalrus/gocam-sd) — calibrated relational subgroup discovery contributing **within-context refinement ($T \land M$)**, anti-specialization LRT pruning + MDL abstention, **deterministic Logical English** from a shared AST, and group-level pseudoreplication control.
 
 ---
 
@@ -48,20 +49,20 @@ The project is organized around **four core design pillars** (plus an evaluation
 
 ```mermaid
 flowchart LR
-    A["Candidate Evidence Pool (Titles, Abstracts, Docs)"] --> B["Propositionalization + Embeddings (transformer_propositionalization)"]
-    L["Explicit Soft-Bias Lens θ (soft-bias-sd)"] --> C["Diverse Subgroup Discovery (ga_gpu_dssd)"]
+    A["Candidate Evidence Pool (Abstracts, Metadata, Citation Graph)"] --> B["Propositionalization + Embeddings (Symbolic 1-2 Hop / RelSQ Multi-Table)"]
+    L["Explicit Soft-Bias Lens θ (soft-bias-sd: λ_cost, λ_Z, λ_path)"] --> C["Within-Relevance Soft-Bias SD (T ∧ M + LRT/MDL Abstention)"]
     B --> C
-    C --> D["Anytime Expected-Gain Search (rU_θ + Exploration Floor π_d)"]
+    C --> D["Anytime Expected-Gain Search (Prior-Calibrated rU_θ + Floor π_d)"]
     L --> D
     D <-->|"Reviewer Labels / Feedback"| H["Human / Expert Reviewer"]
-    D --> E["Whole-Page Presentation (Shelves, Coverage Map, Lens Switcher)"]
-    D --> F["Selection-Bias Audit (DSSD Screened vs Unscreened + IPW)"]
+    D --> E["Whole-Page Slate (Logical English Shelves, Gap Map, Lens Switcher)"]
+    D --> F["Calibrated Bias Audit (Residualized SD Screened vs Unscreened + LURE IPW)"]
 ```
 
 1. **Formal objective ($\text{rU}_\theta$):** generalize rate-constrained ranking (`rAUC`) to diversity-aware and calibrated utility under uncertain budgets.
-2. **Explicit search bias:** replace hidden algorithmic bias with inspectable, pre-registerable **soft-bias lenses**.
-3. **Closed-loop evidence search:** combine propositionalization, DSSD, relevance prediction, and tracked exploration under severe class imbalance.
-4. **Structured presentation & auditing:** replace flat ranked lists with subgroup shelves, coverage/gap maps, and automated selection-bias reports.
+2. **Explicit search bias:** replace brittle hard filters and hidden algorithmic bias with inspectable, pre-registerable **soft-bias lenses** (`soft-bias-sd`) with exact override thresholds ($\lambda^*$).
+3. **Within-relevance closed-loop search:** combine broad relevance filtering ($T$), iterative residualized soft-bias subgroup discovery ($T \land M$) with LRT/MDL abstention (`gocam-sd`), and tracked exploration ($\pi_d$).
+4. **Structured presentation & calibrated auditing:** replace flat ranked lists with deterministic Logical English subgroup shelves, coverage/gap maps, cohort-pseudoreplication checks, and residual-permutation selection-bias audits.
 
 ---
 
@@ -100,60 +101,64 @@ A central methodological principle of this project: **diversifying a rapid revie
 
 ## 5. Pillar 2 — Explicit Search Bias via Soft-Bias Lenses
 
-Traditional reviews rely on **hard bias** (rigid Boolean queries, date/language cutoffs, "RCTs only") plus **implicit algorithmic bias** hidden inside black-box classifiers and embeddings.
+Traditional reviews rely on **hard bias** (rigid Boolean queries, date/language cutoffs, "RCTs only"—which create 0%-override blind spots whenever key signal lives outside the cutoff) plus **implicit algorithmic bias** hidden inside black-box classifiers and embeddings.
 
-Building on [`soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd), we separate:
-* **Hard bias (scope):** strict eligibility rules defining $\mathcal{D}$ and relevance $y_d$.
-* **Soft bias (lens $\theta$):** an explicit, inspectable specification of preference weights over facets, quality signals, novelty, and diversity regime.
+Building directly on [`soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd), we separate **hard bias** (strict scope/eligibility rules defining $\mathcal{D}$ and $y_d$) from an explicit, pure-Python **soft scientific language bias** objective over candidate evidence subgroups $S$:
+
+$$J(S;\,\lambda_{\text{cost}}, \lambda_Z, \lambda_{\text{path}}) \;=\; Q_{\perp Z}(S) \;-\; \lambda_{\text{cost}}\,\text{Cost}(S) \;-\; \lambda_Z\,\text{Dep}(S, Z) \;-\; \lambda_{\text{path}}\,\text{PathCost}_G(S)$$
+
+* **Soft Predicate Cost & Exact Override Threshold (Proposition 1):** Assign explicit costs $c(a) \in [0, 1]$ to less-preferred study traits (e.g., `RCT=0.0`, `Observational=0.4`, `Preprint=0.5`, `High_RoB=0.6`). Preferred evidence wins *by default*, **unless** a penalized subgroup's gain exceeds the interpretable threshold $\lambda^* = \frac{Q(r_{\text{pen}}) - Q(r_{\text{pref}})}{\text{Cost}(r_{\text{pen}}) - \text{Cost}(r_{\text{pref}})}$ (WRAcc-gain-per-unit-cost).
+* **Cross-Fitted Residualized WRAcc ($Q_{\perp Z}$) & Nuisance Penalty ($\text{Dep}(S, Z)$):** Deconfounds subgroup discovery against study/reporting biases $Z$ (e.g., abstract length, citation count, publication era—cf. Spiero et al., 2025) *and* previously discovered/screened subgroups, yielding **iterative orthogonal subgroup sets** without expensive GPU genetic search.
+* **FACE-Style Actionable Path Cost ($\text{PathCost}_G$):** Optionally incorporates directed graph reachability over citation networks (distance from seminal trials/guidelines) or translational evidence hierarchies.
 
 ### Example Lenses on the Same Evidence Pool
-A decision-maker should be able to declare—and swap—explicit lenses without rebuilding the search from scratch:
+A decision-maker can declare—and swap—explicit lenses without rebuilding the search from scratch:
 
-| Lens | Emphasized Facets / Weights $w_g(\theta)$ | Utility Mode | Typical Use Case |
+| Lens | Predicate Costs $c(a)$ / Nuisance $Z$ | Utility Mode | Typical Use Case |
 |---|---|---|---|
-| **Clinical Quality** | Low Risk of Bias ([Millard et al., 2016](https://academic.oup.com/ije/article/45/1/266/2363602)), larger sample tiers, diverse interventions & populations | Calibrated or mildly concave | Rapid effectiveness review |
-| **Safety / Red-Team** | Null/negative outcomes, adverse events, observational & case-series subgroups | Strongly concave (max-coverage) | Pharmacovigilance, risk assessment |
-| **Equity & External Validity** | Underrepresented demographics, LMIC settings, non-standard contexts, grey literature | Max-coverage / equity-tilted target $q_\theta^*$ | Public health & global policy |
-| **Urgent Crisis Triage** | Recency × study-design diversity × de-duplication of near-identical preprints | Streaming submodular (anytime) | Outbreak / COVID-style deadlines |
-| **Investigative / Legal ECA** | Distinct entities, custodians, time windows, contradictory claims | Max-coverage | Journalism leaks, legal proportionality |
+| **Clinical Quality** | Low cost on Low RoB ([Millard et al., 2016](https://academic.oup.com/ije/article/45/1/266/2363602)) & RCTs; moderate cost on observational/high RoB (overridable via $\lambda^*$) | Calibrated or mildly concave | Rapid effectiveness review |
+| **Safety / Red-Team** | Low cost on null/negative outcomes, adverse events, observational & case-series subgroups | Strongly concave (max-coverage) | Pharmacovigilance, risk assessment |
+| **Equity & External Validity** | Residualize out high-income/high-citation dominance in $Z$; low cost on LMIC & underrepresented settings | Max-coverage / equity-tilted target $q_\theta^*$ | Public health & global policy |
+| **Urgent Crisis Triage** | Soft cost on preprints (overridable if signal is strong) + recency × design diversity | Streaming submodular (anytime) | Outbreak / COVID-style deadlines |
+| **Investigative / Legal ECA** | Residualize out already-reviewed custodians/themes in $Z$; low cost on contradictory claims | Max-coverage | Journalism leaks, legal proportionality |
 
-### Dual Role: Transparency & Post-Hoc Bias Auditing
-1. **Pre-registerable Search Bias Card:** Lenses are serialized as human-readable config artifacts (e.g., YAML/JSON), aligning with PRISMA / Cochrane transparency norms.
-2. **Automated Selection-Bias Audit:** After *any* screening run (ours or a baseline like ASReview), running DSSD / `soft-bias-sd` with target = `screened` vs. `unscreened` automatically discovers interpretable subgroups that were systematically over- or under-sampled—generalizing single-variable audits like Spiero et al. (2025) to arbitrary conjunctive blind spots.
+### Dual Role: Transparency & Calibrated Post-Hoc Bias Auditing
+1. **Pre-registerable Search Bias Card:** Lenses ($\lambda_{\text{cost}}, \lambda_Z, \lambda_{\text{path}}$, predicate costs $c(a)$, and utility regime) are serialized as human-readable config artifacts, aligning with PRISMA / Cochrane transparency norms.
+2. **Calibrated Selection-Bias Audit:** After *any* screening run (ours or a baseline like ASReview), running residualized `soft-bias-sd` with target = `screened` vs. `unscreened` and **conditional residual permutation** (preserving nominal Type-I error rather than flagging spurious metadata splits) automatically surfaces interpretable blind spots—generalizing single-variable audits like Spiero et al. (2025) to arbitrary conjunctive biases.
 
 ---
 
 ## 6. Pillar 3 — Searching the Literature / Evidence
 
-Unlike Amazon or Netflix—where clean product/genre taxonomies exist and most items are plausible—raw evidence pools have **no clean subgroup labels upfront** and **95–99% irrelevant noise**. Pure diversity over raw records would waste screening budget on diverse junk.
+Unlike Amazon or Netflix—where clean product/genre taxonomies exist and most items are plausible—raw evidence pools have **no clean subgroup labels upfront** and **95–99% irrelevant noise**. Moreover, on genuinely homogeneous single-topic reviews, blindly forcing diversity across unrelated bibliographic metadata dilutes relevance.
 
-The search pipeline couples three components in a closed loop:
+Combining lessons from [`transformer_propositionalization`](https://github.com/samwalrus/transformer_propositionalization), [`soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd), and [`gocam-sd`](https://github.com/samwalrus/gocam-sd), the search pipeline couples three stages in a closed loop:
 
-1. **Cheap Propositionalization + Embeddings ([`transformer_propositionalization`](https://github.com/samwalrus/transformer_propositionalization)):**
-   * Map each candidate document $d \in \mathcal{D}$ into an interpretable feature table $\mathbf{z}_d$ (e.g., extracted PICO facets, study design, sample size tier, setting/geography, direction of effect, Risk-of-Bias indicators) **plus** dense semantic embeddings $\mathbf{e}_d$ so unanticipated latent clusters are still visible.
-   * Keep extraction scalable (lightweight classifiers, zero-shot encoders, or batched structured LLM extraction) to handle $10^3\text{--}10^5$ records.
-2. **Dynamic Subgroup Discovery ([`ga_gpu_dssd`](https://github.com/UKDRI/ga_gpu_dssd) + [`soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd)):**
-   * Discover a compact, non-redundant set of interpretable conjunctive subgroups $G_t$ over $\mathbf{z}$ (augmented with embedding clusters) steered by lens $\theta$.
-   * Re-estimate / refine subgroups periodically as reviewer labels reveal which regions of the space actually contain relevant evidence.
-3. **Anytime Expected-Gain Acquisition with Tracked Exploration:**
-   * Maintain an online relevance model $\hat{p}_t(y_d = 1 \mid \mathbf{z}_d, \mathbf{e}_d, \mathcal{H}_t)$ (optionally warm-started with zero-shot relevance priors).
+1. **Representation & Propositionalization (Symbolic First, `RelSQ` for Multi-Table Graphs):**
+   * **1–2 hop structured facets:** extract interpretable propositions $\mathbf{z}_d$ (PICO facets, study design, sample tier, setting/geography, RoB cues, OpenAlex metadata) alongside dense/TF-IDF embeddings $\mathbf{e}_d$, using fast symbolic conjunctive candidate generation (`Cross-k` / `build_conjunctive_candidates`)—which `RelSQ` benchmarks showed is 50–300× faster than neural extractors on shallow relational tables.
+   * **Multi-table relational graphs:** when exploiting deeper literature graphs (`papers` ↔ `authorships/institutions` ↔ `topics/MeSH` ↔ `citations`), scale cleanly via `RelSQ`'s atomic entity-indexed witemization and `row_gnn` / `rgcn` / schema-masked `transformer` encoders.
+   * **Cohort/trial pseudoreplication awareness:** group or flag duplicate publications from the same trial/cohort (analogue of donor-level pseudobulk collapse in `gocam-sd`) so one heavily published cohort cannot masquerade as diverse independent evidence.
+2. **Within-Relevance Soft-Bias Subgroup Refinement ($T \land M$) with LRT/MDL Abstention:**
+   * Rather than running subgroup discovery across the 95% irrelevant background, let the relevance model isolate the **plausible relevant pool $T$** and run iterative residualized `soft-bias-sd` over study facets $M$ **conditioned inside $T$** ($T \land M$, mirroring within-pathway refinement in `gocam-sd`).
+   * Apply **anti-specialization LRT pruning and MDL/permutation abstention** (`gocam_sd/pruning.py`): if no conjunctive subgroup shows genuine non-redundant structure inside $T$ (a truly homogeneous review), **abstain from artificial diversification** and preserve pure relevance; when real subtopic/bias structure exists, diversify over the validated orthogonal subgroup set $G_t$.
+3. **Anytime Expected-Gain Acquisition with Prior Calibration & Tracked Exploration:**
+   * Maintain an online relevance model $\hat{p}_t(y_d = 1 \mid \mathbf{z}_d, \mathbf{e}_d, \mathcal{H}_t)$ with **Bayes log-odds prior calibration** back to sparse review prevalence (preventing class-balanced classifiers from over-weighting low-probability negatives inside expected-gain products).
    * Score unscreened candidates by **expected marginal utility** under $U_\theta$:
      $$a_t(d) = \hat{p}_t(y_d = 1) \cdot \Delta U_\theta(d \mid S_t)$$
-   * Sample next item(s) from a mixture of greedy/softmax $a_t(d)$ and a small, explicit exploration floor $\epsilon_t > 0$, recording exact step-wise inclusion probabilities $\pi_d$.
-   * This simultaneously (a) prevents relevance collapse onto junk, (b) escapes lexical/cluster blind spots, (c) remains **anytime** at any deadline, and (d) enables unbiased Horvitz-Thompson residual and effect estimation.
+   * Sample next item(s) from a mixture of $a_t(d)$ and an explicit exploration floor $\epsilon_t > 0$, recording exact step-wise conditional probabilities $q_t(d_t)$ for unbiased without-replacement **LURE IPW** estimation (Farquhar et al., 2021).
 
 ---
 
 ## 7. Pillar 4 — Presenting Results
 
-Presenting a diverse rapid review as a flat list of 50 papers throws away the structure the system optimized. Instead, output is structured as a **Whole-Page Evidence Slate** inspired by streaming/shopping layouts (Gomez-Uribe & Hunt, 2015; Ding et al., 2019), investigative sensemaking (*Overview*; Brehmer et al., 2014), and Evidence Gap Maps:
+Presenting a diverse rapid review as a flat list of 50 papers throws away the structure the system optimized. Instead, output is structured as a **Whole-Page Evidence Slate** inspired by streaming/shopping layouts (Gomez-Uribe & Hunt, 2015; Ding et al., 2019), investigative sensemaking (*Overview*; Brehmer et al., 2014), Evidence Gap Maps, and `gocam-sd`'s deterministic explanation layer:
 
-1. **Interpretable Subgroup "Shelves":** Included studies grouped by human-readable DSSD rules (e.g., *"Shelf 1: Outpatient RCTs, Low RoB, Adult"* vs. *"Shelf 2: ICU Observational Cohorts, High RoB"*), highlighting representative exemplars and within-shelf agreement or contradiction.
-2. **Coverage, Saturation, & Gap Map:** Per-subgroup progress showing screened records, estimated remaining relevant records (via adaptive Horvitz-Thompson), and explicitly empty/unexplored cells (*known unknowns at the deadline*).
-3. **Interactive Lens Switcher & Selection-Bias Audit Card:**
-   * Displays the exact active soft-bias lens $\theta$ (and previews what shifts under alternative lenses).
-   * Reports automated DSSD audit findings flagging unintended skews between screened and unscreened records (e.g., under-sampling of preprints, older years, or sparse abstracts).
-   * Separates **exploratory/coverage summaries** from **calibrated or IPW-weighted quantitative estimates** so decision-makers do not conflate diverse coverage with unweighted prevalence.
+1. **Deterministic Logical English Subgroup "Shelves":** Every discovered subgroup rule is rendered simultaneously as an **executable formal rule** and a **deterministic, zero-hallucination Logical English sentence** compiled from the same AST (cf. `gocam_sd/logical_english.py`), grouping representative exemplars by shelf (and flagging within-shelf trial/cohort duplicates).
+2. **Coverage, Saturation, & Gap Map:** Per-subgroup progress showing screened records, estimated remaining relevant records (via adaptive LURE/Horvitz-Thompson), and explicitly empty/unexplored cells (*known unknowns at the deadline*).
+3. **Interactive Lens Switcher & Calibrated Selection-Bias Audit Card:**
+   * Displays the exact active soft-bias lens ($\lambda_{\text{cost}}, \lambda_Z, \lambda_{\text{path}}$, override threshold $\lambda^*$) and previews what shifts under alternative lenses (similar to the interactive lens switcher in `soft-bias-sd`).
+   * Reports calibrated residual-permutation audit findings flagging statistically significant unintended skews between screened and unscreened records (e.g., under-sampling of short abstracts, preprints, or specific study fields).
+   * Separates **exploratory/coverage summaries** from **calibrated or LURE-IPW quantitative estimates** so decision-makers do not conflate diverse coverage with unweighted prevalence.
 
 ---
 
@@ -205,8 +210,8 @@ python experiments/run_synergy_audit.py \
 - [x] **Phase 1 — Formalization & Metrics:** Implemented `rAUC`, $\text{rU}_\theta$ (concave coverage & Steck-calibrated modes with exact Beta/uniform rate integration), exact LURE IPW estimator (Farquhar et al., 2021), synthetic "Mona Lisa" simulator, and post-hoc DSSD-style selection-bias auditor (`src/evidence_aperture/`).
 - [x] **Phase 2 — Offline Benchmark Harness (Tier 1):** Built screening baselines (`random`, `greedy_max`, `max_random`, `cluster_rr`, `embedding_mmr`, `aperture`) and Tier 1 SYNERGY+ OpenAlex single-review & Umbrella Rapid Review audit (`experiments/run_synergy_audit.py`).
 - [ ] **Phase 2b — Tier 2 Clinical Facet Benchmarks:** Add `MS^2` / `Evidence Inference` (directional outcome polarity) and `CLEF eHealth TAR` / Cochrane Risk-of-Bias benchmarks.
-- [ ] **Phase 3 — Propositionalization + Soft-Bias Search Engine:** Connect `transformer_propositionalization`, `ga_gpu_dssd`, and `soft-bias-sd` into an anytime expected-gain acquisition loop over relevance-informative conjunctive subgroups.
-- [ ] **Phase 4 — Whole-Page Slate & Bias Audit UI:** Build an interactive presentation prototype with subgroup shelves, coverage/gap map, lens switching, and exportable Search Bias Cards.
+- [ ] **Phase 3 — Within-Relevance Soft-Bias Search Engine:** Replace the v0 flat-facet placeholder with iterative residualized [`soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd) ($Q_{\perp Z}$, Proposition 1 $\lambda^*$, $\text{Dep}(S, Z)$) conditioned inside plausible relevant records ($T \land M$), plus LRT/MDL abstention (`gocam-sd`) and optional `RelSQ` multi-table witemization.
+- [ ] **Phase 4 — Whole-Page Slate & Bias Audit UI:** Build an interactive presentation prototype with deterministic Logical English shelves (`gocam-sd`), coverage/gap map, lens switching, and exportable Search Bias Cards.
 
 ---
 
