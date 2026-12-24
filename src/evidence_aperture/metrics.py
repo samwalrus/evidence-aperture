@@ -539,8 +539,29 @@ def audit_selection_bias(
     ]
     n = s.size
     n_screened = int(s.sum())
+    n_missed = n - n_screened
+    underpowered = (y is not None) and (n < 20 or n_missed < 5)
+    power_note = (
+        f"Underpowered for subgroup recall bias testing (N_pos={n}, missed={n_missed})."
+        if underpowered
+        else (
+            f"Powered only for large subgroup recall gaps (N_pos={n}, missed={n_missed})."
+            if y is not None and n < 80
+            else ""
+        )
+    )
+
+    def _attach_meta(df_out: pd.DataFrame) -> pd.DataFrame:
+        df_out.attrs["conditioned_on_relevance"] = y is not None
+        df_out.attrs["n_evaluated"] = int(n)
+        df_out.attrs["n_screened"] = int(n_screened)
+        df_out.attrs["n_missed"] = int(n_missed)
+        df_out.attrs["underpowered"] = bool(underpowered)
+        df_out.attrs["power_note"] = power_note
+        return df_out
+
     if n == 0 or n_screened == 0 or n_screened == n:
-        return pd.DataFrame(columns=cols)
+        return _attach_meta(pd.DataFrame(columns=cols))
 
     base_rate = n_screened / n
 
@@ -567,7 +588,7 @@ def audit_selection_bias(
                     candidates.append((f"{atoms[i][0]} AND {atoms[j][0]}", pair_mask))
 
     if not candidates:
-        return pd.DataFrame(columns=cols)
+        return _attach_meta(pd.DataFrame(columns=cols))
 
     raw_rows = []
     pvals = []
@@ -608,7 +629,7 @@ def audit_selection_bias(
             sig_items.append((abs(row["wracc"]), mask, row))
 
     if not sig_items:
-        return pd.DataFrame(columns=cols)
+        return _attach_meta(pd.DataFrame(columns=cols))
 
     sig_items.sort(key=lambda item: item[0], reverse=True)
 
@@ -642,7 +663,7 @@ def audit_selection_bias(
 
     combined = over_rows + under_rows
     combined.sort(key=lambda r: abs(float(r["wracc"])), reverse=True)
-    return pd.DataFrame(combined, columns=cols)
+    return _attach_meta(pd.DataFrame(combined, columns=cols))
 
 
 def audit_external_shortlist(

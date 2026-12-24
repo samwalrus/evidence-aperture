@@ -435,7 +435,7 @@
     <div class="stat-strip">
       <div class="stat-card">
         <div class="stat-num teal">&alpha;-nDCG + rU<sub>q*,&gamma;</sub></div>
-        <div class="stat-label">Pre-registered primary early-discovery utility (<strong>&alpha;-nDCG</strong>) + power-law <strong>rU<sub>q*,&gamma;</sub></strong> sensitivity check (exact <code>rAUC</code> at &gamma;=1).</div>
+        <div class="stat-label">Pre-specified primary early-discovery utility (<strong>&alpha;-nDCG</strong>) + power-law <strong>rU<sub>q*,&gamma;</sub></strong> sensitivity check (exact <code>rAUC</code> at &gamma;=1).</div>
       </div>
       <div class="stat-card">
         <div class="stat-num indigo">Bounded Score</div>
@@ -554,10 +554,10 @@
           <strong>1. Stratified Synthesis (no vote-counting):</strong> Deliberately surfacing rare subgroups never forces equal weight&mdash;precision + RoB/GRADE govern weight inside each subgroup, with heterogeneity tests (<em>I&sup2;, &tau;&sup2;</em>) and stratified forest plots across distinct populations or drugs.
         </div>
         <div style="font-size:0.86rem; color:var(--ink);">
-          <strong>2. Order within each subgroup:</strong> Inside a discovered subgroup, humans want pivotal Phase III trials (<em>n</em> = 600&ndash;1,185) surfaced before 2-page letters&mdash;using observable size/design proxies as a <em>soft bias</em> without hard-excluding small rare safety signals.
+          <strong>2. Keep weight out of primary screening scores:</strong> Fixed-effect weighting discounts small trials (3 smallest of 13 can hold ~5% weight, ~9% at &tau;&sup2;=0.1) where rare harms often appear, and <em>v<sub>i</sub>, &tau;&sup2;</em> are unknown during abstract screening. Trial-level deduplication already stops duplicate letters from inflating counts.
         </div>
         <div style="font-size:0.86rem; color:var(--ink);">
-          <strong>3. Information-weighted evaluation:</strong> Our utility <code>rU<sub>q*,&gamma;</sub></code> accepts study precision weights <em>x<sub>g</sub>(S<sub>r</sub>) = &Sigma; w<sub>d</sub> m<sub>g</sub>(d)</em> directly alongside unweighted counts, penalizing missed landmark trials more than tiny duplicates.
+          <strong>3. Secondary post-screening metric:</strong> Our utility <code>rU<sub>q*,&gamma;</sub></code> could be extended to study weights, and after screening we can report <strong>&ldquo;share of information found&rdquo;</strong> per subgroup alongside plain trial-level recall.
         </div>
       </div>
     </div>
@@ -607,14 +607,14 @@
       </div>
 
       <div class="card" style="border-top:4px solid var(--teal);">
-        <span class="badge teal">Evidence Aperture (3-Stage Rapid-Review Pipeline)</span>
-        <h3>Protocol Map &rarr; DSSD Subsets &rarr; Bounded Interleaving</h3>
+        <span class="badge teal">Evidence Aperture (Stage 1 First, Then 2 &amp; 3)</span>
+        <h3>Strong Ranker &rarr; Extracted Facets &rarr; Bounded Interleaving</h3>
         <p style="font-size:0.9rem; color:var(--muted); margin:0 0 10px;">
-          <strong>1. Broad relevance map <em>p&#770;<sub>0</sub></em>:</strong> score the locked pool against the PICO protocol (dense embeddings or zero-shot LLM) to break the 1-seed tunnel.<br/>
-          <strong>2. DSSD inside relevant mass:</strong> invent clinical subsets (or residual unscreened blind spots) rather than clustering irrelevant noise.
+          <strong>Stage 1 is currently the bottleneck:</strong> a weak TF-IDF ranker learns seed drug names rather than the clinical question. We must test a strong protocol/LLM ranker first in a <strong>2&times;2 design</strong>.<br/>
+          <strong>Stages 2 &amp; 3:</strong> start with LLM/protocol-extracted clinical facets + bounded interleaving (reserving DSSD for unnamed gaps) to prove value <em>on top of</em> a strong ranker.
         </p>
         <p style="font-size:0.86rem; color:var(--teal); margin:0;">
-          <strong>3. Bounded interleaving + audit:</strong> allocate human screening turns with overlap credit &amp; yield throttling, report precision-weighted subgroup synthesis, and certify unread risk with a budgeted random sample (Lewis et al., 2021).
+          Always paired with trial-level deduplication, precision-weighted stratified synthesis, and a budgeted random-sample recall lower bound (Lewis et al., 2021).
         </p>
       </div>
     </div>
@@ -815,38 +815,38 @@
 <!-- Section 6: Go/No-Go Plan -->
 <section id="status">
   <div class="container">
-    <h2>6. Pre-Registered Go/No-Go Plan (Before Any Further Build)</h2>
+    <h2>6. Pre-Specified 2&times;2 Go/No-Go Plan (Before Any Further Algorithm Work)</h2>
     <p class="sec-lead">
-      No version of Aperture beats plain greedy screening on real reviews yet. Rather than tuning further on synthetic data, our next steps test whether greedy actually misses clinical subgroups on Cochrane intervention reviews.
+      Algorithm tuning is paused while we lock the problem statement, trial-level metric, and an unconfounded 2&times;2 real-world benchmark. Existing TAR datasets were not built with clinical subgroup labels, so constructing a clean, reproducible trial-level benchmark is a core milestone.
     </p>
 
     <div class="grid-3">
       <div class="phase-card done">
-        <span class="badge emerald">Done &middot; Clean Bounded Baseline</span>
-        <h3>Metric, Bounded Score, &amp; Auditor</h3>
+        <span class="badge emerald">Done &middot; Problem, Metric, &amp; Reproducible Diagnostics</span>
+        <h3>Foundations Locked</h3>
         <ul>
-          <li>Pre-registered utility hierarchy: <strong>&alpha;-nDCG</strong> (early discovery) + power-law <code>rU_{q*, 0.5}</code> (depth/mix sensitivity, exact <code>rAUC</code> at &gamma;=1).</li>
-          <li>Bounded <code>[0, 1]</code> bonus (max 2&times; boost at <code>w=0.50</code>), per-facet <em>q*</em> normalization, and cumulative Empirical-Bayes yield throttle (13/13 tests passing).</li>
-          <li>Explicit simulation causal DAG, oracle-safe FDR bias auditor (with power caveats), and budgeted Clopper-Pearson lower-bound reporting.</li>
+          <li>Pre-specified utility hierarchy: <strong>&alpha;-nDCG</strong> (early discovery) + power-law <code>rU_{q*, 0.5}</code> sensitivity + trial-level subgroup recall (&ge;3 trials) &amp; separate missed count for 1&ndash;2 trial subgroups.</li>
+          <li>Bounded <code>[0, 1]</code> score (<code>w=0.50</code>), per-facet normalization, cumulative yield throttle, causal simulation DAGs, and auditor power metadata (13/13 tests passing).</li>
+          <li>Committed reproducible PMID-keyed trial codings (<code>experiments/clef_train_subgroups.json</code>) and script (<code>run_clef_killtest.py</code>) on 5 CLEF TAR Training reviews.</li>
         </ul>
       </div>
 
       <div class="phase-card next">
-        <span class="badge amber">Next &middot; Clinical DSSD + Held-Out Go/No-Go</span>
-        <h3>Cochrane / CLEF TAR Clinical Benchmark</h3>
+        <span class="badge amber">Next &middot; 2&times;2 Benchmark Design (Training &rarr; Locked Held-Out)</span>
+        <h3>Strong Ranker First, Then 2&times;2 Interleaving</h3>
         <ul>
-          <li><strong>Step 1 (DONE on Training split):</strong> 5-review clinical kill test confirmed <code>greedy_max</code> misses real clinical subgroups on <code>CD012930</code> (0% tiotropium/olodaterol @5%) and <code>CD008018</code> (0% Hodgkin lymphoma @10%), while bag-of-words discovery still trails greedy on average.</li>
-          <li><strong>Step 2 (develop on Training only):</strong> Test Stage 1 + 2 (dense/LLM protocol relevance + clinical-attribute DSSD) on Training/Diagnostic reviews while keeping <code>Testing/Intervention</code> untouched.</li>
-          <li><strong>Step 3 (locked held-out test, &ge;20 reviews):</strong> CLEF TAR + SIGIR 2017 + Cochrane permission; mean subgroup recall @ 10% (seeds excluded) vs <code>greedy_max</code>, <code>xQuAD</code>, LLM zero-shot ranker (with leakage check), &amp; LLM+greedy hybrid. <strong>Go:</strong> 95% CI &gt; 0 and recall lower bound &gt; &minus;5 pts.</li>
+          <li><strong>Step 1 (Training only):</strong> Run a frozen LLM zero-shot ranker (protocol criteria only) on the 5 Training reviews. If it already finds all clinical subgroups at 5%, the case for interleaving is weak.</li>
+          <li><strong>Step 2 (2&times;2 on Training):</strong> Compare <code>{weak, strong} ranker &times; {no interleaving, interleaving}</code> with blindly extracted facets, and lock the budget (e.g., 5% or fixed count to avoid 100% ceiling at 10%).</li>
+          <li><strong>Step 3 (held-out once, &ge;20 reviews):</strong> CLEF TAR + SIGIR 2017 (confirm license) + Cochrane permission / independent coders + separate post-cutoff reviews. <strong>Go:</strong> strong ranker + interleaving beats <em>same</em> strong ranker alone (95% CI &gt; 0, trial recall lower bound &gt; &minus;5 pts).</li>
         </ul>
       </div>
 
       <div class="phase-card planned">
         <span class="badge indigo">Decision Branch</span>
-        <h3>Lean Clinical Tool &mdash; or Publish Audit</h3>
+        <h3>Lean Clinical Tool &mdash; or Publish Benchmark &amp; Audit</h3>
         <ul>
-          <li><strong>If Go passes:</strong> build a lean workflow where reviewers declare clinical facets, an LLM extracts them over a locked pool, bounded interleaving allocates turns, and stratified reporting + audit summarizes what remains.</li>
-          <li><strong>If greedy doesn't miss subgroups (or Go fails):</strong> stop algorithm tuning and publish the honest negative result, metric analysis, and selection-bias audit.</li>
+          <li><strong>If Go passes:</strong> build a lean workflow where reviewers declare clinical facets, an LLM extracts them over a locked pool, bounded interleaving allocates turns, and precision-weighted stratified synthesis + audit reports what remains.</li>
+          <li><strong>If a strong ranker alone solves it (or Go fails):</strong> stop algorithm tuning and publish the trial-level benchmark, metric analysis, and selection-bias audit.</li>
         </ul>
       </div>
     </div>
@@ -1115,28 +1115,28 @@ updateRuLab();
 // ==================== 3. Honest Benchmarks Tabs ====================
 const BENCH_VIEWS = {
   clef5: `
-    <span class="badge rose">Real Clinical Kill Test &middot; 5 CLEF TAR Training Cochrane Reviews (8,301 PubMed Abstracts, 10 Seeds Each, Seeds Excluded)</span>
-    <h3>Greedy Misses Real Clinical Subgroups &mdash; and Bag-of-Words Discovery Isn't Enough Yet</h3>
+    <span class="badge rose">Reproducible Diagnostic &middot; 5 CLEF TAR Training Reviews (129 Papers / ~84 Distinct Trials, Author-Coded, Seeds Excluded)</span>
+    <h3>TF-IDF Greedy Misses Subgroups &mdash; Stage 1 Ranker Strength Must Be Separated in a 2&times;2 Test</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      Leaving the entire <code>Testing/Intervention</code> split untouched, we coded objective hidden clinical subgroups across all 129 included studies in 5 Training reviews. <strong>Result 1:</strong> the clinical blind spot is real (<code>greedy_max</code> got <strong>0%</strong> on <code>tiotropium/olodaterol</code> @5% in 10/10 runs on <code>CD012930</code>, and <strong>0%</strong> on <code>hodgkin_lymphoma</code> @10% in 10/10 dominant &amp; 9/10 random runs on <code>CD008018</code>). <strong>Result 2:</strong> naive bag-of-words TF-IDF clustering/DSSD still trailed greedy on the 5-review average (<code>72.5&ndash;72.6%</code> vs <code>76.1&ndash;77.6%</code> mean subgroup recall) because full-pool clusters put 60&ndash;80% of clusters on irrelevant noise and bag-of-words missed clinical synonyms&mdash;while on <code>CD005139</code> (where the protocol named the drugs), protocol-filtered clustering beat greedy by <strong>+6.7 to +7.8 pts</strong> (<code>89.4&ndash;90.0%</code> vs <code>82.2&ndash;82.8%</code>).
+      Reproducible via <code>experiments/run_clef_killtest.py</code> + PMID-keyed trial codings in <code>experiments/clef_train_subgroups.json</code> (leaving <code>Testing/Intervention</code> untouched). <strong>Key takeaway:</strong> a weak TF-IDF ranker missed subgroups in <code>CD012930</code> and <code>CD008018</code> because it learned seed drug names rather than the clinical question, while an independent check showed a protocol-criteria filter + greedy hit 100% @10% on both without declaring subgroups. At a tighter <strong>5% budget</strong> with clean drug/cancer facets, bounded Aperture improved over greedy (<code>65%</code> vs <code>33%</code> full pool, <code>77%</code> vs <code>70%</code> after filter on <code>CD012930</code>), roughly level with <code>xQuAD</code>&mdash;motivating a clean <strong>2&times;2 benchmark</strong>.
     </p>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Cochrane Review (Training)</th>
-            <th class="num">Pool / Incl.</th>
-            <th>Hidden Clinical Subgroups</th>
-            <th><code>greedy_max</code> Post-Seed Recall (dominant seed)</th>
-            <th>Diagnosis</th>
+            <th class="num">Pool / Papers+ / ~Trials+</th>
+            <th>Author-Coded Clinical Groupings (Protocol Source Note)</th>
+            <th>TF-IDF <code>greedy_max</code> Post-Seed Trial Recall (dominant seed)</th>
+            <th>Takeaway</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="warn-row"><td><strong>CD012930</strong><br/><span style="color:var(--muted); font-size:0.78rem;">LABA/LAMA COPD</span></td><td class="num">740 / 19</td><td>UMEC/VI (8), tiotropium/olodaterol (6), QVA149 (5)</td><td><strong>@5%:</strong> 95.7% UMEC/VI vs <strong>0.0% tio/olo</strong> &amp; <strong>2.0% QVA149</strong>; @10%: 100% vs 40% &amp; 60%</td><td><strong>Severe blind spot</strong> (distinct drug vocabulary)</td></tr>
-          <tr class="warn-row"><td><strong>CD008018</strong><br/><span style="color:var(--muted); font-size:0.78rem;">GnRH ovarian failure</span></td><td class="num">739 / 13</td><td>Breast cancer (11 across 3 agents) vs Hodgkin lymphoma (2)</td><td><strong>@10%:</strong> 80&ndash;100% breast vs <strong>0.0% Hodgkin</strong> (10/10 dom, 9/10 rand)</td><td><strong>Total blind spot</strong> on rare negative population</td></tr>
-          <tr><td><strong>CD005139</strong><br/><span style="color:var(--muted); font-size:0.78rem;">Anti-VEGF AMD</span></td><td class="num">5,392 / 68</td><td>bev vs ran (32), ran vs ctrl (23), pegaptanib (10), bev vs ctrl (3)</td><td>@5%: 82% ran/bev vs 53% pegaptanib &amp; 60% bev/ctrl; @10%: 91% vs 78% &amp; 70%</td><td>Protocol-filtered Aperture: <strong>+6.7&ndash;7.8 pts</strong> @10%</td></tr>
-          <tr><td><strong>CD012347</strong><br/><span style="color:var(--muted); font-size:0.78rem;">Psychotherapy COPD</span></td><td class="num">1,098 / 11</td><td>CBT (5), non-CBT psychotherapy (4), telephone CBT (2)</td><td>@5%: 75&ndash;100% CBT vs 37.5% non-CBT; @10%: 100% vs 75%</td><td>Moderate early gap @5%</td></tr>
-          <tr><td><strong>CD010778</strong><br/><span style="color:var(--muted); font-size:0.78rem;">Chondrosarcoma</span></td><td class="num">339 / 18</td><td>4 surgical/adjuvant subgroups (8, 4, 4, 2)</td><td>@10%: 70&ndash;80% across all 4 subgroups</td><td>No gap (shared vocabulary)</td></tr>
+          <tr class="warn-row"><td><strong>CD012930</strong><br/><span style="color:var(--muted); font-size:0.78rem;">LABA/LAMA COPD</span></td><td class="num">740 / 19 / 17</td><td>UMEC/VI (8p/8t), QVA149 (5p/5t), tio/olo (6p/4t) <span style="color:var(--muted);">(author-coded; protocol extract names ICS use)</span></td><td><strong>@5%:</strong> 95.7% UMEC/VI vs <strong>0.0% tio/olo</strong> &amp; <strong>2.0% QVA149</strong>; @10%: 100% vs 60% &amp; 60%</td><td>TF-IDF greedy missed drug subgroups in this review</td></tr>
+          <tr class="warn-row"><td><strong>CD008018</strong><br/><span style="color:var(--muted); font-size:0.78rem;">GnRH ovarian failure</span></td><td class="num">739 / 13 / 12</td><td>Breast (11p/10t across 3 agents) vs Hodgkin (2p/2t) <span style="color:var(--muted);">(author-coded; protocol covers malignant/non-malignant)</span></td><td><strong>@10%:</strong> 80&ndash;100% breast vs <strong>0.0% Hodgkin</strong> <span style="color:var(--muted);">(10&ndash;20% in independent rebuild)</span></td><td>TF-IDF greedy missed rare Hodgkin trials in this review</td></tr>
+          <tr><td><strong>CD005139</strong><br/><span style="color:var(--muted); font-size:0.78rem;">Anti-VEGF AMD</span></td><td class="num">5,392 / 68 / 27</td><td>bev vs ran (32p/11t), ran vs ctrl (23p/9t), pegaptanib (10p/5t), bev/ctrl (3p/2t)</td><td>@5%: 60&ndash;73% ran/bev vs 36% pegaptanib trials &amp; 50% bev/ctrl; @10%: 73&ndash;80% vs 56% &amp; 55%</td><td>68 papers deduplicate to ~27 distinct trials/reports</td></tr>
+          <tr><td><strong>CD012347</strong><br/><span style="color:var(--muted); font-size:0.78rem;">Psychotherapy COPD</span></td><td class="num">1,098 / 11 / 10</td><td>CBT (5p/5t), non-CBT (4p/4t), telephone CBT (2p/1t)</td><td>@5%: 75&ndash;100% CBT vs 37.5% non-CBT; @10%: 100% vs 75%</td><td>Telephone CBT is 1 trial (protocol + results)</td></tr>
+          <tr><td><strong>CD010778</strong><br/><span style="color:var(--muted); font-size:0.78rem;">Chondrosarcoma</span></td><td class="num">339 / 18 / 18</td><td>resection vs curettage (8), phenol/alcohol (4), cement/other (4), cryosurgery (2)</td><td>@10%: 71&ndash;83% (&ge;3 trials) vs 45% cryosurgery (2 trials)</td><td>Small review; shared core vocabulary</td></tr>
         </tbody>
       </table>
     </div>
@@ -1145,7 +1145,7 @@ const BENCH_VIEWS = {
     <span class="badge teal">40 Fresh Untouched Synthetic Seeds (1000..1039, N = 2,000, 4% Prevalence, Bounded w = 0.50)</span>
     <h3>Paired Comparison vs. Greedy (No Simulator Tuning; Fixed &gamma;=0.45, w=0.50)</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      On 40 fresh seeds, bounded <code>aperture:equal</code> improves mean subgroup recall (<code>+1.17 pts</code>, 95% CI <code>[+0.14, +2.20]</code>) and &alpha;-nDCG (<code>+0.0189</code>, CI <code>[+0.006, +0.032]</code>) with no recall loss versus <code>greedy_max</code>, performing comparably to <code>xQuAD</code> (<code>&alpha;-nDCG +0.0205</code>). Bounded <code>tempered</code> stays essentially flat versus greedy on these clean facets while preserving recall.
+      <strong>Honest reading:</strong> on 40 fresh seeds, the default <code>aperture:tempered</code> shows <strong>no gain over <code>greedy_max</code></strong> (<code>&Delta; Mean Sub = &minus;0.0004</code>, <code>&Delta; &alpha;-nDCG = +0.0051</code> [CI crosses 0]). Bounded <code>aperture:equal</code> gains about the same as <code>xQuAD</code> (<code>&Delta; &alpha;-nDCG +0.0189</code> vs <code>+0.0205</code>; <code>&Delta; Mean Sub +1.17 pts</code>, 95% CI <code>[+0.14, +2.20]</code>) with no recall loss.
     </p>
     <div class="table-wrap">
       <table>

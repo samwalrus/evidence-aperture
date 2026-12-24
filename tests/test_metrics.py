@@ -249,6 +249,8 @@ def test_conditioned_audit_zero_false_flags_on_oracle_and_calibrated_on_random()
     oracle_screened = y == 1
     audit_oracle = audit_selection_bias(oracle_screened, facets, y=y, min_support=5, alpha=0.05)
     assert audit_oracle.empty
+    assert audit_oracle.attrs["underpowered"] is True
+    assert "Underpowered" in audit_oracle.attrs["power_note"]
 
     # 2. Purely random screening of 50% of relevant items across 80 trials: calibrated FDR (<= 10% trials flag anything)
     false_alarm_trials = 0
