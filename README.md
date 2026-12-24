@@ -10,7 +10,7 @@
 
 ---
 
-## 1. The Core Problem (Cross-Domain Framing)
+## 1. The Problem in Plain Terms: From Raw Pool to Evidence Synthesis
 
 If you run an image search for *"Mona Lisa"*, you don't want 9 near-identical copies of the painting in the Louvre—you want your finite screen space to represent the breadth of what exists: the original, pop art, cartoon, Banksy stencil, Van Gogh, cubist, woodblock, origami.
 
@@ -19,7 +19,26 @@ If you run an image search for *"Mona Lisa"*, you don't want 9 near-identical co
 | ![Redundant Mona Lisa search results](docs/assets/mona_lisa_redundant.jpg) | ![Diverse Mona Lisa search results](docs/assets/mona_lisa_diverse.jpg) |
 | *9/9 relevant hits, 1/9 perspectives — tunnel vision* | *9/9 relevant hits, 9/9 distinct styles — full breadth* |
 
-The same budgeted-decision structure recurs across domains:
+Imagine a locked pile of 5,000 images where 98% aren't the Mona Lisa at all (dogs, landscapes, other portraits) and ~80 are actual Mona Lisas (50 Louvre photos, 15 Van Gogh versions, 10 cartoons, 5 Banksy stencils). You only have budget to look at **9 items**—and you might get cut off early at 4, or given extra time for 20. Solving this requires **four distinct jobs at once**:
+
+1. **Separate relevant from irrelevant** (*"Is this a Mona Lisa at all?"*): In systematic reviews, 95–99% of candidate records are irrelevant. Diversifying without relevance wastes human time on noise.
+2. **Invent meaningful subsets *inside* the relevant evidence** (*"What kinds of Mona Lisa exist here?"*): In real data, nobody hands you pre-labeled folders called `Van Gogh` or `Banksy`. Following **Diverse Subgroup Set Discovery (DSSD)** (van Leeuwen & Knobbe, 2012), relevance ($y$ or predicted $\hat{p}$) is the **target**, and subgroup discovery invents coherent, distinct subsets *of the relevant*—using distinguishing clinical attributes (drug, population, comparator, setting) rather than generic boilerplate like *"randomized trial"* that swallows every subgroup at once.
+3. **Interleave across subsets for an unknown budget** (*"Pick the best Louvre, then the best Van Gogh, then the best Banksy..."*): Finishing all 50 Louvre photos before ever seeing a Banksy fails whenever time runs out early. Interleaving keeps every prefix balanced—giving overlap credit when one paper spans two subsets, rotating turns away from saturated or low-yield subsets, and protecting rare evidence early.
+4. **Synthesize and report honestly with study weights and an unread audit**: Because you deliberately over-represented rare subsets so humans actually read them, you never treat the surfaced set as an unweighted vote count—you combine studies by their clinical/statistical weight, report by subgroup alongside each subset's share of the pool, and certify what may remain unread.
+
+### How a rapid review & basic meta-analysis actually work (human budget vs. study weight)
+
+In practice, the scarce budget in a rapid review is **human reviewer time** spent **screening abstracts, reading full texts, extracting outcome data, appraising Risk of Bias (RoB), and synthesizing the included studies** for a decision. Surfacing the right papers for humans to read is step one; turning those papers into a conclusion requires attaching **weight** to each study:
+
+* **How a basic inverse-variance meta-analysis weights studies:** Each included study $i$ estimates a treatment effect $\hat{\theta}_i$ with within-study sampling variance $v_i = \text{SE}_i^2$ (roughly scaling as $1 / N_i$ with trial sample size / event count). A fixed-effect meta-analysis weights study $i$ by $w_i = 1 / v_i$; a **random-effects meta-analysis** (accounting for between-study heterogeneity $\tau^2$; DerSimonian & Laird, 1986; Higgins et al.) weights each study by:
+  $$w_i = \frac{1}{v_i + \tau^2}, \qquad \hat{\theta}_{\text{RE}} = \frac{\sum_i w_i \hat{\theta}_i}{\sum_i w_i}$$
+* **Why study weight matters at three places in `evidence-aperture`:**
+  1. **Synthesis (no naive vote-counting):** Even when interleaving deliberately brings rare subgroups into the human reading budget, a 1,000-patient low-RoB RCT and a 15-patient pilot case series do **not** get equal weight. Within each subgroup, inverse-variance weighting ($1/(v_i + \tau^2)$) plus RoB/GRADE naturally governs precision; across heterogeneous subgroups, meta-analysis tests for between-subgroup heterogeneity ($I^2, \tau^2$) and reports **subgroup-stratified forest plots** rather than collapsing distinct populations or drugs into one misleading average.
+  2. **Order *within* a subgroup:** Inside each discovered subset (e.g., *anti-VEGF: ranibizumab vs. bevacizumab*), humans want the pivotal Phase III trials (`n = 600–1,185`) read before a 2-page commentary letter—using observable precision/design proxies as a **soft bias** without hard-excluding small, rare safety signals.
+  3. **Information-weighted evaluation:** In $\text{rU}_{q^*, \gamma}$, subgroup coverage $x_g(S_r) = \sum_{d \in S_r \cap \mathcal{R}} w_d m_g(d)$ generalizes seamlessly from unweighted counts ($w_d = 1$) to study-precision / sample-size weights ($w_d$), penalizing missed landmark trials more heavily than tiny duplicates while still protecting rare subgroups (whose studies carry 100% of the information for *that* subgroup).
+
+### Cross-domain scope
+The same fixed-budget evidence-selection structure recurs across domains:
 * **Medicine & public health:** rapid reviews under tight deadlines (e.g., 1–2 week pandemic policy decisions; Tricco et al., 2020; Glasziou et al., 2020) where a pooled average alone can hide a missed patient population, rare adverse-event signal, or subgroup effect reversal.
 * **E-commerce & streaming:** Amazon shopping slates (Teo et al., 2016; Ding et al., 2019), Netflix homepage calibration (Gomez-Uribe & Hunt, 2015; Steck, 2018), YouTube DPPs (Wilhelm et al., 2018), and comprehensive product review selection (Tsaparas et al., 2011).
 * **Legal e-discovery & investigative journalism:** proportionality budgets / Early Case Assessment (Grossman & Cormack, 2013, 2015) and deadline-driven leak sensemaking (*Overview*; Brehmer et al., 2014).
@@ -81,18 +100,27 @@ Because $\alpha$-nDCG and power-law $\text{rU}_{q^*, \gamma}$ can disagree on re
 
 ---
 
-## 4. Bounded Anytime Interleaving, Stratified Reporting, & Auditing
+## 4. How Algorithms Solve This in Rapid Reviews: Discovery, Interleaving, & Auditing
 
-1. **Bounded Adaptive-Yield Interleaving (`run_aperture_search`):**
-   Structurally close to **xQuAD** (Santos et al., 2010) with a **concave power + Empirical-Bayes yield novelty term**:
+Unlike a retrospective benchmark where all relevance labels $y$ are already known, a live rapid review starts with only the **pre-registered PICO protocol**, 1–2 seed studies, and thousands of unread titles and abstracts. A complete rapid-review algorithm couples **three stages**:
+
+1. **Stage 1 — Broad relevance map (breaking the 1-seed tunnel):**
+   Training a bag-of-words classifier on a single seed study (e.g., one `umeclidinium/vilanterol` trial) makes it blind to lexically distant clinical subgroups (`tiotropium/olodaterol` or `Hodgkin's lymphoma`). A broad initial relevance estimate $\hat{p}_0(d)$—scoring abstracts against the pre-registered protocol via **dense biomedical embeddings** or a **zero-shot LLM scorer**, updated online as humans screen—exposes all plausible clinical sub-modes before screening stops.
+2. **Stage 2 — Inventing diverse subsets *inside* the relevant evidence (DSSD):**
+   Because real pools do not come pre-labeled with subgroups, candidate subsets $\{G_1, \dots, G_k\}$ must be invented *inside* the predicted/observed relevant mass (not across the 95% irrelevant haystack):
+   * **Clinical-attribute DSSD:** Extract interpretable clinical descriptors (drug/intervention, population, comparator, setting, study design) and run cover-weighted WRAcc targeting $\hat{p}_t$ with a soft bias downweighting generic trial boilerplate (`"randomized"`, `"placebo"`) so one broad inclusion rule doesn't swallow all subgroups.
+   * **Residual "blind-spot" DSSD:** Inside the broadly plausible pool ($\hat{p}_t$ above a floor), target **`unscreened` ($1 - S_t$)** to surface coherent pockets of plausible studies that the active learner has ignored so far.
+   * **Plausible-slice semantic clustering (lightweight fallback):** Cluster *only* the top semantically plausible records rather than the full irrelevant pool.
+3. **Stage 3 — Bounded Adaptive-Yield Interleaving (`run_aperture_search`):**
+   Given declared or discovered facets, `run_aperture_search` interleaves records down an unknown budget—structurally close to **xQuAD** (Santos et al., 2010) with a **concave power + Empirical-Bayes yield novelty term**:
    $$\text{score}(d) = \hat{p}_t(y_d = 1 \mid x_d) \cdot \Big[(1 - w) + w \cdot \text{bonus}(d)\Big], \qquad \text{bonus}(d) = \frac{\Delta U^{\text{yield}}_{q^*, \gamma}(d \mid S_t)}{\text{gain\_cap}} \in [0, 1]$$
    * **Bounded `[0, 1]` bonus (`gain_cap` = maximum unthrottled marginal gain of any record in the pool at $c_g = 0$):** At default $w = 0.50$, a tagged high-need record receives at most $2\times$ the weight of an untagged record—preventing the sparse-facet failure mode of median normalization (which crashed recall from 65% to 17% when $<50\%$ of records were tagged) while preserving genuine decay as subgroups saturate or throttle.
    * **Per-facet normalization:** $q^*$ is normalized within each declared facet (`<facet>=<level>`) and averaged equally across facets so a 5-level facet never outweighs a 2-level facet.
    * **Cumulative Empirical-Bayes yield throttling:** Tracks hits and attempts per facet (`(prior * global_mu + cum_pos) / (prior + cum_att)`, default `yield_decay = 1.0`) so dead or exhausted facets lose turns smoothly toward `yield_floor`.
-2. **Stratified Reporting & Budgeted Random Audit Sample (`estimate_missed_relevant`):**
-   * Because interleaving intentionally over-represents rare strata, we **report subgroup-stratified findings alongside pool shares** rather than naively pooling. (Design-based two-phase probability sampling—freezing search as a certainty stratum and sampling the unread pool with known $\pi_i$—removes most bias in simulation, but at 5–10% budgets only 2–3 relevant studies land in the probability sample, producing high RMSE and poor interval coverage.)
-   * When certifying residual missed evidence with a separate random sample (Lewis, Yang, & Frieder, 2021), we **charge the audit sample $m$ against total screening budget** and **lead with the 95% lower bound on recall** rather than the point estimate.
-3. **Relevance-Conditioned FDR Bias Auditor (`audit_selection_bias` & `audit_external_shortlist`):**
+4. **Stratified Synthesis, Study Weights, & Budgeted Random Audit (`estimate_missed_relevant`):**
+   * Report **subgroup-stratified findings weighted by meta-analytic precision $1/(v_i + \tau^2)$ and RoB/GRADE** alongside each subgroup's pool share—not unweighted counts or fragile step-level sequential IPW. (Two-phase design-based probability sampling removes most bias in simulation, but at 5–10% budgets only 2–3 relevant studies land in the probability sample, giving high RMSE and poor interval coverage.)
+   * When certifying residual missed evidence with a separate random sample (Lewis, Yang, & Frieder, 2021), **charge the audit sample $m$ against total screening budget** and **lead with the 95% lower bound on recall** rather than the point estimate.
+5. **Relevance-Conditioned FDR Bias Auditor (`audit_selection_bias` & `audit_external_shortlist`):**
    * Conditions strictly on `y == 1` with two-sided Fisher exact tests + Benjamini-Hochberg FDR ($q \le 0.05$). Verified to produce 0 false flags on an oracle screener and calibrated FPR on random screening.
    * **Power caveat:** At $N_+ \approx 40$ relevant studies, Fisher+BH detects a real 30%-vs-70% recall gap only ~20% of the time; on reviews with $<20$ positives or $<5$ missed positives, the auditor reports *"underpowered / too few missed positives to test"* rather than claiming absence of bias.
 
@@ -189,14 +217,30 @@ All single-start methods receive identical seeds (`2` dominant pos + `4` neg); `
 * Meanwhile, simple turn-taking over `era`/`region`/`topic` *did* beat greedy on 29 reviews under **$\alpha$-nDCG** (`+0.020`, 95% CI `0.007` to `0.036`) while losing under power-law $\gamma=0.5$ (`-0.020`).
 * SYNERGY+ facets are **bibliographic** (era, region, OpenAlex topic), and small individual reviews (`Appenzeller-Herzog_2019`: 8 pos; `Bos_2018`: 6 pos; `Walker_2018`: 64 pos at 95% greedy recall) are too small or too easy to test clinical subgroup harm or run powered selection-bias audits.
 
-### D. Pre-Registered Go/No-Go Benchmark Protocol (Next Milestone)
-Before writing any further engine or UI code, we test whether the clinical problem actually exists and whether bounded Aperture solves it:
-1. **Immediate 5-review clinical check:** Hand-label pre-specified clinical subgroups for 5 Cochrane intervention reviews (from lawfully readable reviews / CLEF TAR) and check whether `greedy_max` actually misses any clinical subgroups at 10% budget. *If greedy doesn't miss them, stop building the search algorithm and publish the metric + audit framework.*
+### D. First 5-Review Clinical Subgroup Kill Test (CLEF TAR Training/Intervention Split; Testing Split Untouched)
+
+To test whether `greedy_max` actually misses *clinical* (not bibliographic) subgroups in real Cochrane intervention reviews, we fetched 8,301/8,306 PubMed abstracts for 5 **CLEF TAR 2019 Training/Intervention** reviews, coded objective clinical subgroups for all 129 included studies **strictly for hidden evaluation** (seeds excluded from post-seed recall, 10 seeds each):
+
+| Cochrane Review (Training) | Pool / Incl. | Hidden Clinical Subgroups | `greedy_max` Post-Seed Recall (`dominant_seed`) | Takeaway |
+| :--- | :---: | :--- | :--- | :--- |
+| **`CD012930`** (LABA/LAMA COPD) | 740 / 19 | `UMEC/VI` (8), `tiotropium/olodaterol` (6), `QVA149` (5) | **@5%:** `95.7%` UMEC/VI vs **`0.0%` tio/olo (10/10 0-hit)** & **`2.0%` QVA149 (9/10 0-hit)**; **@10%:** `100%` vs `40%` & `60%` | **Real clinical blind spot** (distinct drug names) |
+| **`CD008018`** (GnRH ovarian failure) | 739 / 13 | Breast cancer (11 across 3 agents) vs `hodgkin_lymphoma` (2) | **@10%:** `80–100%` breast cancer vs **`0.0%` `hodgkin_lymphoma` in 10/10 dominant (and 9/10 random) seeds** | **Real clinical blind spot** (misses rare negative population) |
+| **`CD005139`** (Anti-VEGF AMD) | 5,392 / 68 | `bev vs ran` (32), `ran vs ctrl` (23), `pegaptanib` (10), `bev vs ctrl` (3) | **@5%:** `82%` ran/bev vs `53%` pegaptanib & `60%` bev vs ctrl; **@10%:** `91%` vs `78%` & `70%` | Moderate early gap; recovers mostly by 10% |
+| **`CD012347`** (Psychotherapy COPD) | 1,098 / 11 | `CBT` (5), `non-CBT` (4), `telephone CBT` (2) | **@5%:** `75–100%` CBT vs `37.5%` non-CBT; **@10%:** `100%` vs `75%` | Moderate early gap |
+| **`CD010778`** (Chondrosarcoma) | 339 / 18 | 4 surgical/adjuvant subgroups (8, 4, 4, 2) | **@10%:** `70–80%` across all 4 subgroups | No gap (shared clinical vocabulary) |
+
+**What our first blind discovery checks showed (honest diagnostic):**
+* **The clinical blind spot is real** (`CD012930`, `CD008018`, early `CD005139` / `CD012347`), **but bag-of-words TF-IDF subgroup discovery still loses to `greedy_max` on the 5-review macro-average** (`mean_sub@10%`: `72.5–72.6%` vs `76.1%` dominant / `77.6%` random).
+* **Exact diagnosis:** (1) Unsupervised full-pool TF-IDF clustering put 60–80% of clusters on irrelevant noise (`8/10` dead clusters on `CD010778` and `CD012347`); (2) protocol-TF-IDF filtering beat greedy by **`+6.7` to `+7.8` pts** on `CD005139` (`89.4–90.0%` vs `82.2–82.8%`, `0/5` dead clusters!) because the protocol explicitly named the drugs, **but failed on `CD012930`** because bag-of-words TF-IDF doesn't know `tiotropium/olodaterol` is a `LABA/LAMA`; (3) naive raw-word WRAcc DSSD swallowed all subgroups in one generic inclusion rule (`"placebo AND primary"`, `"controlled"`, `"trial"`). This points directly to **Stage 1 + Stage 2 above: semantic/LLM protocol relevance + clinical-attribute DSSD** as the candidate to test before touching the held-out Testing split.
+
+### E. Pre-Registered Go/No-Go Benchmark Protocol (Next Milestone)
+Before writing any further engine or UI code, we test whether semantic/clinical-attribute DSSD + bounded interleaving beats greedy on held-out Cochrane intervention reviews:
+1. **Develop only on Training/Diagnostic splits; touch Testing/Intervention once:** Complete clinical-attribute DSSD + LLM zero-shot ranker development on the 5 Training reviews (above) and diagnostic topics, keeping `CLEF-TAR 2019 Testing/Intervention` untouched.
 2. **Data & licensing:** Combine **CLEF eHealth TAR** intervention topics (MIT license; 14 topics with $\ge 10$ included studies and $\ge 300$ records; diagnostic topics reserved for development only) topped up from the **SIGIR 2017 SysRev collection** (confirm license with authors; distribute PMIDs + PubMed fetcher, not abstract text). Request Cochrane permission before bulk reuse of RevMan subgroup/effect tables (or publish independent two-person coding keyed by PMID if permitted).
 3. **Locked protocol:**
    * **Unit of analysis:** The review (average over seeds within each review, then paired comparison across reviews; ~20 reviews for ~5-pt power at 80%, ~50 reviews for 3-pt power).
-   * **Primary outcome:** Mean recall across Cochrane's pre-specified clinical subgroups ($\ge 3$ included studies) at 10% budget, **excluding seed papers**. Secondary: $\alpha$-nDCG, power-law $\text{rU}_{q^*, 0.5}$, 5% budget, and subgroup effect direction.
-   * **Two arms:** Subgroups declared to the method (primary use case) vs. subgroups hidden from it (harm test).
+   * **Primary outcome:** Mean recall across Cochrane's pre-specified clinical subgroups ($\ge 3$ included studies) at 10% budget, **excluding seed papers**. Secondary: $\alpha$-nDCG, power-law $\text{rU}_{q^*, 0.5}$, 5% budget, study-precision-weighted subgroup coverage, and subgroup effect direction.
+   * **Two arms:** Subgroups declared to the method vs. subgroups hidden from it (testing invented/discovered subgroups).
    * **Fair starts & fixed comparator:** Identical seed papers for every method (excluded from finds). Fixed primary comparator: **`greedy_max`**. Named secondary comparators: **`xquad`**, **`LLM zero-shot ranker`** (frozen model/prompt/date, title + protocol criteria, 3 repeats, plus training-data recall/memorization leakage check and post-cutoff reviews), and an **`LLM + greedy` hybrid**.
    * **Go rule:** 95% CI for paired difference in primary subgroup recall strictly $> 0$, **and** lower bound of 95% CI for overall recall difference $> -5$ percentage points.
 
@@ -235,6 +279,7 @@ python experiments/run_synergy_audit.py --datasets Appenzeller-Herzog_2019 Bos_2
 * Attenberg, J., & Provost, F. (2010). *Why label when you can search? Alternatives to active learning for applying human resources to build classification models under extreme class imbalance*. *ACM KDD*. [DOI](https://doi.org/10.1145/1835804.1835859)
 * Cormack, G. V., & Grossman, M. R. (2015). *Multi-Faceted Recall of Continuous Active Learning*. *ACM SIGIR*. [DOI](https://doi.org/10.1145/2766462.2767771)
 * Dasgupta, S., & Hsu, D. (2008). *Hierarchical sampling for active learning*. *ICML*. [DOI](https://doi.org/10.1145/1390156.1390183)
+* DerSimonian, R., & Laird, N. (1986). *Meta-analysis in clinical trials*. *Controlled Clinical Trials*, 7(3), 177–188. [DOI](https://doi.org/10.1016/0197-2456(86)90046-2)
 * Garritty, C., et al. (2021, *J. Clin. Epidemiol.*; 2024, *BMJ*). Cochrane Rapid Reviews Methods Group guidance.
 * Glasziou, P., Sanders, S., & Hoffmann, T. (2020). *Waste in covid-19 research*. *BMJ*.
 * Jung, H., et al. (2026). *Can AI Agents Synthesize Scientific Conclusions? (SciConBench)*. [arXiv:2606.11337](https://arxiv.org/abs/2606.11337)
