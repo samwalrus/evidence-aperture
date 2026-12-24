@@ -79,7 +79,7 @@ def test_unified_ru_nests_rauc_at_gamma_one_for_any_target() -> None:
         RateDistribution.discrete([0.05, 0.10, 0.20]),
     ]:
         base = rauc(y, order, dist)
-        for target in ["proportional", "equal", {"A": 0.1, "B": 0.2, "C": 0.3, "D": 0.4}]:
+        for target in ["tempered", "proportional", "equal", {"A": 0.1, "B": 0.2, "C": 0.3, "D": 0.4}]:
             nested = ru_theta(y, order, subgroups, rate_dist=dist, gamma=1.0, target=target)
             assert nested == pytest.approx(base, abs=1e-12)
 
@@ -114,10 +114,12 @@ def test_holder_bhattacharyya_decomposition_and_no_size_inversion() -> None:
 
     # Compare allocations of 20 finds:
     # - Proportional to (48, 18, 10, 4): (12, 5, 2, 1)
+    # - Tempered (alpha=0.5, sqrt-proportional): (8, 5, 4, 3)
     # - Equal-count (capped at n_D=4): (6, 5, 5, 4)
     # - Inverted (what old equal-weight fractional utility preferred): (3, 5, 8, 4)
     # - Monoculture: (20, 0, 0, 0)
     ord_prop = build_order([12, 5, 2, 1])
+    ord_temp = build_order([8, 5, 4, 3])
     ord_eq = build_order([6, 5, 5, 4])
     ord_inv = build_order([3, 5, 8, 4])
     ord_mono = build_order([20, 0, 0, 0])
@@ -129,20 +131,28 @@ def test_holder_bhattacharyya_decomposition_and_no_size_inversion() -> None:
     expected_u20 = np.sqrt(20.0 / n_pos) * float(np.sum(np.sqrt(q_star * q_hat)))
     assert curve_prop[20] == pytest.approx(expected_u20, abs=1e-12)
 
-    # Proportional target strictly prefers proportional (12, 5, 2, 1) over inverted, equal, and monoculture
+    # Proportional target strictly prefers proportional (12, 5, 2, 1) over tempered, equal, inverted, monoculture
     u_prop_at_20 = {
         label: utility_curve(y, o, sub, gamma=0.35, target="proportional")[20]
-        for label, o in [("prop", ord_prop), ("eq", ord_eq), ("inv", ord_inv), ("mono", ord_mono)]
+        for label, o in [("prop", ord_prop), ("temp", ord_temp), ("eq", ord_eq), ("inv", ord_inv), ("mono", ord_mono)]
     }
-    assert u_prop_at_20["prop"] > u_prop_at_20["eq"] > u_prop_at_20["inv"] > u_prop_at_20["mono"]
+    assert u_prop_at_20["prop"] > u_prop_at_20["temp"] > u_prop_at_20["eq"] > u_prop_at_20["inv"] > u_prop_at_20["mono"]
+
+    # Tempered target (alpha=0.5) strictly prefers tempered (8, 5, 4, 3) over proportional, equal, inverted, monoculture!
+    u_temp_at_20 = {
+        label: utility_curve(y, o, sub, gamma=0.35, target="tempered", target_alpha=0.5)[20]
+        for label, o in [("prop", ord_prop), ("temp", ord_temp), ("eq", ord_eq), ("inv", ord_inv), ("mono", ord_mono)]
+    }
+    assert u_temp_at_20["temp"] > u_temp_at_20["prop"] > u_temp_at_20["mono"]
+    assert u_temp_at_20["temp"] > u_temp_at_20["eq"] > u_temp_at_20["inv"] > u_temp_at_20["mono"]
 
     # Equal target strictly prefers equal-count (6, 5, 5, 4) over inverted (3, 5, 8, 4) and monoculture!
     u_eq_at_20 = {
         label: utility_curve(y, o, sub, gamma=0.35, target="equal")[20]
-        for label, o in [("prop", ord_prop), ("eq", ord_eq), ("inv", ord_inv), ("mono", ord_mono)]
+        for label, o in [("prop", ord_prop), ("temp", ord_temp), ("eq", ord_eq), ("inv", ord_inv), ("mono", ord_mono)]
     }
     assert u_eq_at_20["eq"] > u_eq_at_20["inv"]
-    assert u_eq_at_20["eq"] > u_eq_at_20["prop"] > u_eq_at_20["mono"]
+    assert u_eq_at_20["eq"] > u_eq_at_20["temp"] > u_eq_at_20["prop"] > u_eq_at_20["mono"]
 
 
 def test_mona_lisa_separation_equal_rauc_higher_ru() -> None:

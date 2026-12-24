@@ -136,19 +136,33 @@ def encode_subgroups(
 def _resolve_target_dist(
     active_totals: np.ndarray,
     active_names: Sequence[str],
-    target: Union[Literal["proportional", "equal"], Sequence[float], Dict[str, float]],
+    target: Union[Literal["tempered", "proportional", "equal"], Sequence[float], Dict[str, float]],
     full_cols: int,
     active_mask: np.ndarray,
+    target_alpha: float = 0.5,
 ) -> np.ndarray:
-    """Resolve target subgroup distribution q* on the simplex over active relevant subgroups."""
+    """Resolve target subgroup distribution q* on the simplex over active relevant subgroups.
+
+    Presets:
+    - "proportional": q*_g proportional to n_g (alpha = 1.0).
+    - "tempered":     q*_g proportional to n_g^{target_alpha} (default alpha = 0.5, square-root
+                      tempered diversity: protects rare strata without small-group size inversion).
+    - "equal":        q*_g = 1 / m (alpha = 0.0, Mona Lisa equal-count breadth).
+    """
     m_active = active_totals.size
     if isinstance(target, str):
         if target == "proportional":
             q = active_totals / active_totals.sum()
+        elif target == "tempered":
+            if not (0.0 <= target_alpha <= 1.0):
+                raise ValueError(f"target_alpha must be in [0, 1], got {target_alpha}")
+            q = np.power(active_totals, target_alpha)
         elif target == "equal":
             q = np.full(m_active, 1.0 / m_active, dtype=float)
         else:
-            raise ValueError(f"Unknown target preset: {target!r} (expected 'proportional', 'equal', dict, or array)")
+            raise ValueError(
+                f"Unknown target preset: {target!r} (expected 'tempered', 'proportional', 'equal', dict, or array)"
+            )
     elif isinstance(target, dict):
         q = np.array([float(target.get(name, 0.0)) for name in active_names], dtype=float)
     else:
@@ -196,7 +210,8 @@ def utility_curve(
     memberships: Union[np.ndarray, Sequence[object], pd.Series],
     *,
     gamma: float = 0.5,
-    target: Union[Literal["proportional", "equal"], Sequence[float], Dict[str, float]] = "proportional",
+    target: Union[Literal["tempered", "proportional", "equal"], Sequence[float], Dict[str, float]] = "tempered",
+    target_alpha: float = 0.5,
     subgroup_names: Optional[Sequence[str]] = None,
     concavity: Literal["holder", "alpha_ndcg"] = "holder",
     alpha: float = 0.5,
@@ -211,13 +226,13 @@ def utility_curve(
     Mathematical properties:
     1. Strictly monotone submodular in subgroup hit counts x_g for gamma in (0, 1].
     2. For ANY fixed total relevant hits K = sum_g x_g and ANY gamma in (0, 1), the unique
-       interior maximizer is x_g = K * q*_g (no small-group size inversion!).
-       - target="proportional" (q*_g = n_g / N_+) -> optimal mix equals the true underlying
-         distribution of relevant evidence, decomposing exactly as:
-           (Recall)^gamma * exp(-(1 - gamma) * D_gamma(q_hat || q*))
-         (Bhattacharyya / Hellinger fidelity at gamma = 0.5).
-       - target="equal" (q*_g = 1/m) -> optimal mix allocates equal counts per subgroup.
-       - target={...} -> explicit soft-bias lens target distribution q*_theta.
+       interior maximizer is x_g = K * q*_g (no small-group size inversion!):
+       - target="tempered" (default, target_alpha=0.5; q*_g proportional to p_g^alpha):
+         protects rare evidence by 1/sqrt(p_g) while preserving subgroup size order.
+       - target="equal" (alpha=0; q*_g = 1/m): equal-count Mona Lisa breadth across subgroups.
+       - target="proportional" (alpha=1; q*_g = n_g / N_+): mirrors true relevant mix, factoring
+         as (Recall)^gamma * exp(-(1 - gamma) * D_gamma(q_hat || q*)) (Bhattacharyya at gamma=0.5).
+       - target={...}: explicit soft-bias lens target distribution q*_theta.
     3. Exact nesting of Millard et al. (2014) rAUC: when gamma = 1.0 over disjoint subgroups,
        U_{q*, 1}(S_k) == TPR(S_k) identically for every target q*.
     """
@@ -244,7 +259,9 @@ def utility_curve(
 
     ordered_mass = active_rel_m[order_arr]
     cum_mass = np.vstack([np.zeros((1, active_totals.size)), np.cumsum(ordered_mass, axis=0)])
-    q_star = _resolve_target_dist(active_totals, active_names, target, m_mat.shape[1], active_mask)
+    q_star = _resolve_target_dist(
+        active_totals, active_names, target, m_mat.shape[1], active_mask, target_alpha=target_alpha
+    )
 
     if concavity == "holder":
         if not (0.0 < gamma <= 1.0):

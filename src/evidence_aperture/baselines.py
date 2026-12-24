@@ -14,20 +14,36 @@ from sklearn.preprocessing import normalize
 
 @dataclass(frozen=True)
 class LensConfig:
-    """Explicit target-parameterized lens configuration (q*, gamma).
+    """Explicit target-parameterized lens for anytime interleaved evidence selection.
 
-    - target="proportional": reflect the estimated underlying distribution of relevant evidence
-      (Dang & Croft, 2012; Steck, 2018), avoiding monoculture without inverting subgroup sizes.
-    - target="equal": equal-count breadth across declared facets.
+    Target distribution q*:
+    - target="tempered" (default, target_alpha=0.5): q*_g proportional to p_g^alpha.
+      Protects rare evidence (1/sqrt(p_g) boost) without small-group size inversion.
+    - target="equal" (alpha=0): equal-count Mona Lisa breadth across declared facets.
+    - target="proportional" (alpha=1): mirrors estimated underlying relevant distribution.
     - target={facet: weight}: explicit practitioner-declared target distribution q*_theta.
-    - gamma in (0, 1]: concavity parameter (1.0 = pure relevance/rAUC; smaller = stronger fidelity to q*).
+
+    Anytime interleaving controls:
+    - gamma in (0, 1]: concavity of U_{q*, gamma} (1.0 = pure relevance/rAUC; smaller = stronger turn rotation).
+    - diversity_weight in [0, 1]: relevance-anchored interleaving blend (0.0 = greedy_max; default 0.80).
+    - yield_prior / yield_decay / yield_floor: Empirical-Bayes Beta-Bernoulli turn throttling so
+      dead or exhausted subgroups receive fewer turns instead of wasting screening budget.
+    - within_subgroup_explore in [0, 1): optional fraction of picks using soft relevance-weighted
+      sampling within the highest-need active subgroup (default 0.0).
+    - exploration_floor in [0, 1): optional global uniform exploration (default 0.0).
     """
 
-    name: str = "proportional_lens"
-    target: Union[Literal["proportional", "equal"], Dict[str, float]] = "proportional"
-    gamma: float = 0.50
-    exploration_floor: float = 0.05
-    smoothing_c0: float = 0.5
+    name: str = "tempered_diverse"
+    target: Union[Literal["tempered", "equal", "proportional"], Dict[str, float]] = "tempered"
+    target_alpha: float = 0.50
+    gamma: float = 0.45
+    diversity_weight: float = 0.80
+    yield_prior: float = 5.0
+    yield_decay: float = 0.95
+    yield_floor: float = 0.10
+    smoothing_c0: float = 1.0
+    within_subgroup_explore: float = 0.0
+    exploration_floor: float = 0.0
 
 
 @dataclass
@@ -578,13 +594,20 @@ def run_aperture_search(
     batch_size: int = 10,
     seed: int = 42,
 ) -> ScreeningResult:
-    """Evidence Aperture: expected marginal gain under the unified Holder/Renyi target utility U_{q*, gamma}.
+    """Evidence Aperture (v2): anytime adaptive-yield interleaved selection under U_{q*, gamma}.
 
-    For target distribution q* (estimated online from expected relevant mass when target="proportional",
-    uniform 1/m when target="equal", or explicit practitioner dict q*_theta), the exact marginal gain of
-    adding candidate d with facet vector M_d is:
-        Delta U_{q*, gamma}(d | S_t) = sum_g (q*_g)^{1 - gamma} * [(c_g + c0 + M_{dg})^gamma - (c_g + c0)^gamma]
-    multiplied by prior-calibrated relevance P_hat(y_d = 1 | H_t).
+    Implements the four core interleaving rules via expected marginal submodular gain:
+    1. Overlap: records covering multiple subgroups accumulate marginal gain across all of them
+       and credit all covered subgroups simultaneously when relevant (`cum_pos += M[chosen]`).
+    2. Adaptive turns: concave decay of `x_g^gamma` rotates away from saturated subgroups, while
+       an Empirical-Bayes Beta-Bernoulli yield throttle (`yield_mult`, updated immediately on
+       every hit and miss) downweights dead or exhausted subgroups so poor facets stop wasting budget.
+    3. Budget-transferable subgroup priority: target distribution `q*` (tempered `p_g^alpha` by
+       default, equal `1/m`, proportional `p_g`, or custom dict) governs which uncovered strata
+       enter first at tight budgets while keeping every prefix balanced across unknown stopping rates.
+    4. Within-subgroup ordering: defaults to highest predicted relevance within each needed facet,
+       with optional `within_subgroup_explore` for soft relevance-weighted sampling inside the
+       highest-need subgroup.
     """
     y_arr = np.asarray(y, dtype=int)
     n = y_arr.size
@@ -599,6 +622,7 @@ def run_aperture_search(
     names = list(proposition_names) if proposition_names is not None else [f"g_{j}" for j in range(m)]
 
     q_fixed: Optional[np.ndarray] = None
+    alpha_t = float(cfg.target_alpha)
     if cfg.target == "equal":
         q_fixed = np.full(m, 1.0 / m, dtype=float)
     elif isinstance(cfg.target, dict):
@@ -606,18 +630,34 @@ def run_aperture_search(
         if q_fixed.sum() <= 0.0:
             raise ValueError("lens.target dict must have positive total weight")
         q_fixed = q_fixed / q_fixed.sum()
-    elif cfg.target != "proportional":
+    elif cfg.target == "proportional":
+        alpha_t = 1.0
+    elif cfg.target == "tempered":
+        if not (0.0 <= alpha_t <= 1.0):
+            raise ValueError(f"lens.target_alpha must be in [0, 1], got {alpha_t}")
+    else:
         raise ValueError(f"Unknown lens target: {cfg.target!r}")
 
     order, seen = _init_screening_state(n, y_arr, seed_pos, seed_neg, rng)
-    cum_rel = np.zeros(m, dtype=float)
+    cum_pos = np.zeros(m, dtype=float)
+    ew_pos = np.zeros(m, dtype=float)
+    ew_att = np.zeros(m, dtype=float)
     for idx in order:
+        m_c = M[idx]
+        ew_att += m_c
         if y_arr[idx] == 1:
-            cum_rel += M[idx]
+            cum_pos += m_c
+            ew_pos += m_c
 
-    eps = float(cfg.exploration_floor)
+    pool_prior = M.sum(axis=0) / np.maximum(M.sum(), 1e-12)
     gamma = float(cfg.gamma)
     c0 = float(cfg.smoothing_c0)
+    div_w = float(np.clip(cfg.diversity_weight, 0.0, 1.0))
+    y_prior = float(max(cfg.yield_prior, 1e-6))
+    y_decay = float(np.clip(cfg.yield_decay, 0.0, 1.0))
+    y_floor = float(np.clip(cfg.yield_floor, 0.0, 1.0))
+    within_eps = float(np.clip(cfg.within_subgroup_explore, 0.0, 1.0))
+    eps = float(np.clip(cfg.exploration_floor, 0.0, 1.0))
 
     while len(order) < k:
         unlabeled = np.flatnonzero(~seen)
@@ -629,11 +669,13 @@ def run_aperture_search(
         if q_fixed is not None:
             q_star = q_fixed
         else:
-            # Estimate underlying relevant distribution across facets online (with light pool prior)
-            est_rel_mass = cum_rel + (p_rel @ M[unlabeled])
-            pool_prior = M.sum(axis=0) / np.maximum(M.sum(), 1e-12)
-            est_total = float(est_rel_mass.sum())
-            q_star = (est_rel_mass + 2.0 * pool_prior) / (est_total + 2.0)
+            est_rel_mass = cum_pos + (p_rel @ M[unlabeled])
+            est_share = (est_rel_mass + 2.0 * pool_prior) / (float(est_rel_mass.sum()) + 2.0)
+            if alpha_t == 0.0:
+                q_star = np.full(m, 1.0 / m, dtype=float)
+            else:
+                q_raw = np.power(np.maximum(est_share, 1e-12), alpha_t)
+                q_star = q_raw / q_raw.sum()
 
         weights = np.power(np.maximum(q_star, 1e-12), 1.0 - gamma)
 
@@ -646,22 +688,50 @@ def run_aperture_search(
 
             M_u = M[rem]
             p_u = p_full[rem]
-            delta_u = (
-                np.power(cum_rel[None, :] + c0 + M_u, gamma)
-                - np.power(cum_rel[None, :] + c0, gamma)
-            ) @ weights
-            scores = p_u * np.maximum(delta_u, 1e-12)
+
+            # Empirical-Bayes subgroup yield throttle: dead/exhausted facets lose turns immediately
+            global_mu = (1.0 + float(y_arr[order].sum())) / (20.0 + float(len(order)))
+            theta_g = (y_prior * global_mu + ew_pos) / (y_prior + ew_att)
+            yield_mult = np.clip(theta_g / max(global_mu, 1e-6), y_floor, 1.0)
+
+            marg = np.power(cum_pos[None, :] + c0 + M_u, gamma) - np.power(cum_pos[None, :] + c0, gamma)
+            delta_u = marg @ (weights * yield_mult)
+            d_scale = float(np.median(delta_u)) if delta_u.size > 0 else 1.0
+            delta_norm = delta_u / max(d_scale, 1e-12)
 
             if eps > 0.0 and rng.random() < eps:
                 pick_pos = int(rng.integers(0, rem_count))
+            elif within_eps > 0.0 and rng.random() < within_eps:
+                has_mem = M_u.sum(axis=0) > 0.0
+                facet_need = np.where(
+                    has_mem,
+                    weights * yield_mult * (np.power(cum_pos + c0 + 1.0, gamma) - np.power(cum_pos + c0, gamma)),
+                    -1.0,
+                )
+                top_g = int(np.argmax(facet_need))
+                cand_in_g = np.flatnonzero(M_u[:, top_g] > 0.0)
+                if cand_in_g.size > 0:
+                    w_prob = np.maximum(p_u[cand_in_g], 1e-4)
+                    w_prob = w_prob / w_prob.sum()
+                    pick_pos = int(rng.choice(cand_in_g, p=w_prob))
+                else:
+                    scores = p_u * ((1.0 - div_w) + div_w * delta_norm)
+                    pick_pos = int(np.argmax(scores))
             else:
+                scores = p_u * ((1.0 - div_w) + div_w * delta_norm)
                 pick_pos = int(np.argmax(scores))
 
             chosen = int(rem[pick_pos])
             seen[chosen] = True
             order.append(chosen)
+
+            # Update counts & exponentially decayed yield only on facets touched by chosen record
+            m_c = M[chosen]
+            touched = m_c > 0.0
+            ew_att[touched] = y_decay * ew_att[touched] + m_c[touched]
+            ew_pos[touched] = y_decay * ew_pos[touched] + (float(y_arr[chosen]) * m_c[touched])
             if y_arr[chosen] == 1:
-                cum_rel += M[chosen]
+                cum_pos += m_c
 
     order_arr = np.array(order, dtype=int)
     return ScreeningResult(

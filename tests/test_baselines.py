@@ -46,6 +46,18 @@ def test_all_strategies_return_valid_orders_dense_and_sparse() -> None:
             corpus.y,
             corpus.observed_prop_matrix,
             proposition_names=corpus.observed_prop_names,
+            lens=LensConfig(name="temp", target="tempered", target_alpha=0.5, gamma=0.45),
+            budget=budget,
+            seed_pos=dom_pos,
+            seed_neg=neg_seed,
+            batch_size=10,
+            seed=1,
+        ),
+        run_aperture_search(
+            corpus.embeddings,
+            corpus.y,
+            corpus.observed_prop_matrix,
+            proposition_names=corpus.observed_prop_names,
             lens=LensConfig(name="prop", target="proportional", gamma=0.5),
             budget=budget,
             seed_pos=dom_pos,
@@ -58,7 +70,7 @@ def test_all_strategies_return_valid_orders_dense_and_sparse() -> None:
             corpus.y,
             corpus.observed_prop_matrix,
             proposition_names=corpus.observed_prop_names,
-            lens=LensConfig(name="eq", target="equal", gamma=0.4),
+            lens=LensConfig(name="eq_within", target="equal", gamma=0.4, within_subgroup_explore=0.10),
             budget=budget,
             seed_pos=dom_pos,
             seed_neg=neg_seed,
@@ -205,3 +217,50 @@ def test_practice_baselines_and_conditioned_external_shortlist_auditor() -> None
     assert report["recall"] > 0.0
     assert not report["bias_audit"].empty
     assert any("setting=LMIC" in s for s in report["bias_audit"]["subgroup"].tolist())
+
+
+def test_adaptive_yield_throttling_resists_dead_distractor_facets() -> None:
+    """Empirical-Bayes yield throttling recovers recall when declared facets contain 0% relevant records."""
+    rec_unthrottled = []
+    rec_throttled = []
+    for seed in range(5):
+        corpus = generate_mona_lisa_corpus(n_total=1000, prevalence=0.05, seed=200 + seed)
+        dom_pos = np.flatnonzero(corpus.subgroup_labels == "dominant_hic_rct")[:2]
+        neg_seed = np.flatnonzero(corpus.y == 0)[:4]
+        rng = np.random.default_rng(700 + seed)
+        neg_idx = np.flatnonzero(corpus.y == 0)
+        dead1 = np.zeros(corpus.y.size)
+        dead2 = np.zeros(corpus.y.size)
+        dead1[rng.choice(neg_idx, 120, replace=False)] = 1.0
+        dead2[rng.choice(neg_idx, 120, replace=False)] = 1.0
+        M_dead = np.column_stack([corpus.observed_prop_matrix, dead1, dead2])
+        names_dead = list(corpus.observed_prop_names) + ["dead=A", "dead=B"]
+
+        r_no = run_aperture_search(
+            corpus.embeddings,
+            corpus.y,
+            M_dead,
+            proposition_names=names_dead,
+            lens=LensConfig(name="no_throttle", target="equal", gamma=0.4, diversity_weight=1.0, yield_floor=1.0, smoothing_c0=0.5),
+            budget=120,
+            seed_pos=dom_pos,
+            seed_neg=neg_seed,
+            batch_size=10,
+            seed=seed,
+        )
+        r_yes = run_aperture_search(
+            corpus.embeddings,
+            corpus.y,
+            M_dead,
+            proposition_names=names_dead,
+            lens=LensConfig(name="throttled", target="tempered", target_alpha=0.5, gamma=0.45, diversity_weight=0.80, yield_floor=0.10),
+            budget=120,
+            seed_pos=dom_pos,
+            seed_neg=neg_seed,
+            batch_size=10,
+            seed=seed,
+        )
+        rec_unthrottled.append(float(r_no.labels.sum() / corpus.y.sum()))
+        rec_throttled.append(float(r_yes.labels.sum() / corpus.y.sum()))
+
+    assert float(np.mean(rec_throttled)) > float(np.mean(rec_unthrottled)) + 0.05

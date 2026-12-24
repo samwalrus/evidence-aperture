@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Evidence Aperture — Budgeted, Representative Evidence Selection Under Explicit Target Lenses</title>
+<title>Evidence Aperture — Anytime Interleaved Evidence Selection Under Explicit Target Lenses</title>
 <style>
   :root {
     --bg: #faf9f7;
@@ -414,7 +414,7 @@
     <div class="kicker">Rate-Constrained Representative Evidence Synthesis</div>
     <h1>See the full breadth of the evidence&mdash;not 20 copies of the same cluster.</h1>
     <p class="subtitle">
-      When you have a fixed budget of time, money, or attention to review evidence for a decision, you want that budget to <strong>reflect the underlying distribution (or declared breadth) of the evidence</strong>&mdash;not just the subset that happens to be easiest to score highly.
+      When you have a fixed&mdash;or unknown-in-advance&mdash;budget of time, money, or attention to review evidence for a decision, you want that budget to <strong>surface the full diversity of what exists (including rare, hard-to-score strata)</strong> rather than only what is abundant or easiest to score&mdash;while reporting honestly against the underlying pool distribution.
     </p>
     <div class="meta-row">
       <span><strong>Samuel R. Neaves</strong> (Cardiff University &middot; <a href="https://orcid.org/0000-0002-4064-3794" target="_blank" rel="noopener">ORCID</a>)</span>
@@ -433,16 +433,16 @@
 
     <div class="stat-strip">
       <div class="stat-card">
-        <div class="stat-num teal">1 Unified Metric</div>
-        <div class="stat-label">Target-parameterized <strong>rU<sub>q*,&gamma;</sub></strong>: exact Bhattacharyya/R&eacute;nyi fidelity at &gamma;&lt;1, exact <code>rAUC</code> at &gamma;=1, zero size inversion.</div>
+        <div class="stat-num teal">Tempered &alpha; Dial</div>
+        <div class="stat-label">Target-parameterized <strong>rU<sub>q*,&gamma;</sub></strong> with <em>q*<sub>g</sub> &prop; p<sub>g</sub><sup>&alpha;</sup></em> (&alpha;=0.5 tempered default, &alpha;=0 equal breadth, &alpha;=1 proportional); exact <code>rAUC</code> at &gamma;=1.</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num indigo">0 False Flags</div>
-        <div class="stat-label">Relevance-conditioned FDR bias audit (<code>y==1</code>, Fisher + BH): never flags an oracle screener and stays calibrated under random screening.</div>
+        <div class="stat-num indigo">Adaptive Yield</div>
+        <div class="stat-label">Anytime interleaving with overlap credit + Beta-Bernoulli turn throttling: recovers <strong>+11.5&ndash;12.6 pts recall</strong> under dead distractor facets.</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num amber">12 / 12 Tests</div>
-        <div class="stat-label">Verified unit tests: exact <code>rAUC</code> identity, H&ouml;lder/Bhattacharyya theorem, anti-leakage simulator, Clopper-Pearson audit CIs.</div>
+        <div class="stat-num amber">13 / 13 Tests</div>
+        <div class="stat-label">Exact <code>rAUC</code> identity, H&ouml;lder/Bhattacharyya theorem, 0 false flags on oracle screening, dead-facet throttling, &amp; anti-leakage simulator.</div>
       </div>
       <div class="stat-card">
         <div class="stat-num rose">Pre-Go/No-Go</div>
@@ -577,50 +577,51 @@
 <!-- Section 3: Unified Metric Lab -->
 <section id="objective">
   <div class="container">
-    <h2>3. Formalizing the Metric: Unified Target Utility rU<sub>q*,&gamma;</sub></h2>
+    <h2>3. Budget-Transferable Metric &amp; Anytime Interleaving (rU<sub>q*,&gamma;</sub>)</h2>
     <p class="sec-lead">
-      Generalizing Millard, Flach, &amp; Higgins's (2014) <code>rAUC</code>, we combine proportional diversity (Dang &amp; Croft, 2012; Steck, 2018) and concave submodular coverage into <strong>one target-parameterized family</strong>—fixing the small-group size-inversion pathology of naive equal-weight fractional coverage.
+      Millard, Flach, &amp; Higgins (2014) introduced <code>rAUC</code> so one ranking transfers across unknown stopping budgets <em>p(r)</em>. For subgroups, <strong>interleaving</strong> makes a multi-subgroup stream budget-transferable: stopping early or late always leaves a spread. Choosing the target via <strong>q*<sub>g</sub> &prop; p<sub>g</sub><sup>&alpha;</sup></strong> (&alpha;=0.5 tempered default, &alpha;=0 equal breadth, &alpha;=1 proportional) protects rare decision-relevant evidence without size inversion—while we report subgroup-stratified results alongside true pool base rates.
     </p>
 
     <div class="formula-box">
       U<sub>q*,&gamma;</sub>(S_r) = [ &Sigma;<sub>g</sub> (q*_g)<sup>1&minus;&gamma;</sup> &middot; x_g(S_r)<sup>&gamma;</sup> ] / [ &Sigma;<sub>g</sub> (q*_g)<sup>1&minus;&gamma;</sup> &middot; n_g<sup>&gamma;</sup> ],    rU<sub>q*,&gamma;</sub>(&pi;) = &int;<sub>0</sub><sup>1</sup> U<sub>q*,&gamma;</sub>(S_r(&pi;)) &middot; p(r) dr
       <br/>
-      &bull; Exact interior optimum at K finds:  x_g = K &middot; q*_g  (for EVERY &gamma; &isin; (0, 1) &mdash; zero size inversion!)
+      &bull; Tempered target dial: q*_g &prop; p_g<sup>&alpha;</sup>  (&alpha;=0.5 protects rare strata by 1/&radic;p_g; &alpha;=0 equal breadth; &alpha;=1 proportional)
       <br/>
-      &bull; Exact R&eacute;nyi / Bhattacharyya identity (for q*_g = n_g / N_+):  U<sub>prop,&gamma;</sub>(S_r) = (Recall)<sup>&gamma;</sup> &middot; exp(&minus;(1&minus;&gamma;) &middot; D<sub>&gamma;</sub>(q&#770; || q*))
+      &bull; Exact interior optimum at K finds:  x_g = K &middot; q*_g  (for EVERY &gamma; &isin; (0, 1) &mdash; zero size inversion!)
       <br/>
       &bull; Exact rAUC nesting:  at &gamma; = 1, U<sub>q*,1</sub>(S_r) &equiv; TPR(S_r) identically for ANY target q*
     </div>
 
     <div class="card">
-      <h3>Interactive Lab: Proportional vs. Equal Target Allocation (No Size Inversion)</h3>
+      <h3>Interactive Lab: Tempered (&alpha;=0.5) vs. Equal (&alpha;=0) vs. Proportional (&alpha;=1)</h3>
       <p style="margin:0 0 16px; font-size:0.92rem; color:var(--muted);">
-        Consider 160 candidate records containing 80 relevant studies across 4 unbalanced subgroups: <strong>A: 48 (60%)</strong>, <strong>B: 18 (22.5%)</strong>, <strong>C: 10 (12.5%)</strong>, <strong>D: 4 (5%)</strong>. Compare three rankings that all find the <em>exact same 20 relevant papers</em> at 12.5% budget (identical <code>rAUC</code>): <strong>Proportional (12, 5, 2, 1)</strong>, <strong>Equal-Count (6, 5, 5, 4)</strong>, and <strong>Monoculture (20, 0, 0, 0)</strong>.
+        Consider 160 records containing 80 relevant studies across 4 unbalanced subgroups: <strong>A: 48 (60%)</strong>, <strong>B: 18 (22.5%)</strong>, <strong>C: 10 (12.5%)</strong>, <strong>D: 4 (5%)</strong>. Compare four anytime interleaved streams that all find the <em>exact same 20 relevant papers</em> at 12.5% budget (identical <code>rAUC</code>): <strong>Tempered (9, 5, 4, 2)</strong>, <strong>Equal-Count (6, 5, 5, 4)</strong>, <strong>Proportional (12, 5, 2, 1)</strong>, and <strong>Monoculture (20, 0, 0, 0)</strong>.
       </p>
 
       <div class="controls-bar">
         <div class="ctrl">
           <label for="gammaSlider">Concavity &gamma; <span id="gammaVal">0.50</span></label>
           <input id="gammaSlider" type="range" min="0.20" max="1.00" step="0.05" value="0.50" />
-          <div class="ctrl-note">&gamma; = 1.00 collapses identically to rAUC; &gamma; = 0.50 gives exact Bhattacharyya fidelity.</div>
+          <div class="ctrl-note">&gamma; = 1.00 collapses all four streams identically to rAUC.</div>
         </div>
         <div class="ctrl">
           <label for="rmaxSlider">Budget cutoff r<sub>max</sub> <span id="rmaxVal">15%</span></label>
           <input id="rmaxSlider" type="range" min="0.06" max="0.40" step="0.01" value="0.15" />
-          <div class="ctrl-note">Uniform rate prior p(r) on [0, r<sub>max</sub>].</div>
+          <div class="ctrl-note">Uniform rate prior p(r) on [0, r<sub>max</sub>] (unknown-budget transfer).</div>
         </div>
         <div class="ctrl">
-          <label>Declared target q* <span id="targetLabel">Proportional</span></label>
-          <div style="display:flex; gap:8px; margin-top:4px;">
-            <button class="tab active" id="tPropBtn" style="padding:5px 11px; font-size:0.8rem;">Proportional (60/22.5/12.5/5)</button>
-            <button class="tab" id="tEqBtn" style="padding:5px 11px; font-size:0.8rem;">Equal Counts (25/25/25/25)</button>
+          <label>Declared target q* <span id="targetLabel">Tempered (&alpha;=0.5)</span></label>
+          <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">
+            <button class="tab active" id="tTempBtn" style="padding:5px 9px; font-size:0.78rem;">Tempered (&alpha;=0.5)</button>
+            <button class="tab" id="tEqBtn" style="padding:5px 9px; font-size:0.78rem;">Equal (&alpha;=0)</button>
+            <button class="tab" id="tPropBtn" style="padding:5px 9px; font-size:0.78rem;">Proportional (&alpha;=1)</button>
           </div>
-          <div class="ctrl-note">Target cleanly sets the optimal mix; &gamma; only tunes deviation penalty.</div>
+          <div class="ctrl-note">Each target cleanly elects its matching interleaved stream.</div>
         </div>
       </div>
 
       <div class="chart-wrap">
-        <svg id="ruChart" viewBox="0 0 820 290" role="img" aria-label="Unified rU_{q*, gamma} curves comparing proportional, equal-count, and monoculture rankings"></svg>
+        <svg id="ruChart" viewBox="0 0 820 295" role="img" aria-label="Unified rU_{q*, gamma} curves comparing tempered, equal-count, proportional, and monoculture interleaved streams"></svg>
       </div>
       <div class="grid-4" style="margin-top:16px;" id="ruMetricsRow"></div>
     </div>
@@ -638,6 +639,7 @@
     <div class="card">
       <div class="tabs" id="benchTabs">
         <button class="tab active" data-bench="synth">Non-Leaky Synthetic Suite (10 Seeds)</button>
+        <button class="tab" data-bench="dead">Dead-Facet Stress Test (+2 Distractors)</button>
         <button class="tab" data-bench="synergy">Real SYNERGY+ Single Reviews (3 Seeds)</button>
       </div>
       <div id="benchPanel"></div>
@@ -655,12 +657,12 @@
 
     <div class="grid-3">
       <div class="phase-card done">
-        <span class="badge emerald">Done &middot; Clean Foundation</span>
-        <h3>Metric, Auditor, &amp; Baselines</h3>
+        <span class="badge emerald">Done &middot; Clean v2 Foundation</span>
+        <h3>Metric, Adaptive Interleaving, &amp; Auditor</h3>
         <ul>
-          <li>Unified H&ouml;lder/R&eacute;nyi utility <code>rU_{q*, gamma}</code> (no size inversion, exact <code>rAUC</code> nesting).</li>
-          <li>Relevance-conditioned FDR bias auditor (0 false flags on oracle screening) &amp; separate random-sample missed-record CI estimator (Lewis et al., 2021).</li>
-          <li>Non-leaky simulator + 12 strategies including <code>xQuAD</code>, <code>MMR</code>, <code>per_facet_greedy</code>, <code>hard_filter_max</code>, and <code>llm_popularity_proxy</code> (12/12 tests passing).</li>
+          <li>Unified H&ouml;lder/R&eacute;nyi utility <code>rU_{q*, gamma}</code> with tempered dial <em>q*<sub>g</sub> &prop; p<sub>g</sub><sup>&alpha;</sup></em> (no size inversion, exact <code>rAUC</code> nesting).</li>
+          <li>v2 adaptive-yield interleaving (overlap credit + Beta-Bernoulli turn throttling for dead/exhausted facets) closing the v0 recall gap to &le;0.13 pts on synthetic and 0 pts on <code>Walker_2018</code>.</li>
+          <li>Relevance-conditioned FDR bias auditor (0 false flags on oracle screening) &amp; separate random-sample missed-record CI estimator (13/13 tests passing).</li>
         </ul>
       </div>
 
@@ -748,24 +750,27 @@ const N_LAB = 160;
 const SUB_TOTALS = [48, 18, 10, 4];
 const N_POS = 80;
 
-// Build full 80-positive orders:
-//   Proportional: exact largest-remainder proportional stream across all 80 positives (12, 5, 2, 1 at k=20)
-//   Equal-count:  equal-count stream until each subgroup saturates (6, 5, 5, 4 at k=20)
-//   Monoculture:  exhaustive A first (20, 0, 0, 0 at k=20), then B, C, D
+// Build full 80-positive anytime interleaved streams:
+//   Tempered (alpha=0.5): sqrt-proportional largest-remainder stream (9, 5, 4, 2 at k=20)
+//   Proportional (alpha=1): exact proportional stream (12, 5, 2, 1 at k=20)
+//   Equal-count (alpha=0): equal-count stream until each subgroup saturates (6, 5, 5, 4 at k=20)
+//   Monoculture: exhaustive A first (20, 0, 0, 0 at k=20), then B, C, D
 function buildTargetOrder(mode) {
   const rem = SUB_TOTALS.slice();
   const done = [0, 0, 0, 0];
   const out = [];
+  const sqrtTot = SUB_TOTALS.map(v => Math.sqrt(v));
+  const sqrtSum = sqrtTot.reduce((a, b) => a + b, 0);
   for (let step = 1; step <= N_POS; step++) {
     let bestG = -1, bestScore = -1e9;
-    const active = rem.filter(v => v > 0).length;
     for (let g = 0; g < 4; g++) {
       if (rem[g] <= 0) continue;
       let score;
       if (mode === "proportional") {
         score = (SUB_TOTALS[g] / N_POS) * step - done[g];
+      } else if (mode === "tempered") {
+        score = (sqrtTot[g] / sqrtSum) * step - done[g];
       } else if (mode === "equal") {
-        // Minimize current count (ties broken by larger subgroup)
         score = -done[g] + (SUB_TOTALS[g] / 1000);
       } else {
         score = -g;
@@ -779,16 +784,24 @@ function buildTargetOrder(mode) {
   return out;
 }
 
+const TEMP_ORDER = buildTargetOrder("tempered");
 const PROP_ORDER = buildTargetOrder("proportional");
 const EQ_ORDER   = buildTargetOrder("equal");
 const MONO_ORDER = buildTargetOrder("monoculture");
 
-let targetMode = "proportional";
+let targetMode = "tempered";
 
 function computeUnifiedCurve(hitOrder, gamma, tMode) {
-  const qStar = tMode === "proportional"
-    ? SUB_TOTALS.map(v => v / N_POS)
-    : [0.25, 0.25, 0.25, 0.25];
+  let qStar;
+  if (tMode === "proportional") {
+    qStar = SUB_TOTALS.map(v => v / N_POS);
+  } else if (tMode === "tempered") {
+    const sq = SUB_TOTALS.map(v => Math.sqrt(v));
+    const s = sq.reduce((a, b) => a + b, 0);
+    qStar = sq.map(v => v / s);
+  } else {
+    qStar = [0.25, 0.25, 0.25, 0.25];
+  }
   const w = qStar.map(q => Math.pow(q, 1 - gamma));
   let denom = 0;
   for (let g = 0; g < 4; g++) denom += w[g] * Math.pow(SUB_TOTALS[g], gamma);
@@ -829,18 +842,20 @@ function updateRuLab() {
   const rMax = parseFloat(document.getElementById("rmaxSlider").value);
   document.getElementById("gammaVal").textContent = gamma.toFixed(2);
   document.getElementById("rmaxVal").textContent = `${Math.round(rMax * 100)}%`;
-  document.getElementById("targetLabel").textContent = targetMode === "proportional" ? "Proportional" : "Equal Counts";
+  const labels = { tempered: "Tempered (α=0.5)", equal: "Equal Counts (α=0)", proportional: "Proportional (α=1)" };
+  document.getElementById("targetLabel").textContent = labels[targetMode];
 
+  const temp = computeUnifiedCurve(TEMP_ORDER, gamma, targetMode);
   const prop = computeUnifiedCurve(PROP_ORDER, gamma, targetMode);
   const eq   = computeUnifiedCurve(EQ_ORDER, gamma, targetMode);
   const mono = computeUnifiedCurve(MONO_ORDER, gamma, targetMode);
 
-  const raucVal = integrateUniform(prop.rCurve, rMax);
+  const ruTemp  = integrateUniform(temp.uCurve, rMax);
   const ruProp  = integrateUniform(prop.uCurve, rMax);
   const ruEq    = integrateUniform(eq.uCurve, rMax);
   const ruMono  = integrateUniform(mono.uCurve, rMax);
 
-  const W = 820, H = 290, padL = 58, padR = 24, padT = 22, padB = 46;
+  const W = 820, H = 295, padL = 58, padR = 24, padT = 22, padB = 46;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const xMaxRate = 0.40;
   const xOf = r => padL + (r / xMaxRate) * plotW;
@@ -874,70 +889,71 @@ function updateRuLab() {
     <line x1="${xCut}" y1="${padT}" x2="${xCut}" y2="${H - padB}" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.6"/>
     <text x="${xCut + 6}" y="${padT + 14}" font-size="11" font-weight="700" fill="#0f766e">r_max = ${Math.round(rMax*100)}%</text>
 
-    <path d="${toPath(prop.rCurve)}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
-    <path d="${toPath(mono.uCurve)}" fill="none" stroke="#be123c" stroke-width="2.8"/>
-    <path d="${toPath(eq.uCurve)}" fill="none" stroke="#4338ca" stroke-width="2.8"/>
-    <path d="${toPath(prop.uCurve)}" fill="none" stroke="#0f766e" stroke-width="2.8"/>
+    <path d="${toPath(prop.rCurve)}" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <path d="${toPath(mono.uCurve)}" fill="none" stroke="#be123c" stroke-width="2.6"/>
+    <path d="${toPath(prop.uCurve)}" fill="none" stroke="#b45309" stroke-width="2.6"/>
+    <path d="${toPath(eq.uCurve)}" fill="none" stroke="#4338ca" stroke-width="2.6"/>
+    <path d="${toPath(temp.uCurve)}" fill="none" stroke="#0f766e" stroke-width="3.0"/>
 
     <text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="#374151">Screening Budget Rate r (% of corpus reviewed)</text>
     <text x="16" y="${padT + plotH / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="#374151" transform="rotate(-90 16 ${padT + plotH / 2})">Utility U_{q*,&gamma;}(S_r)</text>
 
-    <g transform="translate(${W - 295}, ${H - padB - 90})">
-      <rect x="0" y="0" width="265" height="84" rx="8" fill="#ffffff" stroke="#e2dfd8"/>
-      <line x1="12" y1="17" x2="34" y2="17" stroke="#0f766e" stroke-width="2.8"/>
-      <text x="42" y="21" font-size="11" font-weight="600" fill="#181c24">Proportional (12, 5, 2, 1)</text>
-      <line x1="12" y1="35" x2="34" y2="35" stroke="#4338ca" stroke-width="2.8"/>
-      <text x="42" y="39" font-size="11" font-weight="600" fill="#181c24">Equal Counts (6, 5, 5, 4)</text>
-      <line x1="12" y1="53" x2="34" y2="53" stroke="#be123c" stroke-width="2.8"/>
-      <text x="42" y="57" font-size="11" font-weight="600" fill="#181c24">Monoculture (20, 0, 0, 0)</text>
-      <line x1="12" y1="71" x2="34" y2="71" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3"/>
-      <text x="42" y="75" font-size="10.5" fill="#555e6e">Raw Recall TPR(r) &mdash; identical for all 3</text>
+    <g transform="translate(${W - 295}, ${H - padB - 104})">
+      <rect x="0" y="0" width="268" height="98" rx="8" fill="#ffffff" stroke="#e2dfd8"/>
+      <line x1="12" y1="16" x2="34" y2="16" stroke="#0f766e" stroke-width="3.0"/>
+      <text x="42" y="20" font-size="11" font-weight="600" fill="#181c24">Tempered (9, 5, 4, 2) &mdash; &alpha;=0.5</text>
+      <line x1="12" y1="34" x2="34" y2="34" stroke="#4338ca" stroke-width="2.6"/>
+      <text x="42" y="38" font-size="11" font-weight="600" fill="#181c24">Equal Counts (6, 5, 5, 4) &mdash; &alpha;=0</text>
+      <line x1="12" y1="52" x2="34" y2="52" stroke="#b45309" stroke-width="2.6"/>
+      <text x="42" y="56" font-size="11" font-weight="600" fill="#181c24">Proportional (12, 5, 2, 1) &mdash; &alpha;=1</text>
+      <line x1="12" y1="70" x2="34" y2="70" stroke="#be123c" stroke-width="2.6"/>
+      <text x="42" y="74" font-size="11" font-weight="600" fill="#181c24">Monoculture (20, 0, 0, 0)</text>
+      <line x1="12" y1="86" x2="34" y2="86" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <text x="42" y="90" font-size="10.2" fill="#555e6e">Raw Recall TPR(r) &mdash; identical for all 4</text>
     </g>
   `;
 
   document.getElementById("ruMetricsRow").innerHTML = `
     <div class="stat-card">
-      <div class="stat-num" style="color:var(--muted);">${raucVal.toFixed(3)}</div>
-      <div class="stat-label"><strong>rAUC</strong> up to ${Math.round(rMax*100)}%: identical for all 3 rankings.</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num teal">${ruProp.toFixed(3)}</div>
-      <div class="stat-label"><strong>Proportional</strong> allocation (wins under proportional q*).</div>
+      <div class="stat-num teal">${ruTemp.toFixed(3)}</div>
+      <div class="stat-label"><strong>Tempered (9,5,4,2)</strong> &mdash; wins under &alpha;=0.5.</div>
     </div>
     <div class="stat-card">
       <div class="stat-num indigo">${ruEq.toFixed(3)}</div>
-      <div class="stat-label"><strong>Equal-Count</strong> allocation (wins under equal q*).</div>
+      <div class="stat-label"><strong>Equal-Count (6,5,5,4)</strong> &mdash; wins under &alpha;=0.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num amber">${ruProp.toFixed(3)}</div>
+      <div class="stat-label"><strong>Proportional (12,5,2,1)</strong> &mdash; wins under &alpha;=1.</div>
     </div>
     <div class="stat-card">
       <div class="stat-num rose">${ruMono.toFixed(3)}</div>
-      <div class="stat-label"><strong>Monoculture</strong> allocation (strictly lowest for &gamma; &lt; 1).</div>
+      <div class="stat-label"><strong>Monoculture (20,0,0,0)</strong> &mdash; lowest for all &gamma; &lt; 1.</div>
     </div>
   `;
 }
 
 document.getElementById("gammaSlider").addEventListener("input", updateRuLab);
 document.getElementById("rmaxSlider").addEventListener("input", updateRuLab);
-document.getElementById("tPropBtn").addEventListener("click", () => {
-  targetMode = "proportional";
-  document.getElementById("tPropBtn").classList.add("active");
-  document.getElementById("tEqBtn").classList.remove("active");
+function setTargetMode(mode, activeId) {
+  targetMode = mode;
+  ["tTempBtn", "tEqBtn", "tPropBtn"].forEach(id => {
+    document.getElementById(id).classList.toggle("active", id === activeId);
+  });
   updateRuLab();
-});
-document.getElementById("tEqBtn").addEventListener("click", () => {
-  targetMode = "equal";
-  document.getElementById("tEqBtn").classList.add("active");
-  document.getElementById("tPropBtn").classList.remove("active");
-  updateRuLab();
-});
+}
+document.getElementById("tTempBtn").addEventListener("click", () => setTargetMode("tempered", "tTempBtn"));
+document.getElementById("tEqBtn").addEventListener("click", () => setTargetMode("equal", "tEqBtn"));
+document.getElementById("tPropBtn").addEventListener("click", () => setTargetMode("proportional", "tPropBtn"));
 updateRuLab();
 
 // ==================== 3. Honest Benchmarks Tabs ====================
 const BENCH_VIEWS = {
   synth: `
     <span class="badge teal">Non-Leaky Synthetic Suite (N = 2,000, 4% Prevalence, 10 Seeds)</span>
-    <h3>Clean Comparison Against Practice &amp; IR Baselines</h3>
+    <h3>v2 Adaptive-Yield Interleaving Closes the Recall Gap Against Greedy &amp; xQuAD</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      No observed facet leaks held-out outcome polarity deterministically. Notice the honest trade-off: <code>hard_filter_max</code> and <code>llm_popularity_proxy</code> still miss nearly all elusive studies (2&ndash;4%), while <code>greedy_max</code> and <code>xQuAD</code> remain strong on overall recall and <code>rU_prop</code>. Current v0 <code>aperture</code> improves elusive/worst-subgroup coverage and cuts calibration TV, but trades away ~7 points of raw recall—the exact gap to close before passing the Go/No-Go gate.
+      Removing the leftover 5% global noise floor and adding Empirical-Bayes subgroup yield throttling completely closed v0's 7.5-point recall drop. On clean facets, <code>aperture:equal_breadth</code> achieves the highest <code>rU_temp</code> and <code>rU_eq</code>, cuts budget-to-all-subgroups by <strong>37%</strong> vs. <code>greedy_max</code>, and loses just <strong>0.13 pts</strong> of recall (<code>64.87%</code> vs. <code>65.00%</code>).
     </p>
     <div class="table-wrap">
       <table>
@@ -946,26 +962,26 @@ const BENCH_VIEWS = {
             <th>Strategy</th>
             <th class="num">rAUC@0.20</th>
             <th class="num">rU_prop@0.20</th>
+            <th class="num">rU_temp@0.20</th>
             <th class="num">rU_eq@0.20</th>
             <th class="num">Recall@10%</th>
             <th class="num">Worst Sub@10%</th>
-            <th class="num">Elusive@10%</th>
             <th class="num">Budget All 4</th>
             <th class="num">Cal TV@10%</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>random</td><td class="num">0.0879</td><td class="num">0.2500</td><td class="num">0.2491</td><td class="num">0.0863</td><td class="num">0.0021</td><td class="num">0.06</td><td class="num">22.18%</td><td class="num">0.2662</td></tr>
-          <tr class="warn-row"><td>hard_filter_max (formal cutoff)</td><td class="num">0.5133</td><td class="num">0.6571</td><td class="num">0.5666</td><td class="num">0.5712</td><td class="num">0.0100</td><td class="num">0.02</td><td class="num">41.82%</td><td class="num">0.2142</td></tr>
-          <tr class="warn-row"><td>llm_popularity_proxy (salience)</td><td class="num">0.5286</td><td class="num">0.6399</td><td class="num">0.5257</td><td class="num">0.5950</td><td class="num">0.0100</td><td class="num">0.04</td><td class="num">30.46%</td><td class="num">0.2806</td></tr>
-          <tr class="hi-row"><td>greedy_max (ASReview max)</td><td class="num"><strong>0.5728</strong></td><td class="num"><strong>0.6990</strong></td><td class="num">0.6311</td><td class="num"><strong>0.6500</strong></td><td class="num">0.1811</td><td class="num">0.34</td><td class="num">6.02%</td><td class="num">0.2067</td></tr>
-          <tr><td>max_random (5%)</td><td class="num">0.5681</td><td class="num">0.6950</td><td class="num">0.6268</td><td class="num">0.6388</td><td class="num">0.1789</td><td class="num">0.32</td><td class="num">6.16%</td><td class="num">0.2183</td></tr>
-          <tr><td>embedding_mmr (0.65)</td><td class="num">0.5289</td><td class="num">0.6640</td><td class="num">0.6149</td><td class="num">0.6200</td><td class="num">0.2278</td><td class="num">0.42</td><td class="num">5.18%</td><td class="num">0.1955</td></tr>
-          <tr class="hi-row"><td>xquad (Santos et al., 2010)</td><td class="num">0.5659</td><td class="num">0.6966</td><td class="num"><strong>0.6331</strong></td><td class="num">0.6450</td><td class="num">0.1956</td><td class="num">0.34</td><td class="num">5.26%</td><td class="num">0.2052</td></tr>
-          <tr><td>per_facet_greedy (by setting)</td><td class="num">0.4934</td><td class="num">0.6377</td><td class="num">0.6055</td><td class="num">0.5775</td><td class="num">0.1567</td><td class="num">0.40</td><td class="num">5.96%</td><td class="num">0.1952</td></tr>
-          <tr><td>aperture:proportional (g=0.5)</td><td class="num">0.5330</td><td class="num">0.6715</td><td class="num">0.6157</td><td class="num">0.6250</td><td class="num">0.2178</td><td class="num">0.38</td><td class="num">4.85%</td><td class="num">0.1972</td></tr>
-          <tr><td>aperture:equal_breadth (g=0.4)</td><td class="num">0.4937</td><td class="num">0.6501</td><td class="num">0.6150</td><td class="num">0.5750</td><td class="num">0.2211</td><td class="num">0.48</td><td class="num">3.95%</td><td class="num">0.1701</td></tr>
-          <tr><td>aperture:lens_equity_lmic</td><td class="num">0.4779</td><td class="num">0.6382</td><td class="num">0.6198</td><td class="num">0.5438</td><td class="num"><strong>0.2500</strong></td><td class="num"><strong>0.54</strong></td><td class="num"><strong>3.17%</strong></td><td class="num"><strong>0.1364</strong></td></tr>
+          <tr><td>random</td><td class="num">0.0879</td><td class="num">0.2500</td><td class="num">0.2503</td><td class="num">0.2491</td><td class="num">0.0863</td><td class="num">0.0021</td><td class="num">22.18%</td><td class="num">0.2662</td></tr>
+          <tr class="warn-row"><td>hard_filter_max (formal cutoff)</td><td class="num">0.5133</td><td class="num">0.6571</td><td class="num">0.6150</td><td class="num">0.5666</td><td class="num">0.5712</td><td class="num">0.0100</td><td class="num">41.82%</td><td class="num">0.2142</td></tr>
+          <tr class="warn-row"><td>llm_popularity_proxy (salience)</td><td class="num">0.5286</td><td class="num">0.6399</td><td class="num">0.5857</td><td class="num">0.5257</td><td class="num">0.5950</td><td class="num">0.0100</td><td class="num">30.46%</td><td class="num">0.2806</td></tr>
+          <tr><td>greedy_max (ASReview max)</td><td class="num">0.5728</td><td class="num">0.6990</td><td class="num">0.6660</td><td class="num">0.6311</td><td class="num"><strong>0.6500</strong></td><td class="num">0.1811</td><td class="num">6.02%</td><td class="num">0.2067</td></tr>
+          <tr><td>embedding_mmr (0.65)</td><td class="num">0.5289</td><td class="num">0.6640</td><td class="num">0.6399</td><td class="num">0.6149</td><td class="num">0.6200</td><td class="num"><strong>0.2278</strong></td><td class="num">5.18%</td><td class="num">0.1955</td></tr>
+          <tr><td>xquad (Santos et al., 2010)</td><td class="num">0.5659</td><td class="num">0.6966</td><td class="num">0.6657</td><td class="num">0.6331</td><td class="num">0.6450</td><td class="num">0.1956</td><td class="num">5.26%</td><td class="num">0.2052</td></tr>
+          <tr><td>per_facet_greedy (by setting)</td><td class="num">0.4934</td><td class="num">0.6377</td><td class="num">0.6214</td><td class="num">0.6055</td><td class="num">0.5775</td><td class="num">0.1567</td><td class="num">5.96%</td><td class="num">0.1952</td></tr>
+          <tr><td>aperture:proportional (&alpha;=1.0)</td><td class="num"><strong>0.5771</strong></td><td class="num"><strong>0.7009</strong></td><td class="num">0.6678</td><td class="num">0.6328</td><td class="num"><strong>0.6500</strong></td><td class="num">0.1811</td><td class="num">6.89%</td><td class="num">0.2098</td></tr>
+          <tr class="hi-row"><td>aperture:tempered_diverse (&alpha;=0.5)</td><td class="num">0.5669</td><td class="num">0.6976</td><td class="num">0.6686</td><td class="num">0.6382</td><td class="num">0.6487</td><td class="num">0.1811</td><td class="num">5.32%</td><td class="num">0.2042</td></tr>
+          <tr class="hi-row"><td>aperture:equal_breadth (&alpha;=0.0)</td><td class="num">0.5574</td><td class="num">0.6969</td><td class="num"><strong>0.6721</strong></td><td class="num"><strong>0.6463</strong></td><td class="num">0.6487</td><td class="num">0.2167</td><td class="num"><strong>3.80%</strong></td><td class="num">0.1877</td></tr>
+          <tr><td>aperture:lens_equity_lmic</td><td class="num">0.5375</td><td class="num">0.6768</td><td class="num">0.6574</td><td class="num">0.6381</td><td class="num">0.6325</td><td class="num">0.2156</td><td class="num">4.65%</td><td class="num"><strong>0.1786</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -973,11 +989,38 @@ const BENCH_VIEWS = {
       <strong>Relevance-Conditioned FDR Audit (y == 1, q &le; 0.05, seed 0 @ 10%):</strong> flags genuine recall bias in <code>greedy_max</code> (<code>setting=HIC AND reporting=Structured</code>: 91.5% recalled, lift 1.18&times;, q = 0.026) and reports <strong>zero significant recall bias</strong> for <code>aperture:equal_breadth</code>.
     </div>
   `,
+  dead: `
+    <span class="badge amber">Dead-Facet Stress Test (+2 Irrelevant Distractor Facets Covering 20% of Corpus, 10 Seeds)</span>
+    <h3>Why Adaptive Turn Throttling Matters When Declared Facets Are Empty</h3>
+    <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
+      If a reviewer declares facets that turn out to contain <strong>0% relevant papers</strong>, naive equal-turn interleaving wastes budget chasing empty haystacks (<code>50.37%</code> recall). Adding decayed Beta-Bernoulli subgroup yield throttling recovers <strong>+11.5 to +12.6 points of recall</strong>—though notice <code>xQuAD</code> (<code>64.62%</code>) remains a strong competitor under dead facets.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy (+2 Dead Distractor Facets)</th>
+            <th class="num">rAUC@0.20</th>
+            <th class="num">rU_temp@0.20</th>
+            <th class="num">rU_eq@0.20</th>
+            <th class="num">Recall@10%</th>
+            <th class="num">Worst Sub@10%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="warn-row"><td>aperture:equal (no yield throttle)</td><td class="num">0.4354</td><td class="num">0.5746</td><td class="num">0.5528</td><td class="num">0.5037</td><td class="num">0.1644</td></tr>
+          <tr><td>aperture:equal_v2 (adaptive yield)</td><td class="num">0.5235</td><td class="num">0.6334</td><td class="num">0.6050</td><td class="num">0.6188</td><td class="num">0.1767</td></tr>
+          <tr class="hi-row"><td>aperture:tempered_v2 (adaptive yield, &alpha;=0.5)</td><td class="num">0.5521</td><td class="num">0.6497</td><td class="num">0.6171</td><td class="num">0.6300</td><td class="num">0.1811</td></tr>
+          <tr class="hi-row"><td>xquad (+2 dead)</td><td class="num"><strong>0.5638</strong></td><td class="num"><strong>0.6613</strong></td><td class="num"><strong>0.6275</strong></td><td class="num"><strong>0.6462</strong></td><td class="num"><strong>0.1900</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  `,
   synergy: `
     <span class="badge indigo">Real SYNERGY+ Single Reviews (3 Seeds Each, Relevance-Conditioned Audit)</span>
-    <h3>Why Small Homogeneous SYNERGY Reviews Don't Bind the Screening Budget</h3>
+    <h3>Real Noisy Metadata Proves Why Tempered (&alpha;=0.5) Beats Strict Equal (&alpha;=0)</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      On <code>Bos_2018</code> (6 positives) and <code>Walker_2018</code> (64 positives), <code>greedy_max</code> already hits <strong>95&ndash;100% recall at 10% budget</strong>—and once our bias auditor properly conditions on <code>y == 1</code> with FDR control, none of these three reviews shows significant subgroup recall bias. On <code>Appenzeller-Herzog_2019</code> (8 positives), <code>per_facet_greedy</code> beats every single-seed method. This confirms why the real Go/No-Go benchmark requires larger, heterogeneous Cochrane reviews with pre-specified clinical subgroups.
+      On <code>Appenzeller-Herzog_2019</code>, v2 <code>aperture:proportional</code> and <code>aperture:tempered_diverse</code> beat both <code>greedy_max</code> and <code>xQuAD</code> (while <code>per_facet_greedy</code> still wins when a positive seed per stratum is available). On <code>Walker_2018</code>, <code>aperture:proportional</code> and <code>tempered_diverse</code> match <code>greedy_max</code> at <strong>95.3% recall</strong>—whereas strict <code>equal_breadth</code> drops to <strong>83.3%</strong> because OpenAlex includes ~20 sparse metadata facets with near-zero relevant papers.
     </p>
     <div class="table-wrap">
       <table>
@@ -987,26 +1030,31 @@ const BENCH_VIEWS = {
             <th>Strategy</th>
             <th class="num">rAUC@0.20</th>
             <th class="num">rU_prop@0.20</th>
+            <th class="num">rU_temp@0.20</th>
             <th class="num">Recall@10%</th>
             <th class="num">Worst Sub@10%</th>
             <th class="num">Cal TV@10%</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td rowspan="4"><strong>Appenzeller-Herzog_2019</strong><br/><span style="color:var(--muted); font-size:0.78rem;">N=582, 8 pos (region)</span></td><td>greedy_max</td><td class="num">0.5041</td><td class="num">0.6257</td><td class="num">0.4583</td><td class="num">0.0000</td><td class="num">0.2583</td></tr>
-          <tr><td>xquad</td><td class="num">0.5095</td><td class="num">0.6432</td><td class="num">0.5000</td><td class="num">0.0000</td><td class="num">0.1333</td></tr>
-          <tr class="hi-row"><td>per_facet_greedy</td><td class="num"><strong>0.6008</strong></td><td class="num"><strong>0.7513</strong></td><td class="num"><strong>0.7083</strong></td><td class="num"><strong>0.5000</strong></td><td class="num"><strong>0.0806</strong></td></tr>
-          <tr><td>aperture:proportional</td><td class="num">0.5034</td><td class="num">0.6380</td><td class="num">0.4583</td><td class="num">0.0000</td><td class="num">0.1333</td></tr>
+          <tr><td rowspan="6"><strong>Appenzeller-Herzog_2019</strong><br/><span style="color:var(--muted); font-size:0.78rem;">N=582, 8 pos (region)</span></td><td>greedy_max</td><td class="num">0.5041</td><td class="num">0.6257</td><td class="num">0.5924</td><td class="num">0.4583</td><td class="num">0.0000</td><td class="num">0.2583</td></tr>
+          <tr><td>xquad</td><td class="num">0.5095</td><td class="num">0.6432</td><td class="num">0.6116</td><td class="num">0.5000</td><td class="num">0.0000</td><td class="num">0.1333</td></tr>
+          <tr class="hi-row"><td>per_facet_greedy</td><td class="num"><strong>0.6008</strong></td><td class="num"><strong>0.7513</strong></td><td class="num"><strong>0.7617</strong></td><td class="num"><strong>0.7083</strong></td><td class="num"><strong>0.5000</strong></td><td class="num"><strong>0.0806</strong></td></tr>
+          <tr class="hi-row"><td>aperture:proportional (&alpha;=1.0)</td><td class="num">0.5859</td><td class="num">0.6789</td><td class="num">0.6470</td><td class="num">0.5417</td><td class="num">0.0000</td><td class="num">0.2250</td></tr>
+          <tr><td>aperture:tempered_diverse (&alpha;=0.5)</td><td class="num">0.5513</td><td class="num">0.6488</td><td class="num">0.6113</td><td class="num">0.5417</td><td class="num">0.0000</td><td class="num">0.2167</td></tr>
+          <tr><td>aperture:equal_breadth (&alpha;=0.0)</td><td class="num">0.4636</td><td class="num">0.5865</td><td class="num">0.5488</td><td class="num">0.4583</td><td class="num">0.0000</td><td class="num">0.2167</td></tr>
 
-          <tr><td rowspan="4"><strong>Walker_2018</strong><br/><span style="color:var(--muted); font-size:0.78rem;">N=11,735, 64 pos (primary_topic)</span></td><td>hard_filter_max</td><td class="num">0.7008</td><td class="num">0.8319</td><td class="num">0.7604</td><td class="num">0.7484</td><td class="num">0.0131</td></tr>
-          <tr><td>llm_popularity_proxy</td><td class="num">0.7131</td><td class="num">0.8351</td><td class="num">0.7552</td><td class="num">0.7233</td><td class="num">0.0350</td></tr>
-          <tr class="hi-row"><td>greedy_max</td><td class="num"><strong>0.8511</strong></td><td class="num"><strong>0.9148</strong></td><td class="num"><strong>0.9531</strong></td><td class="num">0.9091</td><td class="num">0.0079</td></tr>
-          <tr><td>aperture:proportional</td><td class="num">0.8341</td><td class="num">0.9034</td><td class="num">0.9427</td><td class="num">0.9091</td><td class="num"><strong>0.0061</strong></td></tr>
+          <tr><td rowspan="6"><strong>Walker_2018</strong><br/><span style="color:var(--muted); font-size:0.78rem;">N=11,735, 64 pos (primary_topic)</span></td><td>hard_filter_max</td><td class="num">0.7008</td><td class="num">0.8319</td><td class="num">0.8354</td><td class="num">0.7604</td><td class="num">0.7484</td><td class="num">0.0131</td></tr>
+          <tr><td>llm_popularity_proxy</td><td class="num">0.7131</td><td class="num">0.8351</td><td class="num">0.8415</td><td class="num">0.7552</td><td class="num">0.7233</td><td class="num">0.0350</td></tr>
+          <tr><td>greedy_max</td><td class="num">0.8511</td><td class="num">0.9148</td><td class="num">0.9158</td><td class="num"><strong>0.9531</strong></td><td class="num">0.9091</td><td class="num">0.0079</td></tr>
+          <tr class="hi-row"><td>aperture:proportional (&alpha;=1.0)</td><td class="num"><strong>0.8544</strong></td><td class="num"><strong>0.9164</strong></td><td class="num"><strong>0.9168</strong></td><td class="num"><strong>0.9531</strong></td><td class="num">0.9091</td><td class="num">0.0079</td></tr>
+          <tr class="hi-row"><td>aperture:tempered_diverse (&alpha;=0.5)</td><td class="num">0.8450</td><td class="num">0.9111</td><td class="num">0.9120</td><td class="num"><strong>0.9531</strong></td><td class="num">0.9091</td><td class="num">0.0079</td></tr>
+          <tr class="warn-row"><td>aperture:equal_breadth (&alpha;=0.0)</td><td class="num">0.8197</td><td class="num">0.8962</td><td class="num">0.8982</td><td class="num">0.8333</td><td class="num">0.8176</td><td class="num">0.0156</td></tr>
         </tbody>
       </table>
     </div>
     <div class="callout amber">
-      <strong>Correction note:</strong> An earlier prototype reported "0.28&times; short-abstract bias" on <code>Appenzeller-Herzog_2019</code> and used an unrelated 3-review umbrella merge. Both were withdrawn after checking the data: all 183 short abstracts in <code>Appenzeller-Herzog_2019</code> are irrelevant (0/183 positive), and merging unrelated diseases is not a realistic single rapid review.
+      <strong>Correction note:</strong> An earlier prototype reported "0.28&times; short-abstract bias" on <code>Appenzeller-Herzog_2019</code> and used an unrelated 3-review umbrella merge. Both were withdrawn: all 183 short abstracts in <code>Appenzeller-Herzog_2019</code> are irrelevant (0/183 positive), and merging unrelated diseases is not a realistic single rapid review.
     </div>
   `
 };

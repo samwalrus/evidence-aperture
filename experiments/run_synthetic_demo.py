@@ -38,6 +38,7 @@ from evidence_aperture.simulator import generate_mona_lisa_corpus
 def run_benchmark(n_total: int = 2000, prevalence: float = 0.04, n_seeds: int = 15, eval_rate: float = 0.10) -> None:
     rate_dist = RateDistribution.uniform(0.20)
     rows: List[Dict[str, object]] = []
+    dead_rows: List[Dict[str, object]] = []
     last_greedy_audit = None
     last_aperture_audit = None
     last_audit_sample = None
@@ -85,7 +86,7 @@ def run_benchmark(n_total: int = 2000, prevalence: float = 0.04, n_seeds: int = 
                 corpus.y,
                 corpus.observed_prop_matrix,
                 proposition_names=corpus.observed_prop_names,
-                lens=LensConfig(name="proportional(g=0.5)", target="proportional", gamma=0.50, exploration_floor=0.05),
+                lens=LensConfig(name="proportional(a=1.0)", target="proportional", gamma=0.50, diversity_weight=0.70),
                 seed_pos=dom_pos,
                 seed_neg=neg_seed,
                 batch_size=10,
@@ -96,7 +97,7 @@ def run_benchmark(n_total: int = 2000, prevalence: float = 0.04, n_seeds: int = 
                 corpus.y,
                 corpus.observed_prop_matrix,
                 proposition_names=corpus.observed_prop_names,
-                lens=LensConfig(name="equal_breadth(g=0.4)", target="equal", gamma=0.40, exploration_floor=0.05),
+                lens=LensConfig(name="tempered_diverse(a=0.5)", target="tempered", target_alpha=0.50, gamma=0.45, diversity_weight=0.80),
                 seed_pos=dom_pos,
                 seed_neg=neg_seed,
                 batch_size=10,
@@ -107,7 +108,18 @@ def run_benchmark(n_total: int = 2000, prevalence: float = 0.04, n_seeds: int = 
                 corpus.y,
                 corpus.observed_prop_matrix,
                 proposition_names=corpus.observed_prop_names,
-                lens=LensConfig(name="lens_equity_lmic", target=equity_target, gamma=0.40, exploration_floor=0.05),
+                lens=LensConfig(name="equal_breadth(a=0.0)", target="equal", gamma=0.40, diversity_weight=0.85),
+                seed_pos=dom_pos,
+                seed_neg=neg_seed,
+                batch_size=10,
+                seed=seed,
+            ),
+            run_aperture_search(
+                corpus.embeddings,
+                corpus.y,
+                corpus.observed_prop_matrix,
+                proposition_names=corpus.observed_prop_names,
+                lens=LensConfig(name="lens_equity_lmic", target=equity_target, gamma=0.40, diversity_weight=0.85),
                 seed_pos=dom_pos,
                 seed_neg=neg_seed,
                 batch_size=10,
@@ -137,6 +149,9 @@ def run_benchmark(n_total: int = 2000, prevalence: float = 0.04, n_seeds: int = 
                     "rU_prop@0.20": ru_theta(
                         corpus.y, order, corpus.subgroup_matrix, rate_dist=rate_dist, gamma=0.50, target="proportional"
                     ),
+                    "rU_temp@0.20": ru_theta(
+                        corpus.y, order, corpus.subgroup_matrix, rate_dist=rate_dist, gamma=0.50, target="tempered", target_alpha=0.50
+                    ),
                     "rU_eq@0.20": ru_theta(
                         corpus.y, order, corpus.subgroup_matrix, rate_dist=rate_dist, gamma=0.50, target="equal"
                     ),
@@ -155,7 +170,6 @@ def run_benchmark(n_total: int = 2000, prevalence: float = 0.04, n_seeds: int = 
                 last_greedy_audit = audit_selection_bias(
                     screened_mask, corpus.observed_propositions, y=corpus.y, min_support=5, alpha=0.05, top_k=6
                 )
-                # Separate random sample of 100 unscreened records to estimate missed evidence (Lewis et al., 2021)
                 unscreened_idx = order[k_eval:]
                 rng_aud = np.random.default_rng(999)
                 audit_idx = rng_aud.choice(unscreened_idx, size=min(100, unscreened_idx.size), replace=False)
@@ -167,19 +181,83 @@ def run_benchmark(n_total: int = 2000, prevalence: float = 0.04, n_seeds: int = 
                         audit_sample_labels=corpus.y[audit_idx],
                     ),
                 )
-            if seed == 0 and res.strategy_name == "aperture:equal_breadth(g=0.4)":
+            if seed == 0 and res.strategy_name == "aperture:equal_breadth(a=0.0)":
                 screened_mask = np.zeros(n_total, dtype=bool)
                 screened_mask[prefix] = True
                 last_aperture_audit = audit_selection_bias(
                     screened_mask, corpus.observed_propositions, y=corpus.y, min_support=5, alpha=0.05, top_k=6
                 )
 
+        # Dead-facet stress test: inject 2 irrelevant distractor facets (10% of corpus each, 0% relevant)
+        rng_d = np.random.default_rng(500 + seed)
+        neg_idx = np.flatnonzero(corpus.y == 0)
+        dead_sz = min(neg_idx.size, max(10, int(0.10 * n_total)))
+        dead1 = np.zeros(n_total, dtype=float)
+        dead2 = np.zeros(n_total, dtype=float)
+        dead1[rng_d.choice(neg_idx, size=dead_sz, replace=False)] = 1.0
+        dead2[rng_d.choice(neg_idx, size=dead_sz, replace=False)] = 1.0
+        M_dead = np.column_stack([corpus.observed_prop_matrix, dead1, dead2])
+        names_dead = list(corpus.observed_prop_names) + ["dead_facet=A", "dead_facet=B"]
+
+        dead_runs = [
+            run_xquad(corpus.embeddings, corpus.y, M_dead, xquad_lambda=0.5, seed_pos=dom_pos, seed_neg=neg_seed, batch_size=10, seed=seed, strategy_name="xquad (+2 dead)"),
+            run_aperture_search(
+                corpus.embeddings,
+                corpus.y,
+                M_dead,
+                proposition_names=names_dead,
+                lens=LensConfig(name="equal_no_throttle (+2 dead)", target="equal", gamma=0.40, diversity_weight=1.0, yield_floor=1.0, smoothing_c0=0.5),
+                seed_pos=dom_pos,
+                seed_neg=neg_seed,
+                batch_size=10,
+                seed=seed,
+            ),
+            run_aperture_search(
+                corpus.embeddings,
+                corpus.y,
+                M_dead,
+                proposition_names=names_dead,
+                lens=LensConfig(name="equal_v2_yield (+2 dead)", target="equal", gamma=0.40, diversity_weight=0.85),
+                seed_pos=dom_pos,
+                seed_neg=neg_seed,
+                batch_size=10,
+                seed=seed,
+            ),
+            run_aperture_search(
+                corpus.embeddings,
+                corpus.y,
+                M_dead,
+                proposition_names=names_dead,
+                lens=LensConfig(name="tempered_v2_yield (+2 dead)", target="tempered", target_alpha=0.50, gamma=0.45, diversity_weight=0.80),
+                seed_pos=dom_pos,
+                seed_neg=neg_seed,
+                batch_size=10,
+                seed=seed,
+            ),
+        ]
+        for res in dead_runs:
+            o = res.order
+            dead_rows.append(
+                {
+                    "strategy": res.strategy_name,
+                    "rAUC@0.20": rauc(corpus.y, o, rate_dist),
+                    "rU_temp@0.20": ru_theta(corpus.y, o, corpus.subgroup_matrix, rate_dist=rate_dist, gamma=0.50, target="tempered", target_alpha=0.50),
+                    "rU_eq@0.20": ru_theta(corpus.y, o, corpus.subgroup_matrix, rate_dist=rate_dist, gamma=0.50, target="equal"),
+                    f"recall@{eval_rate:.0%}": float(corpus.y[o[:k_eval]].sum() / corpus.y.sum()),
+                    f"worst_sub@{eval_rate:.0%}": worst_subgroup_recall(corpus.y, o, corpus.subgroup_matrix, rate=eval_rate),
+                }
+            )
+
     df = pd.DataFrame(rows)
     summary = df.groupby("strategy", sort=False).mean(numeric_only=True)
     pd.set_option("display.max_columns", 20)
-    pd.set_option("display.width", 190)
+    pd.set_option("display.width", 200)
     print(f"\n=== Non-Leaky Synthetic 'Mona Lisa' Benchmark (N={n_total}, prev={prevalence:.0%}, {n_seeds} seeds) ===")
     print(summary.round(4).to_string())
+
+    df_dead = pd.DataFrame(dead_rows).groupby("strategy", sort=False).mean(numeric_only=True)
+    print(f"\n=== Dead-Facet Stress Test (+2 Distractor Facets with 0% Relevant Records, {n_seeds} seeds) ===")
+    print(df_dead.round(4).to_string())
 
     print(f"\n=== Relevance-Conditioned Selection-Bias Audit (y==1, FDR<=0.05) @ {eval_rate:.0%}: greedy_max (seed 0) ===")
     if last_greedy_audit is not None and not last_greedy_audit.empty:
