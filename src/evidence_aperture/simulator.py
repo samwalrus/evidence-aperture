@@ -1,9 +1,9 @@
-"""Synthetic 'Mona Lisa' rapid review corpus simulator with unbalanced subgroups and selection bias."""
+"""Synthetic 'Mona Lisa' rapid review simulator with unbalanced subgroups and non-leaky propositions."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 import pandas as pd
@@ -15,13 +15,14 @@ class SubgroupSpec:
 
     name: str
     proportion: float  # Share of relevant studies belonging to this subgroup
-    signal_strength: float  # Separability from irrelevant background (models reporting clarity)
-    effect_mean: float  # True mean study effect size (e.g., log-OR or SMD)
+    signal_strength: float  # Separability from irrelevant background (ease of relevance scoring)
+    effect_mean: float  # True mean study effect size (e.g., SMD)
     effect_std: float = 0.15
-    rob_low_prob: float = 0.7  # Probability of Low Risk of Bias
+    rob_low_prob: float = 0.7
+    structured_abstract_prob: float = 0.7  # Non-deterministic abstract structure probability (no 1-to-1 leak!)
     setting: str = "HIC"
     design: str = "RCT"
-    outcome_polarity: str = "positive"  # Held-out / clinical outcome direction
+    outcome_polarity: str = "positive"  # Held-out clinical outcome direction
 
 
 @dataclass
@@ -43,15 +44,16 @@ class SyntheticCorpus:
 
 
 def default_mona_lisa_specs() -> List[SubgroupSpec]:
-    """Four unbalanced evidence subgroups capturing dominant, secondary, conflicting, and elusive evidence."""
+    """Four unbalanced subgroups with realistic, non-leaky overlap across observed facets."""
     return [
         SubgroupSpec(
             name="dominant_hic_rct",
             proportion=0.60,
-            signal_strength=2.6,
+            signal_strength=2.5,
             effect_mean=0.45,
             effect_std=0.12,
-            rob_low_prob=0.85,
+            rob_low_prob=0.80,
+            structured_abstract_prob=0.82,
             setting="HIC",
             design="RCT",
             outcome_polarity="positive",
@@ -63,6 +65,7 @@ def default_mona_lisa_specs() -> List[SubgroupSpec]:
             effect_mean=0.25,
             effect_std=0.18,
             rob_low_prob=0.45,
+            structured_abstract_prob=0.65,
             setting="HIC",
             design="Observational",
             outcome_polarity="positive",
@@ -74,6 +77,7 @@ def default_mona_lisa_specs() -> List[SubgroupSpec]:
             effect_mean=-0.10,
             effect_std=0.20,
             rob_low_prob=0.55,
+            structured_abstract_prob=0.60,  # Majority still have structured abstracts (no deterministic leak!)
             setting="LMIC",
             design="RCT",
             outcome_polarity="null_or_harm",
@@ -81,10 +85,11 @@ def default_mona_lisa_specs() -> List[SubgroupSpec]:
         SubgroupSpec(
             name="elusive_poorly_reported",
             proportion=0.06,
-            signal_strength=0.95,
+            signal_strength=1.0,
             effect_mean=-0.25,
             effect_std=0.22,
-            rob_low_prob=0.20,
+            rob_low_prob=0.25,
+            structured_abstract_prob=0.35,  # Imperfect correlation with reporting structure
             setting="LMIC",
             design="CaseSeries",
             outcome_polarity="null_or_harm",
@@ -97,17 +102,13 @@ def generate_mona_lisa_corpus(
     prevalence: float = 0.04,
     n_dims: int = 24,
     specs: Optional[Sequence[SubgroupSpec]] = None,
-    proposition_noise: float = 0.08,
+    proposition_noise: float = 0.10,
     seed: int = 42,
 ) -> SyntheticCorpus:
-    """Generate a synthetic rapid-review screening pool with unbalanced, multi-cluster relevant evidence.
+    """Generate a synthetic rapid-review pool with unbalanced, multi-cluster relevant evidence.
 
-    Models three real-world phenomena:
-    1. Extreme class imbalance (~2-5% relevant).
-    2. Semantic cluster separation: distinct subgroups occupy distinct directions in embedding space,
-       so greedy relevance models seeded in the dominant cluster starve minority/elusive subgroups.
-    3. Reporting-quality / collider selection bias (Spiero et al., 2025; Millard et al., 2023):
-       well-reported dominant positive studies have stronger textual signal than conflicting/elusive ones.
+    Crucially, no observed proposition deterministically leaks any held-out ground-truth attribute:
+    every subgroup has stochastic overlap in abstract structure, risk of bias, and noisy extracted facets.
     """
     rng = np.random.default_rng(seed)
     group_specs = list(specs) if specs is not None else default_mona_lisa_specs()
@@ -118,19 +119,16 @@ def generate_mona_lisa_corpus(
         raise ValueError(f"n_dims ({n_dims}) must be at least n_groups + 4 ({n_groups + 4})")
 
     n_rel = max(n_groups * 2, int(round(n_total * prevalence)))
-    # Allocate exact positive counts across subgroups (guarantee >= 1 per subgroup)
     raw_counts = np.maximum(1, np.round(props * n_rel).astype(int))
     diff = n_rel - int(raw_counts.sum())
     raw_counts[0] = max(1, raw_counts[0] + diff)
     n_rel = int(raw_counts.sum())
     n_irrel = n_total - n_rel
 
-    # Construct orthogonal semantic axes: 1 shared topic axis + 1 distinct axis per subgroup
     basis, _ = np.linalg.qr(rng.normal(size=(n_dims, n_groups + 1)))
     shared_axis = basis[:, 0]
     group_axes = basis[:, 1 : n_groups + 1]
 
-    # Background irrelevant documents occupy multiple topical distractors (some near the dominant cluster!)
     n_distractors = 6
     distractor_centers = rng.normal(scale=0.6, size=(n_distractors, n_dims))
     distractor_ids = rng.integers(0, n_distractors, size=n_irrel)
@@ -147,7 +145,6 @@ def generate_mona_lisa_corpus(
     rob_levels = ["Low", "High_Unclear"]
 
     for idx, (spec, count) in enumerate(zip(group_specs, raw_counts)):
-        # Dominant subgroup aligns well with shared axis + its own axis; elusive subgroup is weaker/noisier
         direction = 0.55 * shared_axis + 0.83 * group_axes[:, idx]
         direction = direction / np.linalg.norm(direction)
         center = spec.signal_strength * direction
@@ -159,7 +156,6 @@ def generate_mona_lisa_corpus(
         rel_effects.append(eff)
 
         for _ in range(int(count)):
-            # Noisy extracted propositions (simulating imperfect transformer propositionalization)
             setting = (
                 spec.setting
                 if rng.random() > proposition_noise
@@ -171,7 +167,7 @@ def generate_mona_lisa_corpus(
                 else str(rng.choice(all_designs))
             )
             rob = "Low" if rng.random() < spec.rob_low_prob else "High_Unclear"
-            reporting = "Structured" if spec.signal_strength >= 1.8 else "Sparse"
+            reporting = "Structured" if rng.random() < spec.structured_abstract_prob else "Sparse"
             rel_obs_rows.append(
                 {
                     "setting": setting,
@@ -187,7 +183,6 @@ def generate_mona_lisa_corpus(
                 }
             )
 
-    # Irrelevant records also have observed metadata propositions (mostly noisy background mix)
     irrel_obs_rows = [
         {
             "setting": str(rng.choice(all_settings, p=[0.75, 0.25] if len(all_settings) == 2 else None)),
@@ -203,7 +198,6 @@ def generate_mona_lisa_corpus(
     ]
 
     X_all = np.vstack([np.vstack(X_rel_parts), X_irrel])
-    # L2-normalize embeddings so cosine geometry behaves like text embeddings
     norms = np.linalg.norm(X_all, axis=1, keepdims=True)
     X_all = X_all / np.maximum(norms, 1e-12)
 
@@ -213,7 +207,6 @@ def generate_mona_lisa_corpus(
     obs_df_all = pd.DataFrame(rel_obs_rows + irrel_obs_rows)
     hidden_df_all = pd.DataFrame(rel_hidden_rows + irrel_hidden_rows)
 
-    # Shuffle corpus deterministically
     perm = rng.permutation(n_total)
     X_all = X_all[perm]
     y_all = y_all[perm]
@@ -222,7 +215,6 @@ def generate_mona_lisa_corpus(
     obs_df_all = obs_df_all.iloc[perm].reset_index(drop=True)
     hidden_df_all = hidden_df_all.iloc[perm].reset_index(drop=True)
 
-    # Ground-truth relevant subgroup matrix (N, m) — zeros for irrelevant items
     ordered_names = [g.name for g in group_specs]
     name_to_idx = {name: i for i, name in enumerate(ordered_names)}
     sub_mat = np.zeros((n_total, n_groups), dtype=float)
@@ -230,7 +222,6 @@ def generate_mona_lisa_corpus(
         if g_name in name_to_idx:
             sub_mat[row_idx, name_to_idx[g_name]] = 1.0
 
-    # Observed proposition matrix (one-hot across all observed facet values)
     prop_dummies = pd.get_dummies(obs_df_all, prefix_sep="=", dtype=float)
     obs_prop_mat = prop_dummies.to_numpy(dtype=float)
     obs_prop_names = list(prop_dummies.columns)

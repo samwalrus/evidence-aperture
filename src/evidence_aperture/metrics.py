@@ -1,13 +1,14 @@
-"""Core evaluation metrics, rate-weighted diversified utility (rU_theta), LURE IPW, and bias auditing."""
+"""Core evaluation metrics: rAUC, unified target-parameterized rU_{q*, gamma}, random-sample audit, and conditioned bias testing."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Literal, Optional, Sequence, Tuple, Union
+from typing import Dict, List, Literal, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import pandas as pd
 from scipy.stats import beta as beta_dist
+from scipy.stats import fisher_exact
 
 
 @dataclass(frozen=True)
@@ -15,7 +16,7 @@ class RateDistribution:
     """Distribution p(r) over screening rates r in (0, 1].
 
     Supports:
-    - Continuous Beta(a, b) scaled to [0, r_max] (includes Uniform[0, r_max] as a=1, b=1).
+    - Continuous Beta(a, b) scaled to [0, r_max] (Uniform[0, r_max] when a=1, b=1).
     - Discrete budget points with optional weights.
     """
 
@@ -79,9 +80,6 @@ class RateDistribution:
             interp_vals = np.interp(r_eval, r_grid, vals)
             return float(np.dot(w_eval, interp_vals))
 
-        # Exact piecewise-linear integral against Beta(a, b) scaled onto [0, r_max]:
-        # F(r) = I_{r / r_max}(a, b)
-        # M1(r) = int_0^r u p(u) du = r_max * (a / (a + b)) * I_{r / r_max}(a + 1, b)
         u = np.clip(r_grid / self.r_max, 0.0, 1.0)
         cdf = beta_dist.cdf(u, self.a, self.b)
         m1 = self.r_max * (self.a / (self.a + self.b)) * beta_dist.cdf(u, self.a + 1.0, self.b)
@@ -135,30 +133,35 @@ def encode_subgroups(
     return m, names
 
 
-def _resolve_weights(
-    active_mass: np.ndarray,
+def _resolve_target_dist(
+    active_totals: np.ndarray,
     active_names: Sequence[str],
-    subgroup_weights: Union[Literal["equal", "proportional"], Sequence[float], Dict[str, float]],
+    target: Union[Literal["proportional", "equal"], Sequence[float], Dict[str, float]],
+    full_cols: int,
+    active_mask: np.ndarray,
 ) -> np.ndarray:
-    m_active = active_mass.size
-    if isinstance(subgroup_weights, str):
-        if subgroup_weights == "equal":
-            w = np.full(m_active, 1.0 / m_active, dtype=float)
-        elif subgroup_weights == "proportional":
-            w = active_mass / active_mass.sum()
+    """Resolve target subgroup distribution q* on the simplex over active relevant subgroups."""
+    m_active = active_totals.size
+    if isinstance(target, str):
+        if target == "proportional":
+            q = active_totals / active_totals.sum()
+        elif target == "equal":
+            q = np.full(m_active, 1.0 / m_active, dtype=float)
         else:
-            raise ValueError(f"Unknown subgroup_weights preset: {subgroup_weights}")
-    elif isinstance(subgroup_weights, dict):
-        w = np.array([float(subgroup_weights.get(name, 1.0)) for name in active_names], dtype=float)
+            raise ValueError(f"Unknown target preset: {target!r} (expected 'proportional', 'equal', dict, or array)")
+    elif isinstance(target, dict):
+        q = np.array([float(target.get(name, 0.0)) for name in active_names], dtype=float)
     else:
-        w = np.asarray(subgroup_weights, dtype=float)
-        if w.shape != (m_active,):
-            raise ValueError(
-                f"Expected subgroup_weights of length {m_active} (matching active subgroups), got {w.shape}"
-            )
-    if np.any(w < 0.0) or w.sum() <= 0.0:
-        raise ValueError("subgroup_weights must be non-negative and sum > 0")
-    return w / w.sum()
+        arr = np.asarray(target, dtype=float)
+        if arr.shape == (full_cols,):
+            q = arr[active_mask]
+        elif arr.shape == (m_active,):
+            q = arr
+        else:
+            raise ValueError(f"target shape {arr.shape} does not match {m_active} active subgroups")
+    if np.any(q < 0.0) or q.sum() <= 0.0:
+        raise ValueError("target distribution must be non-negative and sum > 0")
+    return q / q.sum()
 
 
 def tpr_curve(
@@ -192,19 +195,32 @@ def utility_curve(
     order: Sequence[int] | np.ndarray,
     memberships: Union[np.ndarray, Sequence[object], pd.Series],
     *,
-    mode: Literal["coverage", "calibrated"] = "coverage",
-    concavity: Literal["power", "alpha_ndcg"] = "power",
     gamma: float = 0.5,
-    alpha: float = 0.5,
-    subgroup_weights: Union[
-        Literal["equal", "proportional"], Sequence[float], Dict[str, float]
-    ] = "equal",
+    target: Union[Literal["proportional", "equal"], Sequence[float], Dict[str, float]] = "proportional",
     subgroup_names: Optional[Sequence[str]] = None,
-    target_dist: Optional[Union[Sequence[float], Dict[str, float]]] = None,
-    lambda_cal: float = 1.0,
-    smoothing_eta: float = 0.01,
+    concavity: Literal["holder", "alpha_ndcg"] = "holder",
+    alpha: float = 0.5,
 ) -> np.ndarray:
-    """Compute the prefix utility curve U_theta(S_k) of length N + 1 for k = 0..N."""
+    """Compute unified target-parameterized prefix utility curve U_{q*, gamma}(S_k) for k = 0..N.
+
+    Default (`concavity="holder"`):
+        U_{q*, gamma}(S_k) = sum_g (q*_g)^{1 - gamma} * x_g(S_k)^gamma
+                             -----------------------------------------
+                             sum_g (q*_g)^{1 - gamma} * n_g^gamma
+
+    Mathematical properties:
+    1. Strictly monotone submodular in subgroup hit counts x_g for gamma in (0, 1].
+    2. For ANY fixed total relevant hits K = sum_g x_g and ANY gamma in (0, 1), the unique
+       interior maximizer is x_g = K * q*_g (no small-group size inversion!).
+       - target="proportional" (q*_g = n_g / N_+) -> optimal mix equals the true underlying
+         distribution of relevant evidence, decomposing exactly as:
+           (Recall)^gamma * exp(-(1 - gamma) * D_gamma(q_hat || q*))
+         (Bhattacharyya / Hellinger fidelity at gamma = 0.5).
+       - target="equal" (q*_g = 1/m) -> optimal mix allocates equal counts per subgroup.
+       - target={...} -> explicit soft-bias lens target distribution q*_theta.
+    3. Exact nesting of Millard et al. (2014) rAUC: when gamma = 1.0 over disjoint subgroups,
+       U_{q*, 1}(S_k) == TPR(S_k) identically for every target q*.
+    """
     y_arr, order_arr = _validate_order_and_labels(y, order)
     if y_arr.sum() <= 0.0:
         raise ValueError("y must contain at least one positive label")
@@ -216,7 +232,6 @@ def utility_curve(
     if len(names) != m_mat.shape[1]:
         raise ValueError("subgroup_names length must match memberships column count")
 
-    # Relevant mass matrix (N, m)
     rel_m = m_mat * y_arr[:, None]
     total_mass = rel_m.sum(axis=0)
     active_mask = total_mass > 0.0
@@ -229,57 +244,26 @@ def utility_curve(
 
     ordered_mass = active_rel_m[order_arr]
     cum_mass = np.vstack([np.zeros((1, active_totals.size)), np.cumsum(ordered_mass, axis=0)])
+    q_star = _resolve_target_dist(active_totals, active_names, target, m_mat.shape[1], active_mask)
 
-    if mode == "coverage":
-        w = _resolve_weights(active_totals, active_names, subgroup_weights)
-        if concavity == "power":
-            if not (0.0 < gamma <= 1.0):
-                raise ValueError(f"gamma must be in (0, 1], got {gamma}")
-            cov = np.clip(cum_mass / active_totals[None, :], 0.0, 1.0)
-            gains = np.power(cov, gamma)
-        elif concavity == "alpha_ndcg":
-            if not (0.0 < alpha < 1.0):
-                raise ValueError(f"alpha must be in (0, 1), got {alpha}")
-            denom = 1.0 - np.power(1.0 - alpha, active_totals)
-            gains = (1.0 - np.power(1.0 - alpha, cum_mass)) / denom[None, :]
-        else:
-            raise ValueError(f"Unknown concavity: {concavity}")
-        return gains @ w
+    if concavity == "holder":
+        if not (0.0 < gamma <= 1.0):
+            raise ValueError(f"gamma must be in (0, 1], got {gamma}")
+        weights = np.power(q_star, 1.0 - gamma)
+        denom = float(np.sum(weights * np.power(active_totals, gamma)))
+        if denom <= 0.0:
+            raise ValueError("Utility normalization denominator is zero")
+        return (np.power(cum_mass, gamma) @ weights) / denom
 
-    if mode == "calibrated":
-        if lambda_cal < 0.0:
-            raise ValueError(f"lambda_cal must be >= 0, got {lambda_cal}")
-        if not (0.0 < smoothing_eta < 1.0):
-            raise ValueError(f"smoothing_eta must be in (0, 1), got {smoothing_eta}")
-        if target_dist is None:
-            q_star = active_totals / active_totals.sum()
-        elif isinstance(target_dist, dict):
-            q_star = np.array([float(target_dist.get(name, 0.0)) for name in active_names], dtype=float)
-            q_star = q_star / q_star.sum()
-        else:
-            q_star = np.asarray(target_dist, dtype=float)
-            if q_star.shape == (m_mat.shape[1],):
-                q_star = q_star[active_mask]
-            if q_star.shape != (active_totals.size,):
-                raise ValueError("target_dist shape does not match active subgroups")
-            q_star = q_star / q_star.sum()
+    if concavity == "alpha_ndcg":
+        # Clarke et al. (SIGIR 2008) diminishing-returns subtopic coverage weighted by target q*
+        if not (0.0 < alpha < 1.0):
+            raise ValueError(f"alpha must be in (0, 1), got {alpha}")
+        max_gain = 1.0 - np.power(1.0 - alpha, active_totals)
+        gains = (1.0 - np.power(1.0 - alpha, cum_mass)) / max_gain[None, :]
+        return gains @ q_star
 
-        recall = tpr_curve(y_arr, order_arr)
-        row_sums = cum_mass.sum(axis=1)
-        curve = np.zeros_like(recall)
-        nz = row_sums > 0.0
-        q_hat = cum_mass[nz] / row_sums[nz, None]
-        # Steck (2018) smoothed distribution to keep KL finite when a subgroup has 0 hits
-        q_tilde = (1.0 - smoothing_eta) * q_hat + smoothing_eta * q_star[None, :]
-        mask_pos = q_star > 0.0
-        kl = np.sum(
-            q_star[None, mask_pos] * np.log(q_star[None, mask_pos] / q_tilde[:, mask_pos]),
-            axis=1,
-        )
-        curve[nz] = recall[nz] * np.exp(-lambda_cal * kl)
-        return curve
-
-    raise ValueError(f"Unknown mode: {mode}")
+    raise ValueError(f"Unknown concavity: {concavity!r}")
 
 
 def ru_theta(
@@ -289,7 +273,7 @@ def ru_theta(
     rate_dist: Optional[RateDistribution] = None,
     **utility_kwargs,
 ) -> float:
-    """Rate-Weighted Diversified Utility rU_theta = int U_theta(S_r) p(r) dr."""
+    """Rate-Weighted Diversified Utility rU_{q*, gamma} = int U_{q*, gamma}(S_r) p(r) dr."""
     dist = rate_dist if rate_dist is not None else RateDistribution.uniform(1.0)
     curve = utility_curve(y, order, memberships, **utility_kwargs)
     return dist.integrate_curve(curve)
@@ -395,137 +379,150 @@ def calibration_divergence_at_rate(
     return kl, tv
 
 
-def lure_weights(n_total: int, step_probs: Sequence[float] | np.ndarray) -> np.ndarray:
-    """Compute exact LURE weights (Farquhar, Gal, & Rainforth, ICLR 2021) for adaptive without-replacement sampling.
-
-    For K sequential draws from a pool of size N, with step_probs[t-1] = q_t(d_t) being the
-    conditional selection probability of the t-th drawn item from the remaining N - t + 1 items:
-        v_t = 1 + ((N - K) / (N - t)) * (1 / ((N - t + 1) * q_t) - 1)   for t < N
-        v_N = 1.0                                                       when K == N
-    """
-    q = np.asarray(step_probs, dtype=float)
-    k = q.size
-    if k == 0 or k > n_total:
-        raise ValueError(f"Number of draws K={k} must be in [1, N={n_total}]")
-    if np.any(q <= 0.0) or np.any(q > 1.0 + 1e-12):
-        raise ValueError("All step_probs must lie in (0, 1]")
-
-    if k == n_total:
-        return np.ones(k, dtype=float)
-
-    t = np.arange(1, k + 1, dtype=float)
-    remaining_before = n_total - t + 1.0
-    remaining_after = n_total - t
-    v = 1.0 + ((n_total - k) / remaining_after) * (1.0 / (remaining_before * q) - 1.0)
-    return v
-
-
 @dataclass(frozen=True)
-class LUREEstimate:
-    """Unbiased / IPW-adjusted summary statistics from adaptive without-replacement screening."""
+class MissedEvidenceEstimate:
+    """Separate random-sample estimate of residual relevant records in the unscreened pool (cf. Lewis et al., 2021)."""
 
-    naive_relevant_mean: float
-    lure_relevant_mean: float
-    lure_total_outcome: float
-    lure_total_relevant: float
-    lure_estimated_recall: float
-    effective_sample_size: float
-    n_screened: int
-    n_relevant_found: int
+    n_unscreened: int
+    n_audit_sample: int
+    n_audit_relevant: int
+    est_missed_relevant: float
+    missed_ci_low: float
+    missed_ci_high: float
+    est_recall: float
+    recall_ci_low: float
+    recall_ci_high: float
 
 
-def lure_estimate(
-    values: Sequence[float] | np.ndarray,
-    labels: Sequence[int] | np.ndarray,
-    step_probs: Sequence[float] | np.ndarray,
-    n_total: int,
-) -> LUREEstimate:
-    """Compute naive vs. LURE/Hajek IPW estimates for pooled study outcomes and residual recall."""
-    vals = np.asarray(values, dtype=float)
-    y = np.asarray(labels, dtype=float)
-    q = np.asarray(step_probs, dtype=float)
-    if not (vals.shape == y.shape == q.shape) or vals.ndim != 1:
-        raise ValueError("values, labels, and step_probs must be 1D arrays of equal length K")
+def estimate_missed_relevant(
+    n_screened_relevant: int,
+    n_unscreened: int,
+    audit_sample_labels: Sequence[int] | np.ndarray,
+    *,
+    confidence: float = 0.95,
+) -> MissedEvidenceEstimate:
+    """Estimate missed relevant studies and recall from an independent random sample of the unscreened pool.
 
-    k = vals.size
-    v = lure_weights(n_total=n_total, step_probs=q)
-    rel_mask = y > 0.5
-    n_rel_found = int(rel_mask.sum())
+    Uses exact Clopper-Pearson binomial intervals on the unscreened prevalence rate (more reliable
+    at tight rapid-review budgets than raw sequential IPW / LURE; cf. Lewis et al., CIKM 2021 and
+    Xiao et al., 2026 CESS).
+    """
+    sample_y = np.asarray(audit_sample_labels, dtype=int)
+    m = int(sample_y.size)
+    if m == 0 or n_unscreened < 0:
+        raise ValueError("audit_sample_labels must be non-empty and n_unscreened >= 0")
+    x = int(sample_y.sum())
+    alpha = 1.0 - confidence
 
-    est_total_rel = float((n_total / k) * np.sum(v * y))
-    est_total_outcome = float((n_total / k) * np.sum(v * y * vals))
-    if n_rel_found == 0:
-        return LUREEstimate(
-            naive_relevant_mean=float("nan"),
-            lure_relevant_mean=float("nan"),
-            lure_total_outcome=est_total_outcome,
-            lure_total_relevant=est_total_rel,
-            lure_estimated_recall=0.0,
-            effective_sample_size=0.0,
-            n_screened=k,
-            n_relevant_found=0,
-        )
+    p_hat = x / m
+    p_low = 0.0 if x == 0 else float(beta_dist.ppf(alpha / 2.0, x, m - x + 1))
+    p_high = 1.0 if x == m else float(beta_dist.ppf(1.0 - alpha / 2.0, x + 1, m - x))
 
-    naive_mean = float(np.mean(vals[rel_mask]))
-    rel_weights = v[rel_mask]
-    w_sum = float(np.sum(rel_weights))
-    lure_mean = float(np.sum(rel_weights * vals[rel_mask]) / w_sum) if abs(w_sum) > 1e-12 else float("nan")
-    est_recall = float(np.clip(n_rel_found / max(est_total_rel, 1e-12), 0.0, 1.0))
-    ess = float((np.sum(np.abs(rel_weights)) ** 2) / max(np.sum(rel_weights ** 2), 1e-12))
+    # Account for the audit sample's known hits plus the remaining unsampled pool
+    rem_unsampled = max(0, n_unscreened - m)
+    est_missed = float(x + rem_unsampled * p_hat)
+    missed_low = float(x + rem_unsampled * p_low)
+    missed_high = float(x + rem_unsampled * p_high)
 
-    return LUREEstimate(
-        naive_relevant_mean=naive_mean,
-        lure_relevant_mean=lure_mean,
-        lure_total_outcome=est_total_outcome,
-        lure_total_relevant=est_total_rel,
-        lure_estimated_recall=est_recall,
-        effective_sample_size=ess,
-        n_screened=k,
-        n_relevant_found=n_rel_found,
+    found_prior = float(n_screened_relevant)
+    denom_hat = found_prior + est_missed
+    est_rec = float(found_prior / denom_hat) if denom_hat > 0 else 1.0
+    rec_low = float(found_prior / (found_prior + missed_high)) if (found_prior + missed_high) > 0 else 1.0
+    rec_high = float(found_prior / (found_prior + missed_low)) if (found_prior + missed_low) > 0 else 1.0
+
+    return MissedEvidenceEstimate(
+        n_unscreened=int(n_unscreened),
+        n_audit_sample=m,
+        n_audit_relevant=x,
+        est_missed_relevant=est_missed,
+        missed_ci_low=missed_low,
+        missed_ci_high=missed_high,
+        est_recall=est_rec,
+        recall_ci_low=rec_low,
+        recall_ci_high=rec_high,
     )
+
+
+def _benjamini_hochberg(pvals: np.ndarray) -> np.ndarray:
+    """Compute Benjamini-Hochberg FDR-adjusted q-values."""
+    m = pvals.size
+    if m == 0:
+        return np.empty(0, dtype=float)
+    order = np.argsort(pvals)
+    ranked_p = pvals[order]
+    ranks = np.arange(1, m + 1, dtype=float)
+    q_ranked = ranked_p * m / ranks
+    q_ranked = np.minimum.accumulate(q_ranked[::-1])[::-1]
+    q_ranked = np.clip(q_ranked, 0.0, 1.0)
+    q = np.empty(m, dtype=float)
+    q[order] = q_ranked
+    return q
 
 
 def audit_selection_bias(
     screened_mask: Sequence[bool] | np.ndarray,
     facets_df: pd.DataFrame,
     *,
+    y: Optional[Sequence[int] | np.ndarray] = None,
     include_pairs: bool = True,
-    min_support: int = 10,
+    min_support: int = 5,
     max_jaccard: float = 0.7,
-    top_k: int = 15,
+    alpha: float = 0.05,
+    fdr_control: bool = True,
+    top_k: int = 10,
 ) -> pd.DataFrame:
-    """Post-hoc DSSD-style selection-bias auditor targeting `screened` vs. `unscreened`.
+    """Relevance-conditioned, statistically calibrated selection-bias auditor.
 
-    Discovers interpretable single-facet and conjunctive-pair subgroups that are systematically
-    over- or under-represented in the screened set, scored by Weighted Relative Accuracy (WRAcc)
-    and greedily diversified by Jaccard overlap (mirroring van Leeuwen & Knobbe, 2012).
+    CRITICAL DESIGN RULE:
+    - When `y` (ground-truth relevance) is supplied (offline / retrospective audit), auditing is
+      conditioned strictly on the relevant pool (`y == 1`): testing whether P(screened | g, y=1)
+      differs significantly from P(screened | y=1). An oracle screener (100% recall) or a screener
+      that merely drops irrelevant short abstracts will produce ZERO false bias flags.
+    - Every candidate subgroup is tested via a two-sided Fisher exact test with optional
+      Benjamini-Hochberg FDR correction (`q_value <= alpha`), so purely random screening produces
+      calibrated false-positive rates rather than always emitting top-k noise.
     """
-    s = np.asarray(screened_mask, dtype=bool)
-    n = s.size
-    if len(facets_df) != n:
+    s_full = np.asarray(screened_mask, dtype=bool)
+    if len(facets_df) != s_full.size:
         raise ValueError("facets_df length must match screened_mask length")
-    base_rate = float(s.mean())
-    if base_rate <= 0.0 or base_rate >= 1.0:
-        return pd.DataFrame(
-            columns=[
-                "subgroup",
-                "support",
-                "pool_share",
-                "screened_share",
-                "selection_rate",
-                "lift",
-                "wracc",
-                "direction",
-            ]
-        )
 
-    # Build atomic boolean propositions from categorical columns
+    if y is not None:
+        y_arr = np.asarray(y, dtype=int)
+        if y_arr.shape != s_full.shape:
+            raise ValueError("y length must match screened_mask length")
+        eval_mask = y_arr == 1
+        s = s_full[eval_mask]
+        df_eval = facets_df.loc[eval_mask].reset_index(drop=True)
+    else:
+        s = s_full
+        df_eval = facets_df.reset_index(drop=True)
+
+    cols = [
+        "subgroup",
+        "support",
+        "pool_share",
+        "screened_share",
+        "selection_rate",
+        "lift",
+        "wracc",
+        "p_value",
+        "q_value",
+        "direction",
+    ]
+    n = s.size
+    n_screened = int(s.sum())
+    if n == 0 or n_screened == 0 or n_screened == n:
+        return pd.DataFrame(columns=cols)
+
+    base_rate = n_screened / n
+
     atoms: List[Tuple[str, np.ndarray]] = []
-    for col in facets_df.columns:
-        series = facets_df[col].astype(str)
+    for col in df_eval.columns:
+        series = df_eval[col].astype(str)
         for val in series.unique():
             mask = (series == val).to_numpy()
-            if mask.sum() >= min_support and mask.sum() < n:
+            sup = int(mask.sum())
+            if min_support <= sup < n:
                 atoms.append((f"{col}={val}", mask))
 
     candidates: List[Tuple[str, np.ndarray]] = list(atoms)
@@ -537,42 +534,60 @@ def audit_selection_bias(
                 if col_i == col_j:
                     continue
                 pair_mask = atoms[i][1] & atoms[j][1]
-                if pair_mask.sum() >= min_support:
+                sup = int(pair_mask.sum())
+                if min_support <= sup < n:
                     candidates.append((f"{atoms[i][0]} AND {atoms[j][0]}", pair_mask))
 
-    scored = []
-    n_screened = float(s.sum())
+    if not candidates:
+        return pd.DataFrame(columns=cols)
+
+    raw_rows = []
+    pvals = []
     for desc, mask in candidates:
         support = int(mask.sum())
-        screened_in_g = int((mask & s).sum())
-        sel_rate = screened_in_g / support
+        a = int((mask & s).sum())
+        b = support - a
+        c = n_screened - a
+        d = (n - support) - c
+        _, pval = fisher_exact([[a, b], [c, d]], alternative="two-sided")
+        sel_rate = a / support
         wracc = (support / n) * (sel_rate - base_rate)
         lift = sel_rate / base_rate
-        scored.append(
+        pvals.append(float(pval))
+        raw_rows.append(
             (
-                abs(wracc),
-                desc,
                 mask,
                 {
                     "subgroup": desc,
                     "support": support,
                     "pool_share": support / n,
-                    "screened_share": screened_in_g / n_screened,
+                    "screened_share": a / n_screened,
                     "selection_rate": sel_rate,
                     "lift": lift,
                     "wracc": wracc,
+                    "p_value": float(pval),
+                    "q_value": float(pval),
                     "direction": "over_represented" if wracc >= 0 else "under_represented",
                 },
             )
         )
 
-    scored.sort(key=lambda item: item[0], reverse=True)
+    qvals = _benjamini_hochberg(np.asarray(pvals, dtype=float)) if fdr_control else np.asarray(pvals, dtype=float)
+    sig_items = []
+    for (mask, row), qv in zip(raw_rows, qvals):
+        row["q_value"] = float(qv)
+        if qv <= alpha:
+            sig_items.append((abs(row["wracc"]), mask, row))
 
-    # Greedy DSSD-style redundancy filtering balanced across over- and under-represented subgroups
+    if not sig_items:
+        return pd.DataFrame(columns=cols)
+
+    sig_items.sort(key=lambda item: item[0], reverse=True)
+
     def _filter_diverse(items: list, limit: int) -> List[Dict[str, object]]:
         rows: List[Dict[str, object]] = []
         masks: List[np.ndarray] = []
-        for _, _, mask, row in items:
+        for _, mask, row in items:
             if len(rows) >= limit:
                 break
             redundant = False
@@ -586,14 +601,12 @@ def audit_selection_bias(
                 rows.append(row)
         return rows
 
-    over_items = [item for item in scored if item[3]["wracc"] >= 0]
-    under_items = [item for item in scored if item[3]["wracc"] < 0]
+    over_items = [item for item in sig_items if item[2]["wracc"] >= 0]
+    under_items = [item for item in sig_items if item[2]["wracc"] < 0]
     half_over = (top_k + 1) // 2
     half_under = top_k - half_over
-
     over_rows = _filter_diverse(over_items, half_over)
     under_rows = _filter_diverse(under_items, half_under)
-    # Fill any spare slots if one side had fewer candidates
     if len(over_rows) < half_over:
         under_rows = _filter_diverse(under_items, top_k - len(over_rows))
     elif len(under_rows) < half_under:
@@ -601,7 +614,7 @@ def audit_selection_bias(
 
     combined = over_rows + under_rows
     combined.sort(key=lambda r: abs(float(r["wracc"])), reverse=True)
-    return pd.DataFrame(combined)
+    return pd.DataFrame(combined, columns=cols)
 
 
 def audit_external_shortlist(
@@ -611,14 +624,12 @@ def audit_external_shortlist(
     facets_df: pd.DataFrame,
     *,
     subgroup_names: Optional[Sequence[str]] = None,
-    min_support: int = 10,
+    min_support: int = 5,
+    alpha: float = 0.05,
     top_k: int = 10,
 ) -> Dict[str, object]:
     """Audit any external shortlist (e.g., papers cited by Claude, Gemini Deep Research, Elicit, or Undermind)
-    against a locked reference pool.
-
-    Returns overall recall, per-subgroup recall, worst-subgroup recall, calibration KL/TV divergence,
-    and a balanced DSSD-style post-hoc selection-bias audit table.
+    against a locked reference pool—conditioning the bias audit strictly on relevant studies (`y == 1`).
     """
     sel = np.asarray(selected_mask, dtype=bool)
     y_arr = np.asarray(y, dtype=int)
@@ -655,8 +666,10 @@ def audit_external_shortlist(
     bias_table = audit_selection_bias(
         sel,
         facets_df,
+        y=y_arr,
         include_pairs=True,
         min_support=min_support,
+        alpha=alpha,
         top_k=top_k,
     )
 

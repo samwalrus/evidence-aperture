@@ -1,4 +1,4 @@
-"""Evidence Aperture: budgeted, diversity-aware evidence selection under explicit soft search bias."""
+"""Evidence Aperture: budgeted, representative evidence selection under explicit target lenses."""
 
 from evidence_aperture.baselines import (
     LensConfig,
@@ -9,20 +9,21 @@ from evidence_aperture.baselines import (
     run_greedy_max,
     run_hard_filter_priority,
     run_max_random,
+    run_per_facet_greedy,
     run_popularity_semantic_agent,
     run_random,
     run_strategy,
+    run_xquad,
 )
 from evidence_aperture.metrics import (
-    LUREEstimate,
+    MissedEvidenceEstimate,
     RateDistribution,
     audit_external_shortlist,
     audit_selection_bias,
     budget_to_all_subgroups,
     calibration_divergence_at_rate,
     encode_subgroups,
-    lure_estimate,
-    lure_weights,
+    estimate_missed_relevant,
     rauc,
     ru_theta,
     subgroup_recall_at_rate,
@@ -38,8 +39,8 @@ from evidence_aperture.simulator import (
 )
 
 __all__ = [
-    "LUREEstimate",
     "LensConfig",
+    "MissedEvidenceEstimate",
     "RateDistribution",
     "ScreeningResult",
     "SubgroupSpec",
@@ -50,9 +51,8 @@ __all__ = [
     "calibration_divergence_at_rate",
     "default_mona_lisa_specs",
     "encode_subgroups",
+    "estimate_missed_relevant",
     "generate_mona_lisa_corpus",
-    "lure_estimate",
-    "lure_weights",
     "rauc",
     "ru_theta",
     "run_aperture_search",
@@ -61,9 +61,11 @@ __all__ = [
     "run_greedy_max",
     "run_hard_filter_priority",
     "run_max_random",
+    "run_per_facet_greedy",
     "run_popularity_semantic_agent",
     "run_random",
     "run_strategy",
+    "run_xquad",
     "subgroup_recall_at_rate",
     "tpr_curve",
     "utility_curve",
