@@ -223,10 +223,17 @@ def utility_curve(
                              -----------------------------------------
                              sum_g (q*_g)^{1 - gamma} * n_g^gamma
 
-    Mathematical properties:
+    Note on scope of exact identities:
+    The exact identities below hold for a **disjoint partition (one facet at a time)** where
+    sum_g x_g(S_k) = K. For multi-facet evaluations, compute per facet and average across facets.
+    Also note that tempered (alpha=0.5) and equal (alpha=0) targets depend on how categories are
+    partitioned (splitting a group increases its combined share), whereas proportional (alpha=1)
+    is partition-invariant.
+
+    Mathematical properties (disjoint partition):
     1. Strictly monotone submodular in subgroup hit counts x_g for gamma in (0, 1].
     2. For ANY fixed total relevant hits K = sum_g x_g and ANY gamma in (0, 1), the unique
-       interior maximizer is x_g = K * q*_g (no small-group size inversion!):
+       interior maximizer is x_g = K * q*_g (no small-group size inversion):
        - target="tempered" (default, target_alpha=0.5; q*_g proportional to p_g^alpha):
          protects rare evidence by 1/sqrt(p_g) while preserving subgroup size order.
        - target="equal" (alpha=0; q*_g = 1/m): equal-count Mona Lisa breadth across subgroups.
@@ -235,6 +242,10 @@ def utility_curve(
        - target={...}: explicit soft-bias lens target distribution q*_theta.
     3. Exact nesting of Millard et al. (2014) rAUC: when gamma = 1.0 over disjoint subgroups,
        U_{q*, 1}(S_k) == TPR(S_k) identically for every target q*.
+
+    Alternative (`concavity="alpha_ndcg"`, Clarke et al., SIGIR 2008):
+        Prioritizes early first-exemplar discovery (saturating rapidly after 1-3 hits per subgroup)
+        rather than continued depth across subgroups.
     """
     y_arr, order_arr = _validate_order_and_labels(y, order)
     if y_arr.sum() <= 0.0:

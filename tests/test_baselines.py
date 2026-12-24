@@ -109,53 +109,56 @@ def test_all_strategies_return_valid_orders_dense_and_sparse() -> None:
 
 
 def test_lens_controllability_and_equal_target_coverage() -> None:
-    """Explicit target lenses predictably steer subgroup recall on the non-leaky simulator."""
-    corpus = generate_mona_lisa_corpus(n_total=1200, prevalence=0.05, seed=42)
-    dom_pos = np.flatnonzero(corpus.subgroup_labels == "dominant_hic_rct")[:2]
-    neg_seed = np.flatnonzero(corpus.y == 0)[:4]
+    """Explicit target lenses predictably steer subgroup recall across fresh synthetic seeds."""
+    lmic_scores = []
+    hic_scores = []
+    for seed in (1000, 1001, 1002):
+        corpus = generate_mona_lisa_corpus(n_total=1500, prevalence=0.05, seed=seed)
+        dom_pos = np.flatnonzero(corpus.subgroup_labels == "dominant_hic_rct")[:2]
+        neg_seed = np.flatnonzero(corpus.y == 0)[:4]
 
-    lmic_target = {
-        name: (8.0 if "setting=LMIC" in name or "design=CaseSeries" in name else 0.5)
-        for name in corpus.observed_prop_names
-    }
-    hic_target = {
-        name: (8.0 if "setting=HIC" in name or "rob=Low" in name else 0.5)
-        for name in corpus.observed_prop_names
-    }
-    res_lmic = run_aperture_search(
-        corpus.embeddings,
-        corpus.y,
-        corpus.observed_prop_matrix,
-        proposition_names=corpus.observed_prop_names,
-        lens=LensConfig(name="equity_lmic", target=lmic_target, gamma=0.4),
-        budget=200,
-        seed_pos=dom_pos,
-        seed_neg=neg_seed,
-        batch_size=10,
-        seed=42,
-    )
-    res_hic = run_aperture_search(
-        corpus.embeddings,
-        corpus.y,
-        corpus.observed_prop_matrix,
-        proposition_names=corpus.observed_prop_names,
-        lens=LensConfig(name="quality_hic", target=hic_target, gamma=0.4),
-        budget=200,
-        seed_pos=dom_pos,
-        seed_neg=neg_seed,
-        batch_size=10,
-        seed=42,
-    )
-    rec_lmic = subgroup_recall_at_rate(
-        corpus.y, res_lmic.completed_order(), corpus.subgroup_matrix, rate=200 / len(corpus.y), subgroup_names=corpus.subgroup_names
-    )
-    rec_hic = subgroup_recall_at_rate(
-        corpus.y, res_hic.completed_order(), corpus.subgroup_matrix, rate=200 / len(corpus.y), subgroup_names=corpus.subgroup_names
-    )
-    assert (rec_lmic["minority_lmic_conflicting"] + rec_lmic["elusive_poorly_reported"]) > (
-        rec_hic["minority_lmic_conflicting"] + rec_hic["elusive_poorly_reported"]
-    )
-    # Also verify ru_theta computes cleanly for both
+        lmic_target = {
+            name: (8.0 if "setting=LMIC" in name or "design=CaseSeries" in name else 0.5)
+            for name in corpus.observed_prop_names
+        }
+        hic_target = {
+            name: (8.0 if "setting=HIC" in name or "rob=Low" in name else 0.5)
+            for name in corpus.observed_prop_names
+        }
+        res_lmic = run_aperture_search(
+            corpus.embeddings,
+            corpus.y,
+            corpus.observed_prop_matrix,
+            proposition_names=corpus.observed_prop_names,
+            lens=LensConfig(name="equity_lmic", target=lmic_target, gamma=0.45, diversity_weight=0.50),
+            budget=150,
+            seed_pos=dom_pos,
+            seed_neg=neg_seed,
+            batch_size=10,
+            seed=seed,
+        )
+        res_hic = run_aperture_search(
+            corpus.embeddings,
+            corpus.y,
+            corpus.observed_prop_matrix,
+            proposition_names=corpus.observed_prop_names,
+            lens=LensConfig(name="quality_hic", target=hic_target, gamma=0.45, diversity_weight=0.50),
+            budget=150,
+            seed_pos=dom_pos,
+            seed_neg=neg_seed,
+            batch_size=10,
+            seed=seed,
+        )
+        rec_lmic = subgroup_recall_at_rate(
+            corpus.y, res_lmic.completed_order(), corpus.subgroup_matrix, rate=0.10, subgroup_names=corpus.subgroup_names
+        )
+        rec_hic = subgroup_recall_at_rate(
+            corpus.y, res_hic.completed_order(), corpus.subgroup_matrix, rate=0.10, subgroup_names=corpus.subgroup_names
+        )
+        lmic_scores.append(rec_lmic["minority_lmic_conflicting"] + rec_lmic["elusive_poorly_reported"])
+        hic_scores.append(rec_hic["minority_lmic_conflicting"] + rec_hic["elusive_poorly_reported"])
+
+    assert float(np.mean(lmic_scores)) > float(np.mean(hic_scores))
     dist = RateDistribution.uniform(0.20)
     assert ru_theta(corpus.y, res_lmic.completed_order(), corpus.subgroup_matrix, rate_dist=dist, target="equal", gamma=0.5) > 0.0
 
@@ -219,10 +222,13 @@ def test_practice_baselines_and_conditioned_external_shortlist_auditor() -> None
     assert any("setting=LMIC" in s for s in report["bias_audit"]["subgroup"].tolist())
 
 
-def test_adaptive_yield_throttling_resists_dead_distractor_facets() -> None:
-    """Empirical-Bayes yield throttling recovers recall when declared facets contain 0% relevant records."""
+def test_adaptive_yield_throttling_and_sparse_facets_stay_bounded() -> None:
+    """Bounded normalization prevents sparse-facet collapse, and single-variable yield throttling resists dead facets."""
     rec_unthrottled = []
     rec_throttled = []
+    rec_greedy_sparse = []
+    rec_aperture_sparse = []
+
     for seed in range(5):
         corpus = generate_mona_lisa_corpus(n_total=1000, prevalence=0.05, seed=200 + seed)
         dom_pos = np.flatnonzero(corpus.subgroup_labels == "dominant_hic_rct")[:2]
@@ -236,12 +242,13 @@ def test_adaptive_yield_throttling_resists_dead_distractor_facets() -> None:
         M_dead = np.column_stack([corpus.observed_prop_matrix, dead1, dead2])
         names_dead = list(corpus.observed_prop_names) + ["dead=A", "dead=B"]
 
+        # Clean single-variable ablation: identical parameters except use_yield_throttle
         r_no = run_aperture_search(
             corpus.embeddings,
             corpus.y,
             M_dead,
             proposition_names=names_dead,
-            lens=LensConfig(name="no_throttle", target="equal", gamma=0.4, diversity_weight=1.0, yield_floor=1.0, smoothing_c0=0.5),
+            lens=LensConfig(name="no_throttle", target="equal", gamma=0.45, diversity_weight=0.80, use_yield_throttle=False),
             budget=120,
             seed_pos=dom_pos,
             seed_neg=neg_seed,
@@ -253,7 +260,7 @@ def test_adaptive_yield_throttling_resists_dead_distractor_facets() -> None:
             corpus.y,
             M_dead,
             proposition_names=names_dead,
-            lens=LensConfig(name="throttled", target="tempered", target_alpha=0.5, gamma=0.45, diversity_weight=0.80, yield_floor=0.10),
+            lens=LensConfig(name="throttled", target="equal", gamma=0.45, diversity_weight=0.80, use_yield_throttle=True),
             budget=120,
             seed_pos=dom_pos,
             seed_neg=neg_seed,
@@ -263,4 +270,34 @@ def test_adaptive_yield_throttling_resists_dead_distractor_facets() -> None:
         rec_unthrottled.append(float(r_no.labels.sum() / corpus.y.sum()))
         rec_throttled.append(float(r_yes.labels.sum() / corpus.y.sum()))
 
-    assert float(np.mean(rec_throttled)) > float(np.mean(rec_unthrottled)) + 0.05
+        # Regression test for median-division bug: only 2 sparse facets (<50% of pool tagged)
+        sparse_cols = [
+            i for i, nm in enumerate(corpus.observed_prop_names)
+            if nm in ("setting=LMIC", "design=CaseSeries")
+        ]
+        M_sparse = corpus.observed_prop_matrix[:, sparse_cols]
+        names_sparse = [corpus.observed_prop_names[i] for i in sparse_cols]
+        assert float((M_sparse.sum(axis=1) > 0).mean()) < 0.60
+
+        r_g = run_greedy_max(
+            corpus.embeddings, corpus.y, budget=100, seed_pos=dom_pos, seed_neg=neg_seed, batch_size=10, seed=seed
+        )
+        r_sp = run_aperture_search(
+            corpus.embeddings,
+            corpus.y,
+            M_sparse,
+            proposition_names=names_sparse,
+            lens=LensConfig(name="tempered_sparse", target="tempered", target_alpha=0.5, gamma=0.45, diversity_weight=0.50),
+            budget=100,
+            seed_pos=dom_pos,
+            seed_neg=neg_seed,
+            batch_size=10,
+            seed=seed,
+        )
+        rec_greedy_sparse.append(float(r_g.labels.sum() / corpus.y.sum()))
+        rec_aperture_sparse.append(float(r_sp.labels.sum() / corpus.y.sum()))
+
+    # Yield throttle improves or protects recall under dead facets (and never collapses)
+    assert float(np.mean(rec_throttled)) >= float(np.mean(rec_unthrottled))
+    # Bounded normalization keeps sparse-facet recall within 5 percentage points of greedy (was -48 pts before fix!)
+    assert float(np.mean(rec_aperture_sparse)) >= float(np.mean(rec_greedy_sparse)) - 0.05

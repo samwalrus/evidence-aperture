@@ -401,7 +401,8 @@
     <div class="nav-links">
       <a href="#mona-lisa">The Idea</a>
       <a href="#practice">Current Practice</a>
-      <a href="#objective">Unified Metric</a>
+      <a href="#objective">Metrics</a>
+      <a href="#causal-dgp">Simulation DAG</a>
       <a href="#benchmarks">Honest Benchmarks</a>
       <a href="#status">Go/No-Go Plan</a>
     </div>
@@ -433,20 +434,20 @@
 
     <div class="stat-strip">
       <div class="stat-card">
-        <div class="stat-num teal">Tempered &alpha; Dial</div>
-        <div class="stat-label">Target-parameterized <strong>rU<sub>q*,&gamma;</sub></strong> with <em>q*<sub>g</sub> &prop; p<sub>g</sub><sup>&alpha;</sup></em> (&alpha;=0.5 tempered default, &alpha;=0 equal breadth, &alpha;=1 proportional); exact <code>rAUC</code> at &gamma;=1.</div>
+        <div class="stat-num teal">&alpha;-nDCG + rU<sub>q*,&gamma;</sub></div>
+        <div class="stat-label">Pre-registered primary early-discovery utility (<strong>&alpha;-nDCG</strong>) + power-law <strong>rU<sub>q*,&gamma;</sub></strong> sensitivity check (exact <code>rAUC</code> at &gamma;=1).</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num indigo">Adaptive Yield</div>
-        <div class="stat-label">Anytime interleaving with overlap credit + Beta-Bernoulli turn throttling: recovers <strong>+11.5&ndash;12.6 pts recall</strong> under dead distractor facets.</div>
+        <div class="stat-num indigo">Bounded Score</div>
+        <div class="stat-label">Bonus normalized in <code>[0, 1]</code> (max 2&times; boost at w=0.5) + per-facet <em>q*</em> normalization + cumulative Empirical-Bayes yield throttle.</div>
       </div>
       <div class="stat-card">
         <div class="stat-num amber">13 / 13 Tests</div>
-        <div class="stat-label">Exact <code>rAUC</code> identity, H&ouml;lder/Bhattacharyya theorem, 0 false flags on oracle screening, dead-facet throttling, &amp; anti-leakage simulator.</div>
+        <div class="stat-label">Verified: <code>rAUC</code> identity, sparse-facet boundedness, dead-facet throttle ablation, oracle-safe FDR audit, &amp; anti-leakage simulator.</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num rose">Pre-Go/No-Go</div>
-        <div class="stat-label">Next milestone: test on real Cochrane screening pools with pre-specified clinical subgroups &amp; LLM zero-shot screening before scaling.</div>
+        <div class="stat-num rose">Not Yet Beating Greedy</div>
+        <div class="stat-label">On real SYNERGY+ bibliographic facets, greedy still leads. Next: 5-review clinical subgroup check &amp; Cochrane/CLEF TAR Go/No-Go test.</div>
       </div>
     </div>
   </div>
@@ -556,7 +557,7 @@
           Fast orientation and strong structured text extraction (~88&ndash;90% with human checks). Increasingly used for quick informal reviews.
         </p>
         <p style="font-size:0.86rem; color:var(--ink); margin:0;">
-          <strong>Recent 2026 audits:</strong> In <strong>SciConBench</strong> (Jung et al., 2026), the best agent reached factual F1 = 0.337 under clean-room synthesis. In <strong>CESS</strong> (Xiao et al., 2026), adaptive search skewed conclusions over fixed pools—and plain sequential IPW made error <em>worse</em> than the raw mean.
+          <strong>Recent 2026 audits:</strong> In <strong>SciConBench</strong> (Jung et al., 2026), the best agent reached factual F1 = 0.337 under clean-room synthesis. In <strong>CESS</strong> (Xiao et al., 2026), adaptive search skewed conclusions over fixed pools&mdash;plain sequential IPW worsened error (0.188 vs 0.174), while CESS's stabilized model-assisted correction cut error by 9.2% (0.158).
         </p>
       </div>
 
@@ -583,13 +584,13 @@
     </p>
 
     <div class="formula-box">
-      U<sub>q*,&gamma;</sub>(S_r) = [ &Sigma;<sub>g</sub> (q*_g)<sup>1&minus;&gamma;</sup> &middot; x_g(S_r)<sup>&gamma;</sup> ] / [ &Sigma;<sub>g</sub> (q*_g)<sup>1&minus;&gamma;</sup> &middot; n_g<sup>&gamma;</sup> ],    rU<sub>q*,&gamma;</sub>(&pi;) = &int;<sub>0</sub><sup>1</sup> U<sub>q*,&gamma;</sub>(S_r(&pi;)) &middot; p(r) dr
+      Primary (early discovery):  U<sup>&alpha;-nDCG</sup>(S_r) = &Sigma;<sub>g</sub> q*_g &middot; [1 &minus; (1&minus;&alpha;)<sup>x_g(S_r)</sup>] / [1 &minus; (1&minus;&alpha;)<sup>n_g</sup>]
       <br/>
-      &bull; Tempered target dial: q*_g &prop; p_g<sup>&alpha;</sup>  (&alpha;=0.5 protects rare strata by 1/&radic;p_g; &alpha;=0 equal breadth; &alpha;=1 proportional)
+      Sensitivity (depth / mix):  U<sub>q*,&gamma;</sub>(S_r) = [&Sigma;<sub>g</sub> (q*_g)<sup>1&minus;&gamma;</sup> &middot; x_g(S_r)<sup>&gamma;</sup>] / [&Sigma;<sub>g</sub> (q*_g)<sup>1&minus;&gamma;</sup> &middot; n_g<sup>&gamma;</sup>],    rU = &int;<sub>0</sub><sup>1</sup> U(S_r) p(r) dr
       <br/>
-      &bull; Exact interior optimum at K finds:  x_g = K &middot; q*_g  (for EVERY &gamma; &isin; (0, 1) &mdash; zero size inversion!)
+      &bull; Disjoint single-facet identities: interior optimum x_g = K&middot;q*_g (&gamma;&lt;1); exact rAUC nesting at &gamma;=1; multi-facet averaged per facet.
       <br/>
-      &bull; Exact rAUC nesting:  at &gamma; = 1, U<sub>q*,1</sub>(S_r) &equiv; TPR(S_r) identically for ANY target q*
+      &bull; Bounded search rule (close to xQuAD):  score(d) = p&#770;_d &middot; [(1&minus;w) + w &middot; (&Delta;U<sub>yield</sub>(d) / gain_cap)],  bonus &isin; [0, 1]
     </div>
 
     <div class="card">
@@ -628,60 +629,177 @@
   </div>
 </section>
 
-<!-- Section 4: Honest Benchmarks -->
+<!-- Section 4: Explicit Simulation Causal Diagram (DAG) -->
+<section id="causal-dgp">
+  <div class="container">
+    <h2>4. Inside the Simulation: Causal Structure (DAG) &amp; Explicit Assumptions</h2>
+    <p class="sec-lead">
+      Simulators embed assumptions, so every causal arrow in <code>simulator.py</code> is laid out explicitly below (following epidemiology selection-bias DAG conventions; cf. Millard et al., 2023). Crucially, <strong>held-out clinical effects and outcome polarity are never observed by any ranker</strong>, and no observed facet leaks them deterministically—while conditioning on the screening node <em>S<sub>r</sub></em> creates selection bias when dominant clusters have stronger text signal and hold the initial seed.
+    </p>
+
+    <div class="card">
+      <div class="chart-wrap">
+        <svg viewBox="0 0 920 355" role="img" aria-label="Causal DAG of the synthetic rapid-review simulator showing Latent Relevance Y, Latent Subgroup G, Observed Text Embedding X, Observed Facets F_obs, Held-Out Effect E, Seed S_0, Dead Facets, and Selection Collider S_r">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+            <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c"/>
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+            </marker>
+          </defs>
+
+          <!-- Legend strip -->
+          <rect x="16" y="10" width="888" height="32" rx="7" fill="#f4f2ee" stroke="#e2dfd8"/>
+          <rect x="30" y="19" width="14" height="14" rx="3" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+          <text x="50" y="30" font-size="11.5" font-weight="600" fill="#181c24">Latent Data Generator</text>
+          <rect x="206" y="19" width="14" height="14" rx="3" fill="#e6f6f4" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="226" y="30" font-size="11.5" font-weight="600" fill="#181c24">Observed by Ranker</text>
+          <rect x="374" y="19" width="14" height="14" rx="3" fill="#fff0f3" stroke="#be123c" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="394" y="30" font-size="11.5" font-weight="600" fill="#181c24">Held-Out / Unobserved</text>
+          <rect x="556" y="19" width="14" height="14" rx="3" fill="#fef6e4" stroke="#b45309" stroke-width="2"/>
+          <text x="576" y="30" font-size="11.5" font-weight="600" fill="#181c24">Selection Node (Conditioned Collider)</text>
+          <rect x="802" y="19" width="14" height="14" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="822" y="30" font-size="11.5" font-weight="600" fill="#181c24">Stress Test</text>
+
+          <!-- Edges -->
+          <!-- Y -> G -->
+          <line x1="168" y1="115" x2="168" y2="165" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+          <!-- Y -> X -->
+          <path d="M 248 86 L 340 86" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+          <!-- G -> X -->
+          <path d="M 248 188 L 340 106" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+          <!-- Y -> F_obs -->
+          <path d="M 248 102 L 340 184" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+          <!-- G -> F_obs -->
+          <path d="M 248 202 L 340 202" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+          <!-- G -> E (dashed held-out) -->
+          <path d="M 248 228 L 340 294" fill="none" stroke="#be123c" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-rose)"/>
+          <!-- Y -> E (subtle curve) -->
+          <path d="M 88 115 C 40 190, 48 308, 340 308" fill="none" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-rose)"/>
+          <!-- Y -> Dead facets -->
+          <path d="M 210 60 C 310 42, 540 42, 650 62" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+          <!-- X -> S_r -->
+          <path d="M 596 92 L 664 166" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+          <!-- F_obs -> S_r -->
+          <path d="M 596 202 L 664 196" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+          <!-- Seed -> S_r -->
+          <path d="M 780 282 L 780 236" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+          <!-- Dead -> S_r -->
+          <path d="M 780 116 L 780 156" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+          <!-- Node: Y -->
+          <rect x="88" y="60" width="160" height="55" rx="9" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8"/>
+          <text x="168" y="81" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e1b4b">Latent Relevance Y</text>
+          <text x="168" y="99" text-anchor="middle" font-size="10.8" fill="#4338ca">P(Y=1) = 4% (N = 2,000)</text>
+
+          <!-- Node: G -->
+          <rect x="88" y="167" width="160" height="72" rx="9" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8"/>
+          <text x="168" y="187" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e1b4b">Latent Subgroup G</text>
+          <text x="168" y="204" text-anchor="middle" font-size="10.2" fill="#312e81">60% HIC RCT &middot; 22% Cohort</text>
+          <text x="168" y="219" text-anchor="middle" font-size="10.2" fill="#312e81">12% LMIC RCT &middot; 6% Elusive</text>
+
+          <!-- Node: X -->
+          <rect x="342" y="56" width="254" height="68" rx="9" fill="#e6f6f4" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="469" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#134e4a">Observed Text Embedding X &isin; R&#x00B2;&#x2074;</text>
+          <text x="469" y="94" text-anchor="middle" font-size="10.5" fill="#0f766e">Signal strength: 2.5 / 1.9 / 1.4 / 1.0 + noise</text>
+          <text x="469" y="110" text-anchor="middle" font-size="10.2" fill="#555e6e">Irrelevant: 6 distractor clusters + N(0, I)</text>
+
+          <!-- Node: F_obs -->
+          <rect x="342" y="162" width="254" height="80" rx="9" fill="#e6f6f4" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="469" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#134e4a">Observed Facets F_obs</text>
+          <text x="469" y="199" text-anchor="middle" font-size="10.5" fill="#0f766e">setting, design (10% random flip noise)</text>
+          <text x="469" y="215" text-anchor="middle" font-size="10.5" fill="#0f766e">Stochastic rob &amp; reporting (0.82/0.65/0.60/0.35)</text>
+          <text x="469" y="231" text-anchor="middle" font-size="10" fill="#555e6e">No deterministic leak from E or O</text>
+
+          <!-- Node: Held-Out E & O -->
+          <rect x="342" y="272" width="254" height="66" rx="9" fill="#fff0f3" stroke="#be123c" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <text x="469" y="293" text-anchor="middle" font-size="12.5" font-weight="700" fill="#881337">Held-Out Effect E &amp; Polarity O</text>
+          <text x="469" y="310" text-anchor="middle" font-size="10.5" fill="#be123c">Means: +0.45 / +0.25 / &minus;0.10 / &minus;0.25</text>
+          <text x="469" y="326" text-anchor="middle" font-size="10.2" font-weight="600" fill="#9f1239">UNOBSERVED BY ALL ALGORITHMS</text>
+
+          <!-- Node: Dead Facets -->
+          <rect x="666" y="56" width="234" height="58" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <text x="783" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Stress Test: Dead / Sparse Facets</text>
+          <text x="783" y="95" text-anchor="middle" font-size="10.2" fill="#475569">+2 dead (20% pool, 0% pos) OR 2 sparse (&lt;50%)</text>
+
+          <!-- Node: S_r (Collider) -->
+          <rect x="666" y="158" width="234" height="76" rx="9" fill="#fef6e4" stroke="#b45309" stroke-width="2.4"/>
+          <text x="783" y="180" text-anchor="middle" font-size="12.8" font-weight="800" fill="#78350f">Screened S_r = 1 (Budget r)</text>
+          <text x="783" y="198" text-anchor="middle" font-size="10.4" fill="#92400e">Conditioning on S_r induces selection bias</text>
+          <text x="783" y="215" text-anchor="middle" font-size="10.2" fill="#92400e">when greedy / cutoffs / salience favor HIC</text>
+
+          <!-- Node: Seed S_0 -->
+          <rect x="666" y="284" width="234" height="54" rx="9" fill="#e6f6f4" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="783" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">Initial Seed S_0 (Identical Across Methods)</text>
+          <text x="783" y="322" text-anchor="middle" font-size="10.4" fill="#0f766e">2 dominant HIC RCT positives + 4 negatives</text>
+        </svg>
+      </div>
+      <div class="callout amber" style="margin-top:14px;">
+        <strong>What the simulator assumes (and why it cannot decide Go/No-Go):</strong> (1) Subgroup clinical effects <em>E</em> correlate with observable facets <em>F<sub>obs</sub></em>; (2) text representations <em>X</em> are unit-normalized Gaussian mixtures rather than real medical abstracts; (3) the simulator tests algorithmic sanity (boundedness, dead/sparse-facet safety, controllability), never real clinical utility.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Honest Benchmarks -->
 <section id="benchmarks">
   <div class="container">
-    <h2>4. Honest Preliminary Benchmarks (Clean, Leak-Free Runs)</h2>
+    <h2>5. Honest Benchmarks (40 Fresh Seeds + Real SYNERGY+ Status)</h2>
     <p class="sec-lead">
-      After an adversarial peer review exposed simulator tag leakage, unconditioned bias-audit artifacts, and artificial unrelated-review umbrellas in our first prototype, we fixed every bug and re-ran clean benchmarks against strong IR and practice baselines (including <code>xQuAD</code>, <code>MMR</code>, <code>per_facet_greedy</code>, <code>hard_filter_max</code>, and <code>llm_popularity_proxy</code>).
+      After fixing a serious sparse-facet median-normalization bug (which dropped recall to 17% when &lt;50% of records were tagged) and removing simulator tuning, we evaluated the bounded score (<code>w = 0.50</code>, per-facet <em>q*</em> normalization) on <strong>40 fresh untouched seeds</strong> alongside real SYNERGY+ v4.0 results.
     </p>
 
     <div class="card">
       <div class="tabs" id="benchTabs">
-        <button class="tab active" data-bench="synth">Non-Leaky Synthetic Suite (10 Seeds)</button>
-        <button class="tab" data-bench="dead">Dead-Facet Stress Test (+2 Distractors)</button>
-        <button class="tab" data-bench="synergy">Real SYNERGY+ Single Reviews (3 Seeds)</button>
+        <button class="tab active" data-bench="synth">40 Fresh Synthetic Seeds (Paired CIs)</button>
+        <button class="tab" data-bench="dead">Dead &amp; Sparse Facet Stress Tests</button>
+        <button class="tab" data-bench="synergy">Real SYNERGY+ v4.0 Status</button>
       </div>
       <div id="benchPanel"></div>
     </div>
   </div>
 </section>
 
-<!-- Section 5: Go/No-Go Plan -->
+<!-- Section 6: Go/No-Go Plan -->
 <section id="status">
   <div class="container">
-    <h2>5. Where We Are Now &amp; The Go/No-Go Benchmark Gate</h2>
+    <h2>6. Pre-Registered Go/No-Go Plan (Before Any Further Build)</h2>
     <p class="sec-lead">
-      Rather than bolting on complex machinery before proving real-world value, our roadmap gates further engineering on a single, pre-specified clinical benchmark.
+      No version of Aperture beats plain greedy screening on real reviews yet. Rather than tuning further on synthetic data, our next steps test whether greedy actually misses clinical subgroups on Cochrane intervention reviews.
     </p>
 
     <div class="grid-3">
       <div class="phase-card done">
-        <span class="badge emerald">Done &middot; Clean v2 Foundation</span>
-        <h3>Metric, Adaptive Interleaving, &amp; Auditor</h3>
+        <span class="badge emerald">Done &middot; Clean Bounded Baseline</span>
+        <h3>Metric, Bounded Score, &amp; Auditor</h3>
         <ul>
-          <li>Unified H&ouml;lder/R&eacute;nyi utility <code>rU_{q*, gamma}</code> with tempered dial <em>q*<sub>g</sub> &prop; p<sub>g</sub><sup>&alpha;</sup></em> (no size inversion, exact <code>rAUC</code> nesting).</li>
-          <li>v2 adaptive-yield interleaving (overlap credit + Beta-Bernoulli turn throttling for dead/exhausted facets) closing the v0 recall gap to &le;0.13 pts on synthetic and 0 pts on <code>Walker_2018</code>.</li>
-          <li>Relevance-conditioned FDR bias auditor (0 false flags on oracle screening) &amp; separate random-sample missed-record CI estimator (13/13 tests passing).</li>
+          <li>Pre-registered utility hierarchy: <strong>&alpha;-nDCG</strong> (early discovery) + power-law <code>rU_{q*, 0.5}</code> (depth/mix sensitivity, exact <code>rAUC</code> at &gamma;=1).</li>
+          <li>Bounded <code>[0, 1]</code> bonus (max 2&times; boost at <code>w=0.50</code>), per-facet <em>q*</em> normalization, and cumulative Empirical-Bayes yield throttle (13/13 tests passing).</li>
+          <li>Explicit simulation causal DAG, oracle-safe FDR bias auditor (with power caveats), and budgeted Clopper-Pearson lower-bound reporting.</li>
         </ul>
       </div>
 
       <div class="phase-card next">
-        <span class="badge amber">Next &middot; Decisive Go/No-Go Test</span>
-        <h3>Cochrane / CLEF eHealth TAR Benchmark</h3>
+        <span class="badge amber">Next &middot; Decisive 5-Review + Full Go/No-Go</span>
+        <h3>Cochrane / CLEF TAR Clinical Benchmark</h3>
         <ul>
-          <li>Join real screening pools (e.g., CLEF eHealth TAR) with Cochrane's own <strong>pre-specified clinical subgroups &amp; extracted effects</strong> (never shown to algorithms).</li>
-          <li>Add <strong>LLM zero-shot screening</strong> as a mandatory baseline alongside multi-seed greedy, per-PICO queries, <code>xQuAD</code>, and <code>MMR</code>.</li>
-          <li><strong>Go rule:</strong> beat best simple baseline on hidden subgroup recall (95% CI &gt; 0 across reviews) while losing &le; 5 pts of overall recall.</li>
+          <li><strong>Step 1 (fast kill test):</strong> Hand-label clinical subgroups for 5 Cochrane intervention reviews and check if greedy misses any at 10% budget.</li>
+          <li><strong>Step 2 (full test, &ge;20 reviews):</strong> CLEF TAR intervention pools (MIT) + SIGIR 2017 (confirm license) + Cochrane permission for subgroup/effect tables.</li>
+          <li><strong>Locked protocol:</strong> Mean subgroup recall @ 10% (seeds excluded); fixed comparator <code>greedy_max</code> + <code>xQuAD</code>, LLM zero-shot ranker (with leakage check), &amp; LLM+greedy hybrid. <strong>Go:</strong> 95% CI &gt; 0 and overall recall lower bound &gt; &minus;5 pts.</li>
         </ul>
       </div>
 
       <div class="phase-card planned">
-        <span class="badge indigo">If Go &middot; Lean Practical Tool</span>
-        <h3>Focused Review Tool (or Publish Audit)</h3>
+        <span class="badge indigo">Decision Branch</span>
+        <h3>Lean Clinical Tool &mdash; or Publish Audit</h3>
         <ul>
-          <li><strong>If Go passes:</strong> build a lean tool where reviewers declare facets, an LLM extracts them on a locked pool, a target-quota allocator spends the budget, and a calibrated audit reports missed evidence.</li>
-          <li><strong>If Go fails:</strong> publish the honest negative result and the relevance-conditioned selection-bias audit framework.</li>
+          <li><strong>If Go passes:</strong> build a lean workflow where reviewers declare clinical facets, an LLM extracts them over a locked pool, bounded interleaving allocates turns, and stratified reporting + audit summarizes what remains.</li>
+          <li><strong>If greedy doesn't miss subgroups (or Go fails):</strong> stop algorithm tuning and publish the honest negative result, metric analysis, and selection-bias audit.</li>
         </ul>
       </div>
     </div>
@@ -950,10 +1068,10 @@ updateRuLab();
 // ==================== 3. Honest Benchmarks Tabs ====================
 const BENCH_VIEWS = {
   synth: `
-    <span class="badge teal">Non-Leaky Synthetic Suite (N = 2,000, 4% Prevalence, 10 Seeds)</span>
-    <h3>v2 Adaptive-Yield Interleaving Closes the Recall Gap Against Greedy &amp; xQuAD</h3>
+    <span class="badge teal">40 Fresh Untouched Synthetic Seeds (1000..1039, N = 2,000, 4% Prevalence, Bounded w = 0.50)</span>
+    <h3>Paired Comparison vs. Greedy (No Simulator Tuning; Fixed &gamma;=0.45, w=0.50)</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      Removing the leftover 5% global noise floor and adding Empirical-Bayes subgroup yield throttling completely closed v0's 7.5-point recall drop. On clean facets, <code>aperture:equal_breadth</code> achieves the highest <code>rU_temp</code> and <code>rU_eq</code>, cuts budget-to-all-subgroups by <strong>37%</strong> vs. <code>greedy_max</code>, and loses just <strong>0.13 pts</strong> of recall (<code>64.87%</code> vs. <code>65.00%</code>).
+      On 40 fresh seeds, bounded <code>aperture:equal</code> improves mean subgroup recall (<code>+1.17 pts</code>, 95% CI <code>[+0.14, +2.20]</code>) and &alpha;-nDCG (<code>+0.0189</code>, CI <code>[+0.006, +0.032]</code>) with no recall loss versus <code>greedy_max</code>, performing comparably to <code>xQuAD</code> (<code>&alpha;-nDCG +0.0205</code>). Bounded <code>tempered</code> stays essentially flat versus greedy on these clean facets while preserving recall.
     </p>
     <div class="table-wrap">
       <table>
@@ -961,100 +1079,90 @@ const BENCH_VIEWS = {
           <tr>
             <th>Strategy</th>
             <th class="num">rAUC@0.20</th>
-            <th class="num">rU_prop@0.20</th>
+            <th class="num">rU_aNDCG@0.20</th>
             <th class="num">rU_temp@0.20</th>
-            <th class="num">rU_eq@0.20</th>
             <th class="num">Recall@10%</th>
-            <th class="num">Worst Sub@10%</th>
-            <th class="num">Budget All 4</th>
-            <th class="num">Cal TV@10%</th>
+            <th class="num">Mean Sub@10%</th>
+            <th class="num">&Delta; Mean Sub vs Greedy (95% CI)</th>
+            <th class="num">&Delta; &alpha;-nDCG vs Greedy (95% CI)</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>random</td><td class="num">0.0879</td><td class="num">0.2500</td><td class="num">0.2503</td><td class="num">0.2491</td><td class="num">0.0863</td><td class="num">0.0021</td><td class="num">22.18%</td><td class="num">0.2662</td></tr>
-          <tr class="warn-row"><td>hard_filter_max (formal cutoff)</td><td class="num">0.5133</td><td class="num">0.6571</td><td class="num">0.6150</td><td class="num">0.5666</td><td class="num">0.5712</td><td class="num">0.0100</td><td class="num">41.82%</td><td class="num">0.2142</td></tr>
-          <tr class="warn-row"><td>llm_popularity_proxy (salience)</td><td class="num">0.5286</td><td class="num">0.6399</td><td class="num">0.5857</td><td class="num">0.5257</td><td class="num">0.5950</td><td class="num">0.0100</td><td class="num">30.46%</td><td class="num">0.2806</td></tr>
-          <tr><td>greedy_max (ASReview max)</td><td class="num">0.5728</td><td class="num">0.6990</td><td class="num">0.6660</td><td class="num">0.6311</td><td class="num"><strong>0.6500</strong></td><td class="num">0.1811</td><td class="num">6.02%</td><td class="num">0.2067</td></tr>
-          <tr><td>embedding_mmr (0.65)</td><td class="num">0.5289</td><td class="num">0.6640</td><td class="num">0.6399</td><td class="num">0.6149</td><td class="num">0.6200</td><td class="num"><strong>0.2278</strong></td><td class="num">5.18%</td><td class="num">0.1955</td></tr>
-          <tr><td>xquad (Santos et al., 2010)</td><td class="num">0.5659</td><td class="num">0.6966</td><td class="num">0.6657</td><td class="num">0.6331</td><td class="num">0.6450</td><td class="num">0.1956</td><td class="num">5.26%</td><td class="num">0.2052</td></tr>
-          <tr><td>per_facet_greedy (by setting)</td><td class="num">0.4934</td><td class="num">0.6377</td><td class="num">0.6214</td><td class="num">0.6055</td><td class="num">0.5775</td><td class="num">0.1567</td><td class="num">5.96%</td><td class="num">0.1952</td></tr>
-          <tr><td>aperture:proportional (&alpha;=1.0)</td><td class="num"><strong>0.5771</strong></td><td class="num"><strong>0.7009</strong></td><td class="num">0.6678</td><td class="num">0.6328</td><td class="num"><strong>0.6500</strong></td><td class="num">0.1811</td><td class="num">6.89%</td><td class="num">0.2098</td></tr>
-          <tr class="hi-row"><td>aperture:tempered_diverse (&alpha;=0.5)</td><td class="num">0.5669</td><td class="num">0.6976</td><td class="num">0.6686</td><td class="num">0.6382</td><td class="num">0.6487</td><td class="num">0.1811</td><td class="num">5.32%</td><td class="num">0.2042</td></tr>
-          <tr class="hi-row"><td>aperture:equal_breadth (&alpha;=0.0)</td><td class="num">0.5574</td><td class="num">0.6969</td><td class="num"><strong>0.6721</strong></td><td class="num"><strong>0.6463</strong></td><td class="num">0.6487</td><td class="num">0.2167</td><td class="num"><strong>3.80%</strong></td><td class="num">0.1877</td></tr>
-          <tr><td>aperture:lens_equity_lmic</td><td class="num">0.5375</td><td class="num">0.6768</td><td class="num">0.6574</td><td class="num">0.6381</td><td class="num">0.6325</td><td class="num">0.2156</td><td class="num">4.65%</td><td class="num"><strong>0.1786</strong></td></tr>
+          <tr class="warn-row"><td>hard_filter_max</td><td class="num">0.4945</td><td class="num">0.6264</td><td class="num">0.5989</td><td class="num">0.5575</td><td class="num">0.3451</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+          <tr class="warn-row"><td>llm_popularity_proxy</td><td class="num">0.5074</td><td class="num">0.5154</td><td class="num">0.5668</td><td class="num">0.5725</td><td class="num">0.3052</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+          <tr><td>greedy_max (reference)</td><td class="num">0.5597</td><td class="num">0.7240</td><td class="num">0.6548</td><td class="num">0.6316</td><td class="num">0.4352</td><td class="num">ref</td><td class="num">ref</td></tr>
+          <tr><td>embedding_mmr (0.65)</td><td class="num">0.5198</td><td class="num">0.7256</td><td class="num">0.6290</td><td class="num">0.6081</td><td class="num">0.4303</td><td class="num">&minus;0.0049 [&minus;0.022, +0.012]</td><td class="num">+0.0017 [&minus;0.016, +0.020]</td></tr>
+          <tr class="hi-row"><td>xquad (w=0.50)</td><td class="num">0.5542</td><td class="num">0.7445</td><td class="num">0.6574</td><td class="num">0.6312</td><td class="num">0.4392</td><td class="num">+0.0040 [&minus;0.007, +0.015]</td><td class="num"><strong>+0.0205 [+0.007, +0.034]</strong></td></tr>
+          <tr><td>aperture:proportional (&alpha;=1.0)</td><td class="num">0.5616</td><td class="num">0.7328</td><td class="num">0.6594</td><td class="num">0.6331</td><td class="num">0.4353</td><td class="num">+0.0001 [&minus;0.006, +0.007]</td><td class="num">+0.0089 [&minus;0.002, +0.019]</td></tr>
+          <tr><td>aperture:tempered (&alpha;=0.5)</td><td class="num">0.5613</td><td class="num">0.7290</td><td class="num">0.6574</td><td class="num">0.6362</td><td class="num">0.4348</td><td class="num">&minus;0.0004 [&minus;0.009, +0.008]</td><td class="num">+0.0051 [&minus;0.002, +0.012]</td></tr>
+          <tr class="hi-row"><td>aperture:equal (&alpha;=0.0)</td><td class="num">0.5567</td><td class="num">0.7429</td><td class="num">0.6586</td><td class="num">0.6338</td><td class="num">0.4469</td><td class="num"><strong>+0.0117 [+0.001, +0.022]</strong></td><td class="num"><strong>+0.0189 [+0.006, +0.032]</strong></td></tr>
+          <tr class="hi-row"><td>aperture:lens_equity_lmic</td><td class="num">0.5530</td><td class="num">0.7678</td><td class="num">0.6619</td><td class="num">0.6294</td><td class="num">0.4575</td><td class="num"><strong>+0.0223 [+0.008, +0.037]</strong></td><td class="num"><strong>+0.0439 [+0.026, +0.062]</strong></td></tr>
         </tbody>
       </table>
     </div>
-    <div class="callout teal">
-      <strong>Relevance-Conditioned FDR Audit (y == 1, q &le; 0.05, seed 0 @ 10%):</strong> flags genuine recall bias in <code>greedy_max</code> (<code>setting=HIC AND reporting=Structured</code>: 91.5% recalled, lift 1.18&times;, q = 0.026) and reports <strong>zero significant recall bias</strong> for <code>aperture:equal_breadth</code>.
-    </div>
   `,
   dead: `
-    <span class="badge amber">Dead-Facet Stress Test (+2 Irrelevant Distractor Facets Covering 20% of Corpus, 10 Seeds)</span>
-    <h3>Why Adaptive Turn Throttling Matters When Declared Facets Are Empty</h3>
+    <span class="badge amber">40 Fresh Seeds &middot; Dead-Facet Throttle Ablation &amp; Sparse-Facet Regression Test</span>
+    <h3>Bounded [0, 1] Normalization Fixes Sparse Collapse; Yield Throttling Protects Dead Facets</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      If a reviewer declares facets that turn out to contain <strong>0% relevant papers</strong>, naive equal-turn interleaving wastes budget chasing empty haystacks (<code>50.37%</code> recall). Adding decayed Beta-Bernoulli subgroup yield throttling recovers <strong>+11.5 to +12.6 points of recall</strong>—though notice <code>xQuAD</code> (<code>64.62%</code>) remains a strong competitor under dead facets.
+      <strong>Dead facets (+2 distractors, 20% of pool, 0% relevant):</strong> <code>greedy_max</code> ignores facets and retains highest recall (<code>63.16%</code>); toggling <em>only</em> the Empirical-Bayes yield throttle recovers <code>+1.53 pts</code> on tempered (<code>61.41% &rarr; 62.94%</code>) and <code>+1.31 pts</code> on equal (<code>60.78% &rarr; 62.09%</code>).<br/>
+      <strong>Sparse facets (only <code>setting=LMIC</code> + <code>design=CaseSeries</code> declared, &lt;50% tagged):</strong> replacing median normalization with bounded <code>gain_cap</code> fixed a catastrophic drop from <code>~17%</code> back up to <strong><code>62.28%</code> recall</strong> while lifting mean subgroup recall to <code>47.12%</code> (vs. <code>43.52%</code> greedy, <code>45.98%</code> xQuAD).
     </p>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Strategy (+2 Dead Distractor Facets)</th>
+            <th>Stress Test</th>
+            <th>Strategy</th>
             <th class="num">rAUC@0.20</th>
+            <th class="num">rU_aNDCG@0.20</th>
             <th class="num">rU_temp@0.20</th>
-            <th class="num">rU_eq@0.20</th>
             <th class="num">Recall@10%</th>
-            <th class="num">Worst Sub@10%</th>
+            <th class="num">Mean Sub@10%</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="warn-row"><td>aperture:equal (no yield throttle)</td><td class="num">0.4354</td><td class="num">0.5746</td><td class="num">0.5528</td><td class="num">0.5037</td><td class="num">0.1644</td></tr>
-          <tr><td>aperture:equal_v2 (adaptive yield)</td><td class="num">0.5235</td><td class="num">0.6334</td><td class="num">0.6050</td><td class="num">0.6188</td><td class="num">0.1767</td></tr>
-          <tr class="hi-row"><td>aperture:tempered_v2 (adaptive yield, &alpha;=0.5)</td><td class="num">0.5521</td><td class="num">0.6497</td><td class="num">0.6171</td><td class="num">0.6300</td><td class="num">0.1811</td></tr>
-          <tr class="hi-row"><td>xquad (+2 dead)</td><td class="num"><strong>0.5638</strong></td><td class="num"><strong>0.6613</strong></td><td class="num"><strong>0.6275</strong></td><td class="num"><strong>0.6462</strong></td><td class="num"><strong>0.1900</strong></td></tr>
+          <tr class="hi-row"><td rowspan="6"><strong>+2 Dead Facets</strong><br/><span style="color:var(--muted); font-size:0.78rem;">20% pool, 0% relevant</span></td><td>greedy_max (ignores facets)</td><td class="num"><strong>0.5597</strong></td><td class="num">0.7240</td><td class="num">0.6548</td><td class="num"><strong>0.6316</strong></td><td class="num">0.4352</td></tr>
+          <tr><td>xquad (+2 dead)</td><td class="num">0.5514</td><td class="num"><strong>0.7421</strong></td><td class="num">0.6547</td><td class="num">0.6312</td><td class="num"><strong>0.4427</strong></td></tr>
+          <tr><td>aperture:tempered (no throttle)</td><td class="num">0.5382</td><td class="num">0.7323</td><td class="num">0.6437</td><td class="num">0.6141</td><td class="num">0.4334</td></tr>
+          <tr class="hi-row"><td>aperture:tempered (+ yield throttle)</td><td class="num">0.5558</td><td class="num">0.7341</td><td class="num"><strong>0.6554</strong></td><td class="num">0.6294</td><td class="num">0.4354</td></tr>
+          <tr><td>aperture:equal (no throttle)</td><td class="num">0.5351</td><td class="num">0.7384</td><td class="num">0.6433</td><td class="num">0.6078</td><td class="num">0.4298</td></tr>
+          <tr><td>aperture:equal (+ yield throttle)</td><td class="num">0.5508</td><td class="num">0.7380</td><td class="num">0.6535</td><td class="num">0.6209</td><td class="num">0.4374</td></tr>
+
+          <tr><td rowspan="3"><strong>2 Sparse Facets</strong><br/><span style="color:var(--muted); font-size:0.78rem;">LMIC + CaseSeries only</span></td><td>greedy_max</td><td class="num"><strong>0.5597</strong></td><td class="num">0.7240</td><td class="num"><strong>0.6548</strong></td><td class="num"><strong>0.6316</strong></td><td class="num">0.4352</td></tr>
+          <tr><td>xquad (2 sparse)</td><td class="num">0.5352</td><td class="num">0.7634</td><td class="num">0.6451</td><td class="num">0.6206</td><td class="num">0.4598</td></tr>
+          <tr class="hi-row"><td>aperture:bounded (tempered &amp; equal)</td><td class="num">0.5386</td><td class="num"><strong>0.7728</strong></td><td class="num">0.6508</td><td class="num">0.6228</td><td class="num"><strong>0.4712</strong></td></tr>
         </tbody>
       </table>
     </div>
   `,
   synergy: `
-    <span class="badge indigo">Real SYNERGY+ Single Reviews (3 Seeds Each, Relevance-Conditioned Audit)</span>
-    <h3>Real Noisy Metadata Proves Why Tempered (&alpha;=0.5) Beats Strict Equal (&alpha;=0)</h3>
+    <span class="badge indigo">Real SYNERGY+ v4.0 (43&ndash;46 Reviews, Bibliographic Facets)</span>
+    <h3>Honest Real-Review Status: Plain Greedy Still Leads on Bibliographic Facets</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      On <code>Appenzeller-Herzog_2019</code>, v2 <code>aperture:proportional</code> and <code>aperture:tempered_diverse</code> beat both <code>greedy_max</code> and <code>xQuAD</code> (while <code>per_facet_greedy</code> still wins when a positive seed per stratum is available). On <code>Walker_2018</code>, <code>aperture:proportional</code> and <code>tempered_diverse</code> match <code>greedy_max</code> at <strong>95.3% recall</strong>—whereas strict <code>equal_breadth</code> drops to <strong>83.3%</strong> because OpenAlex includes ~20 sparse metadata facets with near-zero relevant papers.
+      An independent peer-review sweep across <strong>43 SYNERGY+ v4.0 reviews</strong> (2 starts each, holding &gamma; and diversity weight equal so only &alpha; varies across 30&ndash;34 bibliographic facets) found that <strong>no version of Aperture beats plain greedy screening yet</strong> on recall or power-law <code>rU_eq</code>. Tempered (&alpha;=0.5) beat equal (&alpha;=0) by +3.1 pts recall (95% CI 1.4&ndash;4.8), and curating down to era/region/topic on 46 reviews did not rescue equal (&minus;6.1 pts vs greedy). Meanwhile, simple turn-taking beat greedy on 29 reviews under <strong>&alpha;-nDCG</strong> (+0.020, 95% CI 0.007&ndash;0.036) while losing under power-law (&minus;0.020).
     </p>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Review (Eval Facet)</th>
-            <th>Strategy</th>
-            <th class="num">rAUC@0.20</th>
-            <th class="num">rU_prop@0.20</th>
-            <th class="num">rU_temp@0.20</th>
-            <th class="num">Recall@10%</th>
-            <th class="num">Worst Sub@10%</th>
-            <th class="num">Cal TV@10%</th>
+            <th>Method (43 SYNERGY+ v4.0 Reviews, All 30&ndash;34 Facets)</th>
+            <th class="num">Recall @ 5%</th>
+            <th class="num">Recall @ 10%</th>
+            <th class="num">rU_eq (Power, &gamma;=0.5)</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td rowspan="6"><strong>Appenzeller-Herzog_2019</strong><br/><span style="color:var(--muted); font-size:0.78rem;">N=582, 8 pos (region)</span></td><td>greedy_max</td><td class="num">0.5041</td><td class="num">0.6257</td><td class="num">0.5924</td><td class="num">0.4583</td><td class="num">0.0000</td><td class="num">0.2583</td></tr>
-          <tr><td>xquad</td><td class="num">0.5095</td><td class="num">0.6432</td><td class="num">0.6116</td><td class="num">0.5000</td><td class="num">0.0000</td><td class="num">0.1333</td></tr>
-          <tr class="hi-row"><td>per_facet_greedy</td><td class="num"><strong>0.6008</strong></td><td class="num"><strong>0.7513</strong></td><td class="num"><strong>0.7617</strong></td><td class="num"><strong>0.7083</strong></td><td class="num"><strong>0.5000</strong></td><td class="num"><strong>0.0806</strong></td></tr>
-          <tr class="hi-row"><td>aperture:proportional (&alpha;=1.0)</td><td class="num">0.5859</td><td class="num">0.6789</td><td class="num">0.6470</td><td class="num">0.5417</td><td class="num">0.0000</td><td class="num">0.2250</td></tr>
-          <tr><td>aperture:tempered_diverse (&alpha;=0.5)</td><td class="num">0.5513</td><td class="num">0.6488</td><td class="num">0.6113</td><td class="num">0.5417</td><td class="num">0.0000</td><td class="num">0.2167</td></tr>
-          <tr><td>aperture:equal_breadth (&alpha;=0.0)</td><td class="num">0.4636</td><td class="num">0.5865</td><td class="num">0.5488</td><td class="num">0.4583</td><td class="num">0.0000</td><td class="num">0.2167</td></tr>
-
-          <tr><td rowspan="6"><strong>Walker_2018</strong><br/><span style="color:var(--muted); font-size:0.78rem;">N=11,735, 64 pos (primary_topic)</span></td><td>hard_filter_max</td><td class="num">0.7008</td><td class="num">0.8319</td><td class="num">0.8354</td><td class="num">0.7604</td><td class="num">0.7484</td><td class="num">0.0131</td></tr>
-          <tr><td>llm_popularity_proxy</td><td class="num">0.7131</td><td class="num">0.8351</td><td class="num">0.8415</td><td class="num">0.7552</td><td class="num">0.7233</td><td class="num">0.0350</td></tr>
-          <tr><td>greedy_max</td><td class="num">0.8511</td><td class="num">0.9148</td><td class="num">0.9158</td><td class="num"><strong>0.9531</strong></td><td class="num">0.9091</td><td class="num">0.0079</td></tr>
-          <tr class="hi-row"><td>aperture:proportional (&alpha;=1.0)</td><td class="num"><strong>0.8544</strong></td><td class="num"><strong>0.9164</strong></td><td class="num"><strong>0.9168</strong></td><td class="num"><strong>0.9531</strong></td><td class="num">0.9091</td><td class="num">0.0079</td></tr>
-          <tr class="hi-row"><td>aperture:tempered_diverse (&alpha;=0.5)</td><td class="num">0.8450</td><td class="num">0.9111</td><td class="num">0.9120</td><td class="num"><strong>0.9531</strong></td><td class="num">0.9091</td><td class="num">0.0079</td></tr>
-          <tr class="warn-row"><td>aperture:equal_breadth (&alpha;=0.0)</td><td class="num">0.8197</td><td class="num">0.8962</td><td class="num">0.8982</td><td class="num">0.8333</td><td class="num">0.8176</td><td class="num">0.0156</td></tr>
+          <tr class="hi-row"><td>greedy_max</td><td class="num"><strong>0.374</strong></td><td class="num"><strong>0.583</strong></td><td class="num"><strong>0.631</strong></td></tr>
+          <tr><td>aperture:proportional (&alpha;=1.0)</td><td class="num">0.359</td><td class="num">0.570</td><td class="num">0.617</td></tr>
+          <tr><td>aperture:tempered (&alpha;=0.5)</td><td class="num">0.348</td><td class="num">0.564</td><td class="num">0.626</td></tr>
+          <tr><td>aperture:equal (&alpha;=0.0)</td><td class="num">0.307</td><td class="num">0.533</td><td class="num">0.621</td></tr>
+          <tr><td>xquad</td><td class="num">0.339</td><td class="num">0.552</td><td class="num">0.616</td></tr>
         </tbody>
       </table>
     </div>
     <div class="callout amber">
-      <strong>Correction note:</strong> An earlier prototype reported "0.28&times; short-abstract bias" on <code>Appenzeller-Herzog_2019</code> and used an unrelated 3-review umbrella merge. Both were withdrawn: all 183 short abstracts in <code>Appenzeller-Herzog_2019</code> are irrelevant (0/183 positive), and merging unrelated diseases is not a realistic single rapid review.
+      <strong>Key takeaway:</strong> SYNERGY+ only gives bibliographic facets (era, region, OpenAlex topic), and single small reviews (6&ndash;64 positives) are underpowered for bias auditing. Whether greedy misses <em>clinical</em> subgroups (populations, harms, effect modifiers) on Cochrane intervention reviews is the decisive Go/No-Go test.
     </div>
   `
 };

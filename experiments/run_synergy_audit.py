@@ -117,7 +117,7 @@ def evaluate_synergy_dataset(
                 ds.y,
                 ds.facet_matrix,
                 proposition_names=ds.facet_names,
-                lens=LensConfig(name="proportional", target="proportional", gamma=0.50, diversity_weight=0.70),
+                lens=LensConfig(name="proportional", target="proportional", gamma=0.45, diversity_weight=0.50),
                 budget=budget,
                 seed_pos=seed_pos,
                 seed_neg=seed_neg,
@@ -129,7 +129,7 @@ def evaluate_synergy_dataset(
                 ds.y,
                 ds.facet_matrix,
                 proposition_names=ds.facet_names,
-                lens=LensConfig(name="tempered_diverse", target="tempered", target_alpha=0.50, gamma=0.45, diversity_weight=0.80),
+                lens=LensConfig(name="tempered_diverse", target="tempered", target_alpha=0.50, gamma=0.45, diversity_weight=0.50),
                 budget=budget,
                 seed_pos=seed_pos,
                 seed_neg=seed_neg,
@@ -141,7 +141,7 @@ def evaluate_synergy_dataset(
                 ds.y,
                 ds.facet_matrix,
                 proposition_names=ds.facet_names,
-                lens=LensConfig(name="equal_breadth", target="equal", gamma=0.40, diversity_weight=0.85),
+                lens=LensConfig(name="equal_breadth", target="equal", gamma=0.45, diversity_weight=0.50),
                 budget=budget,
                 seed_pos=seed_pos,
                 seed_neg=seed_neg,
@@ -154,17 +154,19 @@ def evaluate_synergy_dataset(
         for res in runs:
             order = res.completed_order(seed=seed)
             _, tv_eval = calibration_divergence_at_rate(ds.y, order, ds.primary_subgroups, rate=eval_rate)
+            sub_rec = subgroup_recall_at_rate(ds.y, order, ds.primary_subgroups, rate=eval_rate)
             rows.append(
                 {
                     "dataset": ds.name,
                     "strategy": res.strategy_name,
                     "rAUC@0.20": rauc(ds.y, order, rate_dist),
+                    "rU_aNDCG@0.20": ru_theta(ds.y, order, ds.primary_subgroups, rate_dist=rate_dist, concavity="alpha_ndcg", alpha=0.50, target="equal"),
                     "rU_prop@0.20": ru_theta(ds.y, order, ds.primary_subgroups, rate_dist=rate_dist, gamma=0.50, target="proportional"),
                     "rU_temp@0.20": ru_theta(ds.y, order, ds.primary_subgroups, rate_dist=rate_dist, gamma=0.50, target="tempered", target_alpha=0.50),
                     "rU_eq@0.20": ru_theta(ds.y, order, ds.primary_subgroups, rate_dist=rate_dist, gamma=0.50, target="equal"),
                     f"recall@{eval_rate:.0%}": float(ds.y[order[:k_eval]].sum() / ds.y.sum()),
+                    f"mean_sub@{eval_rate:.0%}": float(np.mean(list(sub_rec.values()))),
                     f"worst_sub@{eval_rate:.0%}": worst_subgroup_recall(ds.y, order, ds.primary_subgroups, rate=eval_rate),
-                    "budget_all_sub": budget_to_all_subgroups(ds.y, order, ds.primary_subgroups),
                     f"cal_TV@{eval_rate:.0%}": tv_eval,
                 }
             )
@@ -172,16 +174,22 @@ def evaluate_synergy_dataset(
             if seed == 0 and res.strategy_name == "greedy_max":
                 screened_mask = np.zeros(n, dtype=bool)
                 screened_mask[order[:k_eval]] = True
+                n_pos_tot = int(ds.y.sum())
+                n_missed_pos = int(ds.y[~screened_mask].sum())
                 audit = audit_selection_bias(
                     screened_mask, ds.facets_df, y=ds.y, min_support=3, alpha=0.05, top_k=6
                 )
-                rec_by_sub = subgroup_recall_at_rate(ds.y, order, ds.primary_subgroups, rate=eval_rate)
-                print(f"\n[Seed 0] greedy_max subgroup recall @ {eval_rate:.0%}: { {k: round(v, 3) for k, v in rec_by_sub.items()} }")
-                if not audit.empty:
+                print(f"\n[Seed 0] greedy_max subgroup recall @ {eval_rate:.0%}: { {k: round(v, 3) for k, v in sub_rec.items()} }")
+                if n_pos_tot < 20 or n_missed_pos < 5:
+                    print(
+                        f"[Seed 0] Audit underpowered / too few missed positives to test "
+                        f"(N_pos={n_pos_tot}, missed={n_missed_pos})."
+                    )
+                elif not audit.empty:
                     print(f"[Seed 0] Significant relevance-conditioned bias (y==1, FDR<=0.05) in greedy_max @ {eval_rate:.0%}:")
                     print(audit[["subgroup", "support", "selection_rate", "lift", "q_value", "direction"]].round(3).to_string(index=False))
                 else:
-                    print(f"[Seed 0] No statistically significant recall bias among relevant studies (y==1, FDR<=0.05).")
+                    print("[Seed 0] No bias detected at FDR <= 0.05 (note: small-N audits only detect large recall gaps).")
 
     df = pd.DataFrame(rows)
     summary = df.groupby("strategy", sort=False).mean(numeric_only=True)

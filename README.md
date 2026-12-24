@@ -2,7 +2,7 @@
 
 ### **[Interactive Companion & Visual Explainer → samwalrus.github.io/evidence-aperture](https://samwalrus.github.io/evidence-aperture/)**
 
-> **Status: Active Research Prototype (Pre-Go/No-Go Benchmark).** This repository formalizes rate-weighted target-distribution utility ($\text{rU}_{q^*, \gamma}$), implements **v2 anytime adaptive-yield interleaved screening**, compares against strong IR and practice baselines (`greedy_max`, `xquad`, `embedding_mmr`, `per_facet_greedy`, `hard_filter_max`, `llm_popularity_proxy`), and provides relevance-conditioned FDR bias auditing. See [Section 6](#6-evaluation-current-findings--gono-go-gate) for honest results and the real-data Cochrane/TAR Go/No-Go benchmark required before scaling the tool.
+> **Status: Pre-Go/No-Go Research Prototype.** This repository formalizes rate-weighted subgroup utilities ($\alpha$-nDCG and unified $\text{rU}_{q^*, \gamma}$), implements a bounded anytime interleaved screening rule (structurally close to `xQuAD` with a concave power + Empirical-Bayes yield novelty term), compares against strong IR and practice baselines, and provides relevance-conditioned FDR bias auditing. **Important caveat:** on real bibliographic SYNERGY+ reviews (v4.0), **no version of Aperture beats plain greedy screening yet**. See [Section 6](#6-evaluation-honest-status--pre-registered-gono-go-protocol) for the 40-fresh-seed synthetic results, real-review status, and the Cochrane clinical-subgroup benchmark required before further development.
 
 **Anytime, budget-transferable diverse evidence selection under explicit target lenses.**
 
@@ -19,118 +19,186 @@ If you run an image search for *"Mona Lisa"*, you don't want 9 near-identical co
 | ![Redundant Mona Lisa search results](docs/assets/mona_lisa_redundant.jpg) | ![Diverse Mona Lisa search results](docs/assets/mona_lisa_diverse.jpg) |
 | *9/9 relevant hits, 1/9 perspectives — tunnel vision* | *9/9 relevant hits, 9/9 distinct styles — full breadth* |
 
-The exact same budgeted-decision structure recurs across domains:
+The same budgeted-decision structure recurs across domains:
 * **Medicine & public health:** rapid reviews under tight deadlines (e.g., 1–2 week pandemic policy decisions; Tricco et al., 2020; Glasziou et al., 2020) where a pooled average alone can hide a missed patient population, rare adverse-event signal, or subgroup effect reversal.
 * **E-commerce & streaming:** Amazon shopping slates (Teo et al., 2016; Ding et al., 2019), Netflix homepage calibration (Gomez-Uribe & Hunt, 2015; Steck, 2018), YouTube DPPs (Wilhelm et al., 2018), and comprehensive product review selection (Tsaparas et al., 2011).
 * **Legal e-discovery & investigative journalism:** proportionality budgets / Early Case Assessment (Grossman & Cormack, 2013, 2015) and deadline-driven leak sensemaking (*Overview*; Brehmer et al., 2014).
 
-*(Conceptually cross-domain; our empirical benchmarks focus on medical systematic/rapid reviews first.)*
+*(Conceptually cross-domain; our empirical benchmarks target medical systematic/rapid reviews first.)*
 
-### What the evidence actually says about harm (important nuance)
-Meta-epidemiological simulations show that **pooled averages alone are not where the strongest harm lives**:
-* **Norman et al. (2019)** (48 Cochrane diagnostic reviews) found ~1.3% average estimation error at ~70% recall under priority screening (within the ~2% replication tolerance).
+### Where harm actually lives (important nuance)
+Meta-epidemiological studies show that **pooled averages alone are not where the strongest harm lives**:
+* **Norman et al. (2019)** (48 Cochrane diagnostic reviews) found ~1.3% average estimation error at ~70% recall under priority screening (within ~2% replication tolerance).
 * **Marshall et al. (2019)** (2,512 Cochrane reviews) found that rapid shortcuts frequently change effect estimates substantially, but showed **no systematic directional bias** in the pooled average.
-* **Cormack & Grossman (2015)** showed that continuous active learning rarely misses facets of relevance *at high recall*.
+* **Cormack & Grossman (2015)** (*Multi-Faceted Recall of Continuous Active Learning*) showed that continuous active learning rarely misses facets of relevance *at high recall*.
 
-Where budgeted screening *does* bite is **at genuinely tight rapid-review cutoffs (e.g., 5–10%)**—specifically, **what an average hides**: missing a pre-specified population, a sparse/poorly reported clinical stratum (Spiero et al., 2025), a rare harm signal, or a subgroup where the treatment effect reverses.
+The defensible risk is **at tight rapid-review cutoffs (5–10%)**—specifically **what an average hides**: missing a pre-specified clinical subgroup, a sparse/poorly reported stratum (Spiero et al., 2025), a rare harm signal, or a subgroup effect reversal.
 
 ---
 
 ## 2. Current Practice: Formal Tools vs. Prompting Frontier Models
 
-Rapid reviews in 2025–2026 operate across two distinct practices, and any new method must benchmark directly against *both*:
+Rapid reviews in 2025–2026 operate across two practices, and any new method must benchmark against *both*:
 
 1. **Formal protocol-driven practice (Cochrane, NICE, HTA, & RAISE governance):**
    * **Tools:** Covidence, Rayyan, ASReview, EPPI-Reviewer, DistillerSR, Laser AI, Nested Knowledge.
-   * **Workflow:** Lock a reproducible search denominator (PRISMA), apply operational shortcuts under deadlines (**hard cutoffs** on date, language, abstract completeness, or study design; single-reviewer screening), and run priority screening (`max`, `max_random`) with human verification under **RAISE** (*Responsible AI in Evidence Synthesis*).
-   * **Limitations:** Hard cutoffs create 0%-override blind spots; standard priority screening optimizes pointwise recall rather than subgroup representation.
+   * **Workflow:** Lock a reproducible search denominator (PRISMA), apply operational shortcuts under deadlines (**hard cutoffs** on date, language, abstract completeness, or study design; single-reviewer screening), and run priority screening (`max`, `max_random`) with human verification under **RAISE**.
 2. **Informal frontier-model & AI-search practice ("Just prompt Claude / Gemini / Deep Research"):**
    * **Tools:** Claude, Gemini Deep Research, ChatGPT Deep Research, Elicit, Undermind.
-   * **Strengths:** Fast semantic orientation and strong structured extraction from text (~88–90% with human verification).
-   * **Limitations:** Non-reproducible shifting retrieval paths, no locked denominator, hidden citation/visibility bias, and still weak clean-room synthesis (**SciConBench**, Jung et al., 2026: best deep research agent reached factual F1 = 0.337 under clean-room conditions; **CESS**, Xiao et al., 2026: adaptive search skews conclusions over a fixed pool).
+   * **Strengths:** Fast semantic orientation and strong structured text extraction with human verification.
+   * **Recent 2026 benchmarks:** In **SciConBench** (Jung et al., 2026), the best deep research agent reached factual F1 = 0.337 under clean-room synthesis. In **CESS** (Xiao et al., 2026), adaptive evidence selection skewed conclusions over fixed pools—plain sequential IPW was worse than the uncorrected average (0.188 vs 0.174), while CESS's stabilized, model-assisted correction cut error by 9.2% against the raw average (0.158).
 
-**Positioning:** Don't compete with frontier LLMs at reading abstracts. Use LLMs (or lightweight classifiers) to **extract practitioner-declared facets** and score relevance on a **locked, reproducible pool**—while `evidence-aperture` governs **anytime interleaved target allocation, random-sample residual estimation, and statistically calibrated bias auditing**.
-
----
-
-## 3. Formalizing the Metric: Budget-Transferable Utility ($\text{rU}_{q^*, \gamma}$)
-
-In [Millard, Flach, & Higgins (2014)](https://link.springer.com/chapter/10.1007/978-3-662-44851-9_25), `rAUC` integrates cumulative recall over a prior $p(r)$ because **the stopping budget $r$ is unknown in advance**—you want one prioritized stream that transfers across different budgets. With subgroups, a single subgroup has a fixed size and only fits one budget; **interleaving** turns subgroups into an **anytime ordering $\pi$** whose prefixes $S_r(\pi)$ remain balanced whether you stop at 3%, 10%, or 25%.
-
-Let $\mathcal{D}$ be a finite candidate pool of $N$ records with unknown binary relevance $y_d \in \{0, 1\}$ and relevant set $\mathcal{R}$ of size $N_+ = |\mathcal{R}|$. Let $G = \{g_1, \dots, g_m\}$ be evidence subgroups (disjoint or overlapping, with relevant totals $n_g = \sum_{d \in \mathcal{R}} m_g(d)$ and prefix hit counts $x_g(S_r) = \sum_{d \in S_r \cap \mathcal{R}} m_g(d)$), and let $q^* \in \Delta^{m-1}$ be a **declared target distribution**.
-
-We unify tempered diversity, equal-count breadth, and proportional calibration (Dang & Croft, 2012; Steck, 2018) into **one target-parameterized family**:
-
-$$U_{q^*, \gamma}(S_r) \;=\; \frac{\sum_{g \in G^+} (q_g^*)^{1 - \gamma}\, x_g(S_r)^\gamma}{\sum_{g \in G^+} (q_g^*)^{1 - \gamma}\, n_g^\gamma}, \qquad \text{rU}_{q^*, \gamma}(\pi) \;=\; \int_0^1 U_{q^*, \gamma}\!\left(S_r(\pi)\right)\, p(r)\, dr$$
-
-### Choosing $q^*$ for decisions: the tempered dial $q_g^{(\alpha)} \propto p_g^\alpha$ ($\alpha \in [0, 1]$)
-Pure proportional ($\alpha = 1$) lets abundant evidence crowd out rare 1–5% safety or minority strata (just as Louvre copies would crowd out Banksy in a Mona Lisa search). Pure equal counts ($\alpha = 0$) maximizes breadth on small curated facet sets, but wastes budget when facets are noisy or near-empty. Separating **sampling** from **reporting** (sample diversely so rare evidence is seen; always report subgroup-stratified findings alongside true pool base rates) yields one clean dial:
-
-* **`target="tempered"` ($\alpha = 0.5$, default):** $q_g^* \propto \sqrt{p_g}$. Protects rare strata with a $1/\sqrt{p_g}$ boost while preserving size ordering—never inverting subgroup sizes and resisting noisy facets.
-* **`target="equal"` ($\alpha = 0.0$):** $q_g^* = 1/m$. Mona Lisa equal-count breadth; best when facets are few, curated, and high-stakes.
-* **`target="proportional"` ($\alpha = 1.0$):** $q_g^* = n_g / N_+$. Mirrors the underlying relevant distribution, factoring exactly as $(\text{Recall})^\gamma \cdot \exp(-(1-\gamma) D_\gamma(\hat{q}\,\|\,q^*))$ (**Bhattacharyya fidelity** at $\gamma = 0.5$).
-* **`target=q*_theta`:** Explicit custom decision lens (e.g., upweighting equity or safety strata).
-
-### Exact mathematical properties
-1. **Zero small-group size inversion:** For any fixed total finds $K$ and any $\gamma \in (0, 1)$, the unique interior optimum is $x_g = K \cdot q_g^*$ (capped at $n_g$).
-2. **Exact nesting of `rAUC` at $\gamma = 1$:** Over disjoint subgroups, $(q_g^*)^0 = 1$, so $U_{q^*, 1}(S_r) \equiv \text{TPR}(S_r)$ and $\text{rU}_{q^*, 1} \equiv \text{rAUC}$ identically for *every* target $q^*$.
-3. **Monotone submodular in counts $x_g$** for all $\gamma \in (0, 1]$ (note: the classic $(1 - 1/e)$ greedy guarantee holds under known relevance, not when relevance is estimated online).
+**Positioning:** Use LLMs (or classifiers) to **extract declared clinical facets** and score relevance over a **locked, reproducible pool**—while `evidence-aperture` governs **bounded anytime interleaving, residual recall lower bounds, and relevance-conditioned bias auditing**.
 
 ---
 
-## 4. v2 Anytime Interleaved Algorithm, Residual Estimation, & Conditioned Auditing
+## 3. Metric Formulation & Principled Choice of Utility
 
-1. **v2 Adaptive-Yield Interleaved Search (`run_aperture_search`):**
-   Maps the four practical interleaving rules directly onto expected marginal submodular gain, without burning budget on a global random floor:
-   * **Overlap credit:** A record belonging to multiple subgroups accumulates marginal gain across *all* of them and increments every covered subgroup when relevant (`cum_pos += M[chosen]`), so overlapping evidence is never paid for twice.
-   * **Adaptive turns (concave decay + Empirical-Bayes yield throttling):** Concave decay of $x_g^\gamma$ rotates away from well-covered subgroups, while a decayed Beta-Bernoulli yield multiplier $\rho_g(t) \in [\rho_{\min}, 1]$ (updated immediately on every hit *and* miss, even inside a batch) throttles dead or exhausted facets so poor subgroups stop wasting budget.
-   * **Budget-transferable subgroup order:** Target weights $(q_g^*)^{1-\gamma}$ prioritize important/rare uncovered strata early when budget $< m$, keeping every prefix balanced across unknown stopping budgets.
-   * **Within-subgroup ordering:** Picks highest-relevance records within needed facets by default, with optional `within_subgroup_explore` for soft relevance-weighted sampling inside the highest-need subgroup.
-   * **Comparators implemented:** `greedy_max` (ASReview `max`), `max_random`, `hard_filter_max`, `llm_popularity_proxy`, `cluster_rr` (Dasgupta & Hsu, 2008), `embedding_mmr` (Carbonell & Goldstein, 1998), `xquad` (Santos et al., 2010), and `per_facet_greedy` (independent per-stratum greedy runs interleaved round-robin).
-2. **Stratified Reporting & Separate Random Audit Sample (`estimate_missed_relevant`):**
-   * Because an interleaved list intentionally over-represents rare evidence, we **report subgroup-stratified findings alongside pool base rates** rather than naively pooling or reviving high-variance step-level sequential IPW (LURE—which both our simulations and **Xiao et al., 2026 CESS** show underperforms the raw mean at sparse budgets).
-   * To quantify residual risk, draw a separate random sample from the unscreened pool for exact Clopper-Pearson confidence intervals on missed relevant records and recall (Lewis, Yang, & Frieder, CIKM 2021).
-3. **Relevance-Conditioned, FDR-Controlled Selection-Bias Auditor (`audit_selection_bias` & `audit_external_shortlist`):**
-   * Conditions strictly on `y == 1` when ground-truth labels exist, using two-sided Fisher exact tests + Benjamini-Hochberg FDR ($q \le 0.05$). Verified to produce **0 false flags on an oracle screener** and calibrated false-positive rates under random screening—and works directly on external citation lists from Claude, Gemini Deep Research, or Elicit.
+In [Millard, Flach, & Higgins (2014)](https://link.springer.com/chapter/10.1007/978-3-662-44851-9_25), `rAUC` integrates recall over a budget prior $p(r)$ because **the stopping budget $r$ is unknown beforehand**. With subgroups, a single subgroup has a fixed size and suits only one budget; **interleaving** turns subgroups into an **anytime stream $\pi$** whose prefixes $S_r(\pi)$ transfer across budgets.
+
+### Two distinct utility forms (and our pre-registered choice)
+For a **single disjoint partition** $G = \{g_1, \dots, g_m\}$ (one facet at a time, where $\sum_{g} x_g(S_r) = K$ total relevant finds; multi-facet scores are averaged across facets):
+
+1. **Early-discovery utility — Rate-weighted $\alpha$-nDCG** (Clarke et al., 2008; integrated over $p(r)$):
+   $$U^{\alpha\text{-nDCG}}_{q^*}(S_r) = \sum_{g \in G^+} q_g^* \, \frac{1 - (1 - \alpha)^{x_g(S_r)}}{1 - (1 - \alpha)^{n_g}}$$
+   *Answers:* **"Have we discovered at least 1–3 studies from each subgroup?"** Saturates rapidly after the first few exemplars per subgroup.
+2. **Depth/distribution utility — Unified Hölder/Rényi $\text{rU}_{q^*, \gamma}$:**
+   $$U_{q^*, \gamma}(S_r) = \frac{\sum_{g \in G^+} (q_g^*)^{1 - \gamma}\, x_g(S_r)^\gamma}{\sum_{g \in G^+} (q_g^*)^{1 - \gamma}\, n_g^\gamma}, \qquad \text{rU}_{q^*, \gamma}(\pi) = \int_0^1 U_{q^*, \gamma}\!\left(S_r(\pi)\right)\, p(r)\, dr$$
+   *Answers:* **"Have we built depth across subgroups matching target $q^*$ as budget grows?"**
+   * **Exact properties (per disjoint facet):**
+     - Unique interior optimum at $K$ finds is $x_g = K \cdot q_g^*$ for every $\gamma \in (0, 1)$ (zero small-group size inversion).
+     - Exact `rAUC` nesting at $\gamma = 1$ for every target $q^*$.
+     - Exact Rényi/Bhattacharyya factorization when $q_g^* = n_g / N_+$: $(\text{Recall})^\gamma \cdot \exp(-(1-\gamma) D_\gamma(\hat{q}\,\|\,q^*))$.
+   * **Important caveats:**
+     - **Partition dependence:** Tempered ($q_g^* \propto p_g^{0.5}$) and equal ($q_g^* = 1/m$) targets depend on how categories are split (splitting a large group increases its combined share); only proportional ($q_g^* = p_g$) is partition-invariant.
+     - **Single-facet scope:** When facets overlap across multiple one-hot columns, $\sum_g x_g \ne K$, so the exact identities apply per facet (and we normalize $q^*$ within each facet, then average across facets).
+
+### Pre-registered metric choice (chosen before the real Cochrane benchmark)
+Because $\alpha$-nDCG and power-law $\text{rU}_{q^*, \gamma}$ can disagree on real reviews (in a 29-review SYNERGY+ check, simple turn-taking beat greedy under $\alpha$-nDCG by `+0.020` [95% CI `0.007` to `0.036`] while losing under power-law $\gamma=0.5$ by `-0.020`), we fix the hierarchy in advance:
+* **Go/No-Go primary clinical endpoint:** Mean recall across Cochrane's pre-specified clinical subgroups ($\ge 3$ included studies) at 10% budget (excluding seed papers).
+* **Primary rate-weighted utility:** **$\alpha$-nDCG ($\alpha = 0.5$, equal subgroup weights, integrated over $p(r)$)** — chosen on principle because the core rapid-review failure mode is *completely missing a rare subgroup, harm signal, or reversal* at tight budgets.
+* **Pre-specified sensitivity check:** Power-law **$\text{rU}_{q^*, 0.5}$** (tempered $\alpha = 0.5$ and equal $\alpha = 0$) reported alongside on every run.
 
 ---
 
-## 5. Origins & Related Work
+## 4. Bounded Anytime Interleaving, Stratified Reporting, & Auditing
 
-* **Rate-constrained rapid reviews, risk-of-bias ML, & selection bias:**
-  * Millard, L. A. C., Flach, P. A., & Higgins, J. P. T. (2014). *Rate-Constrained Ranking and the Rate-Weighted AUC*. ECML PKDD. [Springer](https://link.springer.com/chapter/10.1007/978-3-662-44851-9_25)
-  * Millard, L. A. C., Flach, P. A., & Higgins, J. P. T. (2016). *Machine learning to assist risk-of-bias assessments in systematic reviews*. *Int. J. Epidemiol.*, 45(1), 266–277. [IJE](https://academic.oup.com/ije/article/45/1/266/2363602)
-  * Millard, L. A. C. Doctoral thesis, University of Bristol. [EThOS 690900](https://ethos.bl.uk/concern/thesis_or_dissertations/690900)
-  * Millard, L. A. C., et al. (2023). *Exploring the impact of selection bias in observational studies of COVID-19*. *Int. J. Epidemiol.*, 52(1), 44–57. [IJE](https://academic.oup.com/ije/article/52/1/44/6874795)
-* **Subgroup discovery & companion projects (conceptual inspiration):**
-  * van Leeuwen, M., & Knobbe, A. (2012). *Diverse subgroup set discovery*. *Data Mining and Knowledge Discovery*, 25, 208–242. [Springer](https://link.springer.com/article/10.1007/s10618-012-0273-y)
-  * [`UKDRI/ga_gpu_dssd`](https://github.com/UKDRI/ga_gpu_dssd), [`samwalrus/transformer_propositionalization`](https://github.com/samwalrus/transformer_propositionalization), [`samwalrus/soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd), [`samwalrus/gocam-sd`](https://github.com/samwalrus/gocam-sd).
+1. **Bounded Adaptive-Yield Interleaving (`run_aperture_search`):**
+   Structurally close to **xQuAD** (Santos et al., 2010) with a **concave power + Empirical-Bayes yield novelty term**:
+   $$\text{score}(d) = \hat{p}_t(y_d = 1 \mid x_d) \cdot \Big[(1 - w) + w \cdot \text{bonus}(d)\Big], \qquad \text{bonus}(d) = \frac{\Delta U^{\text{yield}}_{q^*, \gamma}(d \mid S_t)}{\text{gain\_cap}} \in [0, 1]$$
+   * **Bounded `[0, 1]` bonus (`gain_cap` = maximum unthrottled marginal gain of any record in the pool at $c_g = 0$):** At default $w = 0.50$, a tagged high-need record receives at most $2\times$ the weight of an untagged record—preventing the sparse-facet failure mode of median normalization (which crashed recall from 65% to 17% when $<50\%$ of records were tagged) while preserving genuine decay as subgroups saturate or throttle.
+   * **Per-facet normalization:** $q^*$ is normalized within each declared facet (`<facet>=<level>`) and averaged equally across facets so a 5-level facet never outweighs a 2-level facet.
+   * **Cumulative Empirical-Bayes yield throttling:** Tracks hits and attempts per facet (`(prior * global_mu + cum_pos) / (prior + cum_att)`, default `yield_decay = 1.0`) so dead or exhausted facets lose turns smoothly toward `yield_floor`.
+2. **Stratified Reporting & Budgeted Random Audit Sample (`estimate_missed_relevant`):**
+   * Because interleaving intentionally over-represents rare strata, we **report subgroup-stratified findings alongside pool shares** rather than naively pooling. (Design-based two-phase probability sampling—freezing search as a certainty stratum and sampling the unread pool with known $\pi_i$—removes most bias in simulation, but at 5–10% budgets only 2–3 relevant studies land in the probability sample, producing high RMSE and poor interval coverage.)
+   * When certifying residual missed evidence with a separate random sample (Lewis, Yang, & Frieder, 2021), we **charge the audit sample $m$ against total screening budget** and **lead with the 95% lower bound on recall** rather than the point estimate.
+3. **Relevance-Conditioned FDR Bias Auditor (`audit_selection_bias` & `audit_external_shortlist`):**
+   * Conditions strictly on `y == 1` with two-sided Fisher exact tests + Benjamini-Hochberg FDR ($q \le 0.05$). Verified to produce 0 false flags on an oracle screener and calibrated FPR on random screening.
+   * **Power caveat:** At $N_+ \approx 40$ relevant studies, Fisher+BH detects a real 30%-vs-70% recall gap only ~20% of the time; on reviews with $<20$ positives or $<5$ missed positives, the auditor reports *"underpowered / too few missed positives to test"* rather than claiming absence of bias.
 
 ---
 
-## 6. Evaluation, Current Findings, & Go/No-Go Gate
+## 5. Inside the Simulation: Causal Diagram (DAG) & Exact Assumptions
 
-### Honest results so far (v2 adaptive-yield interleaving, leak-free simulator, conditioned audit)
+Because synthetic benchmarks encode their own assumptions, we make the exact data-generating process of [`simulator.py`](src/evidence_aperture/simulator.py) explicit as a causal DAG (cf. Millard et al., 2023 on selection-bias DAGs):
 
-1. **Non-leaky synthetic "Mona Lisa" suite (`N=2000`, 4% prevalence, 10 seeds):**
-   * `hard_filter_max` (`0.02` elusive recall, `41.8%` budget to hit all 4 subgroups) and `llm_popularity_proxy` (`0.04` elusive, `0.067` conflicting, `30.5%` budget) still show severe blind spots.
-   * **v2 closes the v0 recall gap completely:** `aperture:proportional` (`rAUC=0.577`, `rU_prop=0.701`, `recall@10%=65.0%`) edges out `greedy_max` (`0.573 / 0.699 / 65.0%`) and `xquad` (`0.566 / 0.697 / 64.5%`).
-   * On curated facets, `aperture:equal_breadth` ($\alpha=0$) achieves the strongest overall breadth (`rU_temp=0.672`, `rU_eq=0.646`, `worst_sub=0.217`, `elusive=0.38`, `budget_all_sub=3.80%` vs `6.02%` for `greedy_max` and `5.26%` for `xquad`, `cal_TV=0.188`, `0` FDR bias flags) while losing **only 0.13 percentage points of recall (`64.87%` vs `65.00%`)**—compared to a `-7.5` pt recall drop in v0.
-   * `aperture:tempered_diverse` ($\alpha=0.5$) sits cleanly between them (`rU_prop=0.698`, `rU_temp=0.669`, `rU_eq=0.638`, `recall@10%=64.87%`, `budget_all_sub=5.32%`).
-2. **Dead-facet stress test (+2 distractor facets covering 20% of corpus with 0% relevant papers, 10 seeds):**
-   * Without yield throttling, `aperture:equal` collapses to `50.4%` recall (`rU_eq=0.553`).
-   * Adaptive yield throttling recovers **`+11.5` pts** on `equal` (`61.9%`) and **`+12.6` pts** on `tempered` (`63.0%`, `rU_temp=0.650`)—though note `xquad` (`64.6%`, `rU_temp=0.661`) still handles dead facets slightly better and remains our toughest IR baseline.
-3. **Real single SYNERGY+ reviews (`Appenzeller-Herzog_2019`, `Bos_2018`, `Walker_2018`, 3 seeds):**
-   * Conditioned on `y == 1` with FDR control, **0** significant bias flags appear in `greedy_max` across these three reviews (earlier unconditioned short-abstract flags were an artifact of all 183 short abstracts in `Appenzeller-Herzog_2019` being irrelevant).
-   * **Empirical confirmation of tempered ($\alpha=0.5$) over naive equal ($\alpha=0$) on noisy real facets:** on `Appenzeller-Herzog_2019`, `aperture:proportional` (`rU_prop=0.679`, `recall@10%=54.2%`) and `aperture:tempered_diverse` (`0.649 / 54.2%`) beat both `greedy_max` (`0.626 / 45.8%`) and `xquad` (`0.643 / 50.0%`); on `Walker_2018`, `aperture:proportional` (`rU_prop=0.916`, `recall@10%=95.3%`) and `aperture:tempered_diverse` (`0.911 / 95.3%`) match `greedy_max` (`95.3%`). By contrast, strict `equal_breadth` ($\alpha=0$) drops to `83.3%` on `Walker_2018` because uncurated OpenAlex metadata includes ~20 sparse/near-empty facets.
-   * On `Appenzeller-Herzog_2019`, `per_facet_greedy` (separate positive seed per stratum) still wins (`70.8%`), confirming multi-query seeding is the right comparator when strata are separable upfront.
+```mermaid
+flowchart LR
+    Y["Latent Relevance Y<br/>(P(Y=1) = 4%, N = 2,000)"]
+    G["Latent Subgroup G<br/>(60% HIC RCT · 22% Cohort<br/>12% LMIC RCT · 6% Elusive)"]
+    D["Exogenous Dead Facets<br/>(Stress test: 20% of pool,<br/>0% relevant)"]
+    Seed["Initial Seed S_0<br/>(2 pos from Dominant HIC<br/>+ 4 random neg)"]
 
-### Next step: The Go/No-Go Real-World Benchmark (before any further engine build)
-Merging unrelated SYNERGY reviews into artificial umbrellas is **not** a valid rapid review test, and small homogeneous reviews don't bind the budget. The decisive benchmark is:
-* **Dataset:** Real Cochrane systematic reviews with both **candidate screening pools** (e.g., CLEF eHealth TAR linked to Cochrane review data) and **Cochrane's own pre-specified clinical subgroups & extracted effects**.
-* **Primary outcome:** Recall of Cochrane's hidden pre-specified subgroups at 5% and 10% budget (plus change in pooled effect, heterogeneity, and subgroup effect direction).
-* **Mandatory baselines:** `greedy_max`, multi-seed greedy, per-PICO-facet queries (`per_facet_greedy`), `xquad`, `embedding_mmr`, `llm_popularity_proxy`, and **LLM zero-shot screening**.
-* **Pre-specified Go rule:** Beat the best simple baseline on hidden pre-specified subgroup recall (95% CI across reviews excluding zero) while losing $\le 5$ percentage points of overall recall. Otherwise, publish the honest audit and negative result.
+    X["Observed Text Embedding X ∈ R^24<br/>(Signal strength: 2.5 / 1.9 / 1.4 / 1.0<br/>+ Gaussian noise; 6 distractor clusters)"]
+    F["Observed Facets F_obs<br/>(setting, design w/ 10% flip noise;<br/>stochastic rob & reporting)"]
+    E["Held-Out Effect E & Polarity O<br/>(+0.45 / +0.25 / -0.10 / -0.25)<br/>UNOBSERVED BY ALL RANKERS"]
+
+    S["Selection / Screening S_r ∈ {0,1}<br/>(Collider conditioned on at budget r)"]
+
+    Y --> G
+    Y --> X
+    G --> X
+    Y --> F
+    G --> F
+    Y -.-> E
+    G -.-> E
+    Y --> D
+
+    X --> S
+    F --> S
+    D -.-> S
+    Seed --> S
+
+    style E fill:#fff0f3,stroke:#be123c,stroke-dasharray: 5 5
+    style S fill:#fef6e4,stroke:#b45309,stroke-width:2px
+    style D fill:#f4f2ee,stroke:#64748b,stroke-dasharray: 4 4
+```
+
+### Exact subgroup parameters (`default_mona_lisa_specs()`)
+
+| Ground-Truth Subgroup $G$ | Share of $Y=1$ | Embedding Signal | True Effect $E$ (Held-Out) | Polarity $O$ (Held-Out) | `setting` (10% flip) | `design` (10% flip) | $P(\text{Low RoB})$ | $P(\text{Structured})$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `dominant_hic_rct` | 60% | `2.5` | `+0.45 ± 0.12` | `positive` | `HIC` | `RCT` | 0.80 | 0.82 |
+| `secondary_cohort` | 22% | `1.9` | `+0.25 ± 0.18` | `positive` | `HIC` | `Observational` | 0.45 | 0.65 |
+| `minority_lmic_conflicting` | 12% | `1.4` | `-0.10 ± 0.20` | `null_or_harm` | `LMIC` | `RCT` | 0.55 | 0.60 |
+| `elusive_poorly_reported` | 6% | `1.0` | `-0.25 ± 0.22` | `null_or_harm` | `LMIC` | `CaseSeries` | 0.25 | 0.35 |
+
+### Why selection bias happens in this DAG—and what the simulator assumes
+* **Mechanism:** $G$ simultaneously lowers embedding separability (`2.5 → 1.0`), shifts observed facets $F_{\text{obs}}$, and reverses the held-out clinical effect $E$ (`+0.45 → -0.25`), while screening starts from `Seed` $S_0$ inside the dominant HIC cluster. Conditioning on $S_r = 1$ under greedy ranking, hard cutoffs, or salience proxies therefore under-samples LMIC and elusive strata even though **no observed facet deterministically leaks $E$ or $O$**.
+* **Explicit limitations:** (1) Subgroup effects $E$ are strongly tied to observable facets $F_{\text{obs}}$; (2) text embeddings are synthetic unit-normalized Gaussian mixtures rather than real biomedical abstracts; (3) passing a simulator test only checks algorithmic sanity (e.g., boundedness, dead/sparse-facet safety)—it **never** proves real-world clinical benefit.
+
+---
+
+## 6. Evaluation: Honest Status & Pre-Registered Go/No-Go Protocol
+
+### A. Fresh-Seed Synthetic Sanity Check (40 untouched seeds `1000..1039`, `N=2000`, `prev=4%`, bounded `w=0.50`)
+
+All single-start methods receive identical seeds (`2` dominant pos + `4` neg); `per_facet_greedy` receives `1` positive per `setting` stratum (`2` total, one per stratum). All Aperture presets hold `gamma=0.45` and `diversity_weight=0.50` fixed so only `alpha` varies.
+
+| Strategy | `rAUC@0.20` | `rU_aNDCG@0.20` (Primary) | `rU_temp@0.20` (Sens.) | `Recall@10%` | `Mean Sub@10%` | `Δ Recall vs Greedy` [95% CI] | `Δ Mean Sub vs Greedy` [95% CI] | `Δ α-nDCG vs Greedy` [95% CI] |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `hard_filter_max` | 0.4945 | 0.6264 | 0.5989 | 0.5575 | 0.3451 | — | — | — |
+| `llm_popularity_proxy` | 0.5074 | 0.5154 | 0.5668 | 0.5725 | 0.3052 | — | — | — |
+| `greedy_max` | 0.5597 | 0.7240 | 0.6548 | 0.6316 | 0.4352 | ref | ref | ref |
+| `embedding_mmr(0.65)` | 0.5198 | 0.7256 | 0.6290 | 0.6081 | 0.4303 | `-0.0234 [-0.033, -0.014]` | `-0.0049 [-0.022, +0.012]` | `+0.0017 [-0.016, +0.020]` |
+| `xquad (w=0.50)` | 0.5542 | 0.7445 | 0.6574 | 0.6312 | 0.4392 | `-0.0003 [-0.009, +0.008]` | `+0.0040 [-0.007, +0.015]` | **`+0.0205 [+0.007, +0.034]`** |
+| `aperture:proportional (α=1)` | 0.5616 | 0.7328 | 0.6594 | 0.6331 | 0.4353 | `+0.0016 [-0.004, +0.008]` | `+0.0001 [-0.006, +0.007]` | `+0.0089 [-0.002, +0.019]` |
+| `aperture:tempered (α=0.5)` | 0.5613 | 0.7290 | 0.6574 | 0.6362 | 0.4348 | `+0.0047 [-0.001, +0.011]` | `-0.0004 [-0.009, +0.008]` | `+0.0051 [-0.002, +0.012]` |
+| `aperture:equal (α=0)` | 0.5567 | 0.7429 | 0.6586 | 0.6338 | 0.4469 | `+0.0022 [-0.004, +0.008]` | **`+0.0117 [+0.001, +0.022]`** | **`+0.0189 [+0.006, +0.032]`** |
+| `aperture:lens_equity_lmic` | 0.5530 | 0.7678 | 0.6619 | 0.6294 | 0.4575 | `-0.0022 [-0.009, +0.005]` | **`+0.0223 [+0.008, +0.037]`** | **`+0.0439 [+0.026, +0.062]`** |
+
+### B. Dead-Facet & Sparse-Facet Stress Tests (40 fresh seeds; single-variable throttle ablation)
+
+| Stress Test | Strategy | `rAUC@0.20` | `rU_aNDCG@0.20` | `rU_temp@0.20` | `Recall@10%` | `Mean Sub@10%` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **+2 Dead Facets** (20% of pool, 0% rel) | `greedy_max` (ignores facets) | **0.5597** | 0.7240 | 0.6548 | **0.6316** | 0.4352 |
+| | `xquad (+2 dead)` | 0.5514 | **0.7421** | 0.6547 | 0.6312 | **0.4427** |
+| | `aperture:tempered` (no throttle) | 0.5382 | 0.7323 | 0.6437 | 0.6141 | 0.4334 |
+| | `aperture:tempered` (+ yield throttle) | 0.5558 | 0.7341 | **0.6554** | 0.6294 | 0.4354 |
+| | `aperture:equal` (no throttle) | 0.5351 | 0.7384 | 0.6433 | 0.6078 | 0.4298 |
+| | `aperture:equal` (+ yield throttle) | 0.5508 | 0.7380 | 0.6535 | 0.6209 | 0.4374 |
+| **2 Sparse Facets** (`LMIC` + `CaseSeries`, <50% tagged) | `greedy_max` | **0.5597** | 0.7240 | **0.6548** | **0.6316** | 0.4352 |
+| | `xquad (2 sparse)` | 0.5352 | 0.7634 | 0.6451 | 0.6206 | 0.4598 |
+| | `aperture:tempered_bounded` | 0.5386 | **0.7728** | 0.6508 | 0.6228 | **0.4712** |
+
+*(Before replacing median normalization with bounded `gain_cap`, declaring only `setting=LMIC` + `design=CaseSeries` crashed recall to `~17%`.)*
+
+### C. Real SYNERGY+ Reviews (v4.0, `synergy-dataset==2.3`): Honest Status
+* **No version of Aperture beats plain `greedy_max` on real SYNERGY+ bibliographic facets yet.**
+* In an independent 43-review SYNERGY+ v4.0 sweep (2 seeds each, `gamma` and `diversity_weight` held fixed across `alpha`, all 30–34 bibliographic facets), `greedy_max` achieved `58.3%` recall@10% and `0.631 rU_eq`, versus `proportional` (`57.0% / 0.617`), `tempered` (`56.4% / 0.626`), `equal` (`53.3% / 0.621`), and `xquad` (`55.2% / 0.616`). Tempered beat equal by `+3.1` pts recall (95% CI `1.4` to `4.8`), and curating down to `era`/`region`/`topic` on 46 reviews did not rescue equal (`-6.1` pts recall vs greedy); bounded scoring narrowed the gap to `-0.008` on `rU_eq` vs greedy without closing it.
+* Meanwhile, simple turn-taking over `era`/`region`/`topic` *did* beat greedy on 29 reviews under **$\alpha$-nDCG** (`+0.020`, 95% CI `0.007` to `0.036`) while losing under power-law $\gamma=0.5$ (`-0.020`).
+* SYNERGY+ facets are **bibliographic** (era, region, OpenAlex topic), and small individual reviews (`Appenzeller-Herzog_2019`: 8 pos; `Bos_2018`: 6 pos; `Walker_2018`: 64 pos at 95% greedy recall) are too small or too easy to test clinical subgroup harm or run powered selection-bias audits.
+
+### D. Pre-Registered Go/No-Go Benchmark Protocol (Next Milestone)
+Before writing any further engine or UI code, we test whether the clinical problem actually exists and whether bounded Aperture solves it:
+1. **Immediate 5-review clinical check:** Hand-label pre-specified clinical subgroups for 5 Cochrane intervention reviews (from lawfully readable reviews / CLEF TAR) and check whether `greedy_max` actually misses any clinical subgroups at 10% budget. *If greedy doesn't miss them, stop building the search algorithm and publish the metric + audit framework.*
+2. **Data & licensing:** Combine **CLEF eHealth TAR** intervention topics (MIT license; 14 topics with $\ge 10$ included studies and $\ge 300$ records; diagnostic topics reserved for development only) topped up from the **SIGIR 2017 SysRev collection** (confirm license with authors; distribute PMIDs + PubMed fetcher, not abstract text). Request Cochrane permission before bulk reuse of RevMan subgroup/effect tables (or publish independent two-person coding keyed by PMID if permitted).
+3. **Locked protocol:**
+   * **Unit of analysis:** The review (average over seeds within each review, then paired comparison across reviews; ~20 reviews for ~5-pt power at 80%, ~50 reviews for 3-pt power).
+   * **Primary outcome:** Mean recall across Cochrane's pre-specified clinical subgroups ($\ge 3$ included studies) at 10% budget, **excluding seed papers**. Secondary: $\alpha$-nDCG, power-law $\text{rU}_{q^*, 0.5}$, 5% budget, and subgroup effect direction.
+   * **Two arms:** Subgroups declared to the method (primary use case) vs. subgroups hidden from it (harm test).
+   * **Fair starts & fixed comparator:** Identical seed papers for every method (excluded from finds). Fixed primary comparator: **`greedy_max`**. Named secondary comparators: **`xquad`**, **`LLM zero-shot ranker`** (frozen model/prompt/date, title + protocol criteria, 3 repeats, plus training-data recall/memorization leakage check and post-cutoff reviews), and an **`LLM + greedy` hybrid**.
+   * **Go rule:** 95% CI for paired difference in primary subgroup recall strictly $> 0$, **and** lower bound of 95% CI for overall recall difference $> -5$ percentage points.
 
 ---
 
@@ -141,23 +209,31 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev,synergy]"
 
-# Run unit tests (13 tests: rAUC identity, Holder/Renyi + tempered optimum, yield throttling, conditioned audit, anti-leakage)
+# Run unit tests (13 tests: rAUC identity, Holder/Renyi + tempered optimum, sparse-facet boundedness, yield throttling, conditioned audit, anti-leakage)
 pytest
 
-# Run the non-leaky synthetic benchmark + 2-dead-facet stress test
-python experiments/run_synthetic_demo.py --n-total 2000 --n-seeds 10
+# Run the 40-fresh-seed synthetic benchmark + dead-facet & sparse-facet stress tests
+python experiments/run_synthetic_demo.py --n-total 2000 --n-seeds 40 --seed-offset 1000
 
-# Run the relevance-conditioned SYNERGY+ single-review audit
+# Run the single-review SYNERGY+ v4.0 diagnostic (pinned synergy-dataset==2.3)
 python experiments/run_synergy_audit.py --datasets Appenzeller-Herzog_2019 Bos_2018 Walker_2018 --n-seeds 3
 ```
 
 ---
 
-## 8. Selected References
+## 8. Origins & Selected References
+
+### Origins & Companion Projects
+* Millard, L. A. C., Flach, P. A., & Higgins, J. P. T. (2014). *Rate-Constrained Ranking and the Rate-Weighted AUC*. ECML PKDD. [Springer](https://link.springer.com/chapter/10.1007/978-3-662-44851-9_25)
+* Millard, L. A. C., Flach, P. A., & Higgins, J. P. T. (2016). *Machine learning to assist risk-of-bias assessments in systematic reviews*. *Int. J. Epidemiol.*, 45(1), 266–277. [IJE](https://academic.oup.com/ije/article/45/1/266/2363602)
+* Millard, L. A. C. Doctoral thesis, University of Bristol. [EThOS 690900](https://ethos.bl.uk/concern/thesis_or_dissertations/690900)
+* Millard, L. A. C., et al. (2023). *Exploring the impact of selection bias in observational studies of COVID-19*. *Int. J. Epidemiol.*, 52(1), 44–57. [IJE](https://academic.oup.com/ije/article/52/1/44/6874795)
+* van Leeuwen, M., & Knobbe, A. (2012). *Diverse subgroup set discovery*. *Data Mining and Knowledge Discovery*, 25, 208–242. [Springer](https://link.springer.com/article/10.1007/s10618-012-0273-y)
+* Companion repositories: [`UKDRI/ga_gpu_dssd`](https://github.com/UKDRI/ga_gpu_dssd), [`samwalrus/transformer_propositionalization`](https://github.com/samwalrus/transformer_propositionalization), [`samwalrus/soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd), [`samwalrus/gocam-sd`](https://github.com/samwalrus/gocam-sd).
 
 ### Rapid Reviews, TAR, & AI Evidence Synthesis Auditing
 * Attenberg, J., & Provost, F. (2010). *Why label when you can search? Alternatives to active learning for applying human resources to build classification models under extreme class imbalance*. *ACM KDD*. [DOI](https://doi.org/10.1145/1835804.1835859)
-* Cormack, G. V., & Grossman, M. R. (2015). *Autonomy and Reliability of Continuous Active Learning for Technology-Assisted Review*. *ACM SIGIR*. [DOI](https://doi.org/10.1145/2766462.2767771)
+* Cormack, G. V., & Grossman, M. R. (2015). *Multi-Faceted Recall of Continuous Active Learning*. *ACM SIGIR*. [DOI](https://doi.org/10.1145/2766462.2767771)
 * Dasgupta, S., & Hsu, D. (2008). *Hierarchical sampling for active learning*. *ICML*. [DOI](https://doi.org/10.1145/1390156.1390183)
 * Garritty, C., et al. (2021, *J. Clin. Epidemiol.*; 2024, *BMJ*). Cochrane Rapid Reviews Methods Group guidance.
 * Glasziou, P., Sanders, S., & Hoffmann, T. (2020). *Waste in covid-19 research*. *BMJ*.
@@ -166,9 +242,6 @@ python experiments/run_synergy_audit.py --datasets Appenzeller-Herzog_2019 Bos_2
 * Lewis, D. D., Yang, E., & Frieder, O. (2021). *Certifying One-Phase Technology-Assisted Reviews*. *ACM CIKM*. [DOI](https://doi.org/10.1145/3459637.3482415)
 * Marchant, N. G., & Rubinstein, B. I. P. (2017). *In Search of an Entity Resolution OASIS: Optimal Asymptotic Sequential Importance Sampling*. *VLDB*. [DOI](https://doi.org/10.14778/3137628.3137642)
 * Marshall, I. J., Marshall, R., Wallace, B. C., Brassey, J., & Thomas, J. (2019). *Rapid reviews may produce different results to systematic reviews: a meta-epidemiological study*. *J. Clin. Epidemiol.*, 109, 30–41. [DOI](https://doi.org/10.1016/j.jclinepi.2018.12.015)
-* Millard, L. A. C., Flach, P. A., & Higgins, J. P. T. (2014). *Rate-Constrained Ranking and the Rate-Weighted AUC*. ECML PKDD.
-* Millard, L. A. C., Flach, P. A., & Higgins, J. P. T. (2016). *Machine learning to assist risk-of-bias assessments in systematic reviews*. *Int. J. Epidemiol.*, 45(1), 266–277.
-* Millard, L. A. C., et al. (2023). *Exploring the impact of selection bias in observational studies of COVID-19*. *Int. J. Epidemiol.*, 52(1), 44–57.
 * Norman, C. R., Leeflang, M. M. G., Porcher, R., & Névéol, A. (2019). *Measuring the impact of screening automation on meta-analyses of diagnostic test accuracy*. *Systematic Reviews*. [DOI](https://doi.org/10.1186/s13643-019-1162-x)
 * Repke, T., et al. (2025/2026). *Don't Stop Me Now, 'Cause I'm Having a Good Time Screening*.
 * Spiero, I., et al. (2025). *Write your abstracts carefully—The impact of abstract reporting quality on findability by semi-automated title-abstract screening tools*. *J. Clin. Epidemiol.*, 188, 111987.
@@ -189,6 +262,5 @@ python experiments/run_synergy_audit.py --datasets Appenzeller-Herzog_2019 Bos_2
 * Steck, H. (2018). *Calibrated Recommendations*. *ACM RecSys*.
 * Teo, C. H., et al. (2016). *Adaptive, Personalized Diversity for Visual Discovery*. *ACM RecSys*.
 * Tsaparas, P., Ntoulas, A., & Terzi, E. (2011). *Selecting a Comprehensive Set of Reviews*. *ACM KDD*.
-* van Leeuwen, M., & Knobbe, A. (2012). *Diverse subgroup set discovery*. *Data Mining and Knowledge Discovery*, 25, 208–242.
 * Wilhelm, M., et al. (2018). *Practical Diversified Recommendations on YouTube with Determinantal Point Processes*. *ACM CIKM*.
 * Zhai, C., Cohen, W. W., & Lafferty, J. (2003). *Beyond Independent Relevance: Methods and Evaluation Metrics for Subtopic Retrieval*. *ACM SIGIR*. [DOI](https://doi.org/10.1145/860435.860440)
