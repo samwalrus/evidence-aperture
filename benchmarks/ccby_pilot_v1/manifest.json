@@ -1,0 +1,2271 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_name": "evidence-aperture-ccby-pilot-v1",
+  "license": "CC-BY-4.0",
+  "description": "Strictly CC-BY-4.0 pilot benchmark for clinical-subgroup rapid systematic review screening. Combines deterministic PubMed candidate pools, canonical trial-level deduplication, published clinical subgroup structures, temporal pre-/post-cutoff splits (2024 vs 2025-2026), and XML-extracted study-level 2x2 meta-analysis data where available. Contains zero redistributed abstract text; fetch abstracts locally via NCBI E-utilities.",
+  "created_date": "2026-12-25",
+  "reviews": [
+    {
+      "review_id": "CD015364_PMC12640750",
+      "pmcid": "PMC12640750",
+      "pmid": "41276263",
+      "doi": "10.1002/14651858.CD015364.pub2",
+      "title": "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV-related diseases: a network meta-analysis",
+      "journal": "Cochrane Database of Systematic Reviews",
+      "pub_date": "2025-11-24",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "source_urls": {
+        "europepmc": "https://europepmc.org/article/PMC/PMC12640750",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/41276263/"
+      },
+      "protocol": {
+        "population": "Adolescents and adults (females and males of any age) eligible for prophylactic HPV vaccination.",
+        "intervention": "Prophylactic HPV vaccines (bivalent Cervarix, bivalent Cecolin, quadrivalent Gardasil, nonavalent Gardasil-9) across dosing schedules.",
+        "comparator": "Placebo, non-HPV active control vaccine, no vaccination, or head-to-head comparison between HPV vaccines or dosing schedules.",
+        "outcome": "Invasive cervical cancer, CIN2+/CIN3+, VIN/VaIN, PIN/AIN, anogenital warts, persistent HPV infection, and serious adverse events.",
+        "study_design": "Randomized controlled trials (RCTs)."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "((\"Papillomavirus Vaccines\"[Mesh] OR gardasil*[tiab] OR cervarix*[tiab] OR ((\"human papilloma virus*\"[tiab] OR \"human papiloma virus*\"[tiab] OR \"human papillomavirus*\"[tiab] OR \"human papilomavirus*\"[tiab] OR HPV*[tiab]) AND (vaccin*[tiab] OR immuni*[tiab]))) AND ((randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[ti] OR groups[tiab]) NOT (animals[mh] NOT humans[mh]))) AND 2000/01/01:2024/09/18[dp]"
+        ],
+        "date_from": "2000-01-01",
+        "date_to": "2024-09-18",
+        "query_source": "Appendix 2 MEDLINE Ovid strategy translated 1:1 to PubMed syntax (2000 to 18 September 2024)."
+      },
+      "pool_pmids_file": "pools/CD015364_PMC12640750.pmids.txt.gz",
+      "pool_snapshot_date": "2026-12-25",
+      "pool_stats": {
+        "pool_size": 3560,
+        "total_included_trials": 63,
+        "pubmed_indexed_trials": 61,
+        "pubmed_pool_recovered_trials": 61,
+        "pubmed_recovery_rate": 1.0,
+        "total_in_pool_included_papers": 241
+      },
+      "primary_subgroup_axis": "vaccine_arm",
+      "subgroup_axes": {
+        "vaccine_arm": {
+          "description": "Prophylactic HPV vaccine product / head-to-head comparison node encoded in Cochrane's canonical trial IDs.",
+          "source_in_paper": "Table 2 (Nodes in the network) & References to studies included in this review.",
+          "pre_specified": true,
+          "published_interaction_p": null,
+          "in_pool_trial_counts": {
+            "2v_cervarix": 25,
+            "2v_vs_4v": 5,
+            "2v_vs_9v": 3,
+            "4v_gardasil": 20,
+            "4v_vs_9v": 4,
+            "9v_gardasil9": 1,
+            "cecolin_2v": 3
+          }
+        },
+        "income_setting": {
+          "description": "World Bank country income group of trial setting (HIC, UMIC, LMIC, Multinational INT).",
+          "source_in_paper": "Pre-specified Subgroup and sensitivity analyses (HIC serious adverse events RR 0.73 [0.57-0.93] vs other settings).",
+          "pre_specified": true,
+          "published_interaction_p": null,
+          "in_pool_trial_counts": {
+            "HIC": 27,
+            "LMIC": 6,
+            "UMIC": 12,
+            "multinational_INT": 16
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "2v Bhatla 2010-IND",
+          "pmids": [
+            "19101456",
+            "20113920",
+            "20178538",
+            "20519752",
+            "21273939",
+            "21817954"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "LMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v CVT 2011-CRI",
+          "pmids": [
+            "17699008",
+            "18640170",
+            "21865087",
+            "21908768",
+            "22586631",
+            "23843026",
+            "23873171",
+            "24958910",
+            "25018097",
+            "26071347",
+            "26467666",
+            "26518044",
+            "31697384",
+            "33180670",
+            "33271093",
+            "37163625"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Carozzi 2016-ITA",
+          "pmids": [
+            "23571176",
+            "27728850"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Garcia-Sicilia 2010-EU",
+          "pmids": [
+            "18164106",
+            "19101456",
+            "20113920",
+            "20178538",
+            "20519752",
+            "21273939",
+            "21817954",
+            "25912475"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Harper 2004-BRA/NA",
+          "pmids": [
+            "15541448",
+            "19962185",
+            "20643092",
+            "22327492",
+            "24092907",
+            "25424918",
+            "27998015",
+            "28783858",
+            "34780705"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Khatun 2012-BGD",
+          "pmids": [
+            "22194637"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "LMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Kim 2010-KOR",
+          "pmids": [
+            "20676333"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Kim 2011-KOR",
+          "pmids": [
+            "21860731"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Konno 2010-JPN",
+          "pmids": [
+            "19574783",
+            "20375805",
+            "20606533",
+            "21251162",
+            "21858807",
+            "21860731",
+            "25424783",
+            "25651922"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Lehtinen 2018-FIN",
+          "pmids": [
+            "25593103",
+            "27841725",
+            "29055031",
+            "29377141",
+            "29845626",
+            "30719706",
+            "31736068",
+            "31829767",
+            "32161969",
+            "33639181",
+            "34581025",
+            "37163625",
+            "41276263"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Leroux-Roels 2011-BEL",
+          "pmids": [
+            "21734063"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Lim 2014-MYS",
+          "pmids": [
+            "24814620",
+            "31829767"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Lin 2018-LA",
+          "pmids": [
+            "20413076",
+            "24814620",
+            "24978856",
+            "29424799",
+            "31469776",
+            "31829767"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Medina 2010-INT",
+          "pmids": [
+            "11181775",
+            "20413076",
+            "22048171",
+            "22265115",
+            "24978856",
+            "29424799",
+            "31469776"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Ngan 2010-HKG",
+          "pmids": [
+            "20519752"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v PATRICIA 2012-INT",
+          "pmids": [
+            "17602732",
+            "18471043",
+            "19586656",
+            "20375805",
+            "20606533",
+            "21858807",
+            "22075170",
+            "22075171",
+            "22492244",
+            "24092907",
+            "25424783",
+            "25540273",
+            "25651922",
+            "37163625"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Pedersen 2012-NA/EU",
+          "pmids": [
+            "18164106",
+            "20519752",
+            "22188832",
+            "25912475"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Petaja 2009-FIN",
+          "pmids": [
+            "19101456",
+            "20113920",
+            "20178538",
+            "21273939",
+            "21817954"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Romanowski 2011-CAN/GER",
+          "pmids": [
+            "22048171",
+            "24576907",
+            "26176261"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Schmeink 2011-NLD/SWE",
+          "pmids": [
+            "19101456",
+            "20113920",
+            "20178538",
+            "20519752",
+            "21273939",
+            "21817954",
+            "21856349"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Sow 2013-SEN/TZN",
+          "pmids": [
+            "20519752",
+            "23242542"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "LMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v VIVIANE 2014-INT",
+          "pmids": [
+            "21858807",
+            "21860731",
+            "25189358",
+            "25424783",
+            "27373900",
+            "30797638",
+            "31086947",
+            "36037823"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Zhu 2014-CHNa",
+          "pmids": [
+            "20413076",
+            "22048171",
+            "24740596",
+            "24814620",
+            "27998015",
+            "29424799",
+            "31305011",
+            "31697384",
+            "33180670",
+            "34780705"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Zhu 2014-CHNb",
+          "pmids": [
+            "22048171",
+            "24740596",
+            "31305011"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v Zhu 2014-CHNc",
+          "pmids": [
+            "22048171",
+            "24740596",
+            "31305011"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_cervarix",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v4v Draper 2013-UK",
+          "pmids": [
+            "23650505",
+            "28319456"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_vs_4v",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v4v Einstein 2009-USA",
+          "pmids": [
+            "17079588",
+            "19101456",
+            "19684472",
+            "20113920",
+            "20178538",
+            "21273939",
+            "21817954",
+            "22048173",
+            "24978856",
+            "25483700",
+            "25483701",
+            "26062002",
+            "29174109",
+            "31469776"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_vs_4v",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v4v Gilca 2015-CAN",
+          "pmids": [
+            "25714044"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_vs_4v",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v4v Leung 2015-INT",
+          "pmids": [
+            "19101456",
+            "20113920",
+            "20178538",
+            "21273939",
+            "21817954",
+            "22048173",
+            "26062002",
+            "29174109"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_vs_4v",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v4v Nelson 2013-HKG",
+          "pmids": [
+            "23770335"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_vs_4v",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v4v Sangar 2015-IND",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "vaccine_arm": "2v_vs_4v",
+            "income_setting": "LMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v9v DoRIS 2022-TZN",
+          "pmids": [
+            "36113531"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_vs_9v",
+            "income_setting": "LMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v9v Gilca 2018-CAN",
+          "pmids": [
+            "30314913"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_vs_9v",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "2v9v KENSHE 2021-KEN",
+          "pmids": [
+            "35693874"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "2v_vs_9v",
+            "income_setting": "LMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Chang 2020-USA",
+          "pmids": [
+            "32209248"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Dobson 2013-CAN",
+          "pmids": [
+            "23632723"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v EVRI 2016-ZAF",
+          "pmids": [
+            "25415290",
+            "26476151",
+            "28480334",
+            "28490581"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v FUTURE 2007-INT",
+          "pmids": [
+            "17494925",
+            "17494926",
+            "18164106",
+            "37163625"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v FUTURE I/II 2010-INT",
+          "pmids": [
+            "20139221",
+            "20647284"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v FUTURE II 2007-INT",
+          "pmids": [
+            "17494925",
+            "17494926",
+            "22155768",
+            "23180157",
+            "29029053",
+            "32247041",
+            "32637895",
+            "37163625"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v FUTURE III 2009-INT",
+          "pmids": [
+            "19493565",
+            "21629249",
+            "23331518",
+            "24391768",
+            "30122646",
+            "32464334",
+            "34634254"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Foresta 2015-ITA",
+          "pmids": [
+            "26629543"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Giuliano 2011-INT",
+          "pmids": [
+            "21288094",
+            "21712645",
+            "22029979",
+            "23831322",
+            "23901077",
+            "27998015",
+            "34780705"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Kang 2008-KOR",
+          "pmids": [
+            "17986242",
+            "22433961"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Li 2012-CHN",
+          "pmids": [
+            "17986242",
+            "22433961"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Mikamo 2019-JPN",
+          "pmids": [
+            "25189358",
+            "27373900",
+            "30797638",
+            "31086947",
+            "36037823"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Mugo 2015-AF",
+          "pmids": [
+            "25149430",
+            "25912475"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "LMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v NCT00411749 2006-JPN",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Reisinger 2007-INT",
+          "pmids": [
+            "17484215"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Senders 2016-USA",
+          "pmids": [
+            "26835974"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Villa 2005-INT",
+          "pmids": [
+            "15863374",
+            "16753240",
+            "17117182"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Villa/FUTURE I/II 2009-INT",
+          "pmids": [
+            "17512854",
+            "19789295",
+            "23331518",
+            "30122646"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Wei 2019-CHN",
+          "pmids": [
+            "23331518",
+            "30122646",
+            "30638797"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Yoshikawa 2013-JPN",
+          "pmids": [
+            "23331518",
+            "30122646"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v Yoshikawa/NCT00411749 2013-JPN",
+          "pmids": [
+            "32827835"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_gardasil",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v9v Garland 2015-INT",
+          "pmids": [
+            "26411885"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_vs_9v",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v9v Joura 2015-INT",
+          "pmids": [
+            "24740596",
+            "25693011",
+            "25912208",
+            "27777126",
+            "27998015",
+            "28789851",
+            "28886907",
+            "31305011",
+            "34780705"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_vs_9v",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v9v Van Damme 2016-EU",
+          "pmids": [
+            "27354258"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_vs_9v",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "4v9v Vesikari 2015-EU",
+          "pmids": [
+            "26090572"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "4v_vs_9v",
+            "income_setting": "HIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "9v Iversen 2016-INT",
+          "pmids": [
+            "27893068",
+            "33386332"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "9v_gardasil9",
+            "income_setting": "multinational_INT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Cecolin 2v Hu 2020-CHN",
+          "pmids": [
+            "31231780"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "cecolin_2v",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Cecolin 2v Qiao 2020-CHN",
+          "pmids": [
+            "25189358",
+            "27373900",
+            "30797638",
+            "31086947",
+            "31770068",
+            "36037823"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "cecolin_2v",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Cecolin 2v Wu 2015-CHN",
+          "pmids": [
+            "26100924"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "vaccine_arm": "cecolin_2v",
+            "income_setting": "UMIC"
+          },
+          "primary_outcome": null
+        }
+      ]
+    },
+    {
+      "review_id": "CD015443_PMC11384553",
+      "pmcid": "PMC11384553",
+      "pmid": "39254048",
+      "doi": "10.1002/14651858.CD015443.pub2",
+      "title": "Immunomodulators and immunosuppressants for progressive multiple sclerosis: a network meta-analysis",
+      "journal": "Cochrane Database of Systematic Reviews",
+      "pub_date": "2024-09-10",
+      "license": "CC-BY-4.0",
+      "temporal_split": "pre_cutoff",
+      "source_urls": {
+        "europepmc": "https://europepmc.org/article/PMC/PMC11384553",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/39254048/"
+      },
+      "protocol": {
+        "population": "Adults with primary progressive or secondary progressive multiple sclerosis (PPMS or SPMS).",
+        "intervention": "Systemic immunomodulators and immunosuppressants (interferon beta-1a/1b, glatiramer acetate, rituximab, ocrelizumab, siponimod, fingolimod, natalizumab, azathioprine, methotrexate, cyclophosphamide, IVIG, laquinimod).",
+        "comparator": "Placebo, no treatment, or active immunomodulator/immunosuppressant comparator.",
+        "outcome": "Relapses at 12/24/36 months, disability worsening at 24/36 months, serious adverse events, and treatment discontinuation.",
+        "study_design": "Randomized controlled trials (RCTs)."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "((((\"adverse effects\" [Subheading]) AND \"Multiple Sclerosis/drug therapy\"[Majr]) OR (((\"demyelinating autoimmune diseases, cns\"[MeSH Terms:noexp]) OR (\"Demyelinating Diseases\"[MeSH Terms:noexp]) OR (\"Multiple Sclerosis\"[MeSH Terms]) OR (\"myelitis, transverse\"[MeSH Terms]) OR (\"Optic Neuritis\"[MeSH Terms]) OR (\"clinically isolated syndrome*\"[Title/Abstract]) OR (\"devic\"[Title/Abstract] OR \"devic s\"[Title/Abstract] OR \"devics\"[Title/Abstract]) OR (\"disseminated sclerosis*\"[Title/Abstract]) OR (\"demyelinating disease*\"[Title/Abstract] OR \"demyelinating disorder*\"[Title/Abstract]) OR (\"demyelinating myelitis*\"[Title/Abstract] OR \"necrotising myelitis*\"[Title/Abstract] OR \"necrotizing myelitis*\"[Title/Abstract] OR \"transverse myel*\"[Title/Abstract]) OR (\"multiple sclerosis*\"[Title/Abstract] OR \"MS\"[Title]) OR (\"neuropapilliti*\"[Title/Abstract] OR \"optic neuriti*\"[Title/Abstract] OR \"retrobulbar neuriti*\"[Title/Abstract]) OR (\"neuromyelitis optica*\"[Title/Abstract] OR \"nmo spectrum disorder*\"[Title/Abstract])) AND ((( \"Adrenal Cortex Hormones/adverse effects\"[Mesh:NoExp] OR \"Adrenal Cortex Hormones/drug effects\"[Mesh:NoExp] OR \"Adrenal Cortex Hormones/drug therapy\"[Mesh:NoExp] OR \"Adrenal Cortex Hormones/therapeutic use\"[Mesh:NoExp] )) OR (\"Alemtuzumab\"[MeSH Terms]) OR (\"Azathioprine\"[MeSH Terms]) OR (\"Cladribine\"[MeSH Terms]) OR (\"Cyclophosphamide\"[MeSH Terms:noexp]) OR (\"Daclizumab\"[MeSH Terms]) OR (\"Dimethyl Fumarate\"[MeSH Terms]) OR (\"Fingolimod Hydrochloride\"[MeSH Terms]) OR (\"Glatiramer Acetate\"[MeSH Terms]) OR (( \"Immunoglobulins/adverse effects\"[Mesh:NoExp] OR \"Immunoglobulins/drug effects\"[Mesh:NoExp] OR \"Immunoglobulins/therapeutic use\"[Mesh:NoExp] OR \"Immunoglobulins, Intravenous\"[MeSH Terms])) OR (\"Interferon-beta\"[MeSH Terms]) OR (\"Interferon Type I\"[MeSH Terms:noexp]) OR (\"Methotrexate\"[MeSH Terms]) OR (\"Methylprednisolone\"[MeSH Terms:noexp]) OR (\"Mitoxantrone\"[MeSH Terms]) OR (\"Natalizumab\"[MeSH Terms]) OR (\"Prednisolone\"[MeSH Terms:noexp]) OR (\"Rituximab\"[MeSH Terms]) OR (\"adrenal cortex hormone*\"[Title/Abstract] OR \"corticosteroid*\"[Title] OR \"cortico steroid*\"[Title] OR \"corticoid*\"[Title/Abstract]) OR (\"alemtuzumab*\"[Title/Abstract] OR \"campath*\"[Title/Abstract] OR \"lemtrada*\"[Title/Abstract])))) AND (((randomized controlled trial [pt]) OR (controlled clinical trial [pt]) OR (randomized [tiab]) OR (placebo [tiab]) OR (\"Clinical Trials as Topic\"[Mesh:NoExp]) OR (randomly [tiab]) OR (trial [ti])) NOT (animals [mh] NOT humans [mh]))) AND 1900/01/01:2022/08/08[dp]",
+          "((((\"demyelinating autoimmune diseases, cns\"[MeSH Terms:noexp]) OR (\"Demyelinating Diseases\"[MeSH Terms:noexp]) OR (\"Multiple Sclerosis\"[MeSH Terms]) OR (\"myelitis, transverse\"[MeSH Terms]) OR (\"Optic Neuritis\"[MeSH Terms]) OR (\"clinically isolated syndrome*\"[Title/Abstract]) OR (\"devic\"[Title/Abstract] OR \"devic s\"[Title/Abstract] OR \"devics\"[Title/Abstract]) OR (\"disseminated sclerosis*\"[Title/Abstract]) OR (\"demyelinating disease*\"[Title/Abstract] OR \"demyelinating disorder*\"[Title/Abstract]) OR (\"demyelinating myelitis*\"[Title/Abstract] OR \"necrotising myelitis*\"[Title/Abstract] OR \"necrotizing myelitis*\"[Title/Abstract] OR \"transverse myel*\"[Title/Abstract]) OR (\"multiple sclerosis*\"[Title/Abstract] OR \"MS\"[Title]) OR (\"neuropapilliti*\"[Title/Abstract] OR \"optic neuriti*\"[Title/Abstract] OR \"retrobulbar neuriti*\"[Title/Abstract]) OR (\"neuromyelitis optica*\"[Title/Abstract] OR \"nmo spectrum disorder*\"[Title/Abstract])) AND ((avonex*[Title/Abstract] OR rebif*[Title/Abstract]) OR (\"aubagio*\"[Title/Abstract] OR \"teriflunomide*\"[Title/Abstract]) OR (\"azathioprine*\"[Title/Abstract] OR \"azothioprine*\"[Title/Abstract] OR \"imurel*\"[Title/Abstract] OR \"imuran*\"[Title/Abstract] OR \"immuran*\"[Title/Abstract]) OR (\"bafiertam*\"[Title/Abstract] OR \"monomethyl fumarate*\"[Title/Abstract] OR \"methyl hydrogen fumarate*\"[Title/Abstract] OR \"methylhydrogenfumarate*\"[Title/Abstract]) OR (\"beta interferon*\"[Title/Abstract] OR \"beta 1 interferon*\"[Title/Abstract] OR \"interferon beta*\"[Title/Abstract] OR \"fiblaferon*\"[Title/Abstract] OR \"fibroblast interferon*\"[Title/Abstract] OR \"IFNbeta*\"[Title/Abstract] OR \"IFN beta*\"[Title/Abstract] OR \"interferon*\"[Title]) OR (\"betaferon*\"[Title/Abstract] OR \"betaseron*\"[Title/Abstract] OR \"beta seron*\"[Title/Abstract] OR \"extavia*\"[Title/Abstract]))) AND (((randomized controlled trial [pt]) OR (controlled clinical trial [pt]) OR (randomized [tiab]) OR (placebo [tiab]) OR (\"Clinical Trials as Topic\"[Mesh:NoExp]) OR (randomly [tiab]) OR (trial [ti])) NOT (animals [mh] NOT humans [mh]))) AND 1900/01/01:2022/08/08[dp]",
+          "((((\"demyelinating autoimmune diseases, cns\"[MeSH Terms:noexp]) OR (\"Demyelinating Diseases\"[MeSH Terms:noexp]) OR (\"Multiple Sclerosis\"[MeSH Terms]) OR (\"myelitis, transverse\"[MeSH Terms]) OR (\"Optic Neuritis\"[MeSH Terms]) OR (\"clinically isolated syndrome*\"[Title/Abstract]) OR (\"devic\"[Title/Abstract] OR \"devic s\"[Title/Abstract] OR \"devics\"[Title/Abstract]) OR (\"disseminated sclerosis*\"[Title/Abstract]) OR (\"demyelinating disease*\"[Title/Abstract] OR \"demyelinating disorder*\"[Title/Abstract]) OR (\"demyelinating myelitis*\"[Title/Abstract] OR \"necrotising myelitis*\"[Title/Abstract] OR \"necrotizing myelitis*\"[Title/Abstract] OR \"transverse myel*\"[Title/Abstract]) OR (\"multiple sclerosis*\"[Title/Abstract] OR \"MS\"[Title]) OR (\"neuropapilliti*\"[Title/Abstract] OR \"optic neuriti*\"[Title/Abstract] OR \"retrobulbar neuriti*\"[Title/Abstract]) OR (\"neuromyelitis optica*\"[Title/Abstract] OR \"nmo spectrum disorder*\"[Title/Abstract])) AND ((\"copaxone*\"[Title/Abstract] OR \"Cop 1\"[Title/Abstract] OR \"copolymer 1\"[Title/Abstract] OR \"glatiramer*\"[Title/Abstract] OR \"glatopa*\"[Title/Abstract] OR \"TV 5010\"[Title/Abstract] OR \"TV5010\"[Title/Abstract]) OR (\"cladribine*\"[Title/Abstract] OR \"leustatin*\"[Title/Abstract] OR \"mavenclad*\"[Title/Abstract] OR \"movectro*\"[Title/Abstract]) OR (\"cyclophosphamide*\"[Title/Abstract] OR \"cyclophosphane*\"[Title/Abstract] OR \"cytophosphan*\"[Title/Abstract] OR \"cytoxan*\"[Title/Abstract] OR \"endoxan*\"[Title/Abstract] OR \"neosar*\"[Title/Abstract] OR \"procytox*\"[Title/Abstract] OR \"sendoxan*\"[Title/Abstract]) OR (\"daclizumab*\"[Title/Abstract] OR \"zinbryta*\"[Title/Abstract] OR \"zenapax*\"[Title/Abstract]) OR (\"dimethylfumarate\"[Title/Abstract] OR \"dimethyl fumarate*\"[Title/Abstract] OR \"BG 00012\"[Title/Abstract] OR \"BG00012\"[Title/Abstract] OR \"BG 12\"[Title/Abstract] OR \"diroximel fumarate*\"[Title/Abstract] OR \"tecfidera*\"[Title/Abstract] OR \"vumerity*\"[Title/Abstract]) OR (\"fingolimod*\"[Title/Abstract] OR \"gilenya*\"[Title/Abstract] OR \"gilenia*\"[Title/Abstract] OR \"FTY 720\"[Title/Abstract] OR \"FTY720\"[Title/Abstract]))) AND (((randomized controlled trial [pt]) OR (controlled clinical trial [pt]) OR (randomized [tiab]) OR (placebo [tiab]) OR (\"Clinical Trials as Topic\"[Mesh:NoExp]) OR (randomly [tiab]) OR (trial [ti])) NOT (animals [mh] NOT humans [mh]))) AND 1900/01/01:2022/08/08[dp]",
+          "((((\"demyelinating autoimmune diseases, cns\"[MeSH Terms:noexp]) OR (\"Demyelinating Diseases\"[MeSH Terms:noexp]) OR (\"Multiple Sclerosis\"[MeSH Terms]) OR (\"myelitis, transverse\"[MeSH Terms]) OR (\"Optic Neuritis\"[MeSH Terms]) OR (\"clinically isolated syndrome*\"[Title/Abstract]) OR (\"devic\"[Title/Abstract] OR \"devic s\"[Title/Abstract] OR \"devics\"[Title/Abstract]) OR (\"disseminated sclerosis*\"[Title/Abstract]) OR (\"demyelinating disease*\"[Title/Abstract] OR \"demyelinating disorder*\"[Title/Abstract]) OR (\"demyelinating myelitis*\"[Title/Abstract] OR \"necrotising myelitis*\"[Title/Abstract] OR \"necrotizing myelitis*\"[Title/Abstract] OR \"transverse myel*\"[Title/Abstract]) OR (\"multiple sclerosis*\"[Title/Abstract] OR \"MS\"[Title]) OR (\"neuropapilliti*\"[Title/Abstract] OR \"optic neuriti*\"[Title/Abstract] OR \"retrobulbar neuriti*\"[Title/Abstract]) OR (\"neuromyelitis optica*\"[Title/Abstract] OR \"nmo spectrum disorder*\"[Title/Abstract])) AND ((\"immunoglobulin*\"[Title] OR \"intravenous immunoglobulin*\"[Title/Abstract] OR \"IV immunoglobulin*\"[Title/Abstract] OR \"IVIG\"[Title/Abstract]) OR (\"kesimpta*\"[Title/Abstract] OR \"ofatumumab*\"[Title/Abstract] OR \"HUMAX CD20 2F2\"[Title/Abstract] OR \"GSK 1841157\"[Title/Abstract] OR \"GSK1841157\"[Title/Abstract]) OR (\"laquinimod*\"[Title/Abstract] OR \"ABR 215062\"[Title/Abstract] OR \"ABR215062\"[Title/Abstract]) OR (\"mayzent*\"[Title/Abstract] OR \"siponimod*\"[Title/Abstract] OR \"BAF 312\"[Title/Abstract] OR \"BAF312\"[Title/Abstract]) OR (\"methotrexate*\"[Title/Abstract] OR \"amethopterin*\"[Title/Abstract] OR \"mexate*\"[Title/Abstract]) OR (\"methylprednisolone*\"[Title/Abstract] OR \"metipred*\"[Title/Abstract]) OR (\"mitoxantrone*\"[Title/Abstract] OR \"mitozantrone*\"[Title/Abstract] OR \"ralenova*\"[Title/Abstract] OR \"novantron*\"[Title/Abstract] OR \"onkotrone*\"[Title/Abstract]) OR (\"natalizumab*\"[Title/Abstract] OR \"tysabri*\"[Title/Abstract] OR \"antegren*\"[Title/Abstract]) OR (\"ocrelizumab*\"[Title/Abstract] OR \"ocrevus*\"[Title/Abstract] OR \"R 1594\"[Title/Abstract] OR \"PR070769\"[Title/Abstract]) OR (\"ozanimod*\"[Title/Abstract] OR \"zeposia*\"[Title/Abstract] OR \"RPC1063\"[Title/Abstract]) OR (\"peginterferon*\"[Title/Abstract] OR \"pegylated interferon*\"[Title/Abstract] OR \"plegridy*\"[Title/Abstract] OR \"peg ifn beta*\"[Title/Abstract]) OR (\"prednisolone*\"[Title/Abstract] OR \"predonine*\"[Title/Abstract]) OR (\"rituximab*\"[Title/Abstract] OR \"rituxan*\"[Title/Abstract] OR \"mabthera*\"[Title/Abstract] OR \"IDEC C2B8\"[Title/Abstract]))) AND (((randomized controlled trial [pt]) OR (controlled clinical trial [pt]) OR (randomized [tiab]) OR (placebo [tiab]) OR (\"Clinical Trials as Topic\"[Mesh:NoExp]) OR (randomly [tiab]) OR (trial [ti])) NOT (animals [mh] NOT humans [mh]))) AND 1900/01/01:2022/08/08[dp]"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2022-08-08",
+        "query_source": "Appendix 2 MEDLINE (PubMed) 74-line strategy split into 4 exact OR-union chunks to stay under NCBI GET URI limits, run from inception to 8 August 2022 so carried-forward pre-2012 trials are included."
+      },
+      "pool_pmids_file": "pools/CD015443_PMC11384553.pmids.txt.gz",
+      "pool_snapshot_date": "2026-12-25",
+      "pool_stats": {
+        "pool_size": 3046,
+        "total_included_trials": 23,
+        "pubmed_indexed_trials": 22,
+        "pubmed_pool_recovered_trials": 22,
+        "pubmed_recovery_rate": 1.0,
+        "total_in_pool_included_papers": 28
+      },
+      "primary_subgroup_axis": "drug_class",
+      "subgroup_axes": {
+        "drug_class": {
+          "description": "Pharmacological intervention class across Cochrane's NMA treatment nodes (3 classes with >=3 trials + 4 small 2-trial classes).",
+          "source_in_paper": "Characteristics of included studies & Network Meta-Analysis treatment comparisons.",
+          "pre_specified": true,
+          "published_interaction_p": null,
+          "in_pool_trial_counts": {
+            "anti_cd20": 4,
+            "cytotoxic_immunosuppressant": 3,
+            "glatiramer_acetate": 2,
+            "interferon_beta": 7,
+            "ivig": 2,
+            "other_immunomodulator": 2,
+            "s1p_modulator": 2
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Anderson 2004",
+          "pmids": [
+            "15090564"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 371,
+          "subgroups": {
+            "drug_class": "interferon_beta"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "ARPEGGIO 2020",
+          "pmids": [
+            "32651286"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 374,
+          "subgroups": {
+            "drug_class": "other_immunomodulator"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "ASCEND 2018",
+          "pmids": [
+            "29545067"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 889,
+          "subgroups": {
+            "drug_class": "other_immunomodulator"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Bornstein 1991",
+          "pmids": [
+            "2011253"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 106,
+          "subgroups": {
+            "drug_class": "glatiramer_acetate"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Cheshmavar 2020",
+          "pmids": [
+            "32897569"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 84,
+          "subgroups": {
+            "drug_class": "anti_cd20"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Ellison 1989",
+          "pmids": [
+            "2668784"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 67,
+          "subgroups": {
+            "drug_class": "cytotoxic_immunosuppressant"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Etemadifar 2019",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "n_participants": 80,
+          "subgroups": {
+            "drug_class": "anti_cd20"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "European Study Group 1998",
+          "pmids": [
+            "15557491",
+            "9820296"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 718,
+          "subgroups": {
+            "drug_class": "interferon_beta"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "EXPAND 2018",
+          "pmids": [
+            "29576505",
+            "33328324"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 1651,
+          "subgroups": {
+            "drug_class": "s1p_modulator"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Goodkin 1995",
+          "pmids": [
+            "7818255"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 60,
+          "subgroups": {
+            "drug_class": "cytotoxic_immunosuppressant"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Hawker 2009",
+          "pmids": [
+            "19847908"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 439,
+          "subgroups": {
+            "drug_class": "anti_cd20"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Hommes 2004",
+          "pmids": [
+            "15451222"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 318,
+          "subgroups": {
+            "drug_class": "ivig"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "IMPACT 2002",
+          "pmids": [
+            "12221157"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 436,
+          "subgroups": {
+            "drug_class": "interferon_beta"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "INFORMS 2016",
+          "pmids": [
+            "26827074",
+            "31511330"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 823,
+          "subgroups": {
+            "drug_class": "s1p_modulator"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Komori 2016",
+          "pmids": [
+            "27042677"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 27,
+          "subgroups": {
+            "drug_class": "anti_cd20"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Leary 2003",
+          "pmids": [
+            "12525716"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 50,
+          "subgroups": {
+            "drug_class": "interferon_beta"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Montalban 2009",
+          "pmids": [
+            "19797261"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 73,
+          "subgroups": {
+            "drug_class": "interferon_beta"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "NASP 2004",
+          "pmids": [
+            "15557491"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 939,
+          "subgroups": {
+            "drug_class": "interferon_beta"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "ORATORIO 2017",
+          "pmids": [
+            "28002688",
+            "30155979",
+            "30415593",
+            "30844611"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 732,
+          "subgroups": {
+            "drug_class": "anti_cd20"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Pohlau 2007",
+          "pmids": [
+            "17623736"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 231,
+          "subgroups": {
+            "drug_class": "ivig"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "PROMESS 2017",
+          "pmids": [
+            "28045953"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 138,
+          "subgroups": {
+            "drug_class": "cytotoxic_immunosuppressant"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "SPECTRIMS 2001",
+          "pmids": [
+            "11402106"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 618,
+          "subgroups": {
+            "drug_class": "interferon_beta"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Wolinsky 2007",
+          "pmids": [
+            "17262850"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 943,
+          "subgroups": {
+            "drug_class": "glatiramer_acetate"
+          },
+          "primary_outcome": null
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13739964",
+      "pmcid": "PMC13739964",
+      "pmid": "42986335",
+      "doi": "10.1007/s00345-026-06873-5",
+      "title": "Suction versus traditional ureteral access sheaths in retrograde intrarenal surgery: an updated systematic review and meta-analysis of stone-free rates and complications",
+      "journal": "World Journal of Urology",
+      "pub_date": "2026-11-05",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "source_urls": {
+        "europepmc": "https://europepmc.org/article/PMC/PMC13739964",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/42986335/"
+      },
+      "protocol": {
+        "population": "Adults (>=18 years) undergoing retrograde intrarenal surgery (RIRS) for single or multiple renal or proximal ureteral stones.",
+        "intervention": "Ureteral access sheath with an integrated active suction/aspiration channel (S-UAS, flexible or fixed tip).",
+        "comparator": "Traditional ureteral access sheath (T-UAS) without suction or active intrarenal pressure control.",
+        "outcome": "Early and late stone-free rate (residual fragments), postoperative fever, sepsis, septic shock, Clavien-Dindo complications, operative time, and hospital stay.",
+        "study_design": "Randomized controlled trials (RCTs) and non-randomized comparative studies (prospective or retrospective cohorts)."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(Perfusion OR suction* OR suctioning OR aspirat* OR vacuum OR \"negative pressure\" OR \"pressure control\" OR evacu* OR tip-bendable OR \"tip flexible\" OR \"flexible tip\" OR tip-flexible) AND ((\"ureteral access sheath\"[tiab]) OR (\"ureteral sheath\"[tiab]) OR (\"ureteral access\"[tiab]) OR (\"suctioning ureteral access sheath\"[tiab]) OR (UAS[tiab]) OR (FANS[tiab]) OR (S-UAS[tiab]) OR (\"negative pressure\"[tiab] AND \"ureteral access sheath\"[tiab]) OR (vacuum[tiab] AND \"ureteral access sheath\"[tiab]) OR ((fluid[tiab] OR irrigation[tiab]) AND (aspirat*[tiab] OR suction*[tiab]) AND \"ureteral access sheath\"[tiab])) AND ((\"retrograde intrarenal surgery\"[tiab]) OR (RIRS[tiab]) OR (\"flexible ureteroscopy\"[tiab]) OR (\"flexible ureteroscope\"[tiab]) OR (\"digital flexible ureteroscopy\"[tiab]) OR (ureterorenoscopy[tiab]) OR (\"ureteroscopic lithotripsy\"[tiab]) OR (\"ureteral stones\"[tiab]) OR (\"kidney stones\"[tiab]) OR (urolithiasis[tiab]) OR (\"renal calculi\"[tiab])) AND 1900/01/01:2026/04/30[dp]"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2026-04-30",
+        "query_source": "Exact verbatim MEDLINE/PubMed query from Methods (Search strategy), using 2026-04-30 [dp] to cover online-first March 2026 articles indexed with April 2026 issue date."
+      },
+      "pool_pmids_file": "pools/PMC13739964.pmids.txt.gz",
+      "pool_snapshot_date": "2026-12-25",
+      "pool_stats": {
+        "pool_size": 294,
+        "total_included_trials": 29,
+        "pubmed_indexed_trials": 29,
+        "pubmed_pool_recovered_trials": 28,
+        "pubmed_recovery_rate": 0.9655,
+        "total_in_pool_included_papers": 28,
+        "n_studies_with_2x2_effect_data": 23
+      },
+      "primary_subgroup_axis": "study_design",
+      "subgroup_axes": {
+        "study_design": {
+          "description": "Study design stratum from Table 1 (RCT, prospective cohort, retrospective cohort) used for certainty/sensitivity stratification.",
+          "source_in_paper": "Table 1 & Eligibility/Sensitivity analyses (RCT vs non-RCT stratification).",
+          "pre_specified": true,
+          "published_interaction_p": null,
+          "in_pool_trial_counts": {
+            "RCT": 4,
+            "prospective_cohort": 5,
+            "retrospective_cohort": 19
+          }
+        },
+        "region": {
+          "description": "Geographic setting from Table 1 (China, Turkey, other/multinational).",
+          "source_in_paper": "Table 1 (Design, country and patient characteristics).",
+          "pre_specified": false,
+          "published_interaction_p": null,
+          "in_pool_trial_counts": {
+            "China": 15,
+            "Turkey": 4,
+            "other_countries_or_multinational": 9
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Alhefnawy_2026",
+          "pmids": [
+            "42014630"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 145,
+          "subgroups": {
+            "study_design": "RCT",
+            "region": "other_countries_or_multinational"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.623231,
+            "se": 1.08278,
+            "events_int": 1,
+            "n_int": 73,
+            "events_ctrl": 5,
+            "n_ctrl": 72,
+            "n_participants": 145
+          }
+        },
+        {
+          "trial_id": "Anil_2026",
+          "pmids": [
+            "41528506"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 180,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "Turkey"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.098612,
+            "se": 0.557773,
+            "events_int": 4,
+            "n_int": 90,
+            "events_ctrl": 12,
+            "n_ctrl": 90,
+            "n_participants": 180
+          }
+        },
+        {
+          "trial_id": "Arikan_2025",
+          "pmids": [
+            "40445742"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 207,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "Turkey"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.587132,
+            "se": 0.532263,
+            "events_int": 4,
+            "n_int": 105,
+            "events_ctrl": 19,
+            "n_ctrl": 102,
+            "n_participants": 207
+          }
+        },
+        {
+          "trial_id": "Barbour_2025",
+          "pmids": [
+            "41362382"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 100,
+          "subgroups": {
+            "study_design": "prospective_cohort",
+            "region": "other_countries_or_multinational"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Cacciatore_2025",
+          "pmids": [
+            "40050461"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 132,
+          "subgroups": {
+            "study_design": "RCT",
+            "region": "other_countries_or_multinational"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.264934,
+            "se": 1.104348,
+            "events_int": 1,
+            "n_int": 62,
+            "events_ctrl": 4,
+            "n_ctrl": 70,
+            "n_participants": 132
+          }
+        },
+        {
+          "trial_id": "Chen_2024",
+          "pmids": [
+            "38717576"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 238,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.892685,
+            "se": 1.072295,
+            "events_int": 1,
+            "n_int": 125,
+            "events_ctrl": 6,
+            "n_ctrl": 113,
+            "n_participants": 238
+          }
+        },
+        {
+          "trial_id": "Chiang_2025",
+          "pmids": [
+            "41419842"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 104,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "other_countries_or_multinational"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Erkoc_2024",
+          "pmids": [
+            "38546503"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 512,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "Turkey"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -0.396019,
+            "se": 0.374907,
+            "events_int": 8,
+            "n_int": 122,
+            "events_ctrl": 38,
+            "n_ctrl": 390,
+            "n_participants": 512
+          }
+        },
+        {
+          "trial_id": "Geavlete_2024",
+          "pmids": [
+            "39685650"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 70,
+          "subgroups": {
+            "study_design": "prospective_cohort",
+            "region": "other_countries_or_multinational"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.609438,
+            "se": 1.531158,
+            "events_int": 0,
+            "n_int": 35,
+            "events_ctrl": 2,
+            "n_ctrl": 35,
+            "n_participants": 70
+          }
+        },
+        {
+          "trial_id": "Hongbo_2025",
+          "pmids": [
+            "41160178"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 233,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -0.503627,
+            "se": 0.243856,
+            "events_int": 22,
+            "n_int": 124,
+            "events_ctrl": 32,
+            "n_ctrl": 109,
+            "n_participants": 233
+          }
+        },
+        {
+          "trial_id": "Hua_2025",
+          "pmids": [
+            "41111378"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 182,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Huang_2023",
+          "pmids": [
+            "37698634"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 206,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -0.287682,
+            "se": 0.750943,
+            "events_int": 3,
+            "n_int": 103,
+            "events_ctrl": 4,
+            "n_ctrl": 103,
+            "n_participants": 206
+          }
+        },
+        {
+          "trial_id": "Liu_2025",
+          "pmids": [
+            "40978093"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 203,
+          "subgroups": {
+            "study_design": "RCT",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.494225,
+            "se": 0.769029,
+            "events_int": 2,
+            "n_int": 101,
+            "events_ctrl": 9,
+            "n_ctrl": 102,
+            "n_participants": 203
+          }
+        },
+        {
+          "trial_id": "Mazzon_2025",
+          "pmids": [
+            "40560463"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 368,
+          "subgroups": {
+            "study_design": "prospective_cohort",
+            "region": "other_countries_or_multinational"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": 1.098612,
+            "se": 1.62968,
+            "events_int": 1,
+            "n_int": 184,
+            "events_ctrl": 0,
+            "n_ctrl": 184,
+            "n_participants": 368
+          }
+        },
+        {
+          "trial_id": "Qian_2022",
+          "pmids": [
+            "35685551"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 162,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.386294,
+            "se": 0.626079,
+            "events_int": 3,
+            "n_int": 81,
+            "events_ctrl": 12,
+            "n_ctrl": 81,
+            "n_participants": 162
+          }
+        },
+        {
+          "trial_id": "Rico_2025",
+          "pmids": [
+            "40202546"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 96,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "other_countries_or_multinational"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Tai_2025",
+          "pmids": [
+            "40858467"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 70,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "other_countries_or_multinational"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": 0.348307,
+            "se": 0.88099,
+            "events_int": 3,
+            "n_int": 36,
+            "events_ctrl": 2,
+            "n_ctrl": 34,
+            "n_participants": 70
+          }
+        },
+        {
+          "trial_id": "Uslu_2024",
+          "pmids": [
+            "39699482"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 88,
+          "subgroups": {
+            "study_design": "prospective_cohort",
+            "region": "Turkey"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.340832,
+            "se": 1.097507,
+            "events_int": 1,
+            "n_int": 43,
+            "events_ctrl": 4,
+            "n_ctrl": 45,
+            "n_participants": 88
+          }
+        },
+        {
+          "trial_id": "Wang_T_2025",
+          "pmids": [
+            "40999435"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 196,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -0.327907,
+            "se": 1.144439,
+            "events_int": 1,
+            "n_int": 62,
+            "events_ctrl": 3,
+            "n_ctrl": 134,
+            "n_participants": 196
+          }
+        },
+        {
+          "trial_id": "Wang_L_2024",
+          "pmids": [
+            "38430305"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 145,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -0.988234,
+            "se": 0.493792,
+            "events_int": 5,
+            "n_int": 71,
+            "events_ctrl": 14,
+            "n_ctrl": 74,
+            "n_participants": 145
+          }
+        },
+        {
+          "trial_id": "Xu_M_2025",
+          "pmids": [
+            "39985595"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 226,
+          "subgroups": {
+            "study_design": "prospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.098612,
+            "se": 0.805585,
+            "events_int": 2,
+            "n_int": 113,
+            "events_ctrl": 6,
+            "n_ctrl": 113,
+            "n_participants": 226
+          }
+        },
+        {
+          "trial_id": "Xu_XY_2026",
+          "pmids": [
+            "41684887"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 111,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -0.132992,
+            "se": 0.643343,
+            "events_int": 4,
+            "n_int": 53,
+            "events_ctrl": 5,
+            "n_ctrl": 58,
+            "n_participants": 111
+          }
+        },
+        {
+          "trial_id": "Ying_2024",
+          "pmids": [
+            "39499350"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 241,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -0.554773,
+            "se": 0.677669,
+            "events_int": 3,
+            "n_int": 103,
+            "events_ctrl": 7,
+            "n_ctrl": 138,
+            "n_participants": 241
+          }
+        },
+        {
+          "trial_id": "Yu_2024",
+          "pmids": [
+            "38175210"
+          ],
+          "in_pubmed_pool": false,
+          "n_participants": 304,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.13498,
+            "se": 0.365606,
+            "events_int": 9,
+            "n_int": 152,
+            "events_ctrl": 28,
+            "n_ctrl": 152,
+            "n_participants": 304
+          }
+        },
+        {
+          "trial_id": "Zhang_2023",
+          "pmids": [
+            "37821778"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 214,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -0.918075,
+            "se": 0.567606,
+            "events_int": 4,
+            "n_int": 102,
+            "events_ctrl": 11,
+            "n_ctrl": 112,
+            "n_participants": 214
+          }
+        },
+        {
+          "trial_id": "Zhao_2025",
+          "pmids": [
+            "41117765"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 152,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Zhu_2025",
+          "pmids": [
+            "41257667"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 69,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -2.281782,
+            "se": 1.47166,
+            "events_int": 0,
+            "n_int": 36,
+            "events_ctrl": 4,
+            "n_ctrl": 33,
+            "n_participants": 69
+          }
+        },
+        {
+          "trial_id": "Zhu_2019",
+          "pmids": [
+            "30120500"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 330,
+          "subgroups": {
+            "study_design": "retrospective_cohort",
+            "region": "China"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -0.93827,
+            "se": 0.37745,
+            "events_int": 9,
+            "n_int": 165,
+            "events_ctrl": 23,
+            "n_ctrl": 165,
+            "n_participants": 330
+          }
+        },
+        {
+          "trial_id": "Zhu_2024",
+          "pmids": [
+            "39070176"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 320,
+          "subgroups": {
+            "study_design": "RCT",
+            "region": "other_countries_or_multinational"
+          },
+          "primary_outcome": {
+            "outcome_name": "postoperative_fever",
+            "effect_measure": "log_rr",
+            "effect": -1.13498,
+            "se": 0.366504,
+            "events_int": 9,
+            "n_int": 160,
+            "events_ctrl": 28,
+            "n_ctrl": 160,
+            "n_participants": 320
+          }
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13853989",
+      "pmcid": "PMC13853989",
+      "pmid": "43167639",
+      "doi": "10.1186/s12889-026-30549-9",
+      "title": "Comparative effectiveness of WASH interventions for reducing childhood diarrhoea in India and Bangladesh: a systematic review and meta-analysis of country-specific evidence",
+      "journal": "BMC Public Health",
+      "pub_date": "2026-12-09",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "source_urls": {
+        "europepmc": "https://europepmc.org/article/PMC/PMC13853989",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43167639/"
+      },
+      "protocol": {
+        "population": "Children under five years (or household children) in India or Bangladesh.",
+        "intervention": "Water, sanitation, and hygiene (WASH) interventions: water quality improvement, sanitation infrastructure, handwashing, or WASH behaviour promotion.",
+        "comparator": "Control households/communities without the WASH intervention or usual practice.",
+        "outcome": "Prevalence or incidence of childhood diarrhoea (odds ratio).",
+        "study_design": "Randomized controlled trials (RCTs), cluster-RCTs (cRCTs), matched cohorts, or comparative intervention evaluations."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(WASH OR \"Water, Sanitation and Hygiene\" OR \"WASH challenges\" OR water OR sanitation) AND (diseases OR Diarrhoea OR Diarrhea) AND (behaviour OR \"behaviour changes\" OR \"handwashing behaviour\" OR intervention OR \"hand washing\") AND (India OR Bangladesh) AND 1900/01/01:2022/12/31[dp]"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2022-12-31",
+        "query_source": "Exact combined Boolean string from Table 1 (Database search strategy), cutoff 31 December 2022."
+      },
+      "pool_pmids_file": "pools/PMC13853989.pmids.txt.gz",
+      "pool_snapshot_date": "2026-12-25",
+      "pool_stats": {
+        "pool_size": 3605,
+        "total_included_trials": 12,
+        "pubmed_indexed_trials": 10,
+        "pubmed_pool_recovered_trials": 9,
+        "pubmed_recovery_rate": 0.9,
+        "total_in_pool_included_papers": 9
+      },
+      "primary_subgroup_axis": "country",
+      "subgroup_axes": {
+        "country": {
+          "description": "Country stratum (India: pooled OR 0.86 [0.73-1.00], I2=66% vs Bangladesh: pooled OR 0.67 [0.61-0.74], I2=26%).",
+          "source_in_paper": "Tables 3-4 & Figs. 4-11 (country-stratified primary & subgroup meta-analyses).",
+          "pre_specified": true,
+          "published_interaction_p": null,
+          "in_pool_trial_counts": {
+            "Bangladesh": 5,
+            "India": 4
+          }
+        },
+        "study_design": {
+          "description": "Trial design (cRCT vs RCT vs matched cohort) from Tables 3-4.",
+          "source_in_paper": "Tables 3-4 & RoB 2 / ROBINS-I stratification.",
+          "pre_specified": true,
+          "published_interaction_p": null,
+          "in_pool_trial_counts": {
+            "RCT": 1,
+            "cRCT": 6,
+            "matched_cohort": 2
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Clasen_2014",
+          "pmids": [
+            "25442689"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 3880,
+          "subgroups": {
+            "country": "India",
+            "study_design": "cRCT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Patil_2014",
+          "pmids": [
+            "25157929"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 5200,
+          "subgroups": {
+            "country": "India",
+            "study_design": "cRCT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Nicholson_2014",
+          "pmids": [
+            "24382344"
+          ],
+          "in_pubmed_pool": false,
+          "n_participants": 2006,
+          "subgroups": {
+            "country": "India",
+            "study_design": "cRCT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Ercumen_2015a",
+          "pmids": [
+            "26505897"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 20000,
+          "subgroups": {
+            "country": "India",
+            "study_design": "matched_cohort"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Reese_2019",
+          "pmids": [
+            "31363748"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 8795,
+          "subgroups": {
+            "country": "India",
+            "study_design": "matched_cohort"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Ercumen_2015b",
+          "pmids": [
+            "25816342"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 11000,
+          "subgroups": {
+            "country": "Bangladesh",
+            "study_design": "RCT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Luby_2018",
+          "pmids": [
+            "29396217"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 7000,
+          "subgroups": {
+            "country": "Bangladesh",
+            "study_design": "cRCT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Pickering_2019",
+          "pmids": [
+            "31402005"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 4228,
+          "subgroups": {
+            "country": "Bangladesh",
+            "study_design": "cRCT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Begum_2020",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "n_participants": 404,
+          "subgroups": {
+            "country": "Bangladesh",
+            "study_design": "RCT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Contreras_2022",
+          "pmids": [
+            "35939520"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 1789,
+          "subgroups": {
+            "country": "Bangladesh",
+            "study_design": "cRCT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "Aluri_2022",
+          "pmids": [
+            "36096154"
+          ],
+          "in_pubmed_pool": true,
+          "n_participants": 1700,
+          "subgroups": {
+            "country": "Bangladesh",
+            "study_design": "cRCT"
+          },
+          "primary_outcome": null
+        },
+        {
+          "trial_id": "icddrb_2022",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "n_participants": 329,
+          "subgroups": {
+            "country": "Bangladesh",
+            "study_design": "cross_sectional"
+          },
+          "primary_outcome": null
+        }
+      ]
+    }
+  ]
+}

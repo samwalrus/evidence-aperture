@@ -15,6 +15,16 @@ from evidence_aperture.baselines import (
     run_strategy,
     run_xquad,
 )
+from evidence_aperture.benchmark import (
+    MetaAnalysisResult,
+    dersimonian_laird,
+    evaluate_benchmark_order,
+    load_benchmark_manifest,
+    load_pool_pmids,
+    save_pool_pmids,
+    se_from_ci,
+    validate_review_record,
+)
 from evidence_aperture.metrics import (
     MissedEvidenceEstimate,
     RateDistribution,
@@ -40,6 +50,7 @@ from evidence_aperture.simulator import (
 
 __all__ = [
     "LensConfig",
+    "MetaAnalysisResult",
     "MissedEvidenceEstimate",
     "RateDistribution",
     "ScreeningResult",
@@ -50,9 +61,13 @@ __all__ = [
     "budget_to_all_subgroups",
     "calibration_divergence_at_rate",
     "default_mona_lisa_specs",
+    "dersimonian_laird",
     "encode_subgroups",
     "estimate_missed_relevant",
+    "evaluate_benchmark_order",
     "generate_mona_lisa_corpus",
+    "load_benchmark_manifest",
+    "load_pool_pmids",
     "rauc",
     "ru_theta",
     "run_aperture_search",
@@ -66,8 +81,11 @@ __all__ = [
     "run_random",
     "run_strategy",
     "run_xquad",
+    "save_pool_pmids",
+    "se_from_ci",
     "subgroup_recall_at_rate",
     "tpr_curve",
     "utility_curve",
+    "validate_review_record",
     "worst_subgroup_recall",
 ]
