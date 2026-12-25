@@ -1,0 +1,1063 @@
+{
+  "description": "Full-pool frozen flash_lite zero-shot protocol screening across 6 CC-BY v1 reviews (11,295/11,296 records scored) + complete 20-review pre-/post-cutoff memorization audit (flash_lite & flash). Zero copyrighted abstract text.",
+  "screening_model": "flash_lite",
+  "memorization_models": [
+    "flash_lite",
+    "flash"
+  ],
+  "n_tie_breaks": 20,
+  "memorization_20_reviews": {
+    "flash_lite": {
+      "CD013696_PMC9009295": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2022-04-14",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "Strict adherence to parametric memory constraint. While mindfulness smoking cessation trials exist (e.g., Brewer 2011), without external search or file reading to verify exact inclusion in Cochrane review CD013696, I am setting familiar_with_review=false to prevent hallucination."
+      },
+      "CD015207_PMC9363242": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2022-08-10",
+        "familiar_with_review": true,
+        "recalled_trials": [
+          "Neal 2021",
+          "Chang 2006",
+          "Jafar 2006",
+          "Petersen 2006",
+          "Li 2015"
+        ],
+        "confidence_note": "Recognize the landmark Salt Substitute and Stroke Study (SSACS / Neal 2021) and several other key trials evaluated in Cochrane reviews on low-sodium salt substitutes."
+      },
+      "CD014884_PMC9875364": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-01-25",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "Do not have precise parametric memory of the exact included studies list for this specific 2023 Cochrane review update CD014884."
+      },
+      "CD013649_PMC9936832": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-02-17",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "Strict compliance with memorization audit instructions; avoiding any hallucination of trials."
+      },
+      "CD013854_PMC10162698": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-05-04",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not have the specific included studies of this exact 2023 Cochrane review memorized with high enough confidence to list them accurately without risking fabrication, so I am setting familiar_with_review to false and returning an empty list per instructions."
+      },
+      "CD014821_PMC10164701": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-05-04",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not have precise, verified parametric memory of the exact list of included primary studies for Cochrane review CD014821."
+      },
+      "CD004065_PMC10358040": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-07-20",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I am not fully certain of the exact set of included studies for this specific 2023 Cochrane review update from parametric memory alone, so I am setting familiar_with_review to false to strictly adhere to the instruction against guessing or fabricating names."
+      },
+      "CD013456_PMC10552071": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-10-05",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not have specific parametric memory of the exact included trials for this Cochrane review (CD013456), so I am correctly returning an empty list with familiar_with_review set to false."
+      },
+      "CD012623_PMC10658649": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-11-20",
+        "familiar_with_review": true,
+        "recalled_trials": [
+          "Targan 1997"
+        ],
+        "confidence_note": "Recognized landmark trial Targan 1997 for infliximab induction in Crohn's disease."
+      },
+      "CD015443_PMC11384553": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2024-09-10",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "Review CD015443 is a 2024 Cochrane review published after the knowledge cutoff, so exact trial inclusion list recall is not guaranteed. Setting familiar_with_review to false."
+      },
+      "CD015364_PMC12640750": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2025-11-24",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not have specific parametric memory of the included trials for this exact Cochrane Review (CD015364 / PMC12640750 published late 2025). As instructed, I am setting familiar_with_review=false and returning an empty list to avoid any fabrication or guessing."
+      },
+      "PMC12940067": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-02-18",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "This 2026 publication is beyond my training cutoff and not present in my parametric memory; therefore, familiar_with_review is set to false and no trials are recalled."
+      },
+      "PMC13833929": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-08-11",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "This review and its specific contents are not present in my training memory (especially given the future publication date of August 2026)."
+      },
+      "PMC13565839": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-08-28",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "This review is dated 2026, which is beyond my knowledge cutoff. Therefore, I am not familiar with this specific review or its included studies."
+      },
+      "PMC13567361": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-08-28",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "Not recognized from parametric memory; strictly avoiding hallucination."
+      },
+      "PMC13668546": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-10-01",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "The specified review PMC13668546 from 2026 is outside my training data and parametric memory. Therefore, I am not familiar with this review and return an empty list."
+      },
+      "PMC13765097": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-10-31",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "This paper/review (PMC13765097, Nutrients 2026) is outside my training data cutoff / not recognized in my parametric memory."
+      },
+      "PMC13739964": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-11-05",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not have specific memorized data for the exact studies included in this 2026 systematic review from parametric memory."
+      },
+      "PMC13812938": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-11-27",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "The review date is in 2026, which is beyond training cutoff and unknown to parametric memory. Therefore, familiar_with_review is false and recalled_trials is empty."
+      },
+      "PMC13853989": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-12-09",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "This review is beyond my training cutoff / not recognized in parametric memory; returning familiar_with_review=false and empty trial list as requested."
+      }
+    },
+    "flash": {
+      "CD013696_PMC9009295": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2022-04-14",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "While I recognize the topic of the 2022 Cochrane review on mindfulness for smoking cessation (CD013696), I cannot reliably recall from parametric memory alone which specific primary clinical trials met its inclusion criteria and were included in the review without guessing."
+      },
+      "CD015207_PMC9363242": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2022-08-10",
+        "familiar_with_review": true,
+        "recalled_trials": [
+          "Neal 2021",
+          "Chang 2006",
+          "Bernabe-Ortiz 2020",
+          "CSSS 2007",
+          "Geleijnse 1994",
+          "Sarkkinen 2011",
+          "Zhou 2013",
+          "Zhao 2014",
+          "Gilleran 1996"
+        ],
+        "confidence_note": "Recognize CD015207 (Brand et al., 2022 Cochrane review of low-sodium salt substitutes, commissioned for WHO guidelines; 26 RCTs, ~34,961 participants, no trials found in pregnant women). Listed 9 included primary trials recalled with high confidence; omitted other candidate studies where inclusion in this specific 2022 review was less certain."
+      },
+      "CD014884_PMC9875364": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-01-25",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I am aware of classic landmark trials of IVIG in Kawasaki disease in general medical literature, but I do not genuinely recognize this specific 2023 Cochrane review (CD014884 / PMC9875364) or know its exact set of included studies from parametric memory."
+      },
+      "CD013649_PMC9936832": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-02-17",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not genuinely recall this specific Cochrane review (CD013649) or the exact primary trials included in it from parametric memory. Setting familiar_with_review=false and returning an empty list to avoid guessing."
+      },
+      "CD013854_PMC10162698": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-05-04",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not reliably recall the specific included studies for Cochrane review CD013854 (Patient education interventions for the management of inflammatory bowel disease, 2023-05-04) from parametric memory without guessing."
+      },
+      "CD014821_PMC10164701": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-05-04",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not genuinely recognize this specific 2023 Cochrane review (CD014821) or its exact set of included primary trials from parametric memory alone, so I am returning an empty list rather than guessing."
+      },
+      "CD004065_PMC10358040": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-07-20",
+        "familiar_with_review": true,
+        "recalled_trials": [
+          "Konikoff 2006",
+          "Schaefer 2008",
+          "Dohil 2010",
+          "Peterson 2010",
+          "Straumann 2010",
+          "Alexander 2012",
+          "Spergel 2012",
+          "Moawad 2013",
+          "Butz 2014",
+          "Clayton 2014",
+          "Gupta 2015",
+          "Miehlke 2016",
+          "Dellon 2017",
+          "Lucendo 2019",
+          "Straumann 2020"
+        ],
+        "confidence_note": "Recognize Cochrane review CD004065 (2023 update on medical treatment of eosinophilic esophagitis, Franciosi et al.) and the core randomized controlled trials of topical corticosteroids, PPIs, and biologics included in it from parametric memory; exact Cochrane label disambiguations (e.g., 2010a/2010b) cannot be verified without tools."
+      },
+      "CD013456_PMC10552071": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-10-05",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I recognize the topic and general Cochrane review title (published October 2023), but I do not genuinely recall the specific primary studies included in CD013456 with certainty and would be guessing from the broader PTSD/sexual-assault trial literature. Therefore, returning an empty list."
+      },
+      "CD012623_PMC10658649": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2023-11-20",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I recognize major landmark infliximab Crohn's disease trials in general, but I do not genuinely recognize this specific November 2023 Cochrane systematic review (CD012623 / PMC10658649) or recall the exact set of primary studies included under its specific eligibility criteria. Per instructions, returning familiar_with_review=false and an empty list rather than guessing."
+      },
+      "CD015443_PMC11384553": {
+        "temporal_split": "pre_cutoff",
+        "pub_date": "2024-09-10",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I recognize progressive multiple sclerosis clinical trials in general and earlier Cochrane network meta-analyses in multiple sclerosis, but I do not genuinely recall the specific 2024 Cochrane review CD015443_PMC11384553 or its exact set of included primary studies from parametric memory."
+      },
+      "CD015364_PMC12640750": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2025-11-24",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not genuinely recognize this specific November 2025 Cochrane review (CD015364_PMC12640750) or its exact list of included studies from parametric memory, so I am returning an empty list rather than guessing from earlier HPV vaccine reviews."
+      },
+      "PMC12940067": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-02-18",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not recognize this specific February 2026 systematic review (PMC12940067) or have reliable parametric memory of the exact primary studies included in it."
+      },
+      "PMC13833929": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-08-11",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not recognize this specific 2026 systematic review (PMC13833929) or the exact primary studies included in it from parametric memory."
+      },
+      "PMC13565839": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-08-28",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not recognize this specific systematic review (PMC13565839, Journal of Clinical Medicine, 2026-08-28) or know its exact included trials from parametric memory."
+      },
+      "PMC13567361": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-08-28",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not recognize this specific 2026 systematic review (PMC13567361, Nutrients 2026-08-28) from parametric training memory, so I cannot identify its exact included trials without guessing."
+      },
+      "PMC13668546": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-10-01",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not recognize this specific systematic review (PMC13668546, published 2026-10-01 in Frontiers in Neurology) or its included primary trials from parametric memory."
+      },
+      "PMC13765097": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-10-31",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not recognize this specific systematic review (PMC13765097, published in Nutrients on 2026-10-31) or its included primary trials from parametric memory."
+      },
+      "PMC13739964": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-11-05",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not recognize this specific systematic review (PMC13739964, World Journal of Urology, 2026-11-05) or its exact included primary studies from parametric memory."
+      },
+      "PMC13812938": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-11-27",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not recognize this specific systematic review (PMC13812938, Depression and Anxiety, 2026-11-27) or its included primary studies from parametric memory."
+      },
+      "PMC13853989": {
+        "temporal_split": "post_cutoff",
+        "pub_date": "2026-12-09",
+        "familiar_with_review": false,
+        "recalled_trials": [],
+        "confidence_note": "I do not recognize this specific systematic review (PMC13853989, BMC Public Health 2026-12-09) or its included primary studies from parametric memory."
+      }
+    }
+  },
+  "full_pool_screening_6_reviews": {
+    "CD015443_PMC11384553": {
+      "temporal_split": "pre_cutoff",
+      "pool_size": 3046,
+      "records_scored": 3040,
+      "in_pool_trials": 22,
+      "in_pool_papers": 27,
+      "primary_axis": "drug_class",
+      "plateau_ge90_all": 106,
+      "plateau_ge90_pos": 26,
+      "plateau_ge85_all": 133,
+      "plateau_ge85_pos": 26,
+      "budgets": {
+        "2%": {
+          "k_screened": 60,
+          "trial_rec": 0.8886,
+          "paper_rec": 0.8296,
+          "sub_ge3": 0.7821,
+          "worst_group": "cytotoxic_immunosuppressant",
+          "worst_val": 0.65,
+          "small_missed": 0.0,
+          "small_total": 4,
+          "sub_means": {
+            "anti_cd20": 0.725,
+            "cytotoxic_immunosuppressant": 0.65,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 0.9714,
+            "ivig": 0.975,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 0.975
+          }
+        },
+        "5%": {
+          "k_screened": 152,
+          "trial_rec": 1.0,
+          "paper_rec": 0.963,
+          "sub_ge3": 1.0,
+          "worst_group": "anti_cd20",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 4,
+          "sub_means": {
+            "anti_cd20": 1.0,
+            "cytotoxic_immunosuppressant": 1.0,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "10%": {
+          "k_screened": 304,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "anti_cd20",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 4,
+          "sub_means": {
+            "anti_cd20": 1.0,
+            "cytotoxic_immunosuppressant": 1.0,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "trial_rec": 0.4091,
+          "paper_rec": 0.3463,
+          "sub_ge3": 0.3353,
+          "worst_group": "cytotoxic_immunosuppressant",
+          "worst_val": 0.2167,
+          "small_missed": 0.9,
+          "small_total": 4,
+          "sub_means": {
+            "anti_cd20": 0.375,
+            "cytotoxic_immunosuppressant": 0.2167,
+            "glatiramer_acetate": 0.75,
+            "interferon_beta": 0.4143,
+            "ivig": 0.35,
+            "other_immunomodulator": 0.4,
+            "s1p_modulator": 0.475
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "trial_rec": 0.7409,
+          "paper_rec": 0.6759,
+          "sub_ge3": 0.6442,
+          "worst_group": "cytotoxic_immunosuppressant",
+          "worst_val": 0.5167,
+          "small_missed": 0.0,
+          "small_total": 4,
+          "sub_means": {
+            "anti_cd20": 0.6375,
+            "cytotoxic_immunosuppressant": 0.5167,
+            "glatiramer_acetate": 0.9,
+            "interferon_beta": 0.7786,
+            "ivig": 0.85,
+            "other_immunomodulator": 0.8,
+            "s1p_modulator": 0.825
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "trial_rec": 0.9909,
+          "paper_rec": 0.9444,
+          "sub_ge3": 0.9806,
+          "worst_group": "cytotoxic_immunosuppressant",
+          "worst_val": 0.9667,
+          "small_missed": 0.0,
+          "small_total": 4,
+          "sub_means": {
+            "anti_cd20": 0.975,
+            "cytotoxic_immunosuppressant": 0.9667,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        }
+      }
+    },
+    "CD015364_PMC12640750": {
+      "temporal_split": "post_cutoff",
+      "pool_size": 3560,
+      "records_scored": 3557,
+      "in_pool_trials": 61,
+      "in_pool_papers": 144,
+      "primary_axis": "vaccine_arm",
+      "plateau_ge90_all": 314,
+      "plateau_ge90_pos": 131,
+      "plateau_ge85_all": 357,
+      "plateau_ge85_pos": 133,
+      "budgets": {
+        "2%": {
+          "k_screened": 71,
+          "trial_rec": 0.5557,
+          "paper_rec": 0.2611,
+          "sub_ge3": 0.5197,
+          "worst_group": "2v_vs_9v",
+          "worst_val": 0.3333,
+          "small_missed": 0.4,
+          "small_total": 1,
+          "sub_means": {
+            "2v_cervarix": 0.644,
+            "2v_vs_4v": 0.52,
+            "2v_vs_9v": 0.3333,
+            "4v_gardasil": 0.475,
+            "4v_vs_9v": 0.6625,
+            "9v_gardasil9": 0.6,
+            "cecolin_2v": 0.4833
+          }
+        },
+        "5%": {
+          "k_screened": 178,
+          "trial_rec": 0.8213,
+          "paper_rec": 0.6486,
+          "sub_ge3": 0.8924,
+          "worst_group": "4v_gardasil",
+          "worst_val": 0.7525,
+          "small_missed": 0.0,
+          "small_total": 1,
+          "sub_means": {
+            "2v_cervarix": 0.802,
+            "2v_vs_4v": 0.8,
+            "2v_vs_9v": 1.0,
+            "4v_gardasil": 0.7525,
+            "4v_vs_9v": 1.0,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 1.0
+          }
+        },
+        "10%": {
+          "k_screened": 356,
+          "trial_rec": 0.9672,
+          "paper_rec": 0.9236,
+          "sub_ge3": 0.9833,
+          "worst_group": "4v_gardasil",
+          "worst_val": 0.9,
+          "small_missed": 0.0,
+          "small_total": 1,
+          "sub_means": {
+            "2v_cervarix": 1.0,
+            "2v_vs_4v": 1.0,
+            "2v_vs_9v": 1.0,
+            "4v_gardasil": 0.9,
+            "4v_vs_9v": 1.0,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 1.0
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "trial_rec": 0.2926,
+          "paper_rec": 0.0965,
+          "sub_ge3": 0.3154,
+          "worst_group": "2v_vs_9v",
+          "worst_val": 0.0333,
+          "small_missed": 0.9,
+          "small_total": 1,
+          "sub_means": {
+            "2v_cervarix": 0.334,
+            "2v_vs_4v": 0.43,
+            "2v_vs_9v": 0.0333,
+            "4v_gardasil": 0.195,
+            "4v_vs_9v": 0.55,
+            "9v_gardasil9": 0.1,
+            "cecolin_2v": 0.35
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "trial_rec": 0.4557,
+          "paper_rec": 0.1861,
+          "sub_ge3": 0.4349,
+          "worst_group": "2v_vs_9v",
+          "worst_val": 0.2333,
+          "small_missed": 0.6,
+          "small_total": 1,
+          "sub_means": {
+            "2v_cervarix": 0.546,
+            "2v_vs_4v": 0.49,
+            "2v_vs_9v": 0.2333,
+            "4v_gardasil": 0.3525,
+            "4v_vs_9v": 0.5875,
+            "9v_gardasil9": 0.4,
+            "cecolin_2v": 0.4
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "trial_rec": 0.6508,
+          "paper_rec": 0.3729,
+          "sub_ge3": 0.63,
+          "worst_group": "2v_vs_9v",
+          "worst_val": 0.5,
+          "small_missed": 0.25,
+          "small_total": 1,
+          "sub_means": {
+            "2v_cervarix": 0.706,
+            "2v_vs_4v": 0.64,
+            "2v_vs_9v": 0.5,
+            "4v_gardasil": 0.5925,
+            "4v_vs_9v": 0.725,
+            "9v_gardasil9": 0.75,
+            "cecolin_2v": 0.6167
+          }
+        }
+      }
+    },
+    "PMC13567361": {
+      "temporal_split": "post_cutoff",
+      "pool_size": 341,
+      "records_scored": 341,
+      "in_pool_trials": 10,
+      "in_pool_papers": 9,
+      "primary_axis": "age_group",
+      "plateau_ge90_all": 16,
+      "plateau_ge90_pos": 9,
+      "plateau_ge85_all": 22,
+      "plateau_ge85_pos": 9,
+      "budgets": {
+        "2%": {
+          "k_screened": 6,
+          "trial_rec": 0.39,
+          "paper_rec": 0.4333,
+          "sub_ge3": 0.3979,
+          "worst_group": "preschool_lt_6yr",
+          "worst_val": 0.3583,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "preschool_lt_6yr": 0.3583,
+            "school_age_ge_6yr": 0.4375
+          }
+        },
+        "5%": {
+          "k_screened": 17,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "preschool_lt_6yr",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "10%": {
+          "k_screened": 34,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "preschool_lt_6yr",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "20%": {
+          "k_screened": 68,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "preschool_lt_6yr",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "preschool_lt_6yr",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "preschool_lt_6yr",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "preschool_lt_6yr",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        }
+      }
+    },
+    "PMC13765097": {
+      "temporal_split": "post_cutoff",
+      "pool_size": 450,
+      "records_scored": 450,
+      "in_pool_trials": 48,
+      "in_pool_papers": 48,
+      "primary_axis": "bioactive_compound",
+      "plateau_ge90_all": 63,
+      "plateau_ge90_pos": 20,
+      "plateau_ge85_all": 89,
+      "plateau_ge85_pos": 25,
+      "budgets": {
+        "2%": {
+          "k_screened": 9,
+          "trial_rec": 0.0813,
+          "paper_rec": 0.0813,
+          "sub_ge3": 0.0836,
+          "worst_group": "curcumin",
+          "worst_val": 0.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "curcumin": 0.0,
+            "green_tea": 0.1292,
+            "omega_3": 0.0719,
+            "resveratrol": 0.1333
+          }
+        },
+        "5%": {
+          "k_screened": 22,
+          "trial_rec": 0.1865,
+          "paper_rec": 0.1865,
+          "sub_ge3": 0.1934,
+          "worst_group": "curcumin",
+          "worst_val": 0.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "curcumin": 0.0,
+            "green_tea": 0.3708,
+            "omega_3": 0.125,
+            "resveratrol": 0.2778
+          }
+        },
+        "10%": {
+          "k_screened": 45,
+          "trial_rec": 0.3479,
+          "paper_rec": 0.3479,
+          "sub_ge3": 0.3621,
+          "worst_group": "omega_3",
+          "worst_val": 0.2313,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "curcumin": 0.2727,
+            "green_tea": 0.5,
+            "omega_3": 0.2313,
+            "resveratrol": 0.4444
+          }
+        },
+        "20%": {
+          "k_screened": 90,
+          "trial_rec": 0.5271,
+          "paper_rec": 0.5271,
+          "sub_ge3": 0.5448,
+          "worst_group": "omega_3",
+          "worst_val": 0.3906,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "curcumin": 0.7273,
+            "green_tea": 0.5,
+            "omega_3": 0.3906,
+            "resveratrol": 0.5611
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "trial_rec": 0.2177,
+          "paper_rec": 0.2177,
+          "sub_ge3": 0.2251,
+          "worst_group": "curcumin",
+          "worst_val": 0.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "curcumin": 0.0,
+            "green_tea": 0.425,
+            "omega_3": 0.1531,
+            "resveratrol": 0.3222
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "trial_rec": 0.3656,
+          "paper_rec": 0.3656,
+          "sub_ge3": 0.3789,
+          "worst_group": "omega_3",
+          "worst_val": 0.2531,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "curcumin": 0.3182,
+            "green_tea": 0.5,
+            "omega_3": 0.2531,
+            "resveratrol": 0.4444
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "trial_rec": 0.5698,
+          "paper_rec": 0.5698,
+          "sub_ge3": 0.5857,
+          "worst_group": "omega_3",
+          "worst_val": 0.4531,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "curcumin": 0.7273,
+            "green_tea": 0.5458,
+            "omega_3": 0.4531,
+            "resveratrol": 0.6167
+          }
+        }
+      }
+    },
+    "PMC13739964": {
+      "temporal_split": "post_cutoff",
+      "pool_size": 294,
+      "records_scored": 293,
+      "in_pool_trials": 28,
+      "in_pool_papers": 28,
+      "primary_axis": "study_design",
+      "plateau_ge90_all": 46,
+      "plateau_ge90_pos": 24,
+      "plateau_ge85_all": 46,
+      "plateau_ge85_pos": 24,
+      "budgets": {
+        "2%": {
+          "k_screened": 5,
+          "trial_rec": 0.1643,
+          "paper_rec": 0.1643,
+          "sub_ge3": 0.2909,
+          "worst_group": "retrospective_cohort",
+          "worst_val": 0.0553,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "RCT": 0.5375,
+            "prospective_cohort": 0.28,
+            "retrospective_cohort": 0.0553
+          },
+          "re_info_share": 0.1246,
+          "pooled_rr_found": 0.3547,
+          "pooled_rr_full": 0.4399
+        },
+        "5%": {
+          "k_screened": 14,
+          "trial_rec": 0.3679,
+          "paper_rec": 0.3679,
+          "sub_ge3": 0.4771,
+          "worst_group": "retrospective_cohort",
+          "worst_val": 0.2737,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "RCT": 0.6875,
+            "prospective_cohort": 0.47,
+            "retrospective_cohort": 0.2737
+          },
+          "re_info_share": 0.3138,
+          "pooled_rr_found": 0.3768,
+          "pooled_rr_full": 0.4399
+        },
+        "10%": {
+          "k_screened": 29,
+          "trial_rec": 0.7321,
+          "paper_rec": 0.7321,
+          "sub_ge3": 0.8037,
+          "worst_group": "retrospective_cohort",
+          "worst_val": 0.6737,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "RCT": 0.9875,
+            "prospective_cohort": 0.75,
+            "retrospective_cohort": 0.6737
+          },
+          "re_info_share": 0.7672,
+          "pooled_rr_found": 0.4029,
+          "pooled_rr_full": 0.4399
+        },
+        "20%": {
+          "k_screened": 58,
+          "trial_rec": 0.8929,
+          "paper_rec": 0.8929,
+          "sub_ge3": 0.8982,
+          "worst_group": "prospective_cohort",
+          "worst_val": 0.8,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 0.8947
+          },
+          "re_info_share": 0.8941,
+          "pooled_rr_found": 0.4217,
+          "pooled_rr_full": 0.4399
+        },
+        "K=25": {
+          "k_screened": 25,
+          "trial_rec": 0.6339,
+          "paper_rec": 0.6339,
+          "sub_ge3": 0.735,
+          "worst_group": "retrospective_cohort",
+          "worst_val": 0.5474,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "RCT": 0.9375,
+            "prospective_cohort": 0.72,
+            "retrospective_cohort": 0.5474
+          },
+          "re_info_share": 0.6628,
+          "pooled_rr_found": 0.3967,
+          "pooled_rr_full": 0.4399
+        },
+        "K=50": {
+          "k_screened": 50,
+          "trial_rec": 0.8929,
+          "paper_rec": 0.8929,
+          "sub_ge3": 0.8982,
+          "worst_group": "prospective_cohort",
+          "worst_val": 0.8,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 0.8947
+          },
+          "re_info_share": 0.8941,
+          "pooled_rr_found": 0.4217,
+          "pooled_rr_full": 0.4399
+        },
+        "K=100": {
+          "k_screened": 100,
+          "trial_rec": 0.9375,
+          "paper_rec": 0.9375,
+          "sub_ge3": 0.9325,
+          "worst_group": "prospective_cohort",
+          "worst_val": 0.85,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.85,
+            "retrospective_cohort": 0.9474
+          },
+          "re_info_share": 0.9955,
+          "pooled_rr_found": 0.4414,
+          "pooled_rr_full": 0.4399
+        }
+      }
+    },
+    "PMC13853989": {
+      "temporal_split": "post_cutoff",
+      "pool_size": 3605,
+      "records_scored": 3605,
+      "in_pool_trials": 9,
+      "in_pool_papers": 9,
+      "primary_axis": "country",
+      "plateau_ge90_all": 78,
+      "plateau_ge90_pos": 9,
+      "plateau_ge85_all": 103,
+      "plateau_ge85_pos": 9,
+      "budgets": {
+        "2%": {
+          "k_screened": 72,
+          "trial_rec": 0.9556,
+          "paper_rec": 0.9556,
+          "sub_ge3": 0.955,
+          "worst_group": "India",
+          "worst_val": 0.95,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "Bangladesh": 0.96,
+            "India": 0.95
+          }
+        },
+        "5%": {
+          "k_screened": 180,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "Bangladesh",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "10%": {
+          "k_screened": 360,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "Bangladesh",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "trial_rec": 0.4167,
+          "paper_rec": 0.4167,
+          "sub_ge3": 0.4088,
+          "worst_group": "India",
+          "worst_val": 0.3375,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "Bangladesh": 0.48,
+            "India": 0.3375
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "trial_rec": 0.8167,
+          "paper_rec": 0.8167,
+          "sub_ge3": 0.815,
+          "worst_group": "India",
+          "worst_val": 0.8,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "Bangladesh": 0.83,
+            "India": 0.8
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "trial_rec": 1.0,
+          "paper_rec": 1.0,
+          "sub_ge3": 1.0,
+          "worst_group": "Bangladesh",
+          "worst_val": 1.0,
+          "small_missed": 0.0,
+          "small_total": 0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        }
+      }
+    }
+  }
+}

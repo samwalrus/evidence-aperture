@@ -158,3 +158,30 @@ def test_committed_ccby_pilot_v1_manifest_is_valid():
         errs = validate_review_record(rev, pool_pmids=pool, min_pool_size=250, min_recovery_rate=0.80)
         assert errs == [], f"Validation errors for {rev['review_id']}: {errs}"
 
+
+def test_committed_ccby_v1_manifest_is_valid():
+    """Verify every committed review in the 20-review benchmarks/ccby_v1/ passes strict gates."""
+    from evidence_aperture.benchmark import load_benchmark_manifest
+
+    bdir = pathlib.Path(__file__).resolve().parents[1] / "benchmarks" / "ccby_v1"
+    manifest = load_benchmark_manifest(bdir / "manifest.json")
+    assert manifest["license"] == "CC-BY-4.0"
+    assert len(manifest["reviews"]) == 20
+
+    splits = {"pre_cutoff": 0, "post_cutoff": 0}
+    for rev in manifest["reviews"]:
+        splits[rev["temporal_split"]] += 1
+        pool_path = bdir / rev["pool_pmids_file"]
+        assert pool_path.exists(), f"Missing pool file {pool_path}"
+        pool = load_pool_pmids(pool_path)
+        errs = validate_review_record(rev, pool_pmids=pool, min_pool_size=250, min_recovery_rate=0.80)
+        assert errs == [], f"Validation errors for {rev['review_id']}: {errs}"
+        # Every review's primary subgroup axis must have >= 2 qualifying (>= 3 trial) subgroups
+        ax = rev["primary_subgroup_axis"]
+        in_counts = rev["subgroup_axes"][ax]["in_pool_trial_counts"]
+        n_ge3 = sum(1 for v in in_counts.values() if v >= 3)
+        assert n_ge3 >= 2, f"{rev['review_id']} axis '{ax}' has only {n_ge3} subgroups with >=3 in-pool trials"
+
+    assert splits == {"pre_cutoff": 10, "post_cutoff": 10}
+
+

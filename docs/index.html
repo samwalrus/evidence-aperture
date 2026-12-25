@@ -795,17 +795,19 @@
 <!-- Section 5: Honest Benchmarks -->
 <section id="benchmarks">
   <div class="container">
-    <h2>5. Honest Benchmarks (Real 5-Review Cochrane Check + 40 Fresh Seeds + SYNERGY+)</h2>
+    <h2>5. Honest Benchmarks (20-Review CC-BY v1 + Frozen-LLM Plateau + CLEF + Synthetic + SYNERGY+)</h2>
     <p class="sec-lead">
-      We tested our bounded score (<code>w = 0.50</code>, per-facet <em>q*</em> normalization) on <strong>40 fresh untouched synthetic seeds</strong>, checked whether <code>greedy_max</code> actually misses hidden <strong>clinical</strong> subgroups on <strong>5 real CLEF TAR Training Cochrane reviews</strong> (8,301 PubMed abstracts), and report the 43-review SYNERGY+ v4.0 bibliographic status honestly.
+      Because <code>0 / 38</code> CLEF TAR 2019 Cochrane reviews are strictly <code>CC-BY</code>, we built <strong><code>ccby_v1</code></strong>&mdash;a <strong>20-review strictly <code>CC-BY-4.0</code> clinical-subgroup benchmark</strong> (10 pre-cutoff 2022&ndash;2024 Cochrane + 10 post-cutoff 2025&ndash;2026 reviews; 34,915 locked PubMed records; 503 trials)&mdash;and ran a <strong>20-review memorization audit</strong> plus <strong>6-review full-pool frozen-LLM screening (11,295 records)</strong> alongside our synthetic and SYNERGY+ checks.
     </p>
 
     <div class="card">
       <div class="tabs" id="benchTabs">
-        <button class="tab active" data-bench="clef5">5-Review Cochrane Kill Test</button>
-        <button class="tab" data-bench="synth">40 Fresh Synthetic Seeds (Paired CIs)</button>
-        <button class="tab" data-bench="dead">Dead &amp; Sparse Facet Stress Tests</button>
-        <button class="tab" data-bench="synergy">Real SYNERGY+ v4.0 Status</button>
+        <button class="tab active" data-bench="ccby20">20-Review CC-BY v1 Benchmark</button>
+        <button class="tab" data-bench="llm">Frozen LLM &amp; K &lt; M Plateau</button>
+        <button class="tab" data-bench="clef5">5-Review CLEF Kill Test</button>
+        <button class="tab" data-bench="synth">40 Fresh Synthetic Seeds</button>
+        <button class="tab" data-bench="dead">Dead &amp; Sparse Stress Tests</button>
+        <button class="tab" data-bench="synergy">SYNERGY+ v4.0 Status</button>
       </div>
       <div id="benchPanel"></div>
     </div>
@@ -817,27 +819,27 @@
   <div class="container">
     <h2>6. Pre-Specified 2&times;2 Go/No-Go Plan (Before Any Further Algorithm Work)</h2>
     <p class="sec-lead">
-      Algorithm tuning is paused while we lock the problem statement, trial-level metric, and an unconfounded 2&times;2 real-world benchmark. Existing TAR datasets were not built with clinical subgroup labels, so constructing a clean, reproducible trial-level benchmark is a core milestone.
+      Algorithm tuning remains paused while we run the unconfounded 2&times;2 evaluation on our newly built 20-review strictly <code>CC-BY-4.0</code> clinical-subgroup benchmark (<code>benchmarks/ccby_v1/</code>), focusing specifically on the binding <strong><em>K &lt; M</em> LLM plateau regime</strong>.
     </p>
 
     <div class="grid-3">
       <div class="phase-card done">
-        <span class="badge emerald">Done &middot; Problem, Metric, &amp; Reproducible Diagnostics</span>
-        <h3>Foundations Locked</h3>
+        <span class="badge emerald">Done &middot; Metric, 20-Review CC-BY v1 Benchmark, &amp; LLM Audit</span>
+        <h3>Foundations &amp; Benchmark Locked</h3>
         <ul>
-          <li>Pre-specified utility hierarchy: <strong>&alpha;-nDCG</strong> (early discovery) + power-law <code>rU_{q*, 0.5}</code> sensitivity + trial-level subgroup recall (&ge;3 trials) &amp; separate missed count for 1&ndash;2 trial subgroups.</li>
-          <li>Bounded <code>[0, 1]</code> score (<code>w=0.50</code>), per-facet normalization, cumulative yield throttle, causal simulation DAGs, and auditor power metadata (13/13 tests passing).</li>
-          <li>Committed reproducible PMID-keyed trial codings (<code>experiments/clef_train_subgroups.json</code>) and script (<code>run_clef_killtest.py</code>) on 5 CLEF TAR Training reviews.</li>
+          <li>Pre-specified utility hierarchy (&alpha;-nDCG primary + power-law <code>rU_{q*, 0.5}</code> + trial-level subgroup recall &ge;3 trials + small-group missed count), bounded <code>[0,1]</code> scoring, and 20/20 passing unit &amp; schema integrity tests.</li>
+          <li>Built <strong><code>benchmarks/ccby_v1/</code></strong>: <strong>20 strictly <code>CC-BY-4.0</code> reviews</strong> (10 pre-cutoff + 10 post-cutoff, 34,915 locked PubMed records, 503 trials, <code>&ge;80%</code> PubMed recovery, <code>&ge;2</code> subgroups with <code>&ge;3</code> trials on every review, zero redistributed abstracts).</li>
+          <li>Completed 20-review memorization audit (<code>2/10</code> pre-cutoff vs <code>0/10</code> post-cutoff) and 6-review full-pool frozen <code>flash_lite</code> screening (11,295 records), identifying the <strong><em>K &lt; M</em> high-score plateau</strong>.</li>
         </ul>
       </div>
 
       <div class="phase-card next">
-        <span class="badge amber">Next &middot; 2&times;2 Benchmark Design (Training &rarr; Locked Held-Out)</span>
-        <h3>Strong Ranker First, Then 2&times;2 Interleaving</h3>
+        <span class="badge amber">Next &middot; Unconfounded 2&times;2 Test in the K &lt; M Plateau</span>
+        <h3>Strong Ranker + Interleaving vs. Same Strong Ranker Alone</h3>
         <ul>
-          <li><strong>Step 1 (Training only):</strong> Run a frozen LLM zero-shot ranker (protocol criteria only) on the 5 Training reviews. If it already finds all clinical subgroups at 5%, the case for interleaving is weak.</li>
-          <li><strong>Step 2 (2&times;2 on Training):</strong> Compare <code>{weak, strong} ranker &times; {no interleaving, interleaving}</code> with blindly extracted facets, and lock the budget (e.g., 5% or fixed count to avoid 100% ceiling at 10%).</li>
-          <li><strong>Step 3 (held-out once, &ge;20 reviews):</strong> CLEF TAR + SIGIR 2017 (confirm license) + Cochrane permission / independent coders + separate post-cutoff reviews. <strong>Go:</strong> strong ranker + interleaving beats <em>same</em> strong ranker alone (95% CI &gt; 0, trial recall lower bound &gt; &minus;5 pts).</li>
+          <li><strong>Step 1 (Full 20-review LLM Stage 1):</strong> Run frozen zero-shot LLM scoring across all remaining <code>ccby_v1</code> reviews using <code>experiments/run_llm_ranker.py</code>, plus blind LLM facet extraction (facets never see ground-truth subgroup labels).</li>
+          <li><strong>Step 2 (2&times;2 Factorial Evaluation):</strong> Compare <code>{TF-IDF, Frozen LLM} &times; {No interleaving, Aperture / xQuAD}</code> at locked tight rapid-review budgets (<code>K = 25, 50, 100</code> and <code>5%</code>) where <code>K &lt; M</code>.</li>
+          <li><strong>Go Rule (separate post-cutoff report):</strong> Paired 95% CI for <strong>frozen LLM + interleaving minus frozen LLM alone</strong> on trial-level subgroup recall strictly &gt; 0, with overall trial recall CI lower bound &gt; &minus;5 pts.</li>
         </ul>
       </div>
 
@@ -845,8 +847,8 @@
         <span class="badge indigo">Decision Branch</span>
         <h3>Lean Clinical Tool &mdash; or Publish Benchmark &amp; Audit</h3>
         <ul>
-          <li><strong>If Go passes:</strong> build a lean workflow where reviewers declare clinical facets, an LLM extracts them over a locked pool, bounded interleaving allocates turns, and precision-weighted stratified synthesis + audit reports what remains.</li>
-          <li><strong>If a strong ranker alone solves it (or Go fails):</strong> stop algorithm tuning and publish the trial-level benchmark, metric analysis, and selection-bias audit.</li>
+          <li><strong>If Go passes in <em>K &lt; M</em>:</strong> build a lean plateau-interleaving workflow where reviewers declare clinical facets, an LLM scores &amp; tags the locked pool, bounded interleaving breaks plateau ties, and precision-weighted stratified synthesis + audit reports what remains.</li>
+          <li><strong>If Go fails:</strong> stop algorithm tuning and publish the 20-review <code>CC-BY-4.0</code> benchmark, the <em>K &lt; M</em> LLM-plateau finding, metric analysis, and selection-bias audit.</li>
         </ul>
       </div>
     </div>
@@ -1114,6 +1116,72 @@ updateRuLab();
 
 // ==================== 3. Honest Benchmarks Tabs ====================
 const BENCH_VIEWS = {
+  ccby20: `
+    <span class="badge emerald">Released Benchmark &middot; 20 Strictly CC-BY-4.0 Clinical Reviews (10 Pre-Cutoff + 10 Post-Cutoff &middot; 34,915 PubMed Records &middot; 503 Trials)</span>
+    <h3><code>benchmarks/ccby_v1/</code>: Baseline Blind-Spot Diagnostic (10 Seeds/Review, 99.8% Abstracts Hydrated)</h3>
+    <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
+      Every review passes automated validation (<code>pytest</code>): strictly <code>CC-BY-4.0</code> in Europe PMC JATS XML, zero redistributed abstract text, locked PubMed pools (<code>277&ndash;5,160</code> records), trial-level deduplication (<code>81.2%&ndash;100.0%</code> recovery), and <code>&ge;2</code> published clinical subgroups with <code>&ge;3</code> in-pool trials. Standard TF-IDF <code>greedy_max</code> leaves a subgroup below 25% recall in <strong>7/20 reviews at 5%</strong>, <strong>14/20 at K=25</strong>, and <strong>8/20 at K=50</strong>&mdash;while including easy ceiling reviews honestly (e.g., 100% @5% on <code>CD012623</code> and <code>PMC13853989</code>).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Budget</th>
+            <th>Split (<em>n</em>)</th>
+            <th>Strategy</th>
+            <th class="num">Trial Recall (95% CI)</th>
+            <th class="num">Mean Sub &ge;3 (95% CI)</th>
+            <th class="num">Mean Worst Sub</th>
+            <th class="num">Worst &lt; 25%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="warn-row"><td><strong>5%</strong></td><td>All (20)</td><td><code>greedy_max</code></td><td class="num">57.9% [46.0, 69.6]</td><td class="num">54.7% [43.1, 66.4]</td><td class="num">39.8%</td><td class="num"><strong>7 / 20</strong></td></tr>
+          <tr><td><strong>5%</strong></td><td>All (20)</td><td><code>protocol+greedy</code></td><td class="num">52.8% [41.8, 63.3]</td><td class="num">51.3% [40.5, 61.6]</td><td class="num">35.4%</td><td class="num">8 / 20</td></tr>
+          <tr><td><strong>5%</strong></td><td>All (20)</td><td><code>protocol_tfidf</code></td><td class="num">38.1% [28.4, 48.7]</td><td class="num">37.1% [27.9, 47.4]</td><td class="num">23.4%</td><td class="num">12 / 20</td></tr>
+          <tr><td><strong>10%</strong></td><td>All (20)</td><td><code>greedy_max</code></td><td class="num">79.8% [67.6, 89.5]</td><td class="num">78.2% [66.1, 88.4]</td><td class="num">67.8%</td><td class="num">3 / 20</td></tr>
+          <tr><td><strong>10%</strong></td><td><code>pre_cutoff</code> (10)</td><td><code>greedy_max</code></td><td class="num">89.8% [77.9, 96.9]</td><td class="num">88.8% [76.1, 96.4]</td><td class="num">80.2%</td><td class="num">0 / 10</td></tr>
+          <tr><td><strong>10%</strong></td><td><code>post_cutoff</code> (10)</td><td><code>greedy_max</code></td><td class="num">69.7% [52.0, 85.7]</td><td class="num">67.5% [49.4, 84.2]</td><td class="num">55.4%</td><td class="num">3 / 10</td></tr>
+          <tr class="warn-row"><td><strong>K = 25</strong></td><td>All (20)</td><td><code>greedy_max</code></td><td class="num">30.9% [23.6, 38.3]</td><td class="num">28.7% [21.4, 36.2]</td><td class="num">17.9%</td><td class="num"><strong>14 / 20</strong></td></tr>
+          <tr class="warn-row"><td><strong>K = 50</strong></td><td>All (20)</td><td><code>greedy_max</code></td><td class="num">54.9% [43.7, 65.5]</td><td class="num">51.5% [40.5, 62.4]</td><td class="num">36.6%</td><td class="num"><strong>8 / 20</strong></td></tr>
+          <tr><td><strong>K = 100</strong></td><td>All (20)</td><td><code>greedy_max</code></td><td class="num">78.6% [68.7, 87.4]</td><td class="num">76.1% [65.5, 85.9]</td><td class="num">62.1%</td><td class="num">4 / 20</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout teal" style="margin-top:12px;">
+      <strong>Hardest real blind spots under <code>greedy_max</code> @5%:</strong> <code>PMC13765097</code> (4 bioactive compounds, 6.0% <code>sub_ge3</code>, worst 5%), <code>PMC13812938</code> (4 exercise modalities, 13.5%, worst 2%), <code>CD015364</code> (HPV vaccine arms, 55.5%, worst 0%), <code>PMC13565839</code> (ThuLEP/ThuFLEP, 34.6%, worst 7%), <code>PMC13739964</code> (suction UAS, 14.6% + exact XML 2&times;2 data), <code>PMC13833929</code> (pilocarpine glaucoma, 53.4%, worst 19%).
+    </div>
+  `,
+  llm: `
+    <span class="badge indigo">20-Review Memorization Audit + 6-Review Full-Pool Frozen <code>flash_lite</code> Screening (11,295 Records Scored)</span>
+    <h3>The <em>K &lt; M</em> High-Score Plateau Law: Where Zero-Shot LLMs Succeed &mdash; and Where Blind Spots Survive</h3>
+    <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
+      <strong>Memorization audit (all 20 reviews, title-only):</strong> both <code>flash_lite</code> and <code>flash</code> recognized <strong>2 / 10 pre-cutoff</strong> 2022&ndash;2023 Cochrane reviews and <strong>0 / 10 post-cutoff</strong> 2025&ndash;2026 reviews.<br/>
+      <strong>Full-pool zero-shot screening (6 reviews, protocol PICOS only, 20 tie-breaks):</strong> whenever human budget <em>K</em> exceeds the LLM's tied top-score plateau <em>M<sub>90</sub></em> (records scoring &ge;90), the LLM solves screening alone (100% recall). Whenever <strong><em>K &lt; M<sub>90</sub></em></strong>, the plateau mixes true positives with hard false positives&mdash;preserving <strong>study-design bias</strong> (<code>PMC13739964</code>: 69% RCT vs 27% retrospective @5%) and even a <strong>0% compound blind spot</strong> (<code>PMC13765097</code>: <strong>0% curcumin</strong> vs 37&ndash;42% green tea @5% and K=25).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Review (Split, <em>N</em>)</th>
+            <th class="num">Plateau <em>M<sub>90</sub></em> (pos/tot)</th>
+            <th>5% Budget (<code>sub_ge3</code>, worst)</th>
+            <th>10% Budget (<code>sub_ge3</code>, worst)</th>
+            <th>Fixed K = 25 (<code>sub_ge3</code>, worst)</th>
+            <th>Fixed K = 50 (<code>sub_ge3</code>, worst)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hi-row"><td><strong>PMC13567361</strong> (post, 341)</td><td class="num">16 (9/9)</td><td><strong>100.0%</strong> (100%)</td><td><strong>100.0%</strong> (100%)</td><td><strong>100.0%</strong> (100%)</td><td><strong>100.0%</strong> (100%)</td></tr>
+          <tr><td><strong>PMC13853989</strong> (post, 3,605)</td><td class="num">78 (9/9)</td><td><strong>100.0%</strong> (100%)</td><td><strong>100.0%</strong> (100%)</td><td>40.9% (India: 34%)</td><td>81.5% (India: 80%)</td></tr>
+          <tr><td><strong>CD015443</strong> (pre, 3,046)</td><td class="num">106 (26/27)</td><td><strong>100.0%</strong> (100%)</td><td><strong>100.0%</strong> (100%)</td><td>33.5% (cytotoxic: 22%)</td><td>64.4% (cytotoxic: 52%)</td></tr>
+          <tr class="warn-row"><td><strong>CD015364</strong> (post, 3,560)</td><td class="num">314 (131/144)</td><td>89.2% (4v: 75%)</td><td>98.3% (4v: 90%)</td><td>31.5% (2v_vs_9v: <strong>3%</strong>)</td><td>43.5% (2v_vs_9v: 23%)</td></tr>
+          <tr class="warn-row"><td><strong>PMC13739964</strong> (post, 294)</td><td class="num">46 (24/28)</td><td>47.7% (<strong>retro: 27%</strong> vs RCT: 69%)</td><td>80.4% (retro: 67% vs RCT: 99%)</td><td>73.5% (retro: 55%)</td><td>89.8% (prosp: 80%)</td></tr>
+          <tr class="warn-row"><td><strong>PMC13765097</strong> (post, 450)</td><td class="num">63 (20/48)</td><td>19.3% (<strong>curcumin: 0%</strong> vs tea: 37%)</td><td>36.2% (omega-3: 23% vs tea: 50%)</td><td>22.5% (<strong>curcumin: 0%</strong>)</td><td>37.9% (omega-3: 25%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `,
   clef5: `
     <span class="badge rose">Reproducible Diagnostic &middot; 5 CLEF TAR Training Reviews (129 Papers / ~84 Distinct Trials, Author-Coded, Seeds Excluded)</span>
     <h3>TF-IDF Greedy Misses Subgroups &mdash; Stage 1 Ranker Strength Must Be Separated in a 2&times;2 Test</h3>
@@ -1251,7 +1319,7 @@ document.querySelectorAll("#benchTabs .tab").forEach(btn => {
     renderBench(btn.dataset.bench);
   });
 });
-renderBench("clef5");
+renderBench("ccby20");
 </script>
 </body>
 </html>

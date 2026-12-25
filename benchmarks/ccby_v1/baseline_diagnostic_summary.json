@@ -1,0 +1,6005 @@
+{
+  "benchmark_name": "evidence-aperture-ccby-v1",
+  "n_reviews": 20,
+  "n_seeds": 10,
+  "batch_size": 20,
+  "aggregates": {
+    "5%": {
+      "all": {
+        "n_reviews": 20,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.5788,
+              0.4597,
+              0.6957
+            ],
+            "sub_ge3": [
+              0.5467,
+              0.4314,
+              0.6636
+            ],
+            "worst_val": [
+              0.3984,
+              0.2724,
+              0.536
+            ],
+            "n_reviews_worst_lt_25pct": 7
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.3807,
+              0.2842,
+              0.4875
+            ],
+            "sub_ge3": [
+              0.3714,
+              0.2786,
+              0.4736
+            ],
+            "worst_val": [
+              0.2335,
+              0.1291,
+              0.3511
+            ],
+            "n_reviews_worst_lt_25pct": 12
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.5277,
+              0.4176,
+              0.6328
+            ],
+            "sub_ge3": [
+              0.513,
+              0.4047,
+              0.6161
+            ],
+            "worst_val": [
+              0.3545,
+              0.2355,
+              0.478
+            ],
+            "n_reviews_worst_lt_25pct": 8
+          }
+        }
+      },
+      "pre_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.6929,
+              0.5476,
+              0.8163
+            ],
+            "sub_ge3": [
+              0.6595,
+              0.5141,
+              0.7857
+            ],
+            "worst_val": [
+              0.5113,
+              0.3559,
+              0.668
+            ],
+            "n_reviews_worst_lt_25pct": 1
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.446,
+              0.3423,
+              0.5539
+            ],
+            "sub_ge3": [
+              0.417,
+              0.315,
+              0.5244
+            ],
+            "worst_val": [
+              0.2476,
+              0.1095,
+              0.39
+            ],
+            "n_reviews_worst_lt_25pct": 5
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.6253,
+              0.5051,
+              0.738
+            ],
+            "sub_ge3": [
+              0.596,
+              0.4624,
+              0.7115
+            ],
+            "worst_val": [
+              0.4364,
+              0.2817,
+              0.5755
+            ],
+            "n_reviews_worst_lt_25pct": 3
+          }
+        }
+      },
+      "post_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.4646,
+              0.3061,
+              0.6344
+            ],
+            "sub_ge3": [
+              0.4339,
+              0.2802,
+              0.6024
+            ],
+            "worst_val": [
+              0.2855,
+              0.1214,
+              0.4887
+            ],
+            "n_reviews_worst_lt_25pct": 6
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.3153,
+              0.173,
+              0.4847
+            ],
+            "sub_ge3": [
+              0.3259,
+              0.1816,
+              0.4936
+            ],
+            "worst_val": [
+              0.2195,
+              0.0667,
+              0.3951
+            ],
+            "n_reviews_worst_lt_25pct": 7
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.4301,
+              0.2758,
+              0.586
+            ],
+            "sub_ge3": [
+              0.4299,
+              0.2751,
+              0.5833
+            ],
+            "worst_val": [
+              0.2725,
+              0.0999,
+              0.4514
+            ],
+            "n_reviews_worst_lt_25pct": 5
+          }
+        }
+      }
+    },
+    "10%": {
+      "all": {
+        "n_reviews": 20,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.7977,
+              0.6759,
+              0.8955
+            ],
+            "sub_ge3": [
+              0.7815,
+              0.6614,
+              0.884
+            ],
+            "worst_val": [
+              0.6782,
+              0.5503,
+              0.7983
+            ],
+            "n_reviews_worst_lt_25pct": 3
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.5516,
+              0.4535,
+              0.6476
+            ],
+            "sub_ge3": [
+              0.5602,
+              0.4648,
+              0.6508
+            ],
+            "worst_val": [
+              0.3945,
+              0.2856,
+              0.4998
+            ],
+            "n_reviews_worst_lt_25pct": 5
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.7801,
+              0.6698,
+              0.8736
+            ],
+            "sub_ge3": [
+              0.7744,
+              0.6661,
+              0.8689
+            ],
+            "worst_val": [
+              0.6263,
+              0.4707,
+              0.7657
+            ],
+            "n_reviews_worst_lt_25pct": 4
+          }
+        }
+      },
+      "pre_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.8984,
+              0.7792,
+              0.9691
+            ],
+            "sub_ge3": [
+              0.8876,
+              0.7613,
+              0.9643
+            ],
+            "worst_val": [
+              0.8021,
+              0.6692,
+              0.9193
+            ],
+            "n_reviews_worst_lt_25pct": 0
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.662,
+              0.5703,
+              0.7517
+            ],
+            "sub_ge3": [
+              0.6506,
+              0.5707,
+              0.7268
+            ],
+            "worst_val": [
+              0.4977,
+              0.4167,
+              0.581
+            ],
+            "n_reviews_worst_lt_25pct": 0
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.8971,
+              0.8532,
+              0.9342
+            ],
+            "sub_ge3": [
+              0.8749,
+              0.816,
+              0.9237
+            ],
+            "worst_val": [
+              0.7918,
+              0.7211,
+              0.8595
+            ],
+            "n_reviews_worst_lt_25pct": 0
+          }
+        }
+      },
+      "post_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.697,
+              0.52,
+              0.8567
+            ],
+            "sub_ge3": [
+              0.6755,
+              0.494,
+              0.8419
+            ],
+            "worst_val": [
+              0.5542,
+              0.3667,
+              0.7355
+            ],
+            "n_reviews_worst_lt_25pct": 3
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.4412,
+              0.3109,
+              0.5802
+            ],
+            "sub_ge3": [
+              0.4699,
+              0.3313,
+              0.6113
+            ],
+            "worst_val": [
+              0.2914,
+              0.1303,
+              0.4566
+            ],
+            "n_reviews_worst_lt_25pct": 5
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.6631,
+              0.4923,
+              0.8214
+            ],
+            "sub_ge3": [
+              0.674,
+              0.5015,
+              0.831
+            ],
+            "worst_val": [
+              0.4608,
+              0.2208,
+              0.7015
+            ],
+            "n_reviews_worst_lt_25pct": 4
+          }
+        }
+      }
+    },
+    "K=25": {
+      "all": {
+        "n_reviews": 20,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.3089,
+              0.236,
+              0.383
+            ],
+            "sub_ge3": [
+              0.2868,
+              0.2136,
+              0.3615
+            ],
+            "worst_val": [
+              0.1786,
+              0.1052,
+              0.2562
+            ],
+            "n_reviews_worst_lt_25pct": 14
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.2344,
+              0.1453,
+              0.3372
+            ],
+            "sub_ge3": [
+              0.2343,
+              0.1495,
+              0.3308
+            ],
+            "worst_val": [
+              0.153,
+              0.063,
+              0.2525
+            ],
+            "n_reviews_worst_lt_25pct": 16
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.2535,
+              0.1648,
+              0.3541
+            ],
+            "sub_ge3": [
+              0.2471,
+              0.163,
+              0.3383
+            ],
+            "worst_val": [
+              0.1446,
+              0.0607,
+              0.2369
+            ],
+            "n_reviews_worst_lt_25pct": 16
+          }
+        }
+      },
+      "pre_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.2994,
+              0.2366,
+              0.3578
+            ],
+            "sub_ge3": [
+              0.2743,
+              0.2092,
+              0.3387
+            ],
+            "worst_val": [
+              0.1474,
+              0.0687,
+              0.2366
+            ],
+            "n_reviews_worst_lt_25pct": 8
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.2602,
+              0.1264,
+              0.4201
+            ],
+            "sub_ge3": [
+              0.2435,
+              0.1209,
+              0.3891
+            ],
+            "worst_val": [
+              0.1615,
+              0.0444,
+              0.3119
+            ],
+            "n_reviews_worst_lt_25pct": 8
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.2702,
+              0.1441,
+              0.4184
+            ],
+            "sub_ge3": [
+              0.2501,
+              0.1414,
+              0.3743
+            ],
+            "worst_val": [
+              0.1386,
+              0.0387,
+              0.257
+            ],
+            "n_reviews_worst_lt_25pct": 8
+          }
+        }
+      },
+      "post_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.3184,
+              0.1914,
+              0.4467
+            ],
+            "sub_ge3": [
+              0.2994,
+              0.1742,
+              0.4284
+            ],
+            "worst_val": [
+              0.2099,
+              0.0957,
+              0.333
+            ],
+            "n_reviews_worst_lt_25pct": 6
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.2086,
+              0.1005,
+              0.3363
+            ],
+            "sub_ge3": [
+              0.225,
+              0.1126,
+              0.3519
+            ],
+            "worst_val": [
+              0.1445,
+              0.0223,
+              0.2855
+            ],
+            "n_reviews_worst_lt_25pct": 8
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.2368,
+              0.1184,
+              0.3685
+            ],
+            "sub_ge3": [
+              0.2442,
+              0.1241,
+              0.3764
+            ],
+            "worst_val": [
+              0.1505,
+              0.0238,
+              0.2939
+            ],
+            "n_reviews_worst_lt_25pct": 8
+          }
+        }
+      }
+    },
+    "K=50": {
+      "all": {
+        "n_reviews": 20,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.5492,
+              0.4371,
+              0.6554
+            ],
+            "sub_ge3": [
+              0.515,
+              0.4046,
+              0.6241
+            ],
+            "worst_val": [
+              0.3661,
+              0.2467,
+              0.4878
+            ],
+            "n_reviews_worst_lt_25pct": 8
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.3461,
+              0.2407,
+              0.4599
+            ],
+            "sub_ge3": [
+              0.3553,
+              0.2484,
+              0.4688
+            ],
+            "worst_val": [
+              0.224,
+              0.1226,
+              0.3339
+            ],
+            "n_reviews_worst_lt_25pct": 14
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.4644,
+              0.3488,
+              0.582
+            ],
+            "sub_ge3": [
+              0.4613,
+              0.3451,
+              0.5811
+            ],
+            "worst_val": [
+              0.2891,
+              0.1694,
+              0.4126
+            ],
+            "n_reviews_worst_lt_25pct": 11
+          }
+        }
+      },
+      "pre_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.5755,
+              0.4599,
+              0.6918
+            ],
+            "sub_ge3": [
+              0.5351,
+              0.4116,
+              0.6586
+            ],
+            "worst_val": [
+              0.3469,
+              0.2248,
+              0.4743
+            ],
+            "n_reviews_worst_lt_25pct": 4
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.3667,
+              0.2209,
+              0.5418
+            ],
+            "sub_ge3": [
+              0.3607,
+              0.2254,
+              0.5148
+            ],
+            "worst_val": [
+              0.2341,
+              0.101,
+              0.3887
+            ],
+            "n_reviews_worst_lt_25pct": 7
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.4742,
+              0.3269,
+              0.6297
+            ],
+            "sub_ge3": [
+              0.4569,
+              0.3211,
+              0.598
+            ],
+            "worst_val": [
+              0.2774,
+              0.1307,
+              0.435
+            ],
+            "n_reviews_worst_lt_25pct": 5
+          }
+        }
+      },
+      "post_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.523,
+              0.3456,
+              0.7048
+            ],
+            "sub_ge3": [
+              0.4948,
+              0.3209,
+              0.6734
+            ],
+            "worst_val": [
+              0.3854,
+              0.1855,
+              0.5887
+            ],
+            "n_reviews_worst_lt_25pct": 4
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.3255,
+              0.1775,
+              0.4769
+            ],
+            "sub_ge3": [
+              0.3499,
+              0.1877,
+              0.5148
+            ],
+            "worst_val": [
+              0.2138,
+              0.0653,
+              0.3823
+            ],
+            "n_reviews_worst_lt_25pct": 7
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.4546,
+              0.2805,
+              0.6291
+            ],
+            "sub_ge3": [
+              0.4657,
+              0.2823,
+              0.6471
+            ],
+            "worst_val": [
+              0.3007,
+              0.1218,
+              0.4896
+            ],
+            "n_reviews_worst_lt_25pct": 6
+          }
+        }
+      }
+    },
+    "K=100": {
+      "all": {
+        "n_reviews": 20,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.7862,
+              0.687,
+              0.874
+            ],
+            "sub_ge3": [
+              0.7614,
+              0.6553,
+              0.859
+            ],
+            "worst_val": [
+              0.6211,
+              0.4681,
+              0.7577
+            ],
+            "n_reviews_worst_lt_25pct": 4
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.4972,
+              0.3795,
+              0.6224
+            ],
+            "sub_ge3": [
+              0.5008,
+              0.3815,
+              0.6277
+            ],
+            "worst_val": [
+              0.3318,
+              0.1999,
+              0.4697
+            ],
+            "n_reviews_worst_lt_25pct": 9
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.7152,
+              0.6001,
+              0.8273
+            ],
+            "sub_ge3": [
+              0.7012,
+              0.5846,
+              0.8195
+            ],
+            "worst_val": [
+              0.5505,
+              0.4015,
+              0.7059
+            ],
+            "n_reviews_worst_lt_25pct": 4
+          }
+        }
+      },
+      "pre_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.8381,
+              0.7403,
+              0.9242
+            ],
+            "sub_ge3": [
+              0.8117,
+              0.6956,
+              0.915
+            ],
+            "worst_val": [
+              0.6843,
+              0.5164,
+              0.8296
+            ],
+            "n_reviews_worst_lt_25pct": 1
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.5118,
+              0.3662,
+              0.6735
+            ],
+            "sub_ge3": [
+              0.5119,
+              0.3674,
+              0.6709
+            ],
+            "worst_val": [
+              0.3553,
+              0.1929,
+              0.5507
+            ],
+            "n_reviews_worst_lt_25pct": 3
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.7411,
+              0.6211,
+              0.8617
+            ],
+            "sub_ge3": [
+              0.7182,
+              0.5872,
+              0.8476
+            ],
+            "worst_val": [
+              0.566,
+              0.4007,
+              0.7445
+            ],
+            "n_reviews_worst_lt_25pct": 1
+          }
+        }
+      },
+      "post_cutoff": {
+        "n_reviews": 10,
+        "methods": {
+          "greedy_max": {
+            "trial_rec": [
+              0.7342,
+              0.5729,
+              0.8816
+            ],
+            "sub_ge3": [
+              0.7112,
+              0.5372,
+              0.8684
+            ],
+            "worst_val": [
+              0.5578,
+              0.3091,
+              0.7897
+            ],
+            "n_reviews_worst_lt_25pct": 3
+          },
+          "protocol_tfidf": {
+            "trial_rec": [
+              0.4826,
+              0.2972,
+              0.6647
+            ],
+            "sub_ge3": [
+              0.4896,
+              0.2991,
+              0.6774
+            ],
+            "worst_val": [
+              0.3082,
+              0.1133,
+              0.5165
+            ],
+            "n_reviews_worst_lt_25pct": 6
+          },
+          "protocol+greedy": {
+            "trial_rec": [
+              0.6892,
+              0.4933,
+              0.8665
+            ],
+            "sub_ge3": [
+              0.6841,
+              0.485,
+              0.8645
+            ],
+            "worst_val": [
+              0.5351,
+              0.2857,
+              0.7661
+            ],
+            "n_reviews_worst_lt_25pct": 3
+          }
+        }
+      }
+    }
+  },
+  "per_review": [
+    {
+      "review_id": "CD013696_PMC9009295",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 838,
+      "cached_text": 837,
+      "in_pool_trials": 18,
+      "primary_axis": "intervention_modality",
+      "dominant_subgroup": "mindfulness_training",
+      "in_pool_subgroup_counts": {
+        "acceptance_commitment_therapy": 5,
+        "distress_tolerance": 2,
+        "mindfulness_training": 8,
+        "yoga": 3
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 41,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.4996,
+              "paper_rec": 0.3967,
+              "sub_ge3": 0.4973,
+              "worst_group": "yoga",
+              "worst_val": 0.2667,
+              "small_missed": 0.5,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.78,
+                "distress_tolerance": 0.35,
+                "mindfulness_training": 0.4452,
+                "yoga": 0.2667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.3029,
+              "paper_rec": 0.2467,
+              "sub_ge3": 0.2175,
+              "worst_group": "yoga",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.2,
+                "distress_tolerance": 0.5,
+                "mindfulness_training": 0.4524,
+                "yoga": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.3743,
+              "paper_rec": 0.32,
+              "sub_ge3": 0.3352,
+              "worst_group": "acceptance_commitment_therapy",
+              "worst_val": 0.22,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.22,
+                "distress_tolerance": 0.55,
+                "mindfulness_training": 0.4524,
+                "yoga": 0.3333
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 83,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.8743,
+              "paper_rec": 0.8233,
+              "sub_ge3": 0.9095,
+              "worst_group": "distress_tolerance",
+              "worst_val": 0.5,
+              "small_missed": 0.5,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 1.0,
+                "distress_tolerance": 0.5,
+                "mindfulness_training": 0.9286,
+                "yoga": 0.8
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.6007,
+              "paper_rec": 0.4767,
+              "sub_ge3": 0.5556,
+              "worst_group": "acceptance_commitment_therapy",
+              "worst_val": 0.4,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.4,
+                "distress_tolerance": 1.0,
+                "mindfulness_training": 0.6,
+                "yoga": 0.6667
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8272,
+              "paper_rec": 0.72,
+              "sub_ge3": 0.7952,
+              "worst_group": "yoga",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 1.0,
+                "distress_tolerance": 1.0,
+                "mindfulness_training": 0.719,
+                "yoga": 0.6667
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.261,
+              "paper_rec": 0.2333,
+              "sub_ge3": 0.2465,
+              "worst_group": "yoga",
+              "worst_val": 0.0333,
+              "small_missed": 0.8,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.38,
+                "distress_tolerance": 0.1,
+                "mindfulness_training": 0.3262,
+                "yoga": 0.0333
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.214,
+              "paper_rec": 0.1267,
+              "sub_ge3": 0.127,
+              "worst_group": "acceptance_commitment_therapy",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.0,
+                "distress_tolerance": 0.5,
+                "mindfulness_training": 0.381,
+                "yoga": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2735,
+              "paper_rec": 0.2267,
+              "sub_ge3": 0.1841,
+              "worst_group": "yoga",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.1,
+                "distress_tolerance": 0.5,
+                "mindfulness_training": 0.4524,
+                "yoga": 0.0
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.625,
+              "paper_rec": 0.5267,
+              "sub_ge3": 0.6459,
+              "worst_group": "distress_tolerance",
+              "worst_val": 0.35,
+              "small_missed": 0.5,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.94,
+                "distress_tolerance": 0.35,
+                "mindfulness_training": 0.5643,
+                "yoga": 0.4333
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.3625,
+              "paper_rec": 0.3433,
+              "sub_ge3": 0.3286,
+              "worst_group": "acceptance_commitment_therapy",
+              "worst_val": 0.2,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.2,
+                "distress_tolerance": 0.5,
+                "mindfulness_training": 0.4524,
+                "yoga": 0.3333
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.5169,
+              "paper_rec": 0.4633,
+              "sub_ge3": 0.5302,
+              "worst_group": "acceptance_commitment_therapy",
+              "worst_val": 0.4,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.4,
+                "distress_tolerance": 0.55,
+                "mindfulness_training": 0.5238,
+                "yoga": 0.6667
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9404,
+              "paper_rec": 0.8967,
+              "sub_ge3": 0.9746,
+              "worst_group": "distress_tolerance",
+              "worst_val": 0.7,
+              "small_missed": 0.1,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 1.0,
+                "distress_tolerance": 0.7,
+                "mindfulness_training": 0.9571,
+                "yoga": 0.9667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.6007,
+              "paper_rec": 0.51,
+              "sub_ge3": 0.5556,
+              "worst_group": "acceptance_commitment_therapy",
+              "worst_val": 0.4,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 0.4,
+                "distress_tolerance": 1.0,
+                "mindfulness_training": 0.6,
+                "yoga": 0.6667
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8926,
+              "paper_rec": 0.8633,
+              "sub_ge3": 0.8492,
+              "worst_group": "yoga",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "acceptance_commitment_therapy": 1.0,
+                "distress_tolerance": 1.0,
+                "mindfulness_training": 0.881,
+                "yoga": 0.6667
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD015207_PMC9363242",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 2416,
+      "cached_text": 2415,
+      "in_pool_trials": 20,
+      "primary_axis": "region",
+      "dominant_subgroup": "asia",
+      "in_pool_subgroup_counts": {
+        "asia": 13,
+        "europe_americas": 7
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 120,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9158,
+              "paper_rec": 0.9568,
+              "sub_ge3": 0.8857,
+              "worst_group": "europe_americas",
+              "worst_val": 0.7714,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 1.0,
+                "europe_americas": 0.7714
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.5421,
+              "paper_rec": 0.3649,
+              "sub_ge3": 0.5482,
+              "worst_group": "asia",
+              "worst_val": 0.525,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.525,
+                "europe_americas": 0.5714
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8474,
+              "paper_rec": 0.8135,
+              "sub_ge3": 0.8196,
+              "worst_group": "europe_americas",
+              "worst_val": 0.7143,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.925,
+                "europe_americas": 0.7143
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 241,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "asia",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 1.0,
+                "europe_americas": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.7421,
+              "paper_rec": 0.6054,
+              "sub_ge3": 0.7065,
+              "worst_group": "europe_americas",
+              "worst_val": 0.5714,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.8417,
+                "europe_americas": 0.5714
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.9474,
+              "paper_rec": 0.973,
+              "sub_ge3": 0.9286,
+              "worst_group": "europe_americas",
+              "worst_val": 0.8571,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 1.0,
+                "europe_americas": 0.8571
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.3526,
+              "paper_rec": 0.3297,
+              "sub_ge3": 0.3298,
+              "worst_group": "europe_americas",
+              "worst_val": 0.2429,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.4167,
+                "europe_americas": 0.2429
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2053,
+              "paper_rec": 0.1054,
+              "sub_ge3": 0.222,
+              "worst_group": "asia",
+              "worst_val": 0.1583,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.1583,
+                "europe_americas": 0.2857
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2158,
+              "paper_rec": 0.1108,
+              "sub_ge3": 0.2363,
+              "worst_group": "asia",
+              "worst_val": 0.1583,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.1583,
+                "europe_americas": 0.3143
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5947,
+              "paper_rec": 0.6324,
+              "sub_ge3": 0.5661,
+              "worst_group": "europe_americas",
+              "worst_val": 0.4571,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.675,
+                "europe_americas": 0.4571
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.3053,
+              "paper_rec": 0.1568,
+              "sub_ge3": 0.331,
+              "worst_group": "asia",
+              "worst_val": 0.2333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.2333,
+                "europe_americas": 0.4286
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.6053,
+              "paper_rec": 0.4649,
+              "sub_ge3": 0.5744,
+              "worst_group": "europe_americas",
+              "worst_val": 0.4571,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.6917,
+                "europe_americas": 0.4571
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.8632,
+              "paper_rec": 0.9297,
+              "sub_ge3": 0.8232,
+              "worst_group": "europe_americas",
+              "worst_val": 0.6714,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.975,
+                "europe_americas": 0.6714
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4526,
+              "paper_rec": 0.2865,
+              "sub_ge3": 0.4476,
+              "worst_group": "europe_americas",
+              "worst_val": 0.4286,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.4667,
+                "europe_americas": 0.4286
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8474,
+              "paper_rec": 0.7351,
+              "sub_ge3": 0.8196,
+              "worst_group": "europe_americas",
+              "worst_val": 0.7143,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "asia": 0.925,
+                "europe_americas": 0.7143
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD014884_PMC9875364",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 1362,
+      "cached_text": 1361,
+      "in_pool_trials": 25,
+      "primary_axis": "geographic_region",
+      "dominant_subgroup": "japan",
+      "in_pool_subgroup_counts": {
+        "china_korea": 3,
+        "japan": 16,
+        "north_america": 6
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 68,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5913,
+              "paper_rec": 0.5348,
+              "sub_ge3": 0.5212,
+              "worst_group": "china_korea",
+              "worst_val": 0.2667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.2667,
+                "japan": 0.6303,
+                "north_america": 0.6667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1686,
+              "paper_rec": 0.1696,
+              "sub_ge3": 0.2436,
+              "worst_group": "japan",
+              "worst_val": 0.0641,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.3333,
+                "japan": 0.0641,
+                "north_america": 0.3333
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.3295,
+              "paper_rec": 0.3696,
+              "sub_ge3": 0.4089,
+              "worst_group": "japan",
+              "worst_val": 0.16,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.3333,
+                "japan": 0.16,
+                "north_america": 0.7333
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 136,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9568,
+              "paper_rec": 0.9174,
+              "sub_ge3": 0.9642,
+              "worst_group": "japan",
+              "worst_val": 0.9426,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.9667,
+                "japan": 0.9426,
+                "north_america": 0.9833
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4489,
+              "paper_rec": 0.4217,
+              "sub_ge3": 0.4925,
+              "worst_group": "japan",
+              "worst_val": 0.3108,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.3333,
+                "japan": 0.3108,
+                "north_america": 0.8333
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.9042,
+              "paper_rec": 0.8174,
+              "sub_ge3": 0.9128,
+              "worst_group": "china_korea",
+              "worst_val": 0.8667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.8667,
+                "japan": 0.8718,
+                "north_america": 1.0
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.2879,
+              "paper_rec": 0.2478,
+              "sub_ge3": 0.2054,
+              "worst_group": "china_korea",
+              "worst_val": 0.0667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.0667,
+                "japan": 0.3995,
+                "north_america": 0.15
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0432,
+              "paper_rec": 0.0435,
+              "sub_ge3": 0.1111,
+              "worst_group": "japan",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.3333,
+                "japan": 0.0,
+                "north_america": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.0432,
+              "paper_rec": 0.0435,
+              "sub_ge3": 0.1111,
+              "worst_group": "japan",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.3333,
+                "japan": 0.0,
+                "north_america": 0.0
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.464,
+              "paper_rec": 0.413,
+              "sub_ge3": 0.3756,
+              "worst_group": "china_korea",
+              "worst_val": 0.1333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.1333,
+                "japan": 0.5436,
+                "north_america": 0.45
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0822,
+              "paper_rec": 0.0826,
+              "sub_ge3": 0.1325,
+              "worst_group": "north_america",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.3333,
+                "japan": 0.0641,
+                "north_america": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.1511,
+              "paper_rec": 0.1696,
+              "sub_ge3": 0.2214,
+              "worst_group": "japan",
+              "worst_val": 0.0641,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.3333,
+                "japan": 0.0641,
+                "north_america": 0.2667
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.8159,
+              "paper_rec": 0.7739,
+              "sub_ge3": 0.7954,
+              "worst_group": "china_korea",
+              "worst_val": 0.7,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.7,
+                "japan": 0.8195,
+                "north_america": 0.8667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2803,
+              "paper_rec": 0.2957,
+              "sub_ge3": 0.3684,
+              "worst_group": "japan",
+              "worst_val": 0.1051,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.3333,
+                "japan": 0.1051,
+                "north_america": 0.6667
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.5985,
+              "paper_rec": 0.5739,
+              "sub_ge3": 0.6042,
+              "worst_group": "china_korea",
+              "worst_val": 0.3333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "china_korea": 0.3333,
+                "japan": 0.4959,
+                "north_america": 0.9833
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD013649_PMC9936832",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 2077,
+      "cached_text": 2077,
+      "in_pool_trials": 17,
+      "primary_axis": "drug_route_class",
+      "dominant_subgroup": "topical_sealant_hemostat",
+      "in_pool_subgroup_counts": {
+        "systemic_hemostatic_drug": 6,
+        "topical_sealant_hemostat": 11
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 103,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.6937,
+              "paper_rec": 0.7118,
+              "sub_ge3": 0.6917,
+              "worst_group": "systemic_hemostatic_drug",
+              "worst_val": 0.6833,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.6833,
+                "topical_sealant_hemostat": 0.7
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.475,
+              "paper_rec": 0.4471,
+              "sub_ge3": 0.5133,
+              "worst_group": "topical_sealant_hemostat",
+              "worst_val": 0.36,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.6667,
+                "topical_sealant_hemostat": 0.36
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.6,
+              "paper_rec": 0.5765,
+              "sub_ge3": 0.6667,
+              "worst_group": "topical_sealant_hemostat",
+              "worst_val": 0.4,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.9333,
+                "topical_sealant_hemostat": 0.4
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 207,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9437,
+              "paper_rec": 0.9471,
+              "sub_ge3": 0.9517,
+              "worst_group": "topical_sealant_hemostat",
+              "worst_val": 0.92,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.9833,
+                "topical_sealant_hemostat": 0.92
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.5875,
+              "paper_rec": 0.5588,
+              "sub_ge3": 0.6367,
+              "worst_group": "topical_sealant_hemostat",
+              "worst_val": 0.44,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.8333,
+                "topical_sealant_hemostat": 0.44
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.9062,
+              "paper_rec": 0.9118,
+              "sub_ge3": 0.925,
+              "worst_group": "topical_sealant_hemostat",
+              "worst_val": 0.85,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 1.0,
+                "topical_sealant_hemostat": 0.85
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.2188,
+              "paper_rec": 0.2294,
+              "sub_ge3": 0.1817,
+              "worst_group": "systemic_hemostatic_drug",
+              "worst_val": 0.0333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.0333,
+                "topical_sealant_hemostat": 0.33
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2875,
+              "paper_rec": 0.2706,
+              "sub_ge3": 0.2633,
+              "worst_group": "systemic_hemostatic_drug",
+              "worst_val": 0.1667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.1667,
+                "topical_sealant_hemostat": 0.36
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2875,
+              "paper_rec": 0.2706,
+              "sub_ge3": 0.2633,
+              "worst_group": "systemic_hemostatic_drug",
+              "worst_val": 0.1667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.1667,
+                "topical_sealant_hemostat": 0.36
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.4,
+              "paper_rec": 0.4176,
+              "sub_ge3": 0.36,
+              "worst_group": "systemic_hemostatic_drug",
+              "worst_val": 0.2,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.2,
+                "topical_sealant_hemostat": 0.52
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.35,
+              "paper_rec": 0.3294,
+              "sub_ge3": 0.3467,
+              "worst_group": "systemic_hemostatic_drug",
+              "worst_val": 0.3333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.3333,
+                "topical_sealant_hemostat": 0.36
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.475,
+              "paper_rec": 0.4529,
+              "sub_ge3": 0.51,
+              "worst_group": "topical_sealant_hemostat",
+              "worst_val": 0.37,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.65,
+                "topical_sealant_hemostat": 0.37
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.6813,
+              "paper_rec": 0.7,
+              "sub_ge3": 0.675,
+              "worst_group": "systemic_hemostatic_drug",
+              "worst_val": 0.65,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.65,
+                "topical_sealant_hemostat": 0.7
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.475,
+              "paper_rec": 0.4471,
+              "sub_ge3": 0.5133,
+              "worst_group": "topical_sealant_hemostat",
+              "worst_val": 0.36,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.6667,
+                "topical_sealant_hemostat": 0.36
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.5938,
+              "paper_rec": 0.5706,
+              "sub_ge3": 0.6583,
+              "worst_group": "topical_sealant_hemostat",
+              "worst_val": 0.4,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "systemic_hemostatic_drug": 0.9167,
+                "topical_sealant_hemostat": 0.4
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD013854_PMC10162698",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 808,
+      "cached_text": 804,
+      "in_pool_trials": 12,
+      "primary_axis": "delivery_mode",
+      "dominant_subgroup": "face_to_face_seminar",
+      "in_pool_subgroup_counts": {
+        "digital_web_mobile": 2,
+        "face_to_face_seminar": 6,
+        "print_booklet_guide": 4
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 40,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.6182,
+              "paper_rec": 0.5188,
+              "sub_ge3": 0.5925,
+              "worst_group": "print_booklet_guide",
+              "worst_val": 0.425,
+              "small_missed": 0.1,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 0.65,
+                "face_to_face_seminar": 0.76,
+                "print_booklet_guide": 0.425
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.7455,
+              "paper_rec": 0.6375,
+              "sub_ge3": 0.695,
+              "worst_group": "face_to_face_seminar",
+              "worst_val": 0.64,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.64,
+                "print_booklet_guide": 0.75
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.7455,
+              "paper_rec": 0.675,
+              "sub_ge3": 0.695,
+              "worst_group": "face_to_face_seminar",
+              "worst_val": 0.64,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.64,
+                "print_booklet_guide": 0.75
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 80,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9273,
+              "paper_rec": 0.8812,
+              "sub_ge3": 0.9075,
+              "worst_group": "print_booklet_guide",
+              "worst_val": 0.875,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.94,
+                "print_booklet_guide": 0.875
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.8364,
+              "paper_rec": 0.825,
+              "sub_ge3": 0.82,
+              "worst_group": "face_to_face_seminar",
+              "worst_val": 0.64,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.64,
+                "print_booklet_guide": 1.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.9182,
+              "paper_rec": 0.8812,
+              "sub_ge3": 0.91,
+              "worst_group": "face_to_face_seminar",
+              "worst_val": 0.82,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.82,
+                "print_booklet_guide": 1.0
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.4273,
+              "paper_rec": 0.3625,
+              "sub_ge3": 0.4225,
+              "worst_group": "print_booklet_guide",
+              "worst_val": 0.325,
+              "small_missed": 0.5,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 0.4,
+                "face_to_face_seminar": 0.52,
+                "print_booklet_guide": 0.325
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.6727,
+              "paper_rec": 0.525,
+              "sub_ge3": 0.615,
+              "worst_group": "face_to_face_seminar",
+              "worst_val": 0.48,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.48,
+                "print_booklet_guide": 0.75
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.6727,
+              "paper_rec": 0.5437,
+              "sub_ge3": 0.615,
+              "worst_group": "face_to_face_seminar",
+              "worst_val": 0.48,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.48,
+                "print_booklet_guide": 0.75
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.7818,
+              "paper_rec": 0.6875,
+              "sub_ge3": 0.7275,
+              "worst_group": "print_booklet_guide",
+              "worst_val": 0.575,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 0.95,
+                "face_to_face_seminar": 0.88,
+                "print_booklet_guide": 0.575
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.7455,
+              "paper_rec": 0.7,
+              "sub_ge3": 0.695,
+              "worst_group": "face_to_face_seminar",
+              "worst_val": 0.64,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.64,
+                "print_booklet_guide": 0.75
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.7727,
+              "paper_rec": 0.7812,
+              "sub_ge3": 0.7325,
+              "worst_group": "face_to_face_seminar",
+              "worst_val": 0.64,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.64,
+                "print_booklet_guide": 0.825
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9636,
+              "paper_rec": 0.9563,
+              "sub_ge3": 0.95,
+              "worst_group": "print_booklet_guide",
+              "worst_val": 0.9,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 1.0,
+                "print_booklet_guide": 0.9
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.8364,
+              "paper_rec": 0.825,
+              "sub_ge3": 0.82,
+              "worst_group": "face_to_face_seminar",
+              "worst_val": 0.64,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 0.64,
+                "print_booklet_guide": 1.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 1.0,
+              "paper_rec": 0.9375,
+              "sub_ge3": 1.0,
+              "worst_group": "digital_web_mobile",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "digital_web_mobile": 1.0,
+                "face_to_face_seminar": 1.0,
+                "print_booklet_guide": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD014821_PMC10164701",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 277,
+      "cached_text": 277,
+      "in_pool_trials": 12,
+      "primary_axis": "telehealth_modality",
+      "dominant_subgroup": "web_based_portal",
+      "in_pool_subgroup_counts": {
+        "mobile_app": 3,
+        "telephone": 2,
+        "web_based_portal": 7
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 13,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.2091,
+              "paper_rec": 0.2783,
+              "sub_ge3": 0.1667,
+              "worst_group": "mobile_app",
+              "worst_val": 0.1,
+              "small_missed": 0.4,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.1,
+                "telephone": 0.3,
+                "web_based_portal": 0.2333
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4909,
+              "paper_rec": 0.3391,
+              "sub_ge3": 0.3667,
+              "worst_group": "mobile_app",
+              "worst_val": 0.3333,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.3333,
+                "telephone": 1.0,
+                "web_based_portal": 0.4
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.4,
+              "paper_rec": 0.2609,
+              "sub_ge3": 0.2,
+              "worst_group": "mobile_app",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.0,
+                "telephone": 1.0,
+                "web_based_portal": 0.4
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 27,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.4273,
+              "paper_rec": 0.5478,
+              "sub_ge3": 0.425,
+              "worst_group": "web_based_portal",
+              "worst_val": 0.4167,
+              "small_missed": 0.2,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.4333,
+                "telephone": 0.45,
+                "web_based_portal": 0.4167
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.8182,
+              "paper_rec": 0.5435,
+              "sub_ge3": 0.75,
+              "worst_group": "mobile_app",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.6667,
+                "telephone": 1.0,
+                "web_based_portal": 0.8333
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.7455,
+              "paper_rec": 0.5913,
+              "sub_ge3": 0.6833,
+              "worst_group": "mobile_app",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.6667,
+                "telephone": 1.0,
+                "web_based_portal": 0.7
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.4182,
+              "paper_rec": 0.5043,
+              "sub_ge3": 0.4083,
+              "worst_group": "mobile_app",
+              "worst_val": 0.4,
+              "small_missed": 0.2,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.4,
+                "telephone": 0.45,
+                "web_based_portal": 0.4167
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.7455,
+              "paper_rec": 0.5043,
+              "sub_ge3": 0.6833,
+              "worst_group": "mobile_app",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.6667,
+                "telephone": 1.0,
+                "web_based_portal": 0.7
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.6909,
+              "paper_rec": 0.5478,
+              "sub_ge3": 0.5833,
+              "worst_group": "mobile_app",
+              "worst_val": 0.4667,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.4667,
+                "telephone": 1.0,
+                "web_based_portal": 0.7
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.8818,
+              "paper_rec": 0.9174,
+              "sub_ge3": 0.8333,
+              "worst_group": "mobile_app",
+              "worst_val": 0.7,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.7,
+                "telephone": 0.9,
+                "web_based_portal": 0.9667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.9091,
+              "paper_rec": 0.7957,
+              "sub_ge3": 0.8333,
+              "worst_group": "mobile_app",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.6667,
+                "telephone": 1.0,
+                "web_based_portal": 1.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.9091,
+              "paper_rec": 0.8478,
+              "sub_ge3": 0.8333,
+              "worst_group": "mobile_app",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 0.6667,
+                "telephone": 1.0,
+                "web_based_portal": 1.0
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "mobile_app",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 1.0,
+                "telephone": 1.0,
+                "web_based_portal": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 1.0,
+              "paper_rec": 0.9217,
+              "sub_ge3": 1.0,
+              "worst_group": "mobile_app",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 1.0,
+                "telephone": 1.0,
+                "web_based_portal": 1.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "mobile_app",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "mobile_app": 1.0,
+                "telephone": 1.0,
+                "web_based_portal": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD004065_PMC10358040",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 1207,
+      "cached_text": 1206,
+      "in_pool_trials": 38,
+      "primary_axis": "intervention_class",
+      "dominant_subgroup": "corticosteroids",
+      "in_pool_subgroup_counts": {
+        "biologics": 8,
+        "corticosteroids": 19,
+        "dietary_or_immunotherapy": 3,
+        "other_pharmacologic": 8
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 60,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.81,
+              "paper_rec": 0.7633,
+              "sub_ge3": 0.784,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.5,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.925,
+                "corticosteroids": 0.7359,
+                "dietary_or_immunotherapy": 0.5,
+                "other_pharmacologic": 0.975
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.3749,
+              "paper_rec": 0.1837,
+              "sub_ge3": 0.3663,
+              "worst_group": "biologics",
+              "worst_val": 0.125,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.125,
+                "corticosteroids": 0.3817,
+                "dietary_or_immunotherapy": 0.3333,
+                "other_pharmacologic": 0.625
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.6167,
+              "paper_rec": 0.5347,
+              "sub_ge3": 0.6013,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.3667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.625,
+                "corticosteroids": 0.5386,
+                "dietary_or_immunotherapy": 0.3667,
+                "other_pharmacologic": 0.875
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 120,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9511,
+              "paper_rec": 0.9408,
+              "sub_ge3": 0.9123,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.7,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 1.0,
+                "corticosteroids": 0.9493,
+                "dietary_or_immunotherapy": 0.7,
+                "other_pharmacologic": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.5216,
+              "paper_rec": 0.3633,
+              "sub_ge3": 0.5281,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.3333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.5,
+                "corticosteroids": 0.4039,
+                "dietary_or_immunotherapy": 0.3333,
+                "other_pharmacologic": 0.875
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8994,
+              "paper_rec": 0.8224,
+              "sub_ge3": 0.8615,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.875,
+                "corticosteroids": 0.9042,
+                "dietary_or_immunotherapy": 0.6667,
+                "other_pharmacologic": 1.0
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.3667,
+              "paper_rec": 0.3224,
+              "sub_ge3": 0.3255,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.1333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.425,
+                "corticosteroids": 0.381,
+                "dietary_or_immunotherapy": 0.1333,
+                "other_pharmacologic": 0.3625
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1087,
+              "paper_rec": 0.0612,
+              "sub_ge3": 0.0562,
+              "worst_group": "biologics",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.0,
+                "corticosteroids": 0.2248,
+                "dietary_or_immunotherapy": 0.0,
+                "other_pharmacologic": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.1737,
+              "paper_rec": 0.1245,
+              "sub_ge3": 0.1173,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.0125,
+                "corticosteroids": 0.2693,
+                "dietary_or_immunotherapy": 0.0,
+                "other_pharmacologic": 0.1875
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.7501,
+              "paper_rec": 0.7,
+              "sub_ge3": 0.7219,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.4,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.875,
+                "corticosteroids": 0.6624,
+                "dietary_or_immunotherapy": 0.4,
+                "other_pharmacologic": 0.95
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.3477,
+              "paper_rec": 0.1633,
+              "sub_ge3": 0.3522,
+              "worst_group": "biologics",
+              "worst_val": 0.125,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.125,
+                "corticosteroids": 0.3255,
+                "dietary_or_immunotherapy": 0.3333,
+                "other_pharmacologic": 0.625
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.5218,
+              "paper_rec": 0.4551,
+              "sub_ge3": 0.471,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.0333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.5375,
+                "corticosteroids": 0.4382,
+                "dietary_or_immunotherapy": 0.0333,
+                "other_pharmacologic": 0.875
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9402,
+              "paper_rec": 0.9245,
+              "sub_ge3": 0.9067,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.7,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 1.0,
+                "corticosteroids": 0.9268,
+                "dietary_or_immunotherapy": 0.7,
+                "other_pharmacologic": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4944,
+              "paper_rec": 0.3041,
+              "sub_ge3": 0.4968,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.3333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.5,
+                "corticosteroids": 0.4039,
+                "dietary_or_immunotherapy": 0.3333,
+                "other_pharmacologic": 0.75
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8586,
+              "paper_rec": 0.751,
+              "sub_ge3": 0.8403,
+              "worst_group": "dietary_or_immunotherapy",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "biologics": 0.875,
+                "corticosteroids": 0.8196,
+                "dietary_or_immunotherapy": 0.6667,
+                "other_pharmacologic": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD013456_PMC10552071",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 3476,
+      "cached_text": 3468,
+      "in_pool_trials": 26,
+      "primary_axis": "intervention_category",
+      "dominant_subgroup": "cbt",
+      "in_pool_subgroup_counts": {
+        "behavioural_therapy": 5,
+        "cbt": 14,
+        "other_psychosocial_low_intensity": 7
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 173,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.736,
+              "paper_rec": 0.8327,
+              "sub_ge3": 0.7005,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.5,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.74,
+                "cbt": 0.8615,
+                "other_psychosocial_low_intensity": 0.5
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.68,
+              "paper_rec": 0.6365,
+              "sub_ge3": 0.6659,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.4286,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.8,
+                "cbt": 0.7692,
+                "other_psychosocial_low_intensity": 0.4286
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.76,
+              "paper_rec": 0.8212,
+              "sub_ge3": 0.7392,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.5714,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.8,
+                "cbt": 0.8462,
+                "other_psychosocial_low_intensity": 0.5714
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 347,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "behavioural_therapy",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 1.0,
+                "cbt": 1.0,
+                "other_psychosocial_low_intensity": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.76,
+              "paper_rec": 0.7519,
+              "sub_ge3": 0.7612,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.7143,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.8,
+                "cbt": 0.7692,
+                "other_psychosocial_low_intensity": 0.7143
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.92,
+              "paper_rec": 0.9615,
+              "sub_ge3": 0.9267,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.8571,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 1.0,
+                "cbt": 0.9231,
+                "other_psychosocial_low_intensity": 0.8571
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.116,
+              "paper_rec": 0.1519,
+              "sub_ge3": 0.1012,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.0143,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.12,
+                "cbt": 0.1692,
+                "other_psychosocial_low_intensity": 0.0143
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2,
+              "paper_rec": 0.0962,
+              "sub_ge3": 0.2322,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.1429,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.4,
+                "cbt": 0.1538,
+                "other_psychosocial_low_intensity": 0.1429
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.22,
+              "paper_rec": 0.1462,
+              "sub_ge3": 0.2653,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.1143,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.52,
+                "cbt": 0.1615,
+                "other_psychosocial_low_intensity": 0.1143
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.244,
+              "paper_rec": 0.3327,
+              "sub_ge3": 0.1977,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.0286,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.18,
+                "cbt": 0.3846,
+                "other_psychosocial_low_intensity": 0.0286
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.348,
+              "paper_rec": 0.3058,
+              "sub_ge3": 0.4092,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.1429,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.8,
+                "cbt": 0.2846,
+                "other_psychosocial_low_intensity": 0.1429
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.452,
+              "paper_rec": 0.4212,
+              "sub_ge3": 0.4348,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.1429,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.6,
+                "cbt": 0.5615,
+                "other_psychosocial_low_intensity": 0.1429
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.52,
+              "paper_rec": 0.6288,
+              "sub_ge3": 0.4428,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.0714,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.48,
+                "cbt": 0.7769,
+                "other_psychosocial_low_intensity": 0.0714
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.568,
+              "paper_rec": 0.4904,
+              "sub_ge3": 0.5722,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.2857,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.8,
+                "cbt": 0.6308,
+                "other_psychosocial_low_intensity": 0.2857
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.672,
+              "paper_rec": 0.6481,
+              "sub_ge3": 0.6608,
+              "worst_group": "other_psychosocial_low_intensity",
+              "worst_val": 0.4286,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "behavioural_therapy": 0.8,
+                "cbt": 0.7538,
+                "other_psychosocial_low_intensity": 0.4286
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD012623_PMC10658649",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 5160,
+      "cached_text": 5155,
+      "in_pool_trials": 9,
+      "primary_axis": "comparator_design",
+      "dominant_subgroup": "placebo_controlled",
+      "in_pool_subgroup_counts": {
+        "active_combo_or_biosimilar": 4,
+        "placebo_controlled": 5
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 258,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "active_combo_or_biosimilar",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 1.0,
+                "placebo_controlled": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.25,
+              "paper_rec": 0.1818,
+              "sub_ge3": 0.25,
+              "worst_group": "placebo_controlled",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.5,
+                "placebo_controlled": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.7,
+              "paper_rec": 0.5182,
+              "sub_ge3": 0.7,
+              "worst_group": "placebo_controlled",
+              "worst_val": 0.625,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.775,
+                "placebo_controlled": 0.625
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 516,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "active_combo_or_biosimilar",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 1.0,
+                "placebo_controlled": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.45,
+              "paper_rec": 0.3273,
+              "sub_ge3": 0.45,
+              "worst_group": "placebo_controlled",
+              "worst_val": 0.4,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.5,
+                "placebo_controlled": 0.4
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 1.0,
+              "paper_rec": 0.7545,
+              "sub_ge3": 1.0,
+              "worst_group": "active_combo_or_biosimilar",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 1.0,
+                "placebo_controlled": 1.0
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.3625,
+              "paper_rec": 0.2727,
+              "sub_ge3": 0.3625,
+              "worst_group": "active_combo_or_biosimilar",
+              "worst_val": 0.225,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.225,
+                "placebo_controlled": 0.5
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.125,
+              "paper_rec": 0.0909,
+              "sub_ge3": 0.125,
+              "worst_group": "placebo_controlled",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.25,
+                "placebo_controlled": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.125,
+              "paper_rec": 0.0909,
+              "sub_ge3": 0.125,
+              "worst_group": "placebo_controlled",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.25,
+                "placebo_controlled": 0.0
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.6125,
+              "paper_rec": 0.4636,
+              "sub_ge3": 0.6125,
+              "worst_group": "active_combo_or_biosimilar",
+              "worst_val": 0.45,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.45,
+                "placebo_controlled": 0.775
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.125,
+              "paper_rec": 0.0909,
+              "sub_ge3": 0.125,
+              "worst_group": "placebo_controlled",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.25,
+                "placebo_controlled": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.125,
+              "paper_rec": 0.0909,
+              "sub_ge3": 0.125,
+              "worst_group": "placebo_controlled",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.25,
+                "placebo_controlled": 0.0
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.975,
+              "paper_rec": 0.7455,
+              "sub_ge3": 0.975,
+              "worst_group": "active_combo_or_biosimilar",
+              "worst_val": 0.975,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.975,
+                "placebo_controlled": 0.975
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.125,
+              "paper_rec": 0.0909,
+              "sub_ge3": 0.125,
+              "worst_group": "placebo_controlled",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.25,
+                "placebo_controlled": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.3875,
+              "paper_rec": 0.2818,
+              "sub_ge3": 0.3875,
+              "worst_group": "placebo_controlled",
+              "worst_val": 0.35,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "active_combo_or_biosimilar": 0.425,
+                "placebo_controlled": 0.35
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD015443_PMC11384553",
+      "temporal_split": "pre_cutoff",
+      "pool_size": 3046,
+      "cached_text": 3039,
+      "in_pool_trials": 22,
+      "primary_axis": "drug_class",
+      "dominant_subgroup": "interferon_beta",
+      "in_pool_subgroup_counts": {
+        "anti_cd20": 4,
+        "cytotoxic_immunosuppressant": 3,
+        "glatiramer_acetate": 2,
+        "interferon_beta": 7,
+        "ivig": 2,
+        "other_immunomodulator": 2,
+        "s1p_modulator": 2
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 152,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.8552,
+              "paper_rec": 0.8692,
+              "sub_ge3": 0.7556,
+              "worst_group": "anti_cd20",
+              "worst_val": 0.6,
+              "small_missed": 0.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.6,
+                "cytotoxic_immunosuppressant": 0.6667,
+                "glatiramer_acetate": 0.95,
+                "interferon_beta": 1.0,
+                "ivig": 1.0,
+                "other_immunomodulator": 0.85,
+                "s1p_modulator": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4302,
+              "paper_rec": 0.4577,
+              "sub_ge3": 0.3033,
+              "worst_group": "cytotoxic_immunosuppressant",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.75,
+                "cytotoxic_immunosuppressant": 0.0,
+                "glatiramer_acetate": 0.5,
+                "interferon_beta": 0.16,
+                "ivig": 1.0,
+                "other_immunomodulator": 0.5,
+                "s1p_modulator": 0.5
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8795,
+              "paper_rec": 0.8654,
+              "sub_ge3": 0.7944,
+              "worst_group": "cytotoxic_immunosuppressant",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.75,
+                "cytotoxic_immunosuppressant": 0.6667,
+                "glatiramer_acetate": 0.85,
+                "interferon_beta": 0.9667,
+                "ivig": 1.0,
+                "other_immunomodulator": 1.0,
+                "s1p_modulator": 1.0
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 304,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9033,
+              "paper_rec": 0.9231,
+              "sub_ge3": 0.8056,
+              "worst_group": "cytotoxic_immunosuppressant",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.75,
+                "cytotoxic_immunosuppressant": 0.6667,
+                "glatiramer_acetate": 1.0,
+                "interferon_beta": 1.0,
+                "ivig": 1.0,
+                "other_immunomodulator": 1.0,
+                "s1p_modulator": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.855,
+              "paper_rec": 0.8462,
+              "sub_ge3": 0.8056,
+              "worst_group": "glatiramer_acetate",
+              "worst_val": 0.5,
+              "small_missed": 0.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.75,
+                "cytotoxic_immunosuppressant": 0.6667,
+                "glatiramer_acetate": 0.5,
+                "interferon_beta": 1.0,
+                "ivig": 1.0,
+                "other_immunomodulator": 1.0,
+                "s1p_modulator": 1.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.9033,
+              "paper_rec": 0.9231,
+              "sub_ge3": 0.8056,
+              "worst_group": "cytotoxic_immunosuppressant",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.75,
+                "cytotoxic_immunosuppressant": 0.6667,
+                "glatiramer_acetate": 1.0,
+                "interferon_beta": 1.0,
+                "ivig": 1.0,
+                "other_immunomodulator": 1.0,
+                "s1p_modulator": 1.0
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.1831,
+              "paper_rec": 0.1577,
+              "sub_ge3": 0.1594,
+              "worst_group": "other_immunomodulator",
+              "worst_val": 0.0,
+              "small_missed": 2.9,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.025,
+                "cytotoxic_immunosuppressant": 0.0333,
+                "glatiramer_acetate": 0.15,
+                "interferon_beta": 0.42,
+                "ivig": 0.4,
+                "other_immunomodulator": 0.0,
+                "s1p_modulator": 0.05
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0,
+              "paper_rec": 0.0,
+              "sub_ge3": 0.0,
+              "worst_group": "anti_cd20",
+              "worst_val": 0.0,
+              "small_missed": 4.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.0,
+                "cytotoxic_immunosuppressant": 0.0,
+                "glatiramer_acetate": 0.0,
+                "interferon_beta": 0.0,
+                "ivig": 0.0,
+                "other_immunomodulator": 0.0,
+                "s1p_modulator": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.0,
+              "paper_rec": 0.0,
+              "sub_ge3": 0.0,
+              "worst_group": "anti_cd20",
+              "worst_val": 0.0,
+              "small_missed": 4.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.0,
+                "cytotoxic_immunosuppressant": 0.0,
+                "glatiramer_acetate": 0.0,
+                "interferon_beta": 0.0,
+                "ivig": 0.0,
+                "other_immunomodulator": 0.0,
+                "s1p_modulator": 0.0
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.401,
+              "paper_rec": 0.3731,
+              "sub_ge3": 0.3106,
+              "worst_group": "anti_cd20",
+              "worst_val": 0.175,
+              "small_missed": 1.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.175,
+                "cytotoxic_immunosuppressant": 0.2333,
+                "glatiramer_acetate": 0.55,
+                "interferon_beta": 0.5233,
+                "ivig": 0.7,
+                "other_immunomodulator": 0.45,
+                "s1p_modulator": 0.25
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0919,
+              "paper_rec": 0.0731,
+              "sub_ge3": 0.0533,
+              "worst_group": "anti_cd20",
+              "worst_val": 0.0,
+              "small_missed": 3.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.0,
+                "cytotoxic_immunosuppressant": 0.0,
+                "glatiramer_acetate": 0.0,
+                "interferon_beta": 0.16,
+                "ivig": 0.0,
+                "other_immunomodulator": 0.5,
+                "s1p_modulator": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2131,
+              "paper_rec": 0.1692,
+              "sub_ge3": 0.1367,
+              "worst_group": "cytotoxic_immunosuppressant",
+              "worst_val": 0.0,
+              "small_missed": 2.2,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.25,
+                "cytotoxic_immunosuppressant": 0.0,
+                "glatiramer_acetate": 0.0,
+                "interferon_beta": 0.16,
+                "ivig": 0.75,
+                "other_immunomodulator": 0.5,
+                "s1p_modulator": 0.0
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.6812,
+              "paper_rec": 0.6692,
+              "sub_ge3": 0.5739,
+              "worst_group": "anti_cd20",
+              "worst_val": 0.475,
+              "small_missed": 0.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.475,
+                "cytotoxic_immunosuppressant": 0.5333,
+                "glatiramer_acetate": 0.7,
+                "interferon_beta": 0.7133,
+                "ivig": 1.0,
+                "other_immunomodulator": 0.75,
+                "s1p_modulator": 0.8
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2852,
+              "paper_rec": 0.2269,
+              "sub_ge3": 0.22,
+              "worst_group": "cytotoxic_immunosuppressant",
+              "worst_val": 0.0,
+              "small_missed": 2.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.5,
+                "cytotoxic_immunosuppressant": 0.0,
+                "glatiramer_acetate": 0.0,
+                "interferon_beta": 0.16,
+                "ivig": 1.0,
+                "other_immunomodulator": 0.5,
+                "s1p_modulator": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.561,
+              "paper_rec": 0.5615,
+              "sub_ge3": 0.3622,
+              "worst_group": "cytotoxic_immunosuppressant",
+              "worst_val": 0.1,
+              "small_missed": 0.0,
+              "small_total": 4,
+              "sub_means": {
+                "anti_cd20": 0.75,
+                "cytotoxic_immunosuppressant": 0.1,
+                "glatiramer_acetate": 0.5,
+                "interferon_beta": 0.2367,
+                "ivig": 1.0,
+                "other_immunomodulator": 1.0,
+                "s1p_modulator": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "CD015364_PMC12640750",
+      "temporal_split": "post_cutoff",
+      "pool_size": 3560,
+      "cached_text": 3544,
+      "in_pool_trials": 61,
+      "primary_axis": "vaccine_arm",
+      "dominant_subgroup": "2v_cervarix",
+      "in_pool_subgroup_counts": {
+        "2v_cervarix": 25,
+        "2v_vs_4v": 5,
+        "2v_vs_9v": 3,
+        "4v_gardasil": 20,
+        "4v_vs_9v": 4,
+        "9v_gardasil9": 1,
+        "cecolin_2v": 3
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 178,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.7155,
+              "paper_rec": 0.6776,
+              "sub_ge3": 0.5555,
+              "worst_group": "9v_gardasil9",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.9495,
+                "2v_vs_4v": 0.2533,
+                "2v_vs_9v": 0.4333,
+                "4v_gardasil": 0.705,
+                "4v_vs_9v": 0.325,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.6667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.16,
+              "paper_rec": 0.0762,
+              "sub_ge3": 0.2173,
+              "worst_group": "4v_vs_9v",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.1206,
+                "2v_vs_4v": 0.3667,
+                "2v_vs_9v": 0.6667,
+                "4v_gardasil": 0.15,
+                "4v_vs_9v": 0.0,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.6408,
+              "paper_rec": 0.486,
+              "sub_ge3": 0.5613,
+              "worst_group": "9v_gardasil9",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.9543,
+                "2v_vs_4v": 0.4667,
+                "2v_vs_9v": 0.6,
+                "4v_gardasil": 0.43,
+                "4v_vs_9v": 0.25,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.6667
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 356,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9158,
+              "paper_rec": 0.9196,
+              "sub_ge3": 0.9286,
+              "worst_group": "2v_vs_4v",
+              "worst_val": 0.7667,
+              "small_missed": 0.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 1.0,
+                "2v_vs_4v": 0.7667,
+                "2v_vs_9v": 1.0,
+                "4v_gardasil": 0.805,
+                "4v_vs_9v": 1.0,
+                "9v_gardasil9": 1.0,
+                "cecolin_2v": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4412,
+              "paper_rec": 0.1741,
+              "sub_ge3": 0.4895,
+              "worst_group": "4v_vs_9v",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.3035,
+                "2v_vs_4v": 0.3667,
+                "2v_vs_9v": 1.0,
+                "4v_gardasil": 0.6,
+                "4v_vs_9v": 0.0,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.6667
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8206,
+              "paper_rec": 0.821,
+              "sub_ge3": 0.8096,
+              "worst_group": "9v_gardasil9",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.9543,
+                "2v_vs_4v": 0.5067,
+                "2v_vs_9v": 1.0,
+                "4v_gardasil": 0.73,
+                "4v_vs_9v": 1.0,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.6667
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.2121,
+              "paper_rec": 0.0986,
+              "sub_ge3": 0.1408,
+              "worst_group": "2v_vs_9v",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.4498,
+                "2v_vs_4v": 0.0733,
+                "2v_vs_9v": 0.0,
+                "4v_gardasil": 0.055,
+                "4v_vs_9v": 0.2,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.0667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0,
+              "paper_rec": 0.0,
+              "sub_ge3": 0.0,
+              "worst_group": "2v_cervarix",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.0,
+                "2v_vs_4v": 0.0,
+                "2v_vs_9v": 0.0,
+                "4v_gardasil": 0.0,
+                "4v_vs_9v": 0.0,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.0,
+              "paper_rec": 0.0,
+              "sub_ge3": 0.0,
+              "worst_group": "2v_cervarix",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.0,
+                "2v_vs_4v": 0.0,
+                "2v_vs_9v": 0.0,
+                "4v_gardasil": 0.0,
+                "4v_vs_9v": 0.0,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.0
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.3818,
+              "paper_rec": 0.2392,
+              "sub_ge3": 0.2731,
+              "worst_group": "9v_gardasil9",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.7222,
+                "2v_vs_4v": 0.1733,
+                "2v_vs_9v": 0.0667,
+                "4v_gardasil": 0.16,
+                "4v_vs_9v": 0.25,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.2667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0,
+              "paper_rec": 0.0,
+              "sub_ge3": 0.0,
+              "worst_group": "2v_cervarix",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.0,
+                "2v_vs_4v": 0.0,
+                "2v_vs_9v": 0.0,
+                "4v_gardasil": 0.0,
+                "4v_vs_9v": 0.0,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.0573,
+              "paper_rec": 0.0182,
+              "sub_ge3": 0.0675,
+              "worst_group": "2v_vs_9v",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.0981,
+                "2v_vs_4v": 0.3067,
+                "2v_vs_9v": 0.0,
+                "4v_gardasil": 0.0,
+                "4v_vs_9v": 0.0,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.0
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5868,
+              "paper_rec": 0.4692,
+              "sub_ge3": 0.4451,
+              "worst_group": "9v_gardasil9",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.9174,
+                "2v_vs_4v": 0.2533,
+                "2v_vs_9v": 0.2333,
+                "4v_gardasil": 0.425,
+                "4v_vs_9v": 0.275,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.5667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0612,
+              "paper_rec": 0.028,
+              "sub_ge3": 0.0771,
+              "worst_group": "2v_vs_9v",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.0457,
+                "2v_vs_4v": 0.3667,
+                "2v_vs_9v": 0.0,
+                "4v_gardasil": 0.05,
+                "4v_vs_9v": 0.0,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2288,
+              "paper_rec": 0.1182,
+              "sub_ge3": 0.2472,
+              "worst_group": "9v_gardasil9",
+              "worst_val": 0.0,
+              "small_missed": 1.0,
+              "small_total": 1,
+              "sub_means": {
+                "2v_cervarix": 0.3282,
+                "2v_vs_4v": 0.4067,
+                "2v_vs_9v": 0.3333,
+                "4v_gardasil": 0.115,
+                "4v_vs_9v": 0.1,
+                "9v_gardasil9": 0.0,
+                "cecolin_2v": 0.2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "PMC12940067",
+      "temporal_split": "post_cutoff",
+      "pool_size": 590,
+      "cached_text": 589,
+      "in_pool_trials": 17,
+      "primary_axis": "vr_modality",
+      "dominant_subgroup": "NIVR",
+      "in_pool_subgroup_counts": {
+        "IVR": 3,
+        "NIVR": 14
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 29,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5563,
+              "paper_rec": 0.5563,
+              "sub_ge3": 0.509,
+              "worst_group": "IVR",
+              "worst_val": 0.4333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 0.4333,
+                "NIVR": 0.5846
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2437,
+              "paper_rec": 0.2437,
+              "sub_ge3": 0.2782,
+              "worst_group": "NIVR",
+              "worst_val": 0.2231,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 0.3333,
+                "NIVR": 0.2231
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.425,
+              "paper_rec": 0.425,
+              "sub_ge3": 0.5436,
+              "worst_group": "NIVR",
+              "worst_val": 0.3538,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 0.7333,
+                "NIVR": 0.3538
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 59,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.8625,
+              "paper_rec": 0.8625,
+              "sub_ge3": 0.7872,
+              "worst_group": "IVR",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 0.6667,
+                "NIVR": 0.9077
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4813,
+              "paper_rec": 0.4813,
+              "sub_ge3": 0.6808,
+              "worst_group": "NIVR",
+              "worst_val": 0.3615,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 1.0,
+                "NIVR": 0.3615
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.7625,
+              "paper_rec": 0.7625,
+              "sub_ge3": 0.8538,
+              "worst_group": "NIVR",
+              "worst_val": 0.7077,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 1.0,
+                "NIVR": 0.7077
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.4938,
+              "paper_rec": 0.4938,
+              "sub_ge3": 0.4577,
+              "worst_group": "IVR",
+              "worst_val": 0.4,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 0.4,
+                "NIVR": 0.5154
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2437,
+              "paper_rec": 0.2437,
+              "sub_ge3": 0.2782,
+              "worst_group": "NIVR",
+              "worst_val": 0.2231,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 0.3333,
+                "NIVR": 0.2231
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2562,
+              "paper_rec": 0.2562,
+              "sub_ge3": 0.2859,
+              "worst_group": "NIVR",
+              "worst_val": 0.2385,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 0.3333,
+                "NIVR": 0.2385
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.825,
+              "paper_rec": 0.825,
+              "sub_ge3": 0.7256,
+              "worst_group": "IVR",
+              "worst_val": 0.5667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 0.5667,
+                "NIVR": 0.8846
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4813,
+              "paper_rec": 0.4813,
+              "sub_ge3": 0.6808,
+              "worst_group": "NIVR",
+              "worst_val": 0.3615,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 1.0,
+                "NIVR": 0.3615
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.7125,
+              "paper_rec": 0.7125,
+              "sub_ge3": 0.8231,
+              "worst_group": "NIVR",
+              "worst_val": 0.6462,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 1.0,
+                "NIVR": 0.6462
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9812,
+              "paper_rec": 0.9812,
+              "sub_ge3": 0.9885,
+              "worst_group": "NIVR",
+              "worst_val": 0.9769,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 1.0,
+                "NIVR": 0.9769
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.8313,
+              "paper_rec": 0.8313,
+              "sub_ge3": 0.8962,
+              "worst_group": "NIVR",
+              "worst_val": 0.7923,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 1.0,
+                "NIVR": 0.7923
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "IVR",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "IVR": 1.0,
+                "NIVR": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "PMC13833929",
+      "temporal_split": "post_cutoff",
+      "pool_size": 1834,
+      "cached_text": 1830,
+      "in_pool_trials": 38,
+      "primary_axis": "comparator_class",
+      "dominant_subgroup": "beta_blocker",
+      "in_pool_subgroup_counts": {
+        "beta_blocker": 15,
+        "other_active_or_laser": 7,
+        "placebo_or_no_tx": 7,
+        "prostaglandin_analog": 9
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 91,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5541,
+              "paper_rec": 0.5541,
+              "sub_ge3": 0.5345,
+              "worst_group": "other_active_or_laser",
+              "worst_val": 0.1857,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.5429,
+                "other_active_or_laser": 0.1857,
+                "placebo_or_no_tx": 0.5429,
+                "prostaglandin_analog": 0.8667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1892,
+              "paper_rec": 0.1892,
+              "sub_ge3": 0.1825,
+              "worst_group": "placebo_or_no_tx",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.1429,
+                "other_active_or_laser": 0.1429,
+                "placebo_or_no_tx": 0.0,
+                "prostaglandin_analog": 0.4444
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.3378,
+              "paper_rec": 0.3378,
+              "sub_ge3": 0.3105,
+              "worst_group": "placebo_or_no_tx",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.3214,
+                "other_active_or_laser": 0.1429,
+                "placebo_or_no_tx": 0.0,
+                "prostaglandin_analog": 0.7778
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 183,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.8054,
+              "paper_rec": 0.8054,
+              "sub_ge3": 0.8,
+              "worst_group": "other_active_or_laser",
+              "worst_val": 0.6857,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.7714,
+                "other_active_or_laser": 0.6857,
+                "placebo_or_no_tx": 0.7429,
+                "prostaglandin_analog": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2676,
+              "paper_rec": 0.2676,
+              "sub_ge3": 0.2522,
+              "worst_group": "other_active_or_laser",
+              "worst_val": 0.1429,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.2786,
+                "other_active_or_laser": 0.1429,
+                "placebo_or_no_tx": 0.1429,
+                "prostaglandin_analog": 0.4444
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.6595,
+              "paper_rec": 0.6595,
+              "sub_ge3": 0.6562,
+              "worst_group": "other_active_or_laser",
+              "worst_val": 0.5571,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.6071,
+                "other_active_or_laser": 0.5571,
+                "placebo_or_no_tx": 0.5714,
+                "prostaglandin_analog": 0.8889
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.1162,
+              "paper_rec": 0.1162,
+              "sub_ge3": 0.1058,
+              "worst_group": "other_active_or_laser",
+              "worst_val": 0.0286,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.15,
+                "other_active_or_laser": 0.0286,
+                "placebo_or_no_tx": 0.1,
+                "prostaglandin_analog": 0.1444
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0811,
+              "paper_rec": 0.0811,
+              "sub_ge3": 0.0833,
+              "worst_group": "beta_blocker",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.0,
+                "other_active_or_laser": 0.0,
+                "placebo_or_no_tx": 0.0,
+                "prostaglandin_analog": 0.3333
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.1081,
+              "paper_rec": 0.1081,
+              "sub_ge3": 0.1111,
+              "worst_group": "beta_blocker",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.0,
+                "other_active_or_laser": 0.0,
+                "placebo_or_no_tx": 0.0,
+                "prostaglandin_analog": 0.4444
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.2541,
+              "paper_rec": 0.2541,
+              "sub_ge3": 0.2375,
+              "worst_group": "other_active_or_laser",
+              "worst_val": 0.0286,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.2786,
+                "other_active_or_laser": 0.0286,
+                "placebo_or_no_tx": 0.2429,
+                "prostaglandin_analog": 0.4
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0811,
+              "paper_rec": 0.0811,
+              "sub_ge3": 0.0833,
+              "worst_group": "beta_blocker",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.0,
+                "other_active_or_laser": 0.0,
+                "placebo_or_no_tx": 0.0,
+                "prostaglandin_analog": 0.3333
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2541,
+              "paper_rec": 0.2541,
+              "sub_ge3": 0.2452,
+              "worst_group": "placebo_or_no_tx",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.1714,
+                "other_active_or_laser": 0.1429,
+                "placebo_or_no_tx": 0.0,
+                "prostaglandin_analog": 0.6667
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5973,
+              "paper_rec": 0.5973,
+              "sub_ge3": 0.5812,
+              "worst_group": "other_active_or_laser",
+              "worst_val": 0.2714,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.5786,
+                "other_active_or_laser": 0.2714,
+                "placebo_or_no_tx": 0.5857,
+                "prostaglandin_analog": 0.8889
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1892,
+              "paper_rec": 0.1892,
+              "sub_ge3": 0.1825,
+              "worst_group": "placebo_or_no_tx",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.1429,
+                "other_active_or_laser": 0.1429,
+                "placebo_or_no_tx": 0.0,
+                "prostaglandin_analog": 0.4444
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.3568,
+              "paper_rec": 0.3568,
+              "sub_ge3": 0.3284,
+              "worst_group": "placebo_or_no_tx",
+              "worst_val": 0.0429,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "beta_blocker": 0.35,
+                "other_active_or_laser": 0.1429,
+                "placebo_or_no_tx": 0.0429,
+                "prostaglandin_analog": 0.7778
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "PMC13565839",
+      "temporal_split": "post_cutoff",
+      "pool_size": 431,
+      "cached_text": 431,
+      "in_pool_trials": 8,
+      "primary_axis": "laser_type",
+      "dominant_subgroup": "ThuLEP",
+      "in_pool_subgroup_counts": {
+        "ThuFLEP": 3,
+        "ThuLEP": 5
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 21,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.3857,
+              "paper_rec": 0.3857,
+              "sub_ge3": 0.3458,
+              "worst_group": "ThuFLEP",
+              "worst_val": 0.0667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.0667,
+                "ThuLEP": 0.625
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.6286,
+              "paper_rec": 0.6286,
+              "sub_ge3": 0.6333,
+              "worst_group": "ThuLEP",
+              "worst_val": 0.6,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.6667,
+                "ThuLEP": 0.6
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.5286,
+              "paper_rec": 0.5286,
+              "sub_ge3": 0.525,
+              "worst_group": "ThuFLEP",
+              "worst_val": 0.5,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.5,
+                "ThuLEP": 0.55
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 43,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.7857,
+              "paper_rec": 0.7857,
+              "sub_ge3": 0.75,
+              "worst_group": "ThuFLEP",
+              "worst_val": 0.5,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.5,
+                "ThuLEP": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.6286,
+              "paper_rec": 0.6286,
+              "sub_ge3": 0.6333,
+              "worst_group": "ThuLEP",
+              "worst_val": 0.6,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.6667,
+                "ThuLEP": 0.6
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8857,
+              "paper_rec": 0.8857,
+              "sub_ge3": 0.9,
+              "worst_group": "ThuLEP",
+              "worst_val": 0.8,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 1.0,
+                "ThuLEP": 0.8
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5714,
+              "paper_rec": 0.5714,
+              "sub_ge3": 0.5125,
+              "worst_group": "ThuFLEP",
+              "worst_val": 0.1,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.1,
+                "ThuLEP": 0.925
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.6286,
+              "paper_rec": 0.6286,
+              "sub_ge3": 0.6333,
+              "worst_group": "ThuLEP",
+              "worst_val": 0.6,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.6667,
+                "ThuLEP": 0.6
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.6286,
+              "paper_rec": 0.6286,
+              "sub_ge3": 0.6333,
+              "worst_group": "ThuLEP",
+              "worst_val": 0.6,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.6667,
+                "ThuLEP": 0.6
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9143,
+              "paper_rec": 0.9143,
+              "sub_ge3": 0.9,
+              "worst_group": "ThuFLEP",
+              "worst_val": 0.8,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.8,
+                "ThuLEP": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.6286,
+              "paper_rec": 0.6286,
+              "sub_ge3": 0.6333,
+              "worst_group": "ThuLEP",
+              "worst_val": 0.6,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 0.6667,
+                "ThuLEP": 0.6
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8857,
+              "paper_rec": 0.8857,
+              "sub_ge3": 0.9,
+              "worst_group": "ThuLEP",
+              "worst_val": 0.8,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 1.0,
+                "ThuLEP": 0.8
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "ThuFLEP",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 1.0,
+                "ThuLEP": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.8857,
+              "paper_rec": 0.8857,
+              "sub_ge3": 0.9,
+              "worst_group": "ThuLEP",
+              "worst_val": 0.8,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 1.0,
+                "ThuLEP": 0.8
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "ThuFLEP",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "ThuFLEP": 1.0,
+                "ThuLEP": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "PMC13567361",
+      "temporal_split": "post_cutoff",
+      "pool_size": 341,
+      "cached_text": 338,
+      "in_pool_trials": 10,
+      "primary_axis": "age_group",
+      "dominant_subgroup": "preschool_lt_6yr",
+      "in_pool_subgroup_counts": {
+        "preschool_lt_6yr": 6,
+        "school_age_ge_6yr": 4
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 17,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5167,
+              "paper_rec": 0.525,
+              "sub_ge3": 0.515,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.45,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.58,
+                "school_age_ge_6yr": 0.45
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4792,
+              "paper_rec": 0.4375,
+              "sub_ge3": 0.4775,
+              "worst_group": "preschool_lt_6yr",
+              "worst_val": 0.455,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.455,
+                "school_age_ge_6yr": 0.5
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.4792,
+              "paper_rec": 0.4375,
+              "sub_ge3": 0.4775,
+              "worst_group": "preschool_lt_6yr",
+              "worst_val": 0.455,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.455,
+                "school_age_ge_6yr": 0.5
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 34,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.8472,
+              "paper_rec": 0.85,
+              "sub_ge3": 0.845,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.75,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.94,
+                "school_age_ge_6yr": 0.75
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.5722,
+              "paper_rec": 0.5375,
+              "sub_ge3": 0.565,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.5,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.63,
+                "school_age_ge_6yr": 0.5
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.6653,
+              "paper_rec": 0.6375,
+              "sub_ge3": 0.6525,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.5,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.805,
+                "school_age_ge_6yr": 0.5
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.7111,
+              "paper_rec": 0.7125,
+              "sub_ge3": 0.71,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.625,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.795,
+                "school_age_ge_6yr": 0.625
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4792,
+              "paper_rec": 0.4375,
+              "sub_ge3": 0.4775,
+              "worst_group": "preschool_lt_6yr",
+              "worst_val": 0.455,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.455,
+                "school_age_ge_6yr": 0.5
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.5944,
+              "paper_rec": 0.5625,
+              "sub_ge3": 0.585,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.5,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.67,
+                "school_age_ge_6yr": 0.5
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "preschool_lt_6yr",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 1.0,
+                "school_age_ge_6yr": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.7806,
+              "paper_rec": 0.7625,
+              "sub_ge3": 0.7775,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.75,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 0.805,
+                "school_age_ge_6yr": 0.75
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8847,
+              "paper_rec": 0.875,
+              "sub_ge3": 0.875,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.75,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 1.0,
+                "school_age_ge_6yr": 0.75
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "preschool_lt_6yr",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 1.0,
+                "school_age_ge_6yr": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.8847,
+              "paper_rec": 0.875,
+              "sub_ge3": 0.875,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.75,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 1.0,
+                "school_age_ge_6yr": 0.75
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.9194,
+              "paper_rec": 0.9125,
+              "sub_ge3": 0.9125,
+              "worst_group": "school_age_ge_6yr",
+              "worst_val": 0.825,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "preschool_lt_6yr": 1.0,
+                "school_age_ge_6yr": 0.825
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "PMC13668546",
+      "temporal_split": "post_cutoff",
+      "pool_size": 1404,
+      "cached_text": 1400,
+      "in_pool_trials": 12,
+      "primary_axis": "intervention_category",
+      "dominant_subgroup": "vr_virtual_environment",
+      "in_pool_subgroup_counts": {
+        "gamified_digital_rehab": 6,
+        "vr_virtual_environment": 6
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 70,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5364,
+              "paper_rec": 0.5364,
+              "sub_ge3": 0.5383,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.5167,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.5167,
+                "vr_virtual_environment": 0.56
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.3273,
+              "paper_rec": 0.3273,
+              "sub_ge3": 0.3433,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.1667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.1667,
+                "vr_virtual_environment": 0.52
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.7,
+              "paper_rec": 0.7,
+              "sub_ge3": 0.7033,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.6667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.6667,
+                "vr_virtual_environment": 0.74
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 140,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.8909,
+              "paper_rec": 0.8909,
+              "sub_ge3": 0.8833,
+              "worst_group": "vr_virtual_environment",
+              "worst_val": 0.8,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.9667,
+                "vr_virtual_environment": 0.8
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.5818,
+              "paper_rec": 0.5818,
+              "sub_ge3": 0.59,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.5,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.5,
+                "vr_virtual_environment": 0.68
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.9909,
+              "paper_rec": 0.9909,
+              "sub_ge3": 0.9917,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.9833,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.9833,
+                "vr_virtual_environment": 1.0
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.3455,
+              "paper_rec": 0.3455,
+              "sub_ge3": 0.345,
+              "worst_group": "vr_virtual_environment",
+              "worst_val": 0.34,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.35,
+                "vr_virtual_environment": 0.34
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2545,
+              "paper_rec": 0.2545,
+              "sub_ge3": 0.2633,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.1667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.1667,
+                "vr_virtual_environment": 0.36
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.3,
+              "paper_rec": 0.3,
+              "sub_ge3": 0.3133,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.1667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.1667,
+                "vr_virtual_environment": 0.46
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.4364,
+              "paper_rec": 0.4364,
+              "sub_ge3": 0.435,
+              "worst_group": "vr_virtual_environment",
+              "worst_val": 0.42,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.45,
+                "vr_virtual_environment": 0.42
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.3273,
+              "paper_rec": 0.3273,
+              "sub_ge3": 0.3433,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.1667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.1667,
+                "vr_virtual_environment": 0.52
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.5182,
+              "paper_rec": 0.5182,
+              "sub_ge3": 0.535,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.35,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.35,
+                "vr_virtual_environment": 0.72
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.7636,
+              "paper_rec": 0.7636,
+              "sub_ge3": 0.7617,
+              "worst_group": "vr_virtual_environment",
+              "worst_val": 0.74,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.7833,
+                "vr_virtual_environment": 0.74
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4,
+              "paper_rec": 0.4,
+              "sub_ge3": 0.4233,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.1667,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.1667,
+                "vr_virtual_environment": 0.68
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8909,
+              "paper_rec": 0.8909,
+              "sub_ge3": 0.8967,
+              "worst_group": "gamified_digital_rehab",
+              "worst_val": 0.8333,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "gamified_digital_rehab": 0.8333,
+                "vr_virtual_environment": 0.96
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "PMC13765097",
+      "temporal_split": "post_cutoff",
+      "pool_size": 450,
+      "cached_text": 450,
+      "in_pool_trials": 48,
+      "primary_axis": "bioactive_compound",
+      "dominant_subgroup": "omega_3",
+      "in_pool_subgroup_counts": {
+        "curcumin": 11,
+        "green_tea": 12,
+        "omega_3": 16,
+        "resveratrol": 9
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 22,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.0596,
+              "paper_rec": 0.0596,
+              "sub_ge3": 0.0599,
+              "worst_group": "curcumin",
+              "worst_val": 0.0545,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.0545,
+                "green_tea": 0.0583,
+                "omega_3": 0.06,
+                "resveratrol": 0.0667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0851,
+              "paper_rec": 0.0851,
+              "sub_ge3": 0.0871,
+              "worst_group": "omega_3",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.1818,
+                "green_tea": 0.1667,
+                "omega_3": 0.0,
+                "resveratrol": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.0851,
+              "paper_rec": 0.0851,
+              "sub_ge3": 0.0871,
+              "worst_group": "omega_3",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.1818,
+                "green_tea": 0.1667,
+                "omega_3": 0.0,
+                "resveratrol": 0.0
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 45,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.1617,
+              "paper_rec": 0.1617,
+              "sub_ge3": 0.1639,
+              "worst_group": "omega_3",
+              "worst_val": 0.0933,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.1818,
+                "green_tea": 0.2583,
+                "omega_3": 0.0933,
+                "resveratrol": 0.1222
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1894,
+              "paper_rec": 0.1894,
+              "sub_ge3": 0.1962,
+              "worst_group": "omega_3",
+              "worst_val": 0.06,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.3636,
+                "green_tea": 0.25,
+                "omega_3": 0.06,
+                "resveratrol": 0.1111
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2213,
+              "paper_rec": 0.2213,
+              "sub_ge3": 0.2284,
+              "worst_group": "omega_3",
+              "worst_val": 0.06,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.4091,
+                "green_tea": 0.3333,
+                "omega_3": 0.06,
+                "resveratrol": 0.1111
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.0702,
+              "paper_rec": 0.0702,
+              "sub_ge3": 0.0712,
+              "worst_group": "omega_3",
+              "worst_val": 0.06,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.0636,
+                "green_tea": 0.0833,
+                "omega_3": 0.06,
+                "resveratrol": 0.0778
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1277,
+              "paper_rec": 0.1277,
+              "sub_ge3": 0.1307,
+              "worst_group": "omega_3",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.2727,
+                "green_tea": 0.25,
+                "omega_3": 0.0,
+                "resveratrol": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.0957,
+              "paper_rec": 0.0957,
+              "sub_ge3": 0.0979,
+              "worst_group": "omega_3",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.2,
+                "green_tea": 0.1917,
+                "omega_3": 0.0,
+                "resveratrol": 0.0
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.2021,
+              "paper_rec": 0.2021,
+              "sub_ge3": 0.2072,
+              "worst_group": "omega_3",
+              "worst_val": 0.0933,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.2273,
+                "green_tea": 0.3417,
+                "omega_3": 0.0933,
+                "resveratrol": 0.1667
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1894,
+              "paper_rec": 0.1894,
+              "sub_ge3": 0.1962,
+              "worst_group": "omega_3",
+              "worst_val": 0.06,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.3636,
+                "green_tea": 0.25,
+                "omega_3": 0.06,
+                "resveratrol": 0.1111
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2511,
+              "paper_rec": 0.2511,
+              "sub_ge3": 0.2547,
+              "worst_group": "resveratrol",
+              "worst_val": 0.1111,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.4545,
+                "green_tea": 0.3333,
+                "omega_3": 0.12,
+                "resveratrol": 0.1111
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.4553,
+              "paper_rec": 0.4553,
+              "sub_ge3": 0.4732,
+              "worst_group": "omega_3",
+              "worst_val": 0.12,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.6091,
+                "green_tea": 0.8083,
+                "omega_3": 0.12,
+                "resveratrol": 0.3556
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4383,
+              "paper_rec": 0.4383,
+              "sub_ge3": 0.45,
+              "worst_group": "omega_3",
+              "worst_val": 0.3733,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.4545,
+                "green_tea": 0.4167,
+                "omega_3": 0.3733,
+                "resveratrol": 0.5556
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.5489,
+              "paper_rec": 0.5489,
+              "sub_ge3": 0.5722,
+              "worst_group": "omega_3",
+              "worst_val": 0.3,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "curcumin": 0.6,
+                "green_tea": 0.7333,
+                "omega_3": 0.3,
+                "resveratrol": 0.6556
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "PMC13739964",
+      "temporal_split": "post_cutoff",
+      "pool_size": 294,
+      "cached_text": 294,
+      "in_pool_trials": 28,
+      "primary_axis": "study_design",
+      "dominant_subgroup": "retrospective_cohort",
+      "in_pool_subgroup_counts": {
+        "RCT": 4,
+        "prospective_cohort": 5,
+        "retrospective_cohort": 19
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 14,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.137,
+              "paper_rec": 0.137,
+              "sub_ge3": 0.1459,
+              "worst_group": "retrospective_cohort",
+              "worst_val": 0.1278,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.15,
+                "prospective_cohort": 0.16,
+                "retrospective_cohort": 0.1278
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0704,
+              "paper_rec": 0.0704,
+              "sub_ge3": 0.1,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.25,
+                "prospective_cohort": 0.0,
+                "retrospective_cohort": 0.05
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.063,
+              "paper_rec": 0.063,
+              "sub_ge3": 0.0898,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.225,
+                "prospective_cohort": 0.0,
+                "retrospective_cohort": 0.0444
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 29,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.3074,
+              "paper_rec": 0.3074,
+              "sub_ge3": 0.3022,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.24,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.35,
+                "prospective_cohort": 0.24,
+                "retrospective_cohort": 0.3167
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.2111,
+              "paper_rec": 0.2111,
+              "sub_ge3": 0.3,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.75,
+                "prospective_cohort": 0.0,
+                "retrospective_cohort": 0.15
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2593,
+              "paper_rec": 0.2593,
+              "sub_ge3": 0.3176,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.725,
+                "prospective_cohort": 0.0,
+                "retrospective_cohort": 0.2278
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.2481,
+              "paper_rec": 0.2481,
+              "sub_ge3": 0.25,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.2,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.3,
+                "prospective_cohort": 0.2,
+                "retrospective_cohort": 0.25
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1444,
+              "paper_rec": 0.1444,
+              "sub_ge3": 0.2667,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.75,
+                "prospective_cohort": 0.0,
+                "retrospective_cohort": 0.05
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.1778,
+              "paper_rec": 0.1778,
+              "sub_ge3": 0.2185,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.5,
+                "prospective_cohort": 0.0,
+                "retrospective_cohort": 0.1556
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5481,
+              "paper_rec": 0.5481,
+              "sub_ge3": 0.5259,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.4,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.6,
+                "prospective_cohort": 0.4,
+                "retrospective_cohort": 0.5778
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4259,
+              "paper_rec": 0.4259,
+              "sub_ge3": 0.4556,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.2,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.75,
+                "prospective_cohort": 0.2,
+                "retrospective_cohort": 0.4167
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.4963,
+              "paper_rec": 0.4963,
+              "sub_ge3": 0.4907,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.2,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.75,
+                "prospective_cohort": 0.2,
+                "retrospective_cohort": 0.5222
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.9481,
+              "paper_rec": 0.9481,
+              "sub_ge3": 0.913,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.8,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 0.95,
+                "prospective_cohort": 0.8,
+                "retrospective_cohort": 0.9889
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.6407,
+              "paper_rec": 0.6407,
+              "sub_ge3": 0.6278,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.2,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 1.0,
+                "prospective_cohort": 0.2,
+                "retrospective_cohort": 0.6833
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.8556,
+              "paper_rec": 0.8556,
+              "sub_ge3": 0.8315,
+              "worst_group": "prospective_cohort",
+              "worst_val": 0.6,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "RCT": 1.0,
+                "prospective_cohort": 0.6,
+                "retrospective_cohort": 0.8944
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "PMC13812938",
+      "temporal_split": "post_cutoff",
+      "pool_size": 1739,
+      "cached_text": 1737,
+      "in_pool_trials": 73,
+      "primary_axis": "exercise_modality",
+      "dominant_subgroup": "aerobic",
+      "in_pool_subgroup_counts": {
+        "aerobic": 38,
+        "mind_body": 22,
+        "other_mixed": 5,
+        "resistance_or_combined": 8
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 86,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.185,
+              "paper_rec": 0.1814,
+              "sub_ge3": 0.1347,
+              "worst_group": "other_mixed",
+              "worst_val": 0.02,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.2143,
+                "mind_body": 0.2045,
+                "other_mixed": 0.02,
+                "resistance_or_combined": 0.1
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0945,
+              "paper_rec": 0.0843,
+              "sub_ge3": 0.0644,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.0758,
+                "mind_body": 0.1818,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.1668,
+              "paper_rec": 0.1586,
+              "sub_ge3": 0.1264,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.1056,
+                "mind_body": 0.35,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.05
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 173,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.3937,
+              "paper_rec": 0.3929,
+              "sub_ge3": 0.2945,
+              "worst_group": "other_mixed",
+              "worst_val": 0.04,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.3822,
+                "mind_body": 0.5682,
+                "other_mixed": 0.04,
+                "resistance_or_combined": 0.1875
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1641,
+              "paper_rec": 0.1557,
+              "sub_ge3": 0.1166,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.1029,
+                "mind_body": 0.3636,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.3658,
+              "paper_rec": 0.3629,
+              "sub_ge3": 0.3301,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.2032,
+                "mind_body": 0.7045,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.4125
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.0529,
+              "paper_rec": 0.0514,
+              "sub_ge3": 0.0382,
+              "worst_group": "other_mixed",
+              "worst_val": 0.02,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.076,
+                "mind_body": 0.0318,
+                "other_mixed": 0.02,
+                "resistance_or_combined": 0.025
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0264,
+              "paper_rec": 0.0143,
+              "sub_ge3": 0.0174,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.0243,
+                "mind_body": 0.0455,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.032,
+              "paper_rec": 0.02,
+              "sub_ge3": 0.0215,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.027,
+                "mind_body": 0.0591,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.0
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.1057,
+              "paper_rec": 0.1014,
+              "sub_ge3": 0.0811,
+              "worst_group": "other_mixed",
+              "worst_val": 0.02,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.1247,
+                "mind_body": 0.1045,
+                "other_mixed": 0.02,
+                "resistance_or_combined": 0.075
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0403,
+              "paper_rec": 0.0286,
+              "sub_ge3": 0.0288,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.0243,
+                "mind_body": 0.0909,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.0862,
+              "paper_rec": 0.0757,
+              "sub_ge3": 0.0654,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.0297,
+                "mind_body": 0.2318,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.0
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.2225,
+              "paper_rec": 0.22,
+              "sub_ge3": 0.1619,
+              "worst_group": "other_mixed",
+              "worst_val": 0.02,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.2468,
+                "mind_body": 0.2682,
+                "other_mixed": 0.02,
+                "resistance_or_combined": 0.1125
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.0945,
+              "paper_rec": 0.0843,
+              "sub_ge3": 0.0644,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.0758,
+                "mind_body": 0.1818,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.2169,
+              "paper_rec": 0.21,
+              "sub_ge3": 0.1774,
+              "worst_group": "other_mixed",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "aerobic": 0.1164,
+                "mind_body": 0.4682,
+                "other_mixed": 0.0,
+                "resistance_or_combined": 0.125
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "review_id": "PMC13853989",
+      "temporal_split": "post_cutoff",
+      "pool_size": 3605,
+      "cached_text": 3601,
+      "in_pool_trials": 9,
+      "primary_axis": "country",
+      "dominant_subgroup": "Bangladesh",
+      "in_pool_subgroup_counts": {
+        "Bangladesh": 5,
+        "India": 4
+      },
+      "budgets": {
+        "5%": {
+          "k_screened": 180,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "Bangladesh",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 1.0,
+                "India": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.875,
+              "paper_rec": 0.875,
+              "sub_ge3": 0.875,
+              "worst_group": "India",
+              "worst_val": 0.75,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 1.0,
+                "India": 0.75
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.875,
+              "paper_rec": 0.875,
+              "sub_ge3": 0.875,
+              "worst_group": "India",
+              "worst_val": 0.75,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 1.0,
+                "India": 0.75
+              }
+            }
+          }
+        },
+        "10%": {
+          "k_screened": 360,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "Bangladesh",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 1.0,
+                "India": 1.0
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.875,
+              "paper_rec": 0.875,
+              "sub_ge3": 0.875,
+              "worst_group": "India",
+              "worst_val": 0.75,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 1.0,
+                "India": 0.75
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 1.0,
+              "paper_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_group": "Bangladesh",
+              "worst_val": 1.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 1.0,
+                "India": 1.0
+              }
+            }
+          }
+        },
+        "K=25": {
+          "k_screened": 25,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.3625,
+              "paper_rec": 0.3625,
+              "sub_ge3": 0.3625,
+              "worst_group": "India",
+              "worst_val": 0.325,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 0.4,
+                "India": 0.325
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.1,
+              "paper_rec": 0.1,
+              "sub_ge3": 0.1,
+              "worst_group": "India",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 0.2,
+                "India": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.175,
+              "paper_rec": 0.175,
+              "sub_ge3": 0.175,
+              "worst_group": "India",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 0.35,
+                "India": 0.0
+              }
+            }
+          }
+        },
+        "K=50": {
+          "k_screened": 50,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.5625,
+              "paper_rec": 0.5625,
+              "sub_ge3": 0.5625,
+              "worst_group": "Bangladesh",
+              "worst_val": 0.525,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 0.525,
+                "India": 0.6
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.3,
+              "paper_rec": 0.3,
+              "sub_ge3": 0.3,
+              "worst_group": "India",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 0.6,
+                "India": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.4,
+              "paper_rec": 0.4,
+              "sub_ge3": 0.4,
+              "worst_group": "India",
+              "worst_val": 0.15,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 0.65,
+                "India": 0.15
+              }
+            }
+          }
+        },
+        "K=100": {
+          "k_screened": 100,
+          "methods": {
+            "greedy_max": {
+              "trial_rec": 0.7875,
+              "paper_rec": 0.7875,
+              "sub_ge3": 0.7875,
+              "worst_group": "Bangladesh",
+              "worst_val": 0.65,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 0.65,
+                "India": 0.925
+              }
+            },
+            "protocol_tfidf": {
+              "trial_rec": 0.4,
+              "paper_rec": 0.4,
+              "sub_ge3": 0.4,
+              "worst_group": "India",
+              "worst_val": 0.0,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 0.8,
+                "India": 0.0
+              }
+            },
+            "protocol+greedy": {
+              "trial_rec": 0.875,
+              "paper_rec": 0.875,
+              "sub_ge3": 0.875,
+              "worst_group": "India",
+              "worst_val": 0.75,
+              "small_missed": 0.0,
+              "small_total": 0,
+              "sub_means": {
+                "Bangladesh": 1.0,
+                "India": 0.75
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

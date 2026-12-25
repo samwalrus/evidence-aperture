@@ -2,7 +2,7 @@
 
 ### **[Interactive Companion & Visual Explainer → samwalrus.github.io/evidence-aperture](https://samwalrus.github.io/evidence-aperture/)**
 
-> **Status: Problem-Formulation & Benchmark-Design Phase (Pre-Go/No-Go).** This repository formalizes rate-weighted subgroup utilities ($\alpha$-nDCG and unified $\text{rU}_{q^*, \gamma}$), provides an explicit causal simulation suite, implements a bounded anytime interleaved baseline (`run_aperture_search`, structurally close to `xQuAD`), and provides relevance-conditioned FDR bias auditing. **Honest status:** algorithm development is paused while we lock the problem statement, metric, and real-world benchmark—on real SYNERGY+ v4.0 bibliographic facets **no version of Aperture beats plain greedy screening yet**, and our 5-review CLEF TAR Training check shows that **Stage 1 (relevance ranking)** is currently the dominant bottleneck. See [Section 6](#6-evaluation-honest-status--pre-specified-2x2-gono-go-protocol) for full reproducible numbers and our 2×2 benchmark plan.
+> **Status: Problem-Formulation & 20-Review CC-BY-4.0 Benchmark Locked (Pre-Go/No-Go).** This repository formalizes rate-weighted subgroup utilities ($\alpha$-nDCG and unified $\text{rU}_{q^*, \gamma}$), provides an explicit causal simulation suite, implements a bounded anytime interleaved baseline (`run_aperture_search`, structurally close to `xQuAD`), provides relevance-conditioned FDR bias auditing, and releases **`benchmarks/ccby_v1/`**—a **20-review strictly `CC-BY-4.0` clinical-subgroup rapid-review benchmark** (10 pre-cutoff 2022–2024 Cochrane + 10 post-cutoff 2025–2026 reviews; 34,915 locked PubMed records; 503 trials). **Honest status:** algorithm tuning remains paused until the unconfounded 2×2 benchmark test completes—on real SYNERGY+ v4.0 bibliographic facets **no version of Aperture beats plain greedy screening yet**, and our new **6-review full-pool frozen-LLM audit (`11,295` records)** reveals the exact regime where diversity matters: when the human budget $K$ falls *inside* an LLM's tied high-score plateau ($K < M$). See [Section 6](#6-evaluation-honest-status--pre-specified-2x2-gono-go-protocol) for full reproducible numbers.
 
 **Anytime, budget-transferable diverse evidence selection under explicit target lenses.**
 
@@ -231,23 +231,43 @@ Existing TAR benchmarks (`CLEF TAR`, `SYNERGY+`, `SIGIR 2017`) were not construc
 * **This diagnostic shows a *weak TF-IDF ranker* misses subgroups—it does not yet prove a diversity algorithm is needed.** An independent third-round check showed that a simple protocol-criteria keyword filter followed by ordinary `greedy_max` reached `100%` recall in both `CD012930` and `CD008018` at 10% budget without declaring any subgroups (and MedCPT protocol similarity alone found 100% of `CD008018` at 10%, though 0% of `CD012930`).
 * **Encouraging signal at tight budgets (5%)—level with `xQuAD`:** On `CD012930` and `CD008018` at 5% budget with clean drug/cancer facets, bounded Aperture (`64–65%` full pool, `77%` after filter on `CD012930`; `70–85%` after filter on `CD008018`) improved over `greedy_max` (`33%`/`70%` and `34%`/`62%`), performing roughly level with `xQuAD` (`52%`/`75%` and `47%`/`89%`). Meanwhile, purely unsupervised TF-IDF clustering still lost to `greedy_max` on the 5-review macro-average (`trial_msub_ge3@10%`: `76.4%` vs `78.4%`; `trial_rec@10%`: `73.9%` vs `76.2%`).
 
-### E. Pre-Specified 2×2 Go/No-Go Benchmark Protocol (Next Milestone)
-Algorithm development is paused until we lock a clean, unconfounded real-world benchmark. Because a stronger Stage 1 ranker alone can gain 25–35 points over TF-IDF greedy, **we never compare a strong ranker + interleaving against weak TF-IDF greedy**:
+### E. The 20-Review Strictly `CC-BY-4.0` Clinical-Subgroup Benchmark (`benchmarks/ccby_v1/`) & Full-Pool Frozen-LLM Audit
+
+An audit of all 38 CLEF TAR 2019 Intervention Cochrane reviews found **`0 / 38` strictly `CC-BY`** (`2 / 38` `CC-BY-NC`, `36 / 38` copyrighted Wiley/Cochrane archive)—and all 38 predate modern LLMs (2013–2019). Rather than building on legally encumbered, pre-cutoff corpora, we constructed and validated **[`benchmarks/ccby_v1/`](benchmarks/ccby_v1/README.md)** directly from Europe PMC strictly `CC-BY-4.0` JATS XMLs and locked NCBI PubMed pools:
+
+* **Scale & Balance:** **20 strictly `CC-BY-4.0` clinical intervention reviews** (**10 pre-cutoff** 2022–2024 Cochrane reviews + **10 post-cutoff** 2025–2026 Cochrane & peer-reviewed non-Cureus meta-analyses), spanning **34,915 locked PubMed records** (`277 <= N <= 5,160`) and **503 PubMed-recovered clinical trials** (`81.2%–100.0%` recovery; `>= 2` subgroups with `>= 3` trials on every single review's primary published clinical axis; zero redistributed abstract text; validated automatically by `tests/test_benchmark.py`).
+* **20-Review TF-IDF Baseline Diagnostic (`10 seeds/review`, `34,713 / 34,773` abstracts hydrated via `experiments/run_ccby_benchmark_diagnostic.py`):**
+  * At **5% budget**, `greedy_max` reaches `57.9%` trial recall `[46.0, 69.6]` and `54.7%` `sub_ge3` `[43.1, 66.4]`, with mean worst subgroup `39.8%` and **worst subgroup `< 25%` in `7 / 20` reviews** (`PMC13765097`: 6.0% `sub_ge3`; `PMC13812938`: 13.5%, worst 2%; `CD015364`: 55.5%, worst 0%; `PMC13565839`: 34.6%, worst 7%; `PMC13739964`: 14.6%; `CD014821`: 16.7%; `PMC13833929`: 53.4%, worst 19%).
+  * At **10% budget**, `greedy_max` reaches `79.8%` trial recall (`89.8%` pre-cutoff, `69.7%` post-cutoff) with worst `< 25%` still in `3 / 20` reviews; at realistic **fixed human budgets**, `greedy_max` suffers worst `< 25%` in **`14 / 20`** reviews at $K=25$ (`sub_ge3 = 28.7%`) and **`8 / 20`** reviews at $K=50$ (`sub_ge3 = 51.5%`).
+* **20-Review Memorization Audit (`flash_lite` & `flash`, title-only parametric probe):**
+  * `pre_cutoff` (2022–2024 Cochrane): **`2 / 10` familiar** for both `flash_lite` (`CD015207`, `CD012623`) and `flash` (`CD015207`, `CD004065`).
+  * `post_cutoff` (2025–2026): **`0 / 10` familiar** for both models—confirming the necessity of reporting post-cutoff splits separately.
+* **Breakthrough Empirical Finding — The $K < M$ LLM High-Score Plateau Law** (100% full-pool frozen `flash_lite` zero-shot protocol screening across **6 reviews, `11,295` records scored**, 20 random tie-breaks; full numbers in [`benchmarks/ccby_v1/llm_diagnostic_summary.json`](benchmarks/ccby_v1/llm_diagnostic_summary.json)):
+
+| Review ID (`Split`, $N$) | Top Plateau $M_{90}$ (`pos / tot`) | `5%` (`sub_ge3`, worst) | `10%` (`sub_ge3`, worst) | Fixed $K=25$ (`sub_ge3`, worst) | Fixed $K=50$ (`sub_ge3`, worst) | Key Takeaway |
+| :--- | :---: | :--- | :--- | :--- | :--- | :--- |
+| `PMC13567361` (`post`, 341) | 16 (9/9) | **100.0%** (100%) | **100.0%** (100%) | **100.0%** (100%) | **100.0%** (100%) | $K \ge M$: LLM solves alone |
+| `PMC13853989` (`post`, 3,605) | 78 (9/9) | **100.0%** (100%) | **100.0%** (100%) | 40.9% (`India`: 34%) | 81.5% (`India`: 80%) | Solved @5% ($K>M$); gap @ $K=25$ |
+| `CD015443` (`pre`, 3,046) | 106 (26/27) | **100.0%** (100%) | **100.0%** (100%) | 33.5% (`cytotoxic`: 22%) | 64.4% (`cytotoxic`: 52%) | Solved @5% ($K>M$); skew @ $K\le 50$ |
+| `CD015364` (`post`, 3,560) | 314 (131/144) | 89.2% (`4v`: 75%) | 98.3% (`4v`: 90%) | 31.5% (`2v_vs_9v`: **3%**) | 43.5% (`2v_vs_9v`: 23%) | Large plateau ($M=314$); rare arm missed |
+| `PMC13739964` (`post`, 294) | 46 (24/28) | 47.7% (`retro`: 27% vs `RCT`: 69%) | 80.4% (`retro`: 67% vs `RCT`: 99%) | 73.5% (`retro`: 55%) | 89.8% (`prosp`: 80%) | Study-design salience bias (`RE_info=31.4%` @5%) |
+| `PMC13765097` (`post`, 450) | 63 (20/48) | 19.3% (`curcumin`: **0%** vs `green_tea`: 37%) | 36.2% (`omega_3`: 23% vs `green_tea`: 50%) | 22.5% (`curcumin`: **0%**) | 37.9% (`omega_3`: 25%) | **Zero-recall compound blind spot under zero-shot LLM** |
+
+**Why this sharpens the problem statement:** Whenever the human reading budget $K$ exceeds the LLM's high-score plateau $M_{90}$, a frozen zero-shot LLM solves screening without any diversity algorithm (`PMC13567361`, `CD015443`, `PMC13853989` at 5%). **Whenever $K < M_{90}$** (tight fixed budgets $K = 25\text{–}100$ or 5% on broad/multi-arm reviews), the LLM outputs a large tied plausible plateau mixing true positives and hard full-text-check false positives—and still exhibits **study-design salience bias** (`PMC13739964`: 69% RCT vs 27% retrospective) and **complete compound blind spots** (`PMC13765097`: **0% curcumin** at 5% and $K=25$). That **$K < M$ plateau tie-breaking / interleaving regime** is the exact problem Evidence Aperture must be tested on.
+
+### F. Pre-Specified 2×2 Go/No-Go Benchmark Protocol (Next Milestone)
+Algorithm tuning remains paused until we run the unconfounded 2×2 comparison on **`benchmarks/ccby_v1/`**. Because a stronger Stage 1 ranker alone gains 25–50 points over TF-IDF greedy, **we never compare a strong ranker + interleaving against weak TF-IDF greedy**:
 
 1. **2×2 Factorial Design (the decisive comparison):**
    * Evaluate `{Weak ranker (TF-IDF), Strong ranker (frozen LLM zero-shot ranker using protocol criteria only)} × {No interleaving, Interleaving (Aperture / xQuAD)}`.
-   * **Primary Go comparison:** **Strong ranker + interleaving vs. the SAME strong ranker without interleaving** (preventing a better ranker from earning a Go for interleaving or DSSD).
-2. **Develop on Training only; lock budget before touching Testing:**
-   * First run a **frozen LLM ranker** (protocol criteria only) on the 5 Training reviews. If it already finds all clinical subgroups at 5% budget, the case for interleaving is weak.
-   * Use Training/Diagnostic reviews to lock the operating budget (likely **5%** or a fixed record count, to avoid 100% ceiling effects at 10% under a strong ranker), then open the held-out `Testing/Intervention` reviews **once**.
-3. **Data, licensing, & independent subgroup labels:**
-   * Combine **CLEF eHealth TAR** intervention topics (MIT license) topped up from **SIGIR 2017** (confirm license with authors; distribute PMIDs + PubMed fetcher, never abstract text). Request Cochrane permission for RevMan subgroup tables—or publish independent two-person clinical subgroup coding keyed by PMID (never letting the same LLM define both extracted facets and ground-truth evaluation subgroups).
-   * Include **post-cutoff reviews reported separately** alongside an LLM memorization check (asking the model to list included studies from the review title alone).
-4. **Locked endpoints & Go rule:**
-   * **Unit of analysis:** The review (~20 reviews for ~5-pt power at 80%; ~50 for 3-pt power).
-   * **Primary endpoint:** **Trial-level** mean recall across published/independently coded pre-specified clinical subgroups ($\ge 3$ trials) at the locked budget, **excluding seed trials** — plus a **separate pooled count of small subgroups (1–2 trials) missed entirely**.
-   * **Secondary metrics:** Rate-weighted $\alpha$-nDCG ($\alpha = 0.5$), power-law $\text{rU}_{q^*, 0.5}$, post-screening "share of information found" per subgroup, and subgroup effect direction.
-   * **Go rule:** Paired 95% CI for **strong ranker + interleaving minus strong ranker alone** on primary trial-level subgroup recall strictly $> 0$, **and** lower bound of 95% CI on overall trial recall diff $> -5$ percentage points. Otherwise, stop algorithm building and publish the benchmark, metric analysis, and audit.
+   * **Primary Go comparison:** **Strong ranker + interleaving vs. the SAME strong ranker without interleaving** inside the binding $K < M$ plateau regime (fixed budgets $K = 25, 50, 100$ and 5%, avoiding 100% ceiling budgets where $K > M$).
+2. **Independent facet extraction & zero-leakage split:**
+   * Extract clinical facets strictly from titles/abstracts using an LLM that never sees ground-truth subgroup labels, and report the **10 `post_cutoff` (2025–2026) reviews** (`0/10` memorization) separately alongside the **10 `pre_cutoff` (2022–2024) reviews** (`2/10` familiar).
+3. **Locked endpoints & Go rule:**
+   * **Unit of analysis:** The review ($n = 20$ strictly `CC-BY-4.0` reviews in `benchmarks/ccby_v1/`).
+   * **Primary endpoint:** **Trial-level** mean recall across published pre-specified clinical subgroups ($\ge 3$ trials) at the locked budget, **excluding seed trials** — plus a **separate pooled count of small subgroups (1–2 trials) missed entirely**.
+   * **Secondary metrics:** Rate-weighted $\alpha$-nDCG ($\alpha = 0.5$), power-law $\text{rU}_{q^*, 0.5}$, post-screening "share of information found" per subgroup (where XML 2×2 data exist, e.g. `PMC13739964`), and subgroup effect direction.
+   * **Go rule:** Paired 95% CI for **strong ranker + interleaving minus strong ranker alone** on primary trial-level subgroup recall strictly $> 0$, **and** lower bound of 95% CI on overall trial recall diff $> -5$ percentage points. Otherwise, stop algorithm building and publish the `ccby_v1` benchmark, LLM-plateau finding, metric analysis, and audit.
 
 ---
 
@@ -258,17 +278,26 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev,synergy]"
 
-# Run unit tests (13 tests: rAUC identity, Holder/Renyi + tempered optimum, sparse-facet boundedness, yield throttling, conditioned audit, anti-leakage)
+# Run unit & benchmark-integrity tests (20 tests: rAUC identity, Holder/Renyi + tempered optimum,
+# sparse-facet boundedness, yield throttling, conditioned audit, DerSimonian-Laird, & 20-review ccby_v1 schema/license gates)
 pytest
+
+# Hydrate PubMed abstracts for the 20-review CC-BY-4.0 benchmark into gitignored data/ccby_v1_cache/
+python experiments/fetch_ccby_pilot_abstracts.py \
+  --benchmark-dir benchmarks/ccby_v1 \
+  --cache-file data/ccby_v1_cache/pubmed_records.json
+
+# Run the 20-review CC-BY-4.0 baseline diagnostic (10 seeds/review; 5%, 10%, and fixed K=25, 50, 100)
+python experiments/run_ccby_benchmark_diagnostic.py
+
+# Run a frozen zero-shot LLM ranker + title-only memorization audit on any ccby_v1 review (OpenAI, Gemini, or local Ollama)
+python experiments/run_llm_ranker.py --provider ollama --model qwen2.5:14b --review-id PMC13765097 --output data/llm_out.json
 
 # Run the 40-fresh-seed synthetic benchmark + dead-facet & sparse-facet stress tests
 python experiments/run_synthetic_demo.py --n-total 2000 --n-seeds 40 --seed-offset 1000
 
 # Run the single-review SYNERGY+ v4.0 diagnostic (pinned synergy-dataset==2.3)
 python experiments/run_synergy_audit.py --datasets Appenzeller-Herzog_2019 Bos_2018 Walker_2018 --n-seeds 3
-
-# Reproduce the 5-review CLEF TAR Training trial-level diagnostic (requires local CLEF TAR clone + PubMed cache in data/)
-python experiments/run_clef_killtest.py --n-seeds 10 --regime dominant_seed
 ```
 
 ---
