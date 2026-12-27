@@ -208,6 +208,8 @@ All single-start methods receive identical seeds (`2` dominant pos + `4` neg); `
 
 *(Before replacing median normalization with bounded `gain_cap`, declaring only `setting=LMIC` + `design=CaseSeries` crashed recall to `~17%`.)*
 
+* **Controlled Causal Realistic-Abstract Benchmark ([`benchmarks/synth_realistic_v1/`](benchmarks/synth_realistic_v1/README.md), `1,600` locally generated PubMed-style titles & abstracts, `CC-BY-4.0`):** Because Gaussian vectors in `simulator.py` cannot run real text rankers or blind Subgroup Discovery (DSSD) from prose, `src/evidence_aperture/synthetic_papers.py` + `experiments/generate_synthetic_corpus.py` sample structured clinical study cards from 4 explicit causal DAGs (`400` records each: `40` relevant across planted subgroups, `100` hard near-miss PICOS distractors, `260` background) and render them locally via Apple Silicon MLX (`mlx-community/Qwen2.5-7B-Instruct-4bit`, `0` template fallbacks, `0` schema-token leaks). Scenarios test unnamed Spiero sparse-reporting bias (`SYN01`), declared multi-arm imbalance (`SYN02`), unnamed elderly-CKD harm reversal + 2-trial pediatric stratum (`SYN03`), and RCT study-design bias + orthogonal surface distractors (`SYN04`). On baseline checks (`baseline_diagnostic.json`), `TF-IDF greedy` hits **`0.0%` worst-subgroup recall at `K=25` on all 4/4 scenarios** (`2.80 mmHg` pooled error in `SYN01`; elderly-CKD harm reversal missed in `SYN03`), and `MedCPT-CE` reproduces its real-world RCT preference (`94.4%` RCT vs `0.0%` all other designs at `K=50` in `SYN04`). *(Anti-circularity rule: evaluate distinct model families — never `Qwen2.5` — as screeners/DSSD on `synth_realistic_v1`.)*
+
 ### C. Real SYNERGY+ Reviews (v4.0, `synergy-dataset==2.3`): Honest Status
 * **No version of Aperture beats plain `greedy_max` on real SYNERGY+ bibliographic facets yet.**
 * In an independent 43-review SYNERGY+ v4.0 sweep (2 seeds each, `gamma` and `diversity_weight` held fixed across `alpha`, all 30–34 bibliographic facets), `greedy_max` achieved `58.3%` recall@10% and `0.631 rU_eq`, versus `proportional` (`57.0% / 0.617`), `tempered` (`56.4% / 0.626`), `equal` (`53.3% / 0.621`), and `xquad` (`55.2% / 0.616`). Tempered beat equal by `+3.1` pts recall (95% CI `1.4` to `4.8`), and curating down to `era`/`region`/`topic` on 46 reviews did not rescue equal (`-6.1` pts recall vs greedy); bounded scoring narrowed the gap to `-0.008` on `rU_eq` vs greedy without closing it.
@@ -305,11 +307,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev,synergy]"
 
-# Run unit & benchmark-integrity tests (23 tests: rAUC identity, Holder/Renyi + tempered optimum,
+# Run unit & benchmark-integrity tests (27 tests: rAUC identity, Holder/Renyi + tempered optimum,
 # sparse-facet boundedness, yield throttling, conditioned audit, DerSimonian-Laird, standalone NCBI XML parser,
 # strict zero-missing LLM evaluator, Step-3 rate-limiter/tie-break helpers, zero-Test-peeking guard,
-# & 31-review ccby_v1 schema/license/link-consistency gates)
+# 31-review ccby_v1 gates, & 1,600-abstract synth_realistic_v1 anti-leakage integrity checks)
 pytest
+
+# Audit & run baselines on the local realistic synthetic-abstract benchmark (MLX / Ollama / template)
+python experiments/run_synth_realistic_baseline.py --with-medcpt
 
 # Fetch PubMed titles & abstracts locally via standalone NCBI E-utilities (zero hardcoded paths)
 python experiments/fetch_ccby_pilot_abstracts.py \

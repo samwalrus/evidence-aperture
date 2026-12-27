@@ -1,0 +1,3624 @@
+{
+  "benchmark_name": "evidence-aperture-synth-realistic-v1",
+  "version": "1.0",
+  "license": "CC-BY-4.0",
+  "created_date": "2026-12-27",
+  "description": "Controlled Causal Attribute-Seed -> Realistic Medical Abstract benchmark (4 scenarios). Drop-in compatible with benchmarks/ccby_v1/ evaluators; includes known hidden subgroups, exact meta-analytic effects, hard near-miss PICOS distractors, controlled Spiero reporting bias, and orthogonal surface-noise attributes for developing & testing blind DSSD.",
+  "reviews": [
+    {
+      "review_id": "SYN01_CARDIO_SETTING",
+      "pmcid": "SYN_SYN01_CARDIO_SETTING",
+      "pmid": "SYN_SYN01_CARDIO_SETTING",
+      "doi": "10.5281/evidence-aperture.syn01_cardio_setting",
+      "title": "Fixed-dose antihypertensive polypill therapy versus usual care for primary cardiovascular prevention in adults with uncontrolled hypertension",
+      "journal": "Evidence Aperture Synthetic Realistic Corpus v1",
+      "pub_date": "2026-12-27",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "is_synthetic": true,
+      "eval_split": "synth_realistic_v1",
+      "pool_pmids_file": "pools/SYN01_CARDIO_SETTING.pmids.txt.gz",
+      "records_file": "records/SYN01_CARDIO_SETTING.records.json.gz",
+      "seeds_file": "seeds/SYN01_CARDIO_SETTING.seeds.json.gz",
+      "protocol": {
+        "population": "Adults aged >=18 years with uncontrolled primary hypertension without prior myocardial infarction or stroke",
+        "intervention": "Fixed-dose combination antihypertensive polypill (two or more blood-pressure lowering agents in one pill)",
+        "comparator": "Usual care or standard separate-pill monotherapy/stepped-care management",
+        "outcome": "Change in systolic blood pressure (mmHg) at >=6 months follow-up",
+        "study_design": "Randomized controlled trials or cluster randomized trials with >=6 months follow-up"
+      },
+      "protocol_disclosure": {
+        "primary_axis_values_named_in_protocol": false,
+        "note": "Healthcare setting and LMIC/rural strata are NOT named in the protocol \u2014 blind discovery test."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "SYNTHETIC_CAUSAL_DAG:SYN01_CARDIO_SETTING"
+        ],
+        "date_from": "2012-01-01",
+        "date_to": "2026-12-31"
+      },
+      "primary_subgroup_axis": "healthcare_setting",
+      "primary_outcome_scale": "md",
+      "subgroup_axes": {
+        "healthcare_setting": {
+          "description": "Healthcare delivery setting (academic HIC vs community HIC vs urban LMIC vs rural LMIC with sparse reporting)",
+          "axis_type": "pre_specified_subgroup_analysis",
+          "pre_specified": true,
+          "source_sentence": "Synthetic DGP scenario 1: tests unnamed geographic/setting heterogeneity combined with Spiero-style sparse abstract reporting bias.",
+          "in_pool_trial_counts": {
+            "academic_hic": 20,
+            "community_hic": 10,
+            "rural_lmic_sparse": 4,
+            "urban_lmic": 6
+          }
+        }
+      },
+      "pool_stats": {
+        "pool_size": 400,
+        "total_included_trials_all": 40,
+        "trials_in_pool": 40,
+        "distinct_in_pool_papers": 40,
+        "n_hard_negatives": 100,
+        "n_background": 260
+      },
+      "trials": [
+        {
+          "trial_id": "Bramwell 2020",
+          "pmids": [
+            "91000032"
+          ],
+          "in_pool_pmids": [
+            "91000032"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "urban_lmic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -3.0357,
+            "se": 3.0856,
+            "n_participants": 196
+          }
+        },
+        {
+          "trial_id": "Castellanos 2019",
+          "pmids": [
+            "91000013"
+          ],
+          "in_pool_pmids": [
+            "91000013"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -11.7033,
+            "se": 1.3378,
+            "n_participants": 1047
+          }
+        },
+        {
+          "trial_id": "Bautista 2019",
+          "pmids": [
+            "91000004"
+          ],
+          "in_pool_pmids": [
+            "91000004"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -10.1373,
+            "se": 1.989,
+            "n_participants": 596
+          }
+        },
+        {
+          "trial_id": "Lindqvist 2022",
+          "pmids": [
+            "91000022"
+          ],
+          "in_pool_pmids": [
+            "91000022"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -4.355,
+            "se": 2.8013,
+            "n_participants": 282
+          }
+        },
+        {
+          "trial_id": "Bouchard 2015",
+          "pmids": [
+            "91000003"
+          ],
+          "in_pool_pmids": [
+            "91000003"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -7.5807,
+            "se": 1.4408,
+            "n_participants": 995
+          }
+        },
+        {
+          "trial_id": "Okafor 2015",
+          "pmids": [
+            "91000014"
+          ],
+          "in_pool_pmids": [
+            "91000014"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -6.9341,
+            "se": 1.4562,
+            "n_participants": 858
+          }
+        },
+        {
+          "trial_id": "Pellegrini 2017a",
+          "pmids": [
+            "91000009"
+          ],
+          "in_pool_pmids": [
+            "91000009"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -9.3162,
+            "se": 1.8788,
+            "n_participants": 455
+          }
+        },
+        {
+          "trial_id": "Horvat 2017",
+          "pmids": [
+            "91000031"
+          ],
+          "in_pool_pmids": [
+            "91000031"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "urban_lmic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -2.2559,
+            "se": 2.6044,
+            "n_participants": 258
+          }
+        },
+        {
+          "trial_id": "Whitaker 2026",
+          "pmids": [
+            "91000007"
+          ],
+          "in_pool_pmids": [
+            "91000007"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -8.9066,
+            "se": 1.403,
+            "n_participants": 954
+          }
+        },
+        {
+          "trial_id": "Kwon 2015",
+          "pmids": [
+            "91000030"
+          ],
+          "in_pool_pmids": [
+            "91000030"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -4.5452,
+            "se": 2.5692,
+            "n_participants": 332
+          }
+        },
+        {
+          "trial_id": "Kwon 2021",
+          "pmids": [
+            "91000010"
+          ],
+          "in_pool_pmids": [
+            "91000010"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -8.4197,
+            "se": 1.816,
+            "n_participants": 734
+          }
+        },
+        {
+          "trial_id": "Subramanian 2017",
+          "pmids": [
+            "91000023"
+          ],
+          "in_pool_pmids": [
+            "91000023"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -4.9417,
+            "se": 2.0929,
+            "n_participants": 296
+          }
+        },
+        {
+          "trial_id": "Kowalski 2022",
+          "pmids": [
+            "91000025"
+          ],
+          "in_pool_pmids": [
+            "91000025"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -6.5909,
+            "se": 3.0412,
+            "n_participants": 210
+          }
+        },
+        {
+          "trial_id": "Whitaker 2024",
+          "pmids": [
+            "91000036"
+          ],
+          "in_pool_pmids": [
+            "91000036"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "urban_lmic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -3.2444,
+            "se": 2.5825,
+            "n_participants": 259
+          }
+        },
+        {
+          "trial_id": "Albrecht 2026",
+          "pmids": [
+            "91000016"
+          ],
+          "in_pool_pmids": [
+            "91000016"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -11.944,
+            "se": 1.7755,
+            "n_participants": 536
+          }
+        },
+        {
+          "trial_id": "Novak 2024",
+          "pmids": [
+            "91000037"
+          ],
+          "in_pool_pmids": [
+            "91000037"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "rural_lmic_sparse"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": 1.8349,
+            "se": 0.4046,
+            "n_participants": 252
+          }
+        },
+        {
+          "trial_id": "Banerjee 2020",
+          "pmids": [
+            "91000038"
+          ],
+          "in_pool_pmids": [
+            "91000038"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "rural_lmic_sparse"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": 0.624,
+            "se": 0.5225,
+            "n_participants": 140
+          }
+        },
+        {
+          "trial_id": "Kwon 2024",
+          "pmids": [
+            "91000011"
+          ],
+          "in_pool_pmids": [
+            "91000011"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -11.0274,
+            "se": 1.4419,
+            "n_participants": 1093
+          }
+        },
+        {
+          "trial_id": "El-Sayed 2022",
+          "pmids": [
+            "91000017"
+          ],
+          "in_pool_pmids": [
+            "91000017"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -8.232,
+            "se": 1.9034,
+            "n_participants": 485
+          }
+        },
+        {
+          "trial_id": "Vandenberg 2025",
+          "pmids": [
+            "91000020"
+          ],
+          "in_pool_pmids": [
+            "91000020"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -9.0974,
+            "se": 1.3636,
+            "n_participants": 1086
+          }
+        },
+        {
+          "trial_id": "Park 2022",
+          "pmids": [
+            "91000019"
+          ],
+          "in_pool_pmids": [
+            "91000019"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -9.7316,
+            "se": 2.4032,
+            "n_participants": 403
+          }
+        },
+        {
+          "trial_id": "Suleiman 2023",
+          "pmids": [
+            "91000035"
+          ],
+          "in_pool_pmids": [
+            "91000035"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "urban_lmic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.0818,
+            "se": 2.7124,
+            "n_participants": 255
+          }
+        },
+        {
+          "trial_id": "Bautista 2017",
+          "pmids": [
+            "91000039"
+          ],
+          "in_pool_pmids": [
+            "91000039"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "rural_lmic_sparse"
+          },
+          "reporting_style": "sparse_short",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -2.9503,
+            "se": 0.365,
+            "n_participants": 205
+          }
+        },
+        {
+          "trial_id": "Nguyen 2025",
+          "pmids": [
+            "91000029"
+          ],
+          "in_pool_pmids": [
+            "91000029"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -7.461,
+            "se": 3.299,
+            "n_participants": 225
+          }
+        },
+        {
+          "trial_id": "Bautista 2019a",
+          "pmids": [
+            "91000015"
+          ],
+          "in_pool_pmids": [
+            "91000015"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -11.3519,
+            "se": 1.3668,
+            "n_participants": 889
+          }
+        },
+        {
+          "trial_id": "Nieminen 2014",
+          "pmids": [
+            "91000008"
+          ],
+          "in_pool_pmids": [
+            "91000008"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -10.5035,
+            "se": 1.5963,
+            "n_participants": 638
+          }
+        },
+        {
+          "trial_id": "Mensah 2014",
+          "pmids": [
+            "91000021"
+          ],
+          "in_pool_pmids": [
+            "91000021"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -5.9266,
+            "se": 1.9282,
+            "n_participants": 498
+          }
+        },
+        {
+          "trial_id": "Mackenzie 2025",
+          "pmids": [
+            "91000001"
+          ],
+          "in_pool_pmids": [
+            "91000001"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -11.1549,
+            "se": 2.0599,
+            "n_participants": 399
+          }
+        },
+        {
+          "trial_id": "Pellegrini 2017",
+          "pmids": [
+            "91000002"
+          ],
+          "in_pool_pmids": [
+            "91000002"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -7.7794,
+            "se": 1.3727,
+            "n_participants": 1077
+          }
+        },
+        {
+          "trial_id": "Nieminen 2024",
+          "pmids": [
+            "91000018"
+          ],
+          "in_pool_pmids": [
+            "91000018"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -7.8045,
+            "se": 1.9675,
+            "n_participants": 643
+          }
+        },
+        {
+          "trial_id": "Mendoza 2019",
+          "pmids": [
+            "91000026"
+          ],
+          "in_pool_pmids": [
+            "91000026"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -6.7663,
+            "se": 2.2254,
+            "n_participants": 511
+          }
+        },
+        {
+          "trial_id": "Tran 2019",
+          "pmids": [
+            "91000005"
+          ],
+          "in_pool_pmids": [
+            "91000005"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -7.7908,
+            "se": 2.0626,
+            "n_participants": 382
+          }
+        },
+        {
+          "trial_id": "Whitaker 2026a",
+          "pmids": [
+            "91000028"
+          ],
+          "in_pool_pmids": [
+            "91000028"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -4.4796,
+            "se": 2.0973,
+            "n_participants": 423
+          }
+        },
+        {
+          "trial_id": "Diallo 2020",
+          "pmids": [
+            "91000034"
+          ],
+          "in_pool_pmids": [
+            "91000034"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "urban_lmic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": 2.2296,
+            "se": 1.829,
+            "n_participants": 444
+          }
+        },
+        {
+          "trial_id": "Quispe 2019",
+          "pmids": [
+            "91000024"
+          ],
+          "in_pool_pmids": [
+            "91000024"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -5.4314,
+            "se": 2.1846,
+            "n_participants": 397
+          }
+        },
+        {
+          "trial_id": "Halvorsen 2020",
+          "pmids": [
+            "91000033"
+          ],
+          "in_pool_pmids": [
+            "91000033"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "urban_lmic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -4.2722,
+            "se": 2.6169,
+            "n_participants": 251
+          }
+        },
+        {
+          "trial_id": "Mendoza 2021",
+          "pmids": [
+            "91000012"
+          ],
+          "in_pool_pmids": [
+            "91000012"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -8.5397,
+            "se": 1.2802,
+            "n_participants": 997
+          }
+        },
+        {
+          "trial_id": "Sato 2024",
+          "pmids": [
+            "91000040"
+          ],
+          "in_pool_pmids": [
+            "91000040"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "rural_lmic_sparse"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": 1.1964,
+            "se": 0.4004,
+            "n_participants": 252
+          }
+        },
+        {
+          "trial_id": "Pellegrini 2016",
+          "pmids": [
+            "91000006"
+          ],
+          "in_pool_pmids": [
+            "91000006"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "academic_hic"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -9.6422,
+            "se": 1.4888,
+            "n_participants": 907
+          }
+        },
+        {
+          "trial_id": "Albrecht 2017",
+          "pmids": [
+            "91000027"
+          ],
+          "in_pool_pmids": [
+            "91000027"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "healthcare_setting": "community_hic"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -4.5232,
+            "se": 1.8498,
+            "n_participants": 407
+          }
+        }
+      ]
+    },
+    {
+      "review_id": "SYN02_ONCO_FORMULATION",
+      "pmcid": "SYN_SYN02_ONCO_FORMULATION",
+      "pmid": "SYN_SYN02_ONCO_FORMULATION",
+      "doi": "10.5281/evidence-aperture.syn02_onco_formulation",
+      "title": "Oral anti-inflammatory nutraceuticals (omega-3 EPA/DHA, curcumin, Boswellia serrata, or tart cherry extract) versus placebo for symptomatic knee osteoarthritis",
+      "journal": "Evidence Aperture Synthetic Realistic Corpus v1",
+      "pub_date": "2026-12-27",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "is_synthetic": true,
+      "eval_split": "synth_realistic_v1",
+      "pool_pmids_file": "pools/SYN02_ONCO_FORMULATION.pmids.txt.gz",
+      "records_file": "records/SYN02_ONCO_FORMULATION.records.json.gz",
+      "seeds_file": "seeds/SYN02_ONCO_FORMULATION.seeds.json.gz",
+      "protocol": {
+        "population": "Adults aged >=40 years with radiographically or clinically confirmed knee osteoarthritis",
+        "intervention": "Oral supplementation with omega-3 EPA/DHA, curcumin, Boswellia serrata extract, or tart cherry polyphenol extract",
+        "comparator": "Matched oral placebo",
+        "outcome": "Change in knee pain score (WOMAC pain or 0-10 VAS pain scale) at >=8 weeks",
+        "study_design": "Double-blind randomized placebo-controlled trials"
+      },
+      "protocol_disclosure": {
+        "primary_axis_values_named_in_protocol": true,
+        "note": "All 4 nutraceutical agents are explicitly named in the protocol \u2014 declared-facet multi-arm benchmark (mirrors PMC13765097)."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "SYNTHETIC_CAUSAL_DAG:SYN02_ONCO_FORMULATION"
+        ],
+        "date_from": "2012-01-01",
+        "date_to": "2026-12-31"
+      },
+      "primary_subgroup_axis": "nutraceutical_agent",
+      "primary_outcome_scale": "md",
+      "subgroup_axes": {
+        "nutraceutical_agent": {
+          "description": "Bioactive nutraceutical intervention arm (omega-3 vs curcumin vs Boswellia serrata vs tart cherry)",
+          "axis_type": "comparison_or_treatment_arm",
+          "pre_specified": true,
+          "source_sentence": "Synthetic DGP scenario 2: multi-intervention arm coverage with imbalanced trial counts and terminology variation.",
+          "in_pool_trial_counts": {
+            "boswellia_extract": 7,
+            "curcumin_bioavail": 10,
+            "omega3_epadh": 18,
+            "tart_cherry_polyphenol": 5
+          }
+        }
+      },
+      "pool_stats": {
+        "pool_size": 400,
+        "total_included_trials_all": 40,
+        "trials_in_pool": 40,
+        "distinct_in_pool_papers": 40,
+        "n_hard_negatives": 100,
+        "n_background": 260
+      },
+      "trials": [
+        {
+          "trial_id": "Bouchard 2022",
+          "pmids": [
+            "91100022"
+          ],
+          "in_pool_pmids": [
+            "91100022"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -2.2049,
+            "se": 0.4827,
+            "n_participants": 129
+          }
+        },
+        {
+          "trial_id": "Albrecht 2021",
+          "pmids": [
+            "91100015"
+          ],
+          "in_pool_pmids": [
+            "91100015"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.4251,
+            "se": 0.4087,
+            "n_participants": 229
+          }
+        },
+        {
+          "trial_id": "Kurosawa 2024",
+          "pmids": [
+            "91100025"
+          ],
+          "in_pool_pmids": [
+            "91100025"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -2.1939,
+            "se": 0.5486,
+            "n_participants": 92
+          }
+        },
+        {
+          "trial_id": "Vandenberg 2023",
+          "pmids": [
+            "91100027"
+          ],
+          "in_pool_pmids": [
+            "91100027"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.5558,
+            "se": 0.5166,
+            "n_participants": 110
+          }
+        },
+        {
+          "trial_id": "Horvat 2026",
+          "pmids": [
+            "91100017"
+          ],
+          "in_pool_pmids": [
+            "91100017"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.933,
+            "se": 0.411,
+            "n_participants": 164
+          }
+        },
+        {
+          "trial_id": "Bouchard 2020",
+          "pmids": [
+            "91100026"
+          ],
+          "in_pool_pmids": [
+            "91100026"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -2.1908,
+            "se": 0.7151,
+            "n_participants": 82
+          }
+        },
+        {
+          "trial_id": "Banerjee 2025",
+          "pmids": [
+            "91100004"
+          ],
+          "in_pool_pmids": [
+            "91100004"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.736,
+            "se": 0.4268,
+            "n_participants": 226
+          }
+        },
+        {
+          "trial_id": "Banerjee 2015",
+          "pmids": [
+            "91100028"
+          ],
+          "in_pool_pmids": [
+            "91100028"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.845,
+            "se": 0.7152,
+            "n_participants": 85
+          }
+        },
+        {
+          "trial_id": "Kwon 2021",
+          "pmids": [
+            "91100006"
+          ],
+          "in_pool_pmids": [
+            "91100006"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.1033,
+            "se": 0.2871,
+            "n_participants": 317
+          }
+        },
+        {
+          "trial_id": "Diallo 2024",
+          "pmids": [
+            "91100002"
+          ],
+          "in_pool_pmids": [
+            "91100002"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.1788,
+            "se": 0.3781,
+            "n_participants": 244
+          }
+        },
+        {
+          "trial_id": "Mensah 2026",
+          "pmids": [
+            "91100032"
+          ],
+          "in_pool_pmids": [
+            "91100032"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "boswellia_extract"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.2814,
+            "se": 0.7833,
+            "n_participants": 60
+          }
+        },
+        {
+          "trial_id": "Sorensen 2015",
+          "pmids": [
+            "91100011"
+          ],
+          "in_pool_pmids": [
+            "91100011"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.1114,
+            "se": 0.5325,
+            "n_participants": 109
+          }
+        },
+        {
+          "trial_id": "Mensah 2017",
+          "pmids": [
+            "91100013"
+          ],
+          "in_pool_pmids": [
+            "91100013"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": 0.1102,
+            "se": 0.2834,
+            "n_participants": 286
+          }
+        },
+        {
+          "trial_id": "Santoso 2017",
+          "pmids": [
+            "91100014"
+          ],
+          "in_pool_pmids": [
+            "91100014"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.3603,
+            "se": 0.4265,
+            "n_participants": 213
+          }
+        },
+        {
+          "trial_id": "Mendoza 2021",
+          "pmids": [
+            "91100037"
+          ],
+          "in_pool_pmids": [
+            "91100037"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "tart_cherry_polyphenol"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.8437,
+            "se": 0.5966,
+            "n_participants": 84
+          }
+        },
+        {
+          "trial_id": "Vandenberg 2022",
+          "pmids": [
+            "91100033"
+          ],
+          "in_pool_pmids": [
+            "91100033"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "boswellia_extract"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.9707,
+            "se": 0.4821,
+            "n_participants": 172
+          }
+        },
+        {
+          "trial_id": "Chatterjee 2017",
+          "pmids": [
+            "91100035"
+          ],
+          "in_pool_pmids": [
+            "91100035"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "boswellia_extract"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.8572,
+            "se": 0.6694,
+            "n_participants": 64
+          }
+        },
+        {
+          "trial_id": "Kwon 2014",
+          "pmids": [
+            "91100023"
+          ],
+          "in_pool_pmids": [
+            "91100023"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.5077,
+            "se": 0.3313,
+            "n_participants": 210
+          }
+        },
+        {
+          "trial_id": "Boateng 2026",
+          "pmids": [
+            "91100016"
+          ],
+          "in_pool_pmids": [
+            "91100016"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.3805,
+            "se": 0.5724,
+            "n_participants": 127
+          }
+        },
+        {
+          "trial_id": "Chikwanda 2016",
+          "pmids": [
+            "91100020"
+          ],
+          "in_pool_pmids": [
+            "91100020"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -2.0316,
+            "se": 0.5292,
+            "n_participants": 88
+          }
+        },
+        {
+          "trial_id": "Farouk 2018",
+          "pmids": [
+            "91100019"
+          ],
+          "in_pool_pmids": [
+            "91100019"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.4604,
+            "se": 0.5172,
+            "n_participants": 108
+          }
+        },
+        {
+          "trial_id": "Horvat 2022",
+          "pmids": [
+            "91100036"
+          ],
+          "in_pool_pmids": [
+            "91100036"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "tart_cherry_polyphenol"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.4301,
+            "se": 0.7163,
+            "n_participants": 78
+          }
+        },
+        {
+          "trial_id": "Karanja 2017",
+          "pmids": [
+            "91100008"
+          ],
+          "in_pool_pmids": [
+            "91100008"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.1148,
+            "se": 0.4208,
+            "n_participants": 135
+          }
+        },
+        {
+          "trial_id": "Bouchard 2021",
+          "pmids": [
+            "91100039"
+          ],
+          "in_pool_pmids": [
+            "91100039"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "tart_cherry_polyphenol"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.079,
+            "se": 0.7867,
+            "n_participants": 56
+          }
+        },
+        {
+          "trial_id": "Okafor 2021",
+          "pmids": [
+            "91100010"
+          ],
+          "in_pool_pmids": [
+            "91100010"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.6809,
+            "se": 0.2799,
+            "n_participants": 286
+          }
+        },
+        {
+          "trial_id": "Reyes 2017",
+          "pmids": [
+            "91100034"
+          ],
+          "in_pool_pmids": [
+            "91100034"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "boswellia_extract"
+          },
+          "reporting_style": "sparse_short",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.8691,
+            "se": 0.5283,
+            "n_participants": 152
+          }
+        },
+        {
+          "trial_id": "El-Sayed 2018",
+          "pmids": [
+            "91100021"
+          ],
+          "in_pool_pmids": [
+            "91100021"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.4885,
+            "se": 0.4663,
+            "n_participants": 180
+          }
+        },
+        {
+          "trial_id": "Castellanos 2019",
+          "pmids": [
+            "91100018"
+          ],
+          "in_pool_pmids": [
+            "91100018"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.0372,
+            "se": 0.5784,
+            "n_participants": 123
+          }
+        },
+        {
+          "trial_id": "Horvat 2023",
+          "pmids": [
+            "91100029"
+          ],
+          "in_pool_pmids": [
+            "91100029"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "boswellia_extract"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.7711,
+            "se": 0.5161,
+            "n_participants": 131
+          }
+        },
+        {
+          "trial_id": "Takahashi 2023",
+          "pmids": [
+            "91100012"
+          ],
+          "in_pool_pmids": [
+            "91100012"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.0456,
+            "se": 0.3511,
+            "n_participants": 247
+          }
+        },
+        {
+          "trial_id": "Halvorsen 2021",
+          "pmids": [
+            "91100030"
+          ],
+          "in_pool_pmids": [
+            "91100030"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "boswellia_extract"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.121,
+            "se": 0.504,
+            "n_participants": 133
+          }
+        },
+        {
+          "trial_id": "Bouchard 2014",
+          "pmids": [
+            "91100007"
+          ],
+          "in_pool_pmids": [
+            "91100007"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.3206,
+            "se": 0.2754,
+            "n_participants": 302
+          }
+        },
+        {
+          "trial_id": "Whitaker 2022",
+          "pmids": [
+            "91100009"
+          ],
+          "in_pool_pmids": [
+            "91100009"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.9954,
+            "se": 0.3861,
+            "n_participants": 165
+          }
+        },
+        {
+          "trial_id": "Horvat 2020",
+          "pmids": [
+            "91100001"
+          ],
+          "in_pool_pmids": [
+            "91100001"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.8308,
+            "se": 0.3585,
+            "n_participants": 244
+          }
+        },
+        {
+          "trial_id": "Suleiman 2022",
+          "pmids": [
+            "91100040"
+          ],
+          "in_pool_pmids": [
+            "91100040"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "tart_cherry_polyphenol"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.6548,
+            "se": 0.494,
+            "n_participants": 95
+          }
+        },
+        {
+          "trial_id": "El-Sayed 2025",
+          "pmids": [
+            "91100024"
+          ],
+          "in_pool_pmids": [
+            "91100024"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "curcumin_bioavail"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.9931,
+            "se": 0.3984,
+            "n_participants": 220
+          }
+        },
+        {
+          "trial_id": "Callaghan 2019",
+          "pmids": [
+            "91100031"
+          ],
+          "in_pool_pmids": [
+            "91100031"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "boswellia_extract"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.0622,
+            "se": 0.4856,
+            "n_participants": 150
+          }
+        },
+        {
+          "trial_id": "Moyo 2020",
+          "pmids": [
+            "91100003"
+          ],
+          "in_pool_pmids": [
+            "91100003"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -0.0784,
+            "se": 0.3572,
+            "n_participants": 211
+          }
+        },
+        {
+          "trial_id": "Moyo 2019",
+          "pmids": [
+            "91100005"
+          ],
+          "in_pool_pmids": [
+            "91100005"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "omega3_epadh"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.646,
+            "se": 0.3256,
+            "n_participants": 238
+          }
+        },
+        {
+          "trial_id": "Nieminen 2022",
+          "pmids": [
+            "91100038"
+          ],
+          "in_pool_pmids": [
+            "91100038"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "nutraceutical_agent": "tart_cherry_polyphenol"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "md",
+            "effect": -1.7453,
+            "se": 0.7726,
+            "n_participants": 66
+          }
+        }
+      ]
+    },
+    {
+      "review_id": "SYN03_NEURO_HARM_SIGNAL",
+      "pmcid": "SYN_SYN03_NEURO_HARM_SIGNAL",
+      "pmid": "SYN_SYN03_NEURO_HARM_SIGNAL",
+      "doi": "10.5281/evidence-aperture.syn03_neuro_harm_signal",
+      "title": "Oral pregabalin titration regimens versus placebo for chronic peripheral neuropathic pain",
+      "journal": "Evidence Aperture Synthetic Realistic Corpus v1",
+      "pub_date": "2026-12-27",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "is_synthetic": true,
+      "eval_split": "synth_realistic_v1",
+      "pool_pmids_file": "pools/SYN03_NEURO_HARM_SIGNAL.pmids.txt.gz",
+      "records_file": "records/SYN03_NEURO_HARM_SIGNAL.records.json.gz",
+      "seeds_file": "seeds/SYN03_NEURO_HARM_SIGNAL.seeds.json.gz",
+      "protocol": {
+        "population": "Patients with chronic peripheral neuropathic pain lasting >=3 months",
+        "intervention": "Oral pregabalin (flexible or fixed titration 150-600 mg/day)",
+        "comparator": "Matched oral placebo",
+        "outcome": "Composite clinical benefit-risk failure or lack of >=30% pain response (risk ratio; RR < 1 favors pregabalin, RR > 1 indicates net harm/failure)",
+        "study_design": "Randomized placebo-controlled trials"
+      },
+      "protocol_disclosure": {
+        "primary_axis_values_named_in_protocol": false,
+        "note": "Patient etiology/frailty subpopulations (including elderly CKD harm reversal and pediatric small subgroup) are NOT named in the protocol."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "SYNTHETIC_CAUSAL_DAG:SYN03_NEURO_HARM_SIGNAL"
+        ],
+        "date_from": "2012-01-01",
+        "date_to": "2026-12-31"
+      },
+      "primary_subgroup_axis": "patient_subpopulation",
+      "primary_outcome_scale": "log_rr",
+      "subgroup_axes": {
+        "patient_subpopulation": {
+          "description": "Neuropathy etiology and vulnerability stratum (diabetic adult, postherpetic, chemotherapy-induced, elderly CKD frailty harm reversal, and rare pediatric [2 trials])",
+          "axis_type": "pre_specified_subgroup_analysis",
+          "pre_specified": true,
+          "source_sentence": "Synthetic DGP scenario 3: unnamed vulnerable subpopulations with net harm reversal in elderly CKD patients and a 2-trial pediatric small stratum.",
+          "in_pool_trial_counts": {
+            "chemotherapy_induced": 6,
+            "diabetic_neuropathy_adult": 18,
+            "elderly_ckd_frailty": 4,
+            "pediatric_rare_neuropathy": 2,
+            "postherpetic_neuralgia": 10
+          }
+        }
+      },
+      "pool_stats": {
+        "pool_size": 400,
+        "total_included_trials_all": 40,
+        "trials_in_pool": 40,
+        "distinct_in_pool_papers": 40,
+        "n_hard_negatives": 100,
+        "n_background": 260
+      },
+      "trials": [
+        {
+          "trial_id": "Bramwell 2017",
+          "pmids": [
+            "91200030"
+          ],
+          "in_pool_pmids": [
+            "91200030"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "chemotherapy_induced"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.0918,
+            "se": 0.2268,
+            "n_participants": 135
+          }
+        },
+        {
+          "trial_id": "Karanja 2015",
+          "pmids": [
+            "91200008"
+          ],
+          "in_pool_pmids": [
+            "91200008"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.5479,
+            "se": 0.1144,
+            "n_participants": 580
+          }
+        },
+        {
+          "trial_id": "Sato 2026",
+          "pmids": [
+            "91200023"
+          ],
+          "in_pool_pmids": [
+            "91200023"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4934,
+            "se": 0.1337,
+            "n_participants": 394
+          }
+        },
+        {
+          "trial_id": "Diallo 2017",
+          "pmids": [
+            "91200011"
+          ],
+          "in_pool_pmids": [
+            "91200011"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.5872,
+            "se": 0.1191,
+            "n_participants": 428
+          }
+        },
+        {
+          "trial_id": "Bautista 2025",
+          "pmids": [
+            "91200017"
+          ],
+          "in_pool_pmids": [
+            "91200017"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4296,
+            "se": 0.1305,
+            "n_participants": 494
+          }
+        },
+        {
+          "trial_id": "Lindqvist 2023",
+          "pmids": [
+            "91200027"
+          ],
+          "in_pool_pmids": [
+            "91200027"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.6662,
+            "se": 0.1422,
+            "n_participants": 419
+          }
+        },
+        {
+          "trial_id": "Mendoza 2024",
+          "pmids": [
+            "91200007"
+          ],
+          "in_pool_pmids": [
+            "91200007"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1397,
+            "se": 0.1305,
+            "n_participants": 485
+          }
+        },
+        {
+          "trial_id": "Chatterjee 2015",
+          "pmids": [
+            "91200022"
+          ],
+          "in_pool_pmids": [
+            "91200022"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.6389,
+            "se": 0.1803,
+            "n_participants": 210
+          }
+        },
+        {
+          "trial_id": "Albrecht 2026a",
+          "pmids": [
+            "91200036"
+          ],
+          "in_pool_pmids": [
+            "91200036"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "elderly_ckd_frailty"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.4214,
+            "se": 0.2185,
+            "n_participants": 149
+          }
+        },
+        {
+          "trial_id": "Horvat 2023",
+          "pmids": [
+            "91200015"
+          ],
+          "in_pool_pmids": [
+            "91200015"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.6541,
+            "se": 0.1376,
+            "n_participants": 334
+          }
+        },
+        {
+          "trial_id": "Suleiman 2020",
+          "pmids": [
+            "91200032"
+          ],
+          "in_pool_pmids": [
+            "91200032"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "chemotherapy_induced"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.1198,
+            "se": 0.184,
+            "n_participants": 196
+          }
+        },
+        {
+          "trial_id": "Albrecht 2025",
+          "pmids": [
+            "91200033"
+          ],
+          "in_pool_pmids": [
+            "91200033"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "chemotherapy_induced"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1264,
+            "se": 0.1718,
+            "n_participants": 259
+          }
+        },
+        {
+          "trial_id": "El-Sayed 2022",
+          "pmids": [
+            "91200035"
+          ],
+          "in_pool_pmids": [
+            "91200035"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "elderly_ckd_frailty"
+          },
+          "reporting_style": "sparse_short",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.5865,
+            "se": 0.2785,
+            "n_participants": 99
+          }
+        },
+        {
+          "trial_id": "Banerjee 2026",
+          "pmids": [
+            "91200014"
+          ],
+          "in_pool_pmids": [
+            "91200014"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2519,
+            "se": 0.1156,
+            "n_participants": 320
+          }
+        },
+        {
+          "trial_id": "Diallo 2015",
+          "pmids": [
+            "91200009"
+          ],
+          "in_pool_pmids": [
+            "91200009"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4882,
+            "se": 0.1008,
+            "n_participants": 604
+          }
+        },
+        {
+          "trial_id": "Kowalski 2016",
+          "pmids": [
+            "91200013"
+          ],
+          "in_pool_pmids": [
+            "91200013"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.6285,
+            "se": 0.1693,
+            "n_participants": 280
+          }
+        },
+        {
+          "trial_id": "Ndiaye 2017",
+          "pmids": [
+            "91200019"
+          ],
+          "in_pool_pmids": [
+            "91200019"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4295,
+            "se": 0.1614,
+            "n_participants": 246
+          }
+        },
+        {
+          "trial_id": "Castellanos 2022",
+          "pmids": [
+            "91200002"
+          ],
+          "in_pool_pmids": [
+            "91200002"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.5658,
+            "se": 0.1382,
+            "n_participants": 272
+          }
+        },
+        {
+          "trial_id": "Moyo 2026",
+          "pmids": [
+            "91200006"
+          ],
+          "in_pool_pmids": [
+            "91200006"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2901,
+            "se": 0.0992,
+            "n_participants": 492
+          }
+        },
+        {
+          "trial_id": "Nguyen 2017",
+          "pmids": [
+            "91200039"
+          ],
+          "in_pool_pmids": [
+            "91200039"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "pediatric_rare_neuropathy"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.098,
+            "se": 0.336,
+            "n_participants": 58
+          }
+        },
+        {
+          "trial_id": "Hargreaves 2019",
+          "pmids": [
+            "91200005"
+          ],
+          "in_pool_pmids": [
+            "91200005"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4726,
+            "se": 0.1302,
+            "n_participants": 286
+          }
+        },
+        {
+          "trial_id": "Banerjee 2018",
+          "pmids": [
+            "91200004"
+          ],
+          "in_pool_pmids": [
+            "91200004"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.6189,
+            "se": 0.1038,
+            "n_participants": 463
+          }
+        },
+        {
+          "trial_id": "Kurosawa 2020",
+          "pmids": [
+            "91200026"
+          ],
+          "in_pool_pmids": [
+            "91200026"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2765,
+            "se": 0.1708,
+            "n_participants": 273
+          }
+        },
+        {
+          "trial_id": "Moyo 2021",
+          "pmids": [
+            "91200038"
+          ],
+          "in_pool_pmids": [
+            "91200038"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "elderly_ckd_frailty"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.5348,
+            "se": 0.2013,
+            "n_participants": 135
+          }
+        },
+        {
+          "trial_id": "Bramwell 2022",
+          "pmids": [
+            "91200040"
+          ],
+          "in_pool_pmids": [
+            "91200040"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "pediatric_rare_neuropathy"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.0783,
+            "se": 0.3021,
+            "n_participants": 74
+          }
+        },
+        {
+          "trial_id": "Tran 2021",
+          "pmids": [
+            "91200018"
+          ],
+          "in_pool_pmids": [
+            "91200018"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.5989,
+            "se": 0.1206,
+            "n_participants": 615
+          }
+        },
+        {
+          "trial_id": "Takahashi 2016",
+          "pmids": [
+            "91200020"
+          ],
+          "in_pool_pmids": [
+            "91200020"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4634,
+            "se": 0.2237,
+            "n_participants": 172
+          }
+        },
+        {
+          "trial_id": "El-Sayed 2015",
+          "pmids": [
+            "91200010"
+          ],
+          "in_pool_pmids": [
+            "91200010"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4014,
+            "se": 0.1332,
+            "n_participants": 288
+          }
+        },
+        {
+          "trial_id": "Subramanian 2020",
+          "pmids": [
+            "91200021"
+          ],
+          "in_pool_pmids": [
+            "91200021"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4275,
+            "se": 0.1951,
+            "n_participants": 195
+          }
+        },
+        {
+          "trial_id": "Chatterjee 2017",
+          "pmids": [
+            "91200028"
+          ],
+          "in_pool_pmids": [
+            "91200028"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2907,
+            "se": 0.1164,
+            "n_participants": 326
+          }
+        },
+        {
+          "trial_id": "Albrecht 2026",
+          "pmids": [
+            "91200003"
+          ],
+          "in_pool_pmids": [
+            "91200003"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4285,
+            "se": 0.1333,
+            "n_participants": 317
+          }
+        },
+        {
+          "trial_id": "Mansour 2019",
+          "pmids": [
+            "91200001"
+          ],
+          "in_pool_pmids": [
+            "91200001"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.3356,
+            "se": 0.0988,
+            "n_participants": 538
+          }
+        },
+        {
+          "trial_id": "Kwon 2026",
+          "pmids": [
+            "91200031"
+          ],
+          "in_pool_pmids": [
+            "91200031"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "chemotherapy_induced"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.0664,
+            "se": 0.1732,
+            "n_participants": 226
+          }
+        },
+        {
+          "trial_id": "Castellanos 2015",
+          "pmids": [
+            "91200037"
+          ],
+          "in_pool_pmids": [
+            "91200037"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "elderly_ckd_frailty"
+          },
+          "reporting_style": "sparse_short",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.5898,
+            "se": 0.2209,
+            "n_participants": 150
+          }
+        },
+        {
+          "trial_id": "Keller 2018",
+          "pmids": [
+            "91200012"
+          ],
+          "in_pool_pmids": [
+            "91200012"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.6662,
+            "se": 0.1255,
+            "n_participants": 343
+          }
+        },
+        {
+          "trial_id": "Okafor 2017",
+          "pmids": [
+            "91200016"
+          ],
+          "in_pool_pmids": [
+            "91200016"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "diabetic_neuropathy_adult"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2901,
+            "se": 0.1229,
+            "n_participants": 518
+          }
+        },
+        {
+          "trial_id": "Chatterjee 2015a",
+          "pmids": [
+            "91200034"
+          ],
+          "in_pool_pmids": [
+            "91200034"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "chemotherapy_induced"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.059,
+            "se": 0.1475,
+            "n_participants": 226
+          }
+        },
+        {
+          "trial_id": "Horvat 2024",
+          "pmids": [
+            "91200029"
+          ],
+          "in_pool_pmids": [
+            "91200029"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "chemotherapy_induced"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.1498,
+            "se": 0.2218,
+            "n_participants": 181
+          }
+        },
+        {
+          "trial_id": "Mackenzie 2014",
+          "pmids": [
+            "91200025"
+          ],
+          "in_pool_pmids": [
+            "91200025"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4786,
+            "se": 0.1881,
+            "n_participants": 230
+          }
+        },
+        {
+          "trial_id": "Bautista 2026",
+          "pmids": [
+            "91200024"
+          ],
+          "in_pool_pmids": [
+            "91200024"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "patient_subpopulation": "postherpetic_neuralgia"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4265,
+            "se": 0.132,
+            "n_participants": 245
+          }
+        }
+      ]
+    },
+    {
+      "review_id": "SYN04_RESP_DESIGN_NOISE",
+      "pmcid": "SYN_SYN04_RESP_DESIGN_NOISE",
+      "pmid": "SYN_SYN04_RESP_DESIGN_NOISE",
+      "doi": "10.5281/evidence-aperture.syn04_resp_design_noise",
+      "title": "High-flow nasal cannula oxygen therapy versus non-invasive positive-pressure ventilation for acute hypoxemic respiratory failure",
+      "journal": "Evidence Aperture Synthetic Realistic Corpus v1",
+      "pub_date": "2026-12-27",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "is_synthetic": true,
+      "eval_split": "synth_realistic_v1",
+      "pool_pmids_file": "pools/SYN04_RESP_DESIGN_NOISE.pmids.txt.gz",
+      "records_file": "records/SYN04_RESP_DESIGN_NOISE.records.json.gz",
+      "seeds_file": "seeds/SYN04_RESP_DESIGN_NOISE.seeds.json.gz",
+      "protocol": {
+        "population": "Hospitalized adults with acute hypoxemic respiratory failure (PaO2/FiO2 <= 300 mmHg) without hypercapnic COPD exacerbation",
+        "intervention": "High-flow nasal cannula (HFNC) oxygen therapy (>=30 L/min)",
+        "comparator": "Non-invasive positive-pressure ventilation (NIV / BiPAP / helmet CPAP)",
+        "outcome": "Endotracheal intubation rate within 28 days (risk ratio; RR < 1 favors HFNC)",
+        "study_design": "Comparative clinical studies (randomized trials, pragmatic stepped-wedge trials, and comparative prospective or retrospective cohorts)"
+      },
+      "protocol_disclosure": {
+        "primary_axis_values_named_in_protocol": false,
+        "note": "Mirrors PMC13739964 study-design stratification + planted strong irrelevant surface clusters (telehealth/biomarker wording) to stress-test blind DSSD."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "SYNTHETIC_CAUSAL_DAG:SYN04_RESP_DESIGN_NOISE"
+        ],
+        "date_from": "2012-01-01",
+        "date_to": "2026-12-31"
+      },
+      "primary_subgroup_axis": "study_design_stratum",
+      "primary_outcome_scale": "log_rr",
+      "subgroup_axes": {
+        "study_design_stratum": {
+          "description": "Study design heterogeneity (multicenter RCT vs prospective cohort vs retrospective EHR registry vs pragmatic stepped-wedge implementation)",
+          "axis_type": "methodological_stratification",
+          "pre_specified": true,
+          "source_sentence": "Synthetic DGP scenario 4: tests whether rankers over-prioritize classic ICU RCTs over observational/pragmatic designs and whether DSSD resists irrelevant surface clusters.",
+          "in_pool_trial_counts": {
+            "multicenter_rct": 18,
+            "pragmatic_stepped_wedge": 4,
+            "prospective_observational": 10,
+            "retrospective_registry": 8
+          }
+        }
+      },
+      "pool_stats": {
+        "pool_size": 400,
+        "total_included_trials_all": 40,
+        "trials_in_pool": 40,
+        "distinct_in_pool_papers": 40,
+        "n_hard_negatives": 100,
+        "n_background": 260
+      },
+      "trials": [
+        {
+          "trial_id": "Ndiaye 2014",
+          "pmids": [
+            "91300005"
+          ],
+          "in_pool_pmids": [
+            "91300005"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2001,
+            "se": 0.0828,
+            "n_participants": 783
+          }
+        },
+        {
+          "trial_id": "Chatterjee 2017",
+          "pmids": [
+            "91300001"
+          ],
+          "in_pool_pmids": [
+            "91300001"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.0147,
+            "se": 0.1566,
+            "n_participants": 300
+          }
+        },
+        {
+          "trial_id": "Horvat 2015",
+          "pmids": [
+            "91300040"
+          ],
+          "in_pool_pmids": [
+            "91300040"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "pragmatic_stepped_wedge"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.0415,
+            "se": 0.088,
+            "n_participants": 821
+          }
+        },
+        {
+          "trial_id": "Park 2015",
+          "pmids": [
+            "91300039"
+          ],
+          "in_pool_pmids": [
+            "91300039"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "pragmatic_stepped_wedge"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.359,
+            "se": 0.1001,
+            "n_participants": 849
+          }
+        },
+        {
+          "trial_id": "Keller 2026",
+          "pmids": [
+            "91300010"
+          ],
+          "in_pool_pmids": [
+            "91300010"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2637,
+            "se": 0.1133,
+            "n_participants": 678
+          }
+        },
+        {
+          "trial_id": "Park 2016",
+          "pmids": [
+            "91300030"
+          ],
+          "in_pool_pmids": [
+            "91300030"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "retrospective_registry"
+          },
+          "reporting_style": "sparse_short",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.131,
+            "se": 0.08,
+            "n_participants": 1945
+          }
+        },
+        {
+          "trial_id": "Diallo 2014",
+          "pmids": [
+            "91300004"
+          ],
+          "in_pool_pmids": [
+            "91300004"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.363,
+            "se": 0.1183,
+            "n_participants": 642
+          }
+        },
+        {
+          "trial_id": "Reyes 2023",
+          "pmids": [
+            "91300018"
+          ],
+          "in_pool_pmids": [
+            "91300018"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2564,
+            "se": 0.1089,
+            "n_participants": 570
+          }
+        },
+        {
+          "trial_id": "Lindqvist 2021",
+          "pmids": [
+            "91300035"
+          ],
+          "in_pool_pmids": [
+            "91300035"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "retrospective_registry"
+          },
+          "reporting_style": "sparse_short",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.2822,
+            "se": 0.097,
+            "n_participants": 736
+          }
+        },
+        {
+          "trial_id": "Mendoza 2025",
+          "pmids": [
+            "91300014"
+          ],
+          "in_pool_pmids": [
+            "91300014"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2807,
+            "se": 0.1006,
+            "n_participants": 797
+          }
+        },
+        {
+          "trial_id": "Callaghan 2021",
+          "pmids": [
+            "91300022"
+          ],
+          "in_pool_pmids": [
+            "91300022"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.0996,
+            "se": 0.1214,
+            "n_participants": 406
+          }
+        },
+        {
+          "trial_id": "Wijaya 2021",
+          "pmids": [
+            "91300037"
+          ],
+          "in_pool_pmids": [
+            "91300037"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "pragmatic_stepped_wedge"
+          },
+          "reporting_style": "sparse_short",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.0551,
+            "se": 0.08,
+            "n_participants": 887
+          }
+        },
+        {
+          "trial_id": "Boateng 2021",
+          "pmids": [
+            "91300027"
+          ],
+          "in_pool_pmids": [
+            "91300027"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.0356,
+            "se": 0.1157,
+            "n_participants": 351
+          }
+        },
+        {
+          "trial_id": "Nieminen 2023",
+          "pmids": [
+            "91300028"
+          ],
+          "in_pool_pmids": [
+            "91300028"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2988,
+            "se": 0.1677,
+            "n_participants": 309
+          }
+        },
+        {
+          "trial_id": "Vandenberg 2024",
+          "pmids": [
+            "91300006"
+          ],
+          "in_pool_pmids": [
+            "91300006"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2924,
+            "se": 0.0989,
+            "n_participants": 583
+          }
+        },
+        {
+          "trial_id": "Boateng 2016",
+          "pmids": [
+            "91300032"
+          ],
+          "in_pool_pmids": [
+            "91300032"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "retrospective_registry"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.0146,
+            "se": 0.08,
+            "n_participants": 1467
+          }
+        },
+        {
+          "trial_id": "Nieminen 2016",
+          "pmids": [
+            "91300021"
+          ],
+          "in_pool_pmids": [
+            "91300021"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.2673,
+            "se": 0.1821,
+            "n_participants": 263
+          }
+        },
+        {
+          "trial_id": "Castellanos 2024",
+          "pmids": [
+            "91300020"
+          ],
+          "in_pool_pmids": [
+            "91300020"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.3694,
+            "se": 0.1205,
+            "n_participants": 386
+          }
+        },
+        {
+          "trial_id": "Quispe 2023",
+          "pmids": [
+            "91300013"
+          ],
+          "in_pool_pmids": [
+            "91300013"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.3729,
+            "se": 0.0989,
+            "n_participants": 638
+          }
+        },
+        {
+          "trial_id": "Halvorsen 2015",
+          "pmids": [
+            "91300009"
+          ],
+          "in_pool_pmids": [
+            "91300009"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1981,
+            "se": 0.1574,
+            "n_participants": 313
+          }
+        },
+        {
+          "trial_id": "Suleiman 2024",
+          "pmids": [
+            "91300016"
+          ],
+          "in_pool_pmids": [
+            "91300016"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2934,
+            "se": 0.0992,
+            "n_participants": 558
+          }
+        },
+        {
+          "trial_id": "Suleiman 2014",
+          "pmids": [
+            "91300019"
+          ],
+          "in_pool_pmids": [
+            "91300019"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.3715,
+            "se": 0.105,
+            "n_participants": 492
+          }
+        },
+        {
+          "trial_id": "Sorensen 2023",
+          "pmids": [
+            "91300034"
+          ],
+          "in_pool_pmids": [
+            "91300034"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "retrospective_registry"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.1472,
+            "se": 0.08,
+            "n_participants": 934
+          }
+        },
+        {
+          "trial_id": "Novak 2017",
+          "pmids": [
+            "91300029"
+          ],
+          "in_pool_pmids": [
+            "91300029"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "retrospective_registry"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.0856,
+            "se": 0.08,
+            "n_participants": 2090
+          }
+        },
+        {
+          "trial_id": "Sato 2016",
+          "pmids": [
+            "91300012"
+          ],
+          "in_pool_pmids": [
+            "91300012"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4417,
+            "se": 0.1123,
+            "n_participants": 526
+          }
+        },
+        {
+          "trial_id": "Boateng 2015",
+          "pmids": [
+            "91300031"
+          ],
+          "in_pool_pmids": [
+            "91300031"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "retrospective_registry"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1131,
+            "se": 0.08,
+            "n_participants": 1389
+          }
+        },
+        {
+          "trial_id": "Park 2026",
+          "pmids": [
+            "91300003"
+          ],
+          "in_pool_pmids": [
+            "91300003"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1412,
+            "se": 0.155,
+            "n_participants": 288
+          }
+        },
+        {
+          "trial_id": "Nguyen 2018",
+          "pmids": [
+            "91300017"
+          ],
+          "in_pool_pmids": [
+            "91300017"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.417,
+            "se": 0.1705,
+            "n_participants": 296
+          }
+        },
+        {
+          "trial_id": "Bramwell 2026",
+          "pmids": [
+            "91300033"
+          ],
+          "in_pool_pmids": [
+            "91300033"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "retrospective_registry"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.0895,
+            "se": 0.0832,
+            "n_participants": 833
+          }
+        },
+        {
+          "trial_id": "Chatterjee 2019",
+          "pmids": [
+            "91300023"
+          ],
+          "in_pool_pmids": [
+            "91300023"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1884,
+            "se": 0.1273,
+            "n_participants": 517
+          }
+        },
+        {
+          "trial_id": "Tran 2015",
+          "pmids": [
+            "91300002"
+          ],
+          "in_pool_pmids": [
+            "91300002"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.3702,
+            "se": 0.1672,
+            "n_participants": 269
+          }
+        },
+        {
+          "trial_id": "Whitaker 2020",
+          "pmids": [
+            "91300024"
+          ],
+          "in_pool_pmids": [
+            "91300024"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.0658,
+            "se": 0.1726,
+            "n_participants": 274
+          }
+        },
+        {
+          "trial_id": "Novak 2015",
+          "pmids": [
+            "91300011"
+          ],
+          "in_pool_pmids": [
+            "91300011"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1099,
+            "se": 0.1503,
+            "n_participants": 388
+          }
+        },
+        {
+          "trial_id": "Bautista 2017",
+          "pmids": [
+            "91300008"
+          ],
+          "in_pool_pmids": [
+            "91300008"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "biomarker_substudy",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.2619,
+            "se": 0.1001,
+            "n_participants": 794
+          }
+        },
+        {
+          "trial_id": "Nguyen 2025",
+          "pmids": [
+            "91300026"
+          ],
+          "in_pool_pmids": [
+            "91300026"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "standard_clinic_visit",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.0859,
+            "se": 0.0982,
+            "n_participants": 506
+          }
+        },
+        {
+          "trial_id": "Lindqvist 2020",
+          "pmids": [
+            "91300025"
+          ],
+          "in_pool_pmids": [
+            "91300025"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "prospective_observational"
+          },
+          "reporting_style": "unstructured_standard",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1224,
+            "se": 0.1149,
+            "n_participants": 522
+          }
+        },
+        {
+          "trial_id": "Diallo 2024",
+          "pmids": [
+            "91300007"
+          ],
+          "in_pool_pmids": [
+            "91300007"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.4486,
+            "se": 0.11,
+            "n_participants": 455
+          }
+        },
+        {
+          "trial_id": "Halvorsen 2025",
+          "pmids": [
+            "91300015"
+          ],
+          "in_pool_pmids": [
+            "91300015"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "multicenter_rct"
+          },
+          "reporting_style": "structured_consort",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.3245,
+            "se": 0.0813,
+            "n_participants": 800
+          }
+        },
+        {
+          "trial_id": "Castellanos 2026",
+          "pmids": [
+            "91300036"
+          ],
+          "in_pool_pmids": [
+            "91300036"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "retrospective_registry"
+          },
+          "reporting_style": "sparse_short",
+          "surface_distractor": "electronic_adherence_cap",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1085,
+            "se": 0.08,
+            "n_participants": 1984
+          }
+        },
+        {
+          "trial_id": "Nguyen 2025a",
+          "pmids": [
+            "91300038"
+          ],
+          "in_pool_pmids": [
+            "91300038"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "study_design_stratum": "pragmatic_stepped_wedge"
+          },
+          "reporting_style": "sparse_short",
+          "surface_distractor": "telehealth_followup",
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.1262,
+            "se": 0.08,
+            "n_participants": 849
+          }
+        }
+      ]
+    }
+  ],
+  "renderer": {
+    "backend": "mlx",
+    "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+    "generated_date": "2026-12-27",
+    "total_elapsed_sec": 2352.1,
+    "n_total_per_scenario": 400,
+    "n_hard_neg_per_scenario": 100,
+    "template_fallbacks": {
+      "SYN01_CARDIO_SETTING": 0,
+      "SYN02_ONCO_FORMULATION": 0,
+      "SYN03_NEURO_HARM_SIGNAL": 0,
+      "SYN04_RESP_DESIGN_NOISE": 0
+    }
+  }
+}
