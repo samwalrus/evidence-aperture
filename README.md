@@ -263,12 +263,30 @@ An audit of all 38 CLEF TAR 2019 Intervention Cochrane reviews found **`0 / 38` 
 * **Uneven coverage depends on the ranker:** On `PMC13765097`, curcumin came late under `flash_lite` (`0%` at $K=25$, `32%` at $K=50$, best-found at `73%` by $K=100$), whereas an independent Round 4 MedCPT cross-encoder check found curcumin early (`36%` at $K=25$) and left omega-3 at `0%` instead. On `PMC13739964`, both `flash_lite` and MedCPT ranked RCTs ahead of retrospective cohorts early (though RCTs number only 3–4 trials).
 * **Magnitude of Stage 1 ranker gap on Dev-6 (note unequal seeds/feedback: zero-shot LLM vs 1-seed active TF-IDF):** `flash_lite` minus `greedy_max` on `sub_ge3` averaged **`+25.2` pts** (range `0.0` to `+46.2`) at `5%`, **`+22.8`** (`+12.5` to `+47.9`) at `K=25`, **`+20.7`** (`0.0` to `+32.3`) at `K=50`, and **`+13.0`** (`0.0` to `+39.7`) at `K=100` — confirming why Stage 1 ranker strength must be held fixed in a 2×2 test.
 
+* **Step 3 Dev-6 Stronger-Ranker & Shuffled Multi-Pass Check (`dev_step3_ranker_comparison.json`; strictly `dev_6_probed` only, 0 of 25 Test reviews touched):**
+
+| Stage-1 Ranker (Dev-6 Macro, $N=6$) | `AvgK(25,50,100)` `sub_ge3` | `AvgK` Trial Rec | `K=25` `sub_ge3` | `K=50` `sub_ge3` | `K=100` `sub_ge3` | `K=25` Worst $\ge 3$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `medcpt_ce_title` (open neural, title-only) | 32.8% | 30.7% | 12.7% | 34.2% | 51.5% | 4.2% |
+| `bge_reranker_v2_m3` (open neural, PICOS) | 37.2% | 35.5% | 27.9% | 35.3% | 48.3% | 17.5% |
+| `medcpt_ce_picos` (open neural, PICOS) | 43.2% | 43.0% | 24.1% | 42.5% | 63.1% | 7.5% |
+| `tfidf_greedy_max` (1-seed active learning) | 49.4% | 52.2% | 28.6% | 48.3% | 71.3% | 18.3% |
+| `g35_flash_lite_1pass_full` (bare API, 0 missing) | 67.6% | 66.1% | 50.6% | 66.5% | 85.8% | 38.2% |
+| `flash_lite_1pass_550c` (2026-12-25 probe) | 68.3% | 68.4% | 51.5% | 69.0% | 84.3% | 39.3% |
+| `g35_flash_lite_best_avail` (3p×3, 2p×2, 1p×1) | **71.8%** | **70.9%** | 52.9% | **73.4%** | **89.1%** | 37.7% |
+| `flash_lite_550c + medcpt_ce` (exact tie-break) | **72.2%** | **73.2%** | **58.4%** | 73.2% | 85.1% | **40.6%** |
+
+  * **Shuffled multi-pass averaging monotonically improves bare-API `gemini-3.5-flash-lite` (`0 / 197` trials memorized, 0 missing records):** On the 5 Dev reviews with $\ge 2$ passes, `1-pass → 2-pass` lifts `AvgK Sub` **`72.1% → 76.1%` (`+4.0 pts`; `K=50` `+7.1 pts`)**; on the 3 small post-cutoff reviews with 3 passes, `1-pass → 2-pass → 3-pass` rises **`68.5% → 72.4% → 74.0%` (`+5.5 pts`, `+8.2 pts` on the two non-ceiling reviews)** while multiplying unique top-100 score levels 2–4×.
+  * **Open neural cross-encoders fail standalone on multi-criterion Cochrane pools (`0%–8.7%` on `CD015443` / `CD015364`), even with `title_only` queries (`32.8%`).** Breaking ties inside multi-pass `gemini-3.5-flash-lite` with MedCPT *hurt* (`71.8% → 69.8%`) because weak neural scores degrade well-calibrated LLM scores on `CD015364`.
+  * **Stronger frontier model (`gemini-3.5-flash`, bare API, 20 RPD Free Tier cap):** Completed Pass 1 on `PMC13739964` (`286/286`, `0/29` memorized) and jumped to **`93.0%` `AvgK Sub`** (`K=50` & `K=100`: **`100.0%`**) vs `73.8%` for 3-pass `gemini-3.5-flash-lite` (`+19.2 pts`).
+  * **Remaining gaps justify testing interleaving in Step 4:** Small-trial reviews hit 100% at $K \ge 50$ once ranked well (`PMC13567361`, `PMC13853989`, `PMC13739964` under `gemini-3.5-flash`), but tight budgets ($K=25$) and trial-dense reviews keep large stratum disparities even after multi-pass/frontier ranking: `PMC13765097` 3-pass (`K=50`: `resveratrol` 73.3% vs **`omega_3` 22.5%**), `CD015443` 2-pass (`K=25`: `ivig`/`s1p` 100% vs **`cytotoxic` 5.0%**), `CD015364` (`K=100`: `9v` 100% vs **`2v_cervarix` 38.4%**), and `gemini-3.5-flash` on `PMC13739964` at `K=25` (`RCT` 100% vs **`prospective_cohort` 53.0%**).
+
 ### F. Pre-Specified 2×2 Go/No-Go Benchmark Protocol (Next Milestones)
 Algorithm tuning remains paused. Work proceeds in three strict steps:
 
 1. **Untouched Test set expanded (`Done` in `v1.2-test-expanded`):** Kept the 6 probed reviews as **`dev_6_probed`**, kept the 14 LLM-unseen reviews untouched (`test_14_unseen_by_llm`), and added **11 fresh strictly `CC-BY-4.0` 2026 reviews** (`test_2026_untouched`, zero TF-IDF or LLM runs) under our XML-verified pipeline (`843/843` verified links, `0` unverified) — giving **25 unseen Test reviews (`16` post-cutoff)** with real statistical power.
-2. **Dev-only stronger-ranker & multi-pass check (Next):** On the **6 Dev reviews only**, test shuffled multi-pass score averaging (via standalone `experiments/run_llm_ranker.py --n-passes 3`, zero missing scores) and a stronger ranker / within-top-group reranking to measure how much tie-breaking alone closes the gap before testing facets.
-3. **Single-shot unconfounded 2×2 Go/No-Go test on Test:**
+2. **Dev-only stronger-ranker & multi-pass check (`Done` on `dev_6_probed`):** Tested `MedCPT-Cross-Encoder` (PICOS & `title_only`), `BAAI/bge-reranker-v2-m3`, bare-API shuffled full-abstract multi-pass `gemini-3.5-flash-lite` (zero missing, `0/197` memorized), and `gemini-3.5-flash` Pass 1 (`PMC13739964`: `93.0%`). Confirmed multi-pass LLM averaging beats hybrid neural tie-breaking and that meaningful stratum disparities persist at tight budgets / trial-dense reviews (`K=25`, `PMC13765097`, `CD015443`, `CD015364`).
+3. **Single-shot unconfounded 2×2 Go/No-Go test on Test (Next):**
    * **Equalized cells:** Every method in the 2×2 (`{Weak TF-IDF ranker, Strong LLM ranker} × {No interleaving, Declared facets + interleaving}`) uses **identical starting seeds, seed exclusions, and label-feedback rules** (never mixing a zero-shot fixed order against a seeded active learner).
    * **Essential baselines Aperture must beat:**
      1. **Same strong ranker alone** (shuffled multi-pass averaged scores, zero facets).
@@ -287,9 +305,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev,synergy]"
 
-# Run unit & benchmark-integrity tests (21 tests: rAUC identity, Holder/Renyi + tempered optimum,
+# Run unit & benchmark-integrity tests (23 tests: rAUC identity, Holder/Renyi + tempered optimum,
 # sparse-facet boundedness, yield throttling, conditioned audit, DerSimonian-Laird, standalone NCBI XML parser,
-# strict zero-missing LLM evaluator, & 31-review ccby_v1 schema/license/link-consistency gates)
+# strict zero-missing LLM evaluator, Step-3 rate-limiter/tie-break helpers, zero-Test-peeking guard,
+# & 31-review ccby_v1 schema/license/link-consistency gates)
 pytest
 
 # Fetch PubMed titles & abstracts locally via standalone NCBI E-utilities (zero hardcoded paths)
@@ -309,8 +328,11 @@ python experiments/run_ccby_benchmark_diagnostic.py
 # Recompute Dev-6 LLM summary directly from committed PMID-only score maps (zero abstract text)
 python experiments/rescore_dev_llm_summary.py
 
-# Run standalone shuffled multi-pass zero-shot LLM screening on any ccby_v1 review (OpenAI, Gemini, Ollama)
-python experiments/run_llm_ranker.py --provider ollama --model qwen2.5:14b --n-passes 3 --review-id PMC13765097 --output data/llm_out.json
+# Recompute unified Step-3 Dev-6 multi-ranker comparison from committed PMID-only score maps
+python experiments/summarize_step3_dev.py
+
+# Run standalone shuffled multi-pass zero-shot LLM screening on any dev_6_probed review (OpenAI, Gemini, Ollama)
+python experiments/run_llm_ranker.py --provider gemini --model gemini-3.5-flash-lite --n-passes 3 --rpm 10 --review-id PMC13765097 --output data/llm_out.json
 
 # Run the 40-fresh-seed synthetic benchmark + dead-facet & sparse-facet stress tests
 python experiments/run_synthetic_demo.py --n-total 2000 --n-seeds 40 --seed-offset 1000

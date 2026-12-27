@@ -805,7 +805,7 @@
     <div class="card">
       <div class="tabs" id="benchTabs">
         <button class="tab active" data-bench="ccby20">31-Review CC-BY v1.2 (20-Rev Diag)</button>
-        <button class="tab" data-bench="llm">Dev-6 Single-Pass LLM Probe</button>
+        <button class="tab" data-bench="llm">Step 3: Dev-6 Multi-Ranker Check</button>
         <button class="tab" data-bench="clef5">5-Review CLEF Kill Test</button>
         <button class="tab" data-bench="synth">40 Fresh Synthetic Seeds</button>
         <button class="tab" data-bench="dead">Dead &amp; Sparse Stress Tests</button>
@@ -826,22 +826,22 @@
 
     <div class="grid-3">
       <div class="phase-card done">
-        <span class="badge emerald">Done &middot; XML Audit &amp; 2026 Test Expansion</span>
-        <h3><code>ccby_v1.2</code> (31 Reviews &middot; 6 Dev / 25 Test)</h3>
+        <span class="badge emerald">Done &middot; XML Audit, Test-25 &amp; Dev-6 Stage-1 Check</span>
+        <h3><code>ccby_v1.2</code> (31 Reviews) + Step 3 Dev-6 Ranker Suite</h3>
         <ul>
-          <li>Repaired all 20 original reviews and curated <strong>11 brand-new strictly CC-BY-4.0 2026 Test reviews</strong> directly from source JATS XMLs (<strong>843 / 843 verified links, 0 unverified</strong> via <code>verify_ccby_against_xml.py</code>; <code>21 / 21</code> tests passing).</li>
-          <li>Replaced hardcoded paths with standalone NCBI E-utilities fetcher; committed Dev-6 PMID-only score maps (<code>dev_flash_lite_scores/</code>) and upgraded <code>run_llm_ranker.py</code> to shuffled multi-pass scoring with zero-missing enforcement.</li>
-          <li>Split locked: <code>6 Dev</code> (<code>dev_6_probed</code>), <code>14 Test</code> unseen by LLMs, and <strong><code>11 Test-2026-Untouched</code></strong> (zero TF-IDF or LLM runs) = <strong>25 Test reviews (16 post-cutoff)</strong>.</li>
+          <li>Repaired all 20 original reviews and curated <strong>11 brand-new CC-BY-4.0 2026 Test reviews</strong> (<code>843 / 843</code> XML-verified links, <code>23 / 23</code> tests passing including automated zero-Test-peeking check).</li>
+          <li><strong>Step 3 Dev-6 Stage-1 check (0 / 25 Test reviews touched):</strong> benchmarked <code>MedCPT-Cross-Encoder</code> (PICOS &amp; title-only), <code>BGE-reranker-v2-m3</code>, bare-API shuffled full-abstract multi-pass <code>gemini-3.5-flash-lite</code> (0 missing, <code>0 / 197</code> memorized), and <code>gemini-3.5-flash</code> Pass 1 on <code>PMC13739964</code> (<code>93.0%</code>).</li>
+          <li>Confirmed shuffled multi-pass averaging helps monotonically (<code>+4.0 pts</code> 1&rarr;2 passes across 5 reviews; <code>+5.5 pts</code> 1&rarr;3 passes across 3 small reviews), open cross-encoders collapse standalone on complex Cochrane pools, and tight-budget/trial-dense stratum gaps still persist.</li>
         </ul>
       </div>
 
       <div class="phase-card next">
-        <span class="badge amber">Next &middot; Dev Ranker Check &amp; Single-Shot 2&times;2</span>
+        <span class="badge amber">Next &middot; Single-Shot Equalized 2&times;2 on Test-25</span>
         <h3>Strong Ranker + Interleaving vs. Plain Turn-Taking</h3>
         <ul>
-          <li><strong>Step 1 (Dev-only ranker check):</strong> Test shuffled multi-pass averaging (<code>--n-passes 3</code>) and stronger/reranked Stage 1 models on the <strong>6 Dev reviews only</strong>.</li>
-          <li><strong>Step 2 (Equalized 2&times;2 on 25-review Test):</strong> Same seeds, exclusions, and feedback in every cell; compare <strong>Strong ranker alone</strong>, <strong>plain turn-taking over declared facets</strong>, <strong>one LLM query per facet + turn-taking</strong>, <code>xQuAD</code>, and Aperture.</li>
-          <li><strong>Power &amp; safety:</strong> Report all 25 Test reviews, the 16 post-cutoff reviews, and formal pre-specified subgroup axes separately.</li>
+          <li><strong>Step 4 (Equalized 2&times;2 on 25-review Test):</strong> Same starting seeds, seed exclusions, and label feedback in every cell; compare <strong>frozen multi-pass strong LLM ranker alone</strong>, <strong>plain turn-taking over declared facets</strong>, <strong>one LLM query per facet + turn-taking</strong>, <code>xQuAD</code>, and Aperture.</li>
+          <li><strong>Budget &amp; ceiling check:</strong> Report <code>K_avg(25, 50, 100)</code>, tight-budget <code>K=25</code>, all 25 Test reviews, the 16 post-cutoff reviews, and formal pre-specified subgroup axes separately.</li>
+          <li><strong>Provenance:</strong> Commit PMID-only score maps and facet-extraction error checks (zero abstract text).</li>
         </ul>
       </div>
 
@@ -1155,37 +1155,40 @@ const BENCH_VIEWS = {
     </div>
   `,
   llm: `
-    <span class="badge indigo">Dev-6 Single-Pass <code>flash_lite</code> Probe (9,985 / 10,000 Repaired Records Scored; PMID Maps Committed) + 20-Review Recognition Check</span>
-    <h3>Observation: Single-Pass <code>flash_lite</code> Ties Many Records at the Top, and Tight Budgets Cut Into the Tie</h3>
+    <span class="badge indigo">Step 3 Dev-Only Stage-1 Ranker Suite (<code>dev_6_probed</code> Only &middot; 0 / 25 Test Reviews Touched &middot; All PMID-Only Score Maps Committed)</span>
+    <h3>Stronger &amp; Multi-Pass Stage-1 Rankers Close Part of the Gap &mdash; Tight-Budget &amp; Trial-Dense Stratum Gaps Persist</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      <strong>Title-only review recognition scored against truth trials:</strong> <code>flash_lite</code> matched 2/26 trials in <code>CD015207</code> and 1/10 in <code>CD012623</code> (2/10 pre-cutoff); <code>flash</code> matched 8/26 in <code>CD015207</code> and 15/41 in <code>CD004065</code> (2/10 pre-cutoff); 0/10 post-cutoff for both. <em>Caveat: does not rule out primary-trial memorization.</em><br/>
-      <strong>Dev-6 screening probe (recomputed from committed <code>dev_flash_lite_scores/</code> via <code>rescore_dev_llm_summary.py</code>):</strong> When every relevant record scores &ge;90, reading the whole top group finds them all. When relevant records sit <em>outside</em> the top group, reading past M<sub>90</sub> still misses them (<code>PMC13765097</code>: 57% trials at K=100 despite M<sub>90</sub>=63). Curcumin came late under <code>flash_lite</code> (0% at K=25, 32% at K=50, 73% at K=100), whereas an independent MedCPT cross-encoder found curcumin early (36% at K=25) and put omega-3 at 0% instead: <strong>uneven coverage repeats, and which stratum comes late depends on the ranker</strong>.
+      <strong>Shuffled multi-pass averaging helps monotonically (bare API <code>gemini-3.5-flash-lite</code>, full abstracts, zero missing records, <code>0 / 197</code> trials memorized):</strong> across 5 paired Dev reviews with &ge;2 passes, <code>1-pass &rarr; 2-pass</code> lifts <code>AvgK Sub</code> <strong>72.1% &rarr; 76.1% (+4.0 pts; K=50 +7.1 pts)</strong>; across the 3 small post-cutoff reviews, <code>1 &rarr; 2 &rarr; 3 passes</code> rises <strong>68.5% &rarr; 72.4% &rarr; 74.0% (+5.5 pts)</strong> while cutting max-score ties.<br/>
+      <strong>Open cross-encoders fail standalone on complex Cochrane protocols:</strong> <code>MedCPT-Cross-Encoder</code> (43.2% PICOS, 32.8% title-only) and <code>BGE-reranker-v2-m3</code> (37.2%) collapse (0%&ndash;8.7%) on <code>CD015443</code>/<code>CD015364</code>. Breaking ties inside single-pass <code>flash_lite</code> with MedCPT helped (+3.9 pts to 72.2%), but applying MedCPT on top of multi-pass <code>gemini-3.5-flash-lite</code> hurt (&minus;2.0 pts).<br/>
+      <strong>Frontier model tier (<code>gemini-3.5-flash</code>, 20 RPD Free Tier cap):</strong> completed Pass 1 on <code>PMC13739964</code> (286/286, 0/29 memorized) and jumped to <strong>93.0% AvgK Sub</strong> (K=50 &amp; K=100: <strong>100.0%</strong>) vs 73.8% for 3-pass <code>flash-lite</code> (+19.2 pts)&mdash;yet at <strong>K=25</strong>, <code>prospective_cohort</code> still trailed <code>RCT</code> (53.0% vs 100.0%).
     </p>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Dev Review (Split, <em>N</em>)</th>
-            <th class="num">Top &ge;90 (pos/uniq)</th>
-            <th class="num">avgK(25,50,100)</th>
-            <th>5% (<code>sub_ge3</code>, worst &ge;3)</th>
-            <th>K = 25 (<code>sub_ge3</code>, worst &ge;3)</th>
-            <th>K = 50 (<code>sub_ge3</code>, worst &ge;3)</th>
-            <th>K = 100 (<code>sub_ge3</code>, worst &ge;3)</th>
+            <th>Stage-1 Ranker (Dev-6 Macro, <em>N</em> = 6)</th>
+            <th class="num">AvgK(25,50,100) Sub</th>
+            <th class="num">AvgK Trial Rec</th>
+            <th class="num">K = 25 Sub</th>
+            <th class="num">K = 50 Sub</th>
+            <th class="num">K = 100 Sub</th>
+            <th class="num">K = 25 Worst &ge;3</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="hi-row"><td><strong>PMC13567361</strong> (post, 341)</td><td class="num">16 (9/9)</td><td class="num"><strong>100.0%</strong></td><td>100.0% (100%)</td><td>100.0% (100%)</td><td>100.0% (100%)</td><td>100.0% (100%)</td></tr>
-          <tr><td><strong>PMC13853989</strong> (post, 2,313)</td><td class="num">61 (9/9)</td><td class="num">84.2%</td><td>100.0% (100%)</td><td>60.5% (India: 55%)</td><td>92.2% (India: 88%)</td><td>100.0% (100%)</td></tr>
-          <tr><td><strong>PMC13739964</strong> (post, 286)</td><td class="num">45 (23/27)</td><td class="num">86.5%</td><td>50.0% (retro: 29%)</td><td>75.3% (retro: 57%)</td><td>89.8% (prosp: 80%)</td><td>94.2% (prosp: 88%)</td></tr>
-          <tr><td><strong>CD015443</strong> (pre, 3,046)</td><td class="num">106 (26/27)</td><td class="num">64.9%</td><td>100.0% (100%)</td><td>33.1% (cytotoxic: 22%)</td><td>63.7% (cytotoxic: 52%)</td><td>98.1% (cytotoxic: 97%)</td></tr>
-          <tr class="warn-row"><td><strong>PMC13765097</strong> (post, 454)</td><td class="num">63 (20/48)</td><td class="num">39.7%</td><td>19.5% (curcumin: 0%)</td><td>22.5% (curcumin: 0%)</td><td>37.9% (omega_3: 25%)</td><td>58.6% (omega_3: 45%)</td></tr>
-          <tr class="warn-row"><td><strong>CD015364</strong> (post, 3,560)</td><td class="num">314 (124/137)</td><td class="num">34.4%</td><td>87.1% (4v: 70%)</td><td>17.5% (cecolin_2v: 2%)</td><td>30.6% (cecolin_2v: 18%)</td><td>55.1% (4v: 43%)</td></tr>
+          <tr class="warn-row"><td><code>medcpt_ce_title</code> (open neural, title-only)</td><td class="num">32.8%</td><td class="num">30.7%</td><td class="num">12.7%</td><td class="num">34.2%</td><td class="num">51.5%</td><td class="num">4.2%</td></tr>
+          <tr class="warn-row"><td><code>bge_reranker_v2_m3</code> (open neural, PICOS)</td><td class="num">37.2%</td><td class="num">35.5%</td><td class="num">27.9%</td><td class="num">35.3%</td><td class="num">48.3%</td><td class="num">17.5%</td></tr>
+          <tr><td><code>medcpt_ce_picos</code> (open neural, PICOS)</td><td class="num">43.2%</td><td class="num">43.0%</td><td class="num">24.1%</td><td class="num">42.5%</td><td class="num">63.1%</td><td class="num">7.5%</td></tr>
+          <tr><td><code>tfidf_greedy_max</code> (1-seed active, 10 seeds)</td><td class="num">49.4%</td><td class="num">52.2%</td><td class="num">28.6%</td><td class="num">48.3%</td><td class="num">71.3%</td><td class="num">18.3%</td></tr>
+          <tr><td><code>g35_flash_lite_1pass_full</code> (bare API, 0 missing)</td><td class="num">67.6%</td><td class="num">66.1%</td><td class="num">50.6%</td><td class="num">66.5%</td><td class="num">85.8%</td><td class="num">38.2%</td></tr>
+          <tr><td><code>flash_lite_1pass_550c</code> (2026-12-25 probe)</td><td class="num">68.3%</td><td class="num">68.4%</td><td class="num">51.5%</td><td class="num">69.0%</td><td class="num">84.3%</td><td class="num">39.3%</td></tr>
+          <tr class="hi-row"><td><strong><code>g35_flash_lite_best_avail</code></strong> (3p&times;3, 2p&times;2, 1p&times;1)</td><td class="num"><strong>71.8%</strong></td><td class="num"><strong>70.9%</strong></td><td class="num">52.9%</td><td class="num"><strong>73.4%</strong></td><td class="num"><strong>89.1%</strong></td><td class="num">37.7%</td></tr>
+          <tr class="hi-row"><td><strong><code>flash_lite_550c + medcpt_ce</code></strong> (exact tie-break)</td><td class="num"><strong>72.2%</strong></td><td class="num"><strong>73.2%</strong></td><td class="num"><strong>58.4%</strong></td><td class="num">73.2%</td><td class="num">85.1%</td><td class="num"><strong>40.6%</strong></td></tr>
         </tbody>
       </table>
     </div>
     <div class="callout amber" style="margin-top:12px;">
-      <strong>Provenance note:</strong> Collected on 2026-12-25 via a single-pass agent workflow (PMID-order batches of 30, 550-char abstracts, 15 records unscored after pool window repairs). Dev-6 gain over 1-seed TF-IDF <code>greedy_max</code> on <code>sub_ge3</code>: mean +25.2 pts (0.0 to +46.2) at 5%, +22.8 (+12.5 to +47.9) at K=25, +20.7 (0.0 to +32.3) at K=50, +13.0 (0.0 to +39.7) at K=100 (unequal seeds/feedback; to be equalized in the 2&times;2).
+      <strong>Where gaps still remain (justifying Step 4):</strong> Small-trial reviews saturate at K&ge;50 once ranked well (<code>PMC13567361</code>, <code>PMC13853989</code>, <code>PMC13739964</code> under <code>gemini-3.5-flash</code>). On tight budgets (K=25) and trial-dense reviews, large stratum disparities persist after multi-pass scoring: <code>PMC13765097</code> 3-pass (K=50: <code>resveratrol</code> 73.3% vs <strong><code>omega_3</code> 22.5%</strong>), <code>CD015443</code> 2-pass (K=25: <code>ivig</code>/<code>s1p</code> 100% vs <strong><code>cytotoxic</code> 5.0%</strong>), and <code>CD015364</code> (K=100: <code>9v</code> 100% vs <strong><code>2v_cervarix</code> 38.4%</strong>). Free-tier quota caps (20 RPD <code>flash</code>, 500 RPD <code>flash-lite</code>) are documented in <code>dev_step3_ranker_comparison.json</code>.
     </div>
   `,
   clef5: `

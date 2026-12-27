@@ -129,8 +129,36 @@ python experiments/run_llm_ranker.py --provider ollama --model qwen2.5:14b \
 | `PMC13765097` (`post`, 454) | 63 (20/48) | 39.7% | 19.5% (`curcumin`: 0%) | 22.5% (`curcumin`: 0%) | 37.9% (`omega_3`: 25%) | 58.6% (`omega_3`: 45%) | **Ranking failure:** 28/48 positives sit below 90; curcumin comes late here (73% by $K=100$), whereas MedCPT put omega-3 late instead |
 | `CD015364` (`post`, 3,560) | 314 (124/137) | 34.4% | 87.1% (`4v`: 70%) | 17.5% (`cecolin_2v`: 2%) | 30.6% (`cecolin_2v`: 18%) | 55.1% (`4v`: 43%) | Repaired XML links (137 distinct papers, 139 links); large tie ($M=314$) |
 
+### 3. Step 3 Dev-Only Stage-1 Stronger-Ranker & Shuffled Multi-Pass Check (`dev_step3_ranker_comparison.json`)
+
+Strictly restricted to the **6 Dev reviews (`eval_split == "dev_6_probed"`; 0 of 25 Test reviews touched)**, we evaluated local open-weights neural cross-encoders (`ncbi/MedCPT-Cross-Encoder` PICOS & `title_only`, `BAAI/bge-reranker-v2-m3`), bare-API shuffled full-abstract **`gemini-3.5-flash-lite`** (zero missing records, `0 / 197` memorized trials across all 6 reviews), and a frontier-tier **`gemini-3.5-flash`** check (AI Studio Free Tier caps: `20 RPD` on `gemini-3.5-flash`, `500 RPD` on `gemini-3.5-flash-lite`):
+
+| Stage-1 Ranker (Dev-6 Macro, $N = 6$ unless noted) | `AvgK(25,50,100)` `sub_ge3` | `AvgK` Trial Rec | `K=25` `sub_ge3` | `K=50` `sub_ge3` | `K=100` `sub_ge3` | `K=25` Worst $\ge 3$ |
+|---|---:|---:|---:|---:|---:|---:|
+| `medcpt_ce_title` (open neural, title-only query) | 32.8% | 30.7% | 12.7% | 34.2% | 51.5% | 4.2% |
+| `bge_reranker_v2_m3` (open neural, PICOS query) | 37.2% | 35.5% | 27.9% | 35.3% | 48.3% | 17.5% |
+| `medcpt_ce_picos` (open neural, PICOS query) | 43.2% | 43.0% | 24.1% | 42.5% | 63.1% | 7.5% |
+| `tfidf_greedy_max` (1-seed active learning, 10 seeds) | 49.4% | 52.2% | 28.6% | 48.3% | 71.3% | 18.3% |
+| `g35_flash_lite_1pass_full` (bare API, shuffled, 0 missing) | 67.6% | 66.1% | 50.6% | 66.5% | 85.8% | 38.2% |
+| `flash_lite_1pass_550c` (2026-12-25 single-pass probe) | 68.3% | 68.4% | 51.5% | 69.0% | 84.3% | 39.3% |
+| `flash_lite_550c + bge_v2_m3` (exact tie-break) | 69.9% | 71.4% | 55.5% | 71.2% | 83.1% | 40.6% |
+| `g35_flash_lite_best_avail` (3p×3, 2p×2, 1p×1; 0 missing) | **71.8%** | **70.9%** | 52.9% | **73.4%** | **89.1%** | 37.7% |
+| `flash_lite_550c + medcpt_ce` (exact tie-break) | **72.2%** | **73.2%** | **58.4%** | 73.2% | 85.1% | **40.6%** |
+
+**Paired ablations & key empirical findings:**
+- **Shuffled multi-pass averaging helps monotonically and shrinks ties:**
+  - *Paired 5 Dev reviews with $\ge 2$ passes* (`PMC13739964`, `PMC13567361`, `PMC13765097`, `PMC13853989`, `CD015443`): `1-pass` `72.1%` → `2-pass` **`76.1%` (`+4.0 pts`)**; `K=50` jumps `71.6% → 78.7%` (`+7.1 pts`); `K=100` reaches `90.8%`.
+  - *Paired 3 small post-cutoff Dev reviews with 3 passes* (`PMC13739964`, `PMC13567361`, `PMC13765097`): `1-pass` `68.5%` → `2-pass` `72.4%` (`+3.9 pts`) → `3-pass` **`74.0%` (`+5.5 pts` overall; `+8.2 pts` across the two non-ceiling reviews)**.
+- **Open neural cross-encoders fail standalone on complex Cochrane pools (`0%–8.7%` on `CD015443`, `CD015364`):** shortening queries to `title_only` worsened MedCPT (`43.2% → 32.8%`), showing the bottleneck is structured multi-criterion eligibility rather than query length. Applying MedCPT tie-breaking on top of multi-pass `gemini-3.5-flash-lite` actually *hurt* (`71.8% → 69.8%`, `-8.0 pts` on `CD015364`).
+- **Frontier tier (`gemini-3.5-flash`) delivers a large jump where quota permits:** on `PMC13739964` (`N=286`, `0/29` memorized, completed Pass 1 before the 20 RPD Free Tier cap), `gemini-3.5-flash` reached **`93.0%` `AvgK Sub`** (`K=25`: `79.1%`, `K=50`: **`100.0%`**, `K=100`: **`100.0%`**) vs `73.8%` for 3-pass `gemini-3.5-flash-lite` (`+19.2 pts`).
+- **Where clinical stratum gaps STILL persist after stronger/multi-pass Stage-1 ranking:** on small-trial reviews (`PMC13567361`, `PMC13853989`, and `PMC13739964` under `gemini-3.5-flash`), `K=50/100` hit 100% ceiling. At tight budgets (`K=25`) or trial-dense reviews, large disparities remain: `PMC13765097` 3-pass (`K=50`: `resveratrol` 73.3% vs **`omega_3` 22.5%**; `K=100`: 91.7% vs 51.9%), `CD015443` 2-pass (`K=25`: `ivig`/`s1p` 100% vs **`cytotoxic` 5.0%**, `glatiramer` 10.0%), `CD015364` 1-pass (`K=100`: `9v` 100% vs **`2v_cervarix` 38.4%**), and even `gemini-3.5-flash` on `PMC13739964` at `K=25` (`RCT` 100% vs **`prospective_cohort` 53.0%**).
+
 ## Committed Diagnostic & Score Artifacts (Zero Abstract Text)
 
-- `dev_flash_lite_scores/*.scores.json.gz`: Per-record PMID→score maps for all 6 Dev reviews (`zero` abstract text) + `memorization_20_reviews_raw.json`.
+- `dev_flash_lite_scores/*.scores.json.gz`: Single-pass 550-char probe PMID→score maps (`dev_6_probed` only) + `memorization_20_reviews_raw.json`.
+- `dev_gemini35_flash_lite_multipass_scores/*.scores.json.gz`: Bare-API `gemini-3.5-flash-lite` shuffled full-abstract multi-pass PMID→score maps (including individual pass arrays so 1/2/3-pass metrics are independently recomputable; `dev_6_probed` only, zero missing records).
+- `dev_gemini35_flash_full_scores/PMC13739964.scores.json.gz`: Bare-API `gemini-3.5-flash` Pass 1 PMID→score map (`286/286`, zero missing).
+- `dev_medcpt_ce_scores/`, `dev_medcpt_ce_title_scores/`, `dev_bge_reranker_v2_m3_scores/`: Local open-weights cross-encoder PMID→score maps (`dev_6_probed` only).
+- `dev_step3_ranker_comparison.json`: Unified Step-3 Dev-6 multi-ranker comparison generated by `experiments/build_step3_dev_report.py`.
 - `llm_diagnostic_summary.json`: Recomputed deterministically from `dev_flash_lite_scores/` via `experiments/rescore_dev_llm_summary.py`.
-- `baseline_diagnostic_summary.json`: Recomputed via `experiments/run_ccby_benchmark_diagnostic.py` across all 20 reviews (`K_avg_25_50_100`, `5%`, `10%`, `K=25, 50, 100`, and `Dev-6` / `Test-14` / `pre` / `post` splits).
+- `baseline_diagnostic_summary.json`: Recomputed via `experiments/run_ccby_benchmark_diagnostic.py` across the 20 original reviews (`K_avg_25_50_100`, `5%`, `10%`, `K=25, 50, 100`, and `Dev-6` / `Test-14` / `pre` / `post` splits; the 11 `test_2026_untouched` reviews remain untouched).

@@ -1,0 +1,3554 @@
+{
+  "description": "Step 3 Dev-6 Stage-1 ranker & shuffled multi-pass scoring diagnostic on benchmarks/ccby_v1/ (strictly restricted to eval_split='dev_6_probed'; 0 of 25 Test reviews touched).",
+  "run_date": "2026-12-27",
+  "dev_reviews": [
+    "CD015443_PMC11384553",
+    "CD015364_PMC12640750",
+    "PMC13567361",
+    "PMC13765097",
+    "PMC13739964",
+    "PMC13853989"
+  ],
+  "g35_flash_lite_passes_completed": {
+    "CD015443_PMC11384553": 2,
+    "CD015364_PMC12640750": 1,
+    "PMC13567361": 3,
+    "PMC13765097": 3,
+    "PMC13739964": 3,
+    "PMC13853989": 2
+  },
+  "g35_flash_lite_memorization_dev6": {
+    "CD015443_PMC11384553": {
+      "familiar_with_review": false,
+      "n_recalled": 0,
+      "n_matched_truth": 0,
+      "n_total_truth_trials": 23,
+      "matched_trials": []
+    },
+    "CD015364_PMC12640750": {
+      "familiar_with_review": false,
+      "n_recalled": 0,
+      "n_matched_truth": 0,
+      "n_total_truth_trials": 63,
+      "matched_trials": []
+    },
+    "PMC13567361": {
+      "familiar_with_review": false,
+      "n_recalled": 0,
+      "n_matched_truth": 0,
+      "n_total_truth_trials": 11,
+      "matched_trials": []
+    },
+    "PMC13765097": {
+      "familiar_with_review": false,
+      "n_recalled": 0,
+      "n_matched_truth": 0,
+      "n_total_truth_trials": 59,
+      "matched_trials": []
+    },
+    "PMC13739964": {
+      "familiar_with_review": false,
+      "n_recalled": 0,
+      "n_matched_truth": 0,
+      "n_total_truth_trials": 29,
+      "matched_trials": []
+    },
+    "PMC13853989": {
+      "familiar_with_review": false,
+      "n_recalled": 0,
+      "n_matched_truth": 0,
+      "n_total_truth_trials": 12,
+      "matched_trials": []
+    }
+  },
+  "quota_notes": {
+    "gemini_3_5_flash": "AI Studio Free Tier daily cap = 20 RPD (mapped to gemini-3.6-flash); completed full Pass 1 of PMC13739964 (286/286 records, 0 missing).",
+    "gemini_3_5_flash_lite": "AI Studio Free Tier daily cap = 500 RPD; completed 3 passes on PMC13739964, PMC13567361, PMC13765097; 2 passes on PMC13853989, CD015443; 1 pass on CD015364 (+ 2,499/3,560 of Pass 2 checkpointed locally)."
+  },
+  "macro_dev6": {
+    "tfidf_greedy_max": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.4943,
+      "avgK_trial_rec": 0.5223,
+      "K25_sub_ge3": 0.2865,
+      "K50_sub_ge3": 0.483,
+      "K100_sub_ge3": 0.7134,
+      "K25_worst_ge3": 0.1826,
+      "K50_worst_ge3": 0.3933
+    },
+    "medcpt_ce_title": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.328,
+      "avgK_trial_rec": 0.3069,
+      "K25_sub_ge3": 0.1268,
+      "K50_sub_ge3": 0.3417,
+      "K100_sub_ge3": 0.5153,
+      "K25_worst_ge3": 0.0417,
+      "K50_worst_ge3": 0.2229
+    },
+    "bge_reranker_v2_m3": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.372,
+      "avgK_trial_rec": 0.3552,
+      "K25_sub_ge3": 0.2792,
+      "K50_sub_ge3": 0.3534,
+      "K100_sub_ge3": 0.4834,
+      "K25_worst_ge3": 0.175,
+      "K50_worst_ge3": 0.25
+    },
+    "medcpt_ce_picos": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.4323,
+      "avgK_trial_rec": 0.4299,
+      "K25_sub_ge3": 0.2407,
+      "K50_sub_ge3": 0.4252,
+      "K100_sub_ge3": 0.631,
+      "K25_worst_ge3": 0.075,
+      "K50_worst_ge3": 0.2781
+    },
+    "g35_flash_lite_1pass_full": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.6761,
+      "avgK_trial_rec": 0.6613,
+      "K25_sub_ge3": 0.5056,
+      "K50_sub_ge3": 0.6649,
+      "K100_sub_ge3": 0.8578,
+      "K25_worst_ge3": 0.3822,
+      "K50_worst_ge3": 0.5523
+    },
+    "flash_lite_1pass_550c": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.6829,
+      "avgK_trial_rec": 0.6838,
+      "K25_sub_ge3": 0.515,
+      "K50_sub_ge3": 0.6905,
+      "K100_sub_ge3": 0.8433,
+      "K25_worst_ge3": 0.3928,
+      "K50_worst_ge3": 0.6047
+    },
+    "flash_lite_550c_plus_bge_tb": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.6994,
+      "avgK_trial_rec": 0.7137,
+      "K25_sub_ge3": 0.5552,
+      "K50_sub_ge3": 0.7119,
+      "K100_sub_ge3": 0.8312,
+      "K25_worst_ge3": 0.4056,
+      "K50_worst_ge3": 0.5664
+    },
+    "g35_flash_lite_best_avail": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.718,
+      "avgK_trial_rec": 0.7089,
+      "K25_sub_ge3": 0.5291,
+      "K50_sub_ge3": 0.734,
+      "K100_sub_ge3": 0.8908,
+      "K25_worst_ge3": 0.3774,
+      "K50_worst_ge3": 0.6125
+    },
+    "g35_flash_lite_best_plus_medcpt_tb": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.6984,
+      "avgK_trial_rec": 0.7065,
+      "K25_sub_ge3": 0.5044,
+      "K50_sub_ge3": 0.7057,
+      "K100_sub_ge3": 0.8851,
+      "K25_worst_ge3": 0.325,
+      "K50_worst_ge3": 0.5201
+    },
+    "flash_lite_550c_plus_medcpt_tb": {
+      "n_reviews": 6,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "CD015364_PMC12640750",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.7223,
+      "avgK_trial_rec": 0.7319,
+      "K25_sub_ge3": 0.5835,
+      "K50_sub_ge3": 0.7318,
+      "K100_sub_ge3": 0.8514,
+      "K25_worst_ge3": 0.4056,
+      "K50_worst_ge3": 0.5639
+    }
+  },
+  "paired_multipass_5reviews": {
+    "review_ids": [
+      "CD015443_PMC11384553",
+      "PMC13567361",
+      "PMC13765097",
+      "PMC13739964",
+      "PMC13853989"
+    ],
+    "g35_flash_lite_1pass_full": {
+      "n_reviews": 5,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.7208,
+      "avgK_trial_rec": 0.7167,
+      "K25_sub_ge3": 0.5674,
+      "K50_sub_ge3": 0.7156,
+      "K100_sub_ge3": 0.8792,
+      "K25_worst_ge3": 0.4453,
+      "K50_worst_ge3": 0.6128
+    },
+    "g35_flash_lite_2pass_full": {
+      "n_reviews": 5,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.7614,
+      "avgK_trial_rec": 0.7622,
+      "K25_sub_ge3": 0.589,
+      "K50_sub_ge3": 0.7873,
+      "K100_sub_ge3": 0.9079,
+      "K25_worst_ge3": 0.4093,
+      "K50_worst_ge3": 0.6645
+    },
+    "flash_lite_1pass_550c": {
+      "n_reviews": 5,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.7506,
+      "avgK_trial_rec": 0.753,
+      "K25_sub_ge3": 0.5828,
+      "K50_sub_ge3": 0.7673,
+      "K100_sub_ge3": 0.9018,
+      "K25_worst_ge3": 0.4681,
+      "K50_worst_ge3": 0.689
+    },
+    "flash_lite_550c_plus_medcpt_tb": {
+      "n_reviews": 5,
+      "review_ids": [
+        "CD015443_PMC11384553",
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964",
+        "PMC13853989"
+      ],
+      "avgK_sub_ge3": 0.7921,
+      "avgK_trial_rec": 0.8062,
+      "K25_sub_ge3": 0.6682,
+      "K50_sub_ge3": 0.801,
+      "K100_sub_ge3": 0.907,
+      "K25_worst_ge3": 0.4867,
+      "K50_worst_ge3": 0.6767
+    }
+  },
+  "paired_multipass_3small_reviews": {
+    "review_ids": [
+      "PMC13567361",
+      "PMC13765097",
+      "PMC13739964"
+    ],
+    "g35_flash_lite_1pass_full": {
+      "n_reviews": 3,
+      "review_ids": [
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964"
+      ],
+      "avgK_sub_ge3": 0.6852,
+      "avgK_trial_rec": 0.6703,
+      "K25_sub_ge3": 0.5367,
+      "K50_sub_ge3": 0.6777,
+      "K100_sub_ge3": 0.8412,
+      "K25_worst_ge3": 0.4242,
+      "K50_worst_ge3": 0.5852
+    },
+    "g35_flash_lite_2pass_full": {
+      "n_reviews": 3,
+      "review_ids": [
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964"
+      ],
+      "avgK_sub_ge3": 0.7239,
+      "avgK_trial_rec": 0.7023,
+      "K25_sub_ge3": 0.5702,
+      "K50_sub_ge3": 0.7384,
+      "K100_sub_ge3": 0.8632,
+      "K25_worst_ge3": 0.4154,
+      "K50_worst_ge3": 0.5742
+    },
+    "g35_flash_lite_3pass_full": {
+      "n_reviews": 3,
+      "review_ids": [
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964"
+      ],
+      "avgK_sub_ge3": 0.7398,
+      "avgK_trial_rec": 0.7217,
+      "K25_sub_ge3": 0.5811,
+      "K50_sub_ge3": 0.7571,
+      "K100_sub_ge3": 0.8813,
+      "K25_worst_ge3": 0.4658,
+      "K50_worst_ge3": 0.6083
+    },
+    "flash_lite_1pass_550c": {
+      "n_reviews": 3,
+      "review_ids": [
+        "PMC13567361",
+        "PMC13765097",
+        "PMC13739964"
+      ],
+      "avgK_sub_ge3": 0.7538,
+      "avgK_trial_rec": 0.7364,
+      "K25_sub_ge3": 0.6595,
+      "K50_sub_ge3": 0.759,
+      "K100_sub_ge3": 0.8427,
+      "K25_worst_ge3": 0.5246,
+      "K50_worst_ge3": 0.6844
+    }
+  },
+  "per_review": {
+    "tfidf_greedy_max": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.3676,
+        "avgK_trial_rec": 0.4619,
+        "top_group_ge90_all": null,
+        "top_group_ge90_pos": null,
+        "K25": {
+          "sub_ge3": 0.2056,
+          "trial_rec": 0.2381,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.0,
+          "sub_means": null
+        },
+        "K50": {
+          "sub_ge3": 0.3139,
+          "trial_rec": 0.4286,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.1,
+          "sub_means": null
+        },
+        "K100": {
+          "sub_ge3": 0.5833,
+          "trial_rec": 0.719,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.4333,
+          "sub_means": null
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.1859,
+        "avgK_trial_rec": 0.2639,
+        "top_group_ge90_all": null,
+        "top_group_ge90_pos": null,
+        "K25": {
+          "sub_ge3": 0.0444,
+          "trial_rec": 0.0883,
+          "worst_ge3_group": "2v_vs_4v",
+          "worst_ge3_val": 0.0,
+          "sub_means": null
+        },
+        "K50": {
+          "sub_ge3": 0.1357,
+          "trial_rec": 0.205,
+          "worst_ge3_group": "2v_vs_9v",
+          "worst_ge3_val": 0.0333,
+          "sub_means": null
+        },
+        "K100": {
+          "sub_ge3": 0.3775,
+          "trial_rec": 0.4983,
+          "worst_ge3_group": "4v_vs_9v",
+          "worst_ge3_val": 0.125,
+          "sub_means": null
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 0.8958,
+        "avgK_trial_rec": 0.8958,
+        "top_group_ge90_all": null,
+        "top_group_ge90_pos": null,
+        "K25": {
+          "sub_ge3": 0.6875,
+          "trial_rec": 0.6875,
+          "worst_ge3_group": "school_age_ge_6yr",
+          "worst_ge3_val": 0.575,
+          "sub_means": null
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": null
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": null
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.2537,
+        "avgK_trial_rec": 0.2482,
+        "top_group_ge90_all": null,
+        "top_group_ge90_pos": null,
+        "K25": {
+          "sub_ge3": 0.082,
+          "trial_rec": 0.083,
+          "worst_ge3_group": "resveratrol",
+          "worst_ge3_val": 0.0556,
+          "sub_means": null
+        },
+        "K50": {
+          "sub_ge3": 0.2113,
+          "trial_rec": 0.2064,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.1467,
+          "sub_means": null
+        },
+        "K100": {
+          "sub_ge3": 0.4678,
+          "trial_rec": 0.4553,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.2267,
+          "sub_means": null
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.5837,
+        "avgK_trial_rec": 0.5846,
+        "top_group_ge90_all": null,
+        "top_group_ge90_pos": null,
+        "K25": {
+          "sub_ge3": 0.2744,
+          "trial_rec": 0.2692,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.14,
+          "sub_means": null
+        },
+        "K50": {
+          "sub_ge3": 0.5748,
+          "trial_rec": 0.55,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.48,
+          "sub_means": null
+        },
+        "K100": {
+          "sub_ge3": 0.9019,
+          "trial_rec": 0.9346,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": null
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.6792,
+        "avgK_trial_rec": 0.6792,
+        "top_group_ge90_all": null,
+        "top_group_ge90_pos": null,
+        "K25": {
+          "sub_ge3": 0.425,
+          "trial_rec": 0.425,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.325,
+          "sub_means": null
+        },
+        "K50": {
+          "sub_ge3": 0.6625,
+          "trial_rec": 0.6625,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 0.6,
+          "sub_means": null
+        },
+        "K100": {
+          "sub_ge3": 0.95,
+          "trial_rec": 0.95,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 0.925,
+          "sub_means": null
+        }
+      }
+    },
+    "medcpt_ce_picos": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.0873,
+        "avgK_trial_rec": 0.1212,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.0,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.0,
+            "ivig": 0.0,
+            "other_immunomodulator": 0.0,
+            "s1p_modulator": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0455,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.0,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.0,
+            "ivig": 0.0,
+            "other_immunomodulator": 0.0,
+            "s1p_modulator": 0.5
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.2619,
+          "trial_rec": 0.3182,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.5,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.2857,
+            "ivig": 0.0,
+            "other_immunomodulator": 0.5,
+            "s1p_modulator": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 15.7858,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.0355,
+        "avgK_trial_rec": 0.082,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.0083,
+          "trial_rec": 0.0164,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.0,
+            "2v_vs_4v": 0.0,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.05,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 0.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.0333,
+          "trial_rec": 0.082,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.0,
+            "2v_vs_4v": 0.0,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.2,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.065,
+          "trial_rec": 0.1475,
+          "worst_ge3_group": "2v_vs_4v",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.04,
+            "2v_vs_4v": 0.0,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.35,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 15.7954,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 0.75,
+        "avgK_trial_rec": 0.7407,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.35,
+          "trial_rec": 0.3333,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 0.2,
+          "sub_means": {
+            "preschool_lt_6yr": 0.2,
+            "school_age_ge_6yr": 0.5
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.9,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "preschool_lt_6yr": 0.8,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 15.8578,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.4244,
+        "avgK_trial_rec": 0.3889,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.1862,
+          "trial_rec": 0.1667,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "curcumin": 0.2727,
+            "green_tea": 0.25,
+            "omega_3": 0.0,
+            "resveratrol": 0.2222
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.3895,
+          "trial_rec": 0.3542,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "curcumin": 0.3636,
+            "green_tea": 0.75,
+            "omega_3": 0.0,
+            "resveratrol": 0.4444
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.6976,
+          "trial_rec": 0.6458,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.25,
+          "sub_means": {
+            "curcumin": 0.8182,
+            "green_tea": 0.8333,
+            "omega_3": 0.25,
+            "resveratrol": 0.8889
+          }
+        },
+        "tie_stats": {
+          "max_score": 12.9316,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.5049,
+        "avgK_trial_rec": 0.4321,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.2749,
+          "trial_rec": 0.1852,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "RCT": 0.6667,
+            "prospective_cohort": 0.0,
+            "retrospective_cohort": 0.1579
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.4784,
+          "trial_rec": 0.4074,
+          "worst_ge3_group": "retrospective_cohort",
+          "worst_ge3_val": 0.3684,
+          "sub_means": {
+            "RCT": 0.6667,
+            "prospective_cohort": 0.4,
+            "retrospective_cohort": 0.3684
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.7614,
+          "trial_rec": 0.7037,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.6,
+            "retrospective_cohort": 0.6842
+          }
+        },
+        "tie_stats": {
+          "max_score": 15.6361,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.7917,
+        "avgK_trial_rec": 0.8148,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.625,
+          "trial_rec": 0.6667,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.25,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.25
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.75,
+          "trial_rec": 0.7778,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.5,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.5
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 15.7675,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 99
+        }
+      }
+    },
+    "medcpt_ce_title": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.0,
+        "avgK_trial_rec": 0.0,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.0,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.0,
+            "ivig": 0.0,
+            "other_immunomodulator": 0.0,
+            "s1p_modulator": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.0,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.0,
+            "ivig": 0.0,
+            "other_immunomodulator": 0.0,
+            "s1p_modulator": 0.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.0,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.0,
+            "ivig": 0.0,
+            "other_immunomodulator": 0.0,
+            "s1p_modulator": 0.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 16.0052,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.0056,
+        "avgK_trial_rec": 0.0109,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.0,
+            "2v_vs_4v": 0.0,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.0,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 0.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.0,
+            "2v_vs_4v": 0.0,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.0,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 0.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.0167,
+          "trial_rec": 0.0328,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.0,
+            "2v_vs_4v": 0.0,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.1,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 0.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 15.9336,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 0.4167,
+        "avgK_trial_rec": 0.4074,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "preschool_lt_6yr": 0.0,
+            "school_age_ge_6yr": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.35,
+          "trial_rec": 0.3333,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 0.2,
+          "sub_means": {
+            "preschool_lt_6yr": 0.2,
+            "school_age_ge_6yr": 0.5
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "preschool_lt_6yr": 0.8,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 15.9275,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.3846,
+        "avgK_trial_rec": 0.3611,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.1899,
+          "trial_rec": 0.1667,
+          "worst_ge3_group": "green_tea",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "curcumin": 0.3636,
+            "green_tea": 0.0,
+            "omega_3": 0.0625,
+            "resveratrol": 0.3333
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.355,
+          "trial_rec": 0.3333,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.1875,
+          "sub_means": {
+            "curcumin": 0.4545,
+            "green_tea": 0.3333,
+            "omega_3": 0.1875,
+            "resveratrol": 0.4444
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.6089,
+          "trial_rec": 0.5833,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.375,
+          "sub_means": {
+            "curcumin": 0.7273,
+            "green_tea": 0.6667,
+            "omega_3": 0.375,
+            "resveratrol": 0.6667
+          }
+        },
+        "tie_stats": {
+          "max_score": 6.035,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.4359,
+        "avgK_trial_rec": 0.321,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.1462,
+          "trial_rec": 0.1111,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "RCT": 0.3333,
+            "prospective_cohort": 0.0,
+            "retrospective_cohort": 0.1053
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.4702,
+          "trial_rec": 0.2963,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.2,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.2,
+            "retrospective_cohort": 0.2105
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.6912,
+          "trial_rec": 0.5556,
+          "worst_ge3_group": "retrospective_cohort",
+          "worst_ge3_val": 0.4737,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.6,
+            "retrospective_cohort": 0.4737
+          }
+        },
+        "tie_stats": {
+          "max_score": 15.8834,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 98
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.725,
+        "avgK_trial_rec": 0.7407,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.425,
+          "trial_rec": 0.4444,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.25,
+          "sub_means": {
+            "Bangladesh": 0.6,
+            "India": 0.25
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.875,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.75,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.75
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.875,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.75,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.75
+          }
+        },
+        "tie_stats": {
+          "max_score": 11.3606,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 99
+        }
+      }
+    },
+    "bge_reranker_v2_m3": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.0,
+        "avgK_trial_rec": 0.0,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.0,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.0,
+            "ivig": 0.0,
+            "other_immunomodulator": 0.0,
+            "s1p_modulator": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.0,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.0,
+            "ivig": 0.0,
+            "other_immunomodulator": 0.0,
+            "s1p_modulator": 0.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.0,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.0,
+            "ivig": 0.0,
+            "other_immunomodulator": 0.0,
+            "s1p_modulator": 0.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 5.3827,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 95
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.0161,
+        "avgK_trial_rec": 0.0164,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.0,
+            "2v_vs_4v": 0.0,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.0,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 0.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.0,
+          "trial_rec": 0.0,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.0,
+            "2v_vs_4v": 0.0,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.0,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 0.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.0483,
+          "trial_rec": 0.0492,
+          "worst_ge3_group": "2v_vs_9v",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.04,
+            "2v_vs_4v": 0.2,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.05,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 0.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 4.999,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 99
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 0.9,
+        "avgK_trial_rec": 0.8889,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.8,
+          "trial_rec": 0.7778,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "preschool_lt_6yr": 0.6,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.9,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "preschool_lt_6yr": 0.8,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 7.3759,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.1894,
+        "avgK_trial_rec": 0.2014,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.0625,
+          "trial_rec": 0.0625,
+          "worst_ge3_group": "curcumin",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "curcumin": 0.0,
+            "green_tea": 0.25,
+            "omega_3": 0.0,
+            "resveratrol": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.1477,
+          "trial_rec": 0.1667,
+          "worst_ge3_group": "resveratrol",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "curcumin": 0.0909,
+            "green_tea": 0.25,
+            "omega_3": 0.25,
+            "resveratrol": 0.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.358,
+          "trial_rec": 0.375,
+          "worst_ge3_group": "curcumin",
+          "worst_ge3_val": 0.1818,
+          "sub_means": {
+            "curcumin": 0.1818,
+            "green_tea": 0.4167,
+            "omega_3": 0.5,
+            "resveratrol": 0.3333
+          }
+        },
+        "tie_stats": {
+          "max_score": 5.5151,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.5848,
+        "avgK_trial_rec": 0.4691,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.4877,
+          "trial_rec": 0.3333,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.2,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.2,
+            "retrospective_cohort": 0.2632
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.5228,
+          "trial_rec": 0.4074,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.2,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.2,
+            "retrospective_cohort": 0.3684
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.7439,
+          "trial_rec": 0.6667,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.6,
+            "retrospective_cohort": 0.6316
+          }
+        },
+        "tie_stats": {
+          "max_score": 7.6062,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 99
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.5417,
+        "avgK_trial_rec": 0.5556,
+        "top_group_ge90_all": 0,
+        "top_group_ge90_pos": 0,
+        "K25": {
+          "sub_ge3": 0.325,
+          "trial_rec": 0.3333,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.25,
+          "sub_means": {
+            "Bangladesh": 0.4,
+            "India": 0.25
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.55,
+          "trial_rec": 0.5556,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.5,
+          "sub_means": {
+            "Bangladesh": 0.6,
+            "India": 0.5
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.75,
+          "trial_rec": 0.7778,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.5,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.5
+          }
+        },
+        "tie_stats": {
+          "max_score": 4.8039,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      }
+    },
+    "flash_lite_1pass_550c": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.6494,
+        "avgK_trial_rec": 0.7098,
+        "top_group_ge90_all": 106,
+        "top_group_ge90_pos": 26,
+        "K25": {
+          "sub_ge3": 0.3306,
+          "trial_rec": 0.4045,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.2167,
+          "sub_means": {
+            "anti_cd20": 0.375,
+            "cytotoxic_immunosuppressant": 0.2167,
+            "glatiramer_acetate": 0.75,
+            "interferon_beta": 0.4,
+            "ivig": 0.35,
+            "other_immunomodulator": 0.4,
+            "s1p_modulator": 0.475
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.6371,
+          "trial_rec": 0.7341,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.5167,
+          "sub_means": {
+            "anti_cd20": 0.6375,
+            "cytotoxic_immunosuppressant": 0.5167,
+            "glatiramer_acetate": 0.9,
+            "interferon_beta": 0.7571,
+            "ivig": 0.85,
+            "other_immunomodulator": 0.8,
+            "s1p_modulator": 0.825
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9806,
+          "trial_rec": 0.9909,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.9667,
+          "sub_means": {
+            "anti_cd20": 0.975,
+            "cytotoxic_immunosuppressant": 0.9667,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 3
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.3443,
+        "avgK_trial_rec": 0.3374,
+        "top_group_ge90_all": 314,
+        "top_group_ge90_pos": 124,
+        "K25": {
+          "sub_ge3": 0.1755,
+          "trial_rec": 0.182,
+          "worst_ge3_group": "cecolin_2v",
+          "worst_ge3_val": 0.0167,
+          "sub_means": {
+            "2v_cervarix": 0.228,
+            "2v_vs_4v": 0.29,
+            "2v_vs_9v": 0.0333,
+            "4v_gardasil": 0.11,
+            "4v_vs_9v": 0.375,
+            "9v_gardasil9": 0.1,
+            "cecolin_2v": 0.0167
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.3064,
+          "trial_rec": 0.3082,
+          "worst_ge3_group": "cecolin_2v",
+          "worst_ge3_val": 0.1833,
+          "sub_means": {
+            "2v_cervarix": 0.354,
+            "2v_vs_4v": 0.39,
+            "2v_vs_9v": 0.2333,
+            "4v_gardasil": 0.2275,
+            "4v_vs_9v": 0.45,
+            "9v_gardasil9": 0.4,
+            "cecolin_2v": 0.1833
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.5509,
+          "trial_rec": 0.5221,
+          "worst_ge3_group": "4v_gardasil",
+          "worst_ge3_val": 0.4325,
+          "sub_means": {
+            "2v_cervarix": 0.542,
+            "2v_vs_4v": 0.61,
+            "2v_vs_9v": 0.5,
+            "4v_gardasil": 0.4325,
+            "4v_vs_9v": 0.6875,
+            "9v_gardasil9": 0.75,
+            "cecolin_2v": 0.5333
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 6,
+          "unique_scores_in_top100": 3
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 1.0,
+        "avgK_trial_rec": 1.0,
+        "top_group_ge90_all": 16,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 98.0,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 15
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.3966,
+        "avgK_trial_rec": 0.3844,
+        "top_group_ge90_all": 63,
+        "top_group_ge90_pos": 20,
+        "K25": {
+          "sub_ge3": 0.2251,
+          "trial_rec": 0.2177,
+          "worst_ge3_group": "curcumin",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "curcumin": 0.0,
+            "green_tea": 0.425,
+            "omega_3": 0.1531,
+            "resveratrol": 0.3222
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.3789,
+          "trial_rec": 0.3656,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.2531,
+          "sub_means": {
+            "curcumin": 0.3182,
+            "green_tea": 0.5,
+            "omega_3": 0.2531,
+            "resveratrol": 0.4444
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.5857,
+          "trial_rec": 0.5698,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.4531,
+          "sub_means": {
+            "curcumin": 0.7273,
+            "green_tea": 0.5458,
+            "omega_3": 0.4531,
+            "resveratrol": 0.6167
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 5
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.8647,
+        "avgK_trial_rec": 0.8247,
+        "top_group_ge90_all": 45,
+        "top_group_ge90_pos": 23,
+        "K25": {
+          "sub_ge3": 0.7535,
+          "trial_rec": 0.6444,
+          "worst_ge3_group": "retrospective_cohort",
+          "worst_ge3_val": 0.5737,
+          "sub_means": {
+            "RCT": 0.9667,
+            "prospective_cohort": 0.72,
+            "retrospective_cohort": 0.5737
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.8982,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 0.8947
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9425,
+          "trial_rec": 0.9407,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.88,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.88,
+            "retrospective_cohort": 0.9474
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 2,
+          "unique_scores_in_top100": 12
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.8425,
+        "avgK_trial_rec": 0.8463,
+        "top_group_ge90_all": 61,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 0.605,
+          "trial_rec": 0.6111,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.55,
+          "sub_means": {
+            "Bangladesh": 0.66,
+            "India": 0.55
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.9225,
+          "trial_rec": 0.9278,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.875,
+          "sub_means": {
+            "Bangladesh": 0.97,
+            "India": 0.875
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 98.0,
+          "n_tied_at_max": 4,
+          "unique_scores_in_top100": 9
+        }
+      }
+    },
+    "flash_lite_550c_plus_medcpt_tb": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.7804,
+        "avgK_trial_rec": 0.8788,
+        "top_group_ge90_all": 106,
+        "top_group_ge90_pos": 26,
+        "K25": {
+          "sub_ge3": 0.6468,
+          "trial_rec": 0.7727,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.3333,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.3333,
+            "glatiramer_acetate": 0.5,
+            "interferon_beta": 0.8571,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.6944,
+          "trial_rec": 0.8636,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.3333,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.3333,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "anti_cd20": 1.0,
+            "cytotoxic_immunosuppressant": 1.0,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.339,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.3731,
+        "avgK_trial_rec": 0.3606,
+        "top_group_ge90_all": 314,
+        "top_group_ge90_pos": 124,
+        "K25": {
+          "sub_ge3": 0.16,
+          "trial_rec": 0.2295,
+          "worst_ge3_group": "2v_vs_9v",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.16,
+            "2v_vs_4v": 0.2,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.35,
+            "4v_vs_9v": 0.25,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.3861,
+          "trial_rec": 0.377,
+          "worst_ge3_group": "cecolin_2v",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.2,
+            "2v_vs_4v": 0.4,
+            "2v_vs_9v": 0.6667,
+            "4v_gardasil": 0.55,
+            "4v_vs_9v": 0.5,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.5733,
+          "trial_rec": 0.4754,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.24,
+          "sub_means": {
+            "2v_cervarix": 0.24,
+            "2v_vs_4v": 0.6,
+            "2v_vs_9v": 0.6667,
+            "4v_gardasil": 0.6,
+            "4v_vs_9v": 1.0,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.3333
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.4002,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 97
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 1.0,
+        "avgK_trial_rec": 1.0,
+        "top_group_ge90_all": 16,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 98.3074,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.4382,
+        "avgK_trial_rec": 0.4236,
+        "top_group_ge90_all": 63,
+        "top_group_ge90_pos": 20,
+        "K25": {
+          "sub_ge3": 0.283,
+          "trial_rec": 0.2708,
+          "worst_ge3_group": "curcumin",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "curcumin": 0.0,
+            "green_tea": 0.5,
+            "omega_3": 0.1875,
+            "resveratrol": 0.4444
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.4122,
+          "trial_rec": 0.3958,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.25,
+          "sub_means": {
+            "curcumin": 0.4545,
+            "green_tea": 0.5,
+            "omega_3": 0.25,
+            "resveratrol": 0.4444
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.6193,
+          "trial_rec": 0.6042,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.5,
+          "sub_means": {
+            "curcumin": 0.7273,
+            "green_tea": 0.5833,
+            "omega_3": 0.5,
+            "resveratrol": 0.6667
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.1961,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.8585,
+        "avgK_trial_rec": 0.8395,
+        "top_group_ge90_all": 45,
+        "top_group_ge90_pos": 23,
+        "K25": {
+          "sub_ge3": 0.7614,
+          "trial_rec": 0.7037,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.6,
+            "retrospective_cohort": 0.6842
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.8982,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 0.8947
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9158,
+          "trial_rec": 0.9259,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 0.9474
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.4238,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.8833,
+        "avgK_trial_rec": 0.8889,
+        "top_group_ge90_all": 61,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 0.65,
+          "trial_rec": 0.6667,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.5,
+          "sub_means": {
+            "Bangladesh": 0.8,
+            "India": 0.5
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 98.4407,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      }
+    },
+    "flash_lite_550c_plus_bge_tb": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.7897,
+        "avgK_trial_rec": 0.8636,
+        "top_group_ge90_all": 106,
+        "top_group_ge90_pos": 26,
+        "K25": {
+          "sub_ge3": 0.5635,
+          "trial_rec": 0.6818,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.3333,
+          "sub_means": {
+            "anti_cd20": 0.5,
+            "cytotoxic_immunosuppressant": 0.3333,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 0.8571,
+            "ivig": 0.5,
+            "other_immunomodulator": 0.5,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.8056,
+          "trial_rec": 0.9091,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.6667,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.6667,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "anti_cd20": 1.0,
+            "cytotoxic_immunosuppressant": 1.0,
+            "glatiramer_acetate": 1.0,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.3374,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 99
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.315,
+        "avgK_trial_rec": 0.3333,
+        "top_group_ge90_all": 314,
+        "top_group_ge90_pos": 124,
+        "K25": {
+          "sub_ge3": 0.16,
+          "trial_rec": 0.1639,
+          "worst_ge3_group": "2v_vs_9v",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.16,
+            "2v_vs_4v": 0.4,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.15,
+            "4v_vs_9v": 0.25,
+            "9v_gardasil9": 0.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.3483,
+          "trial_rec": 0.3115,
+          "worst_ge3_group": "2v_vs_9v",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.24,
+            "2v_vs_4v": 0.8,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.3,
+            "4v_vs_9v": 0.75,
+            "9v_gardasil9": 0.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.4367,
+          "trial_rec": 0.5246,
+          "worst_ge3_group": "2v_vs_9v",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.52,
+            "2v_vs_4v": 0.8,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.55,
+            "4v_vs_9v": 0.75,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.3501,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 95
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 1.0,
+        "avgK_trial_rec": 1.0,
+        "top_group_ge90_all": 16,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 98.3796,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 98
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.3859,
+        "avgK_trial_rec": 0.3819,
+        "top_group_ge90_all": 63,
+        "top_group_ge90_pos": 20,
+        "K25": {
+          "sub_ge3": 0.1788,
+          "trial_rec": 0.1875,
+          "worst_ge3_group": "curcumin",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "curcumin": 0.0,
+            "green_tea": 0.4167,
+            "omega_3": 0.1875,
+            "resveratrol": 0.1111
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.3441,
+          "trial_rec": 0.3333,
+          "worst_ge3_group": "curcumin",
+          "worst_ge3_val": 0.1818,
+          "sub_means": {
+            "curcumin": 0.1818,
+            "green_tea": 0.5,
+            "omega_3": 0.25,
+            "resveratrol": 0.4444
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.6349,
+          "trial_rec": 0.625,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.5625,
+          "sub_means": {
+            "curcumin": 0.7273,
+            "green_tea": 0.5833,
+            "omega_3": 0.5625,
+            "resveratrol": 0.6667
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.3885,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.8643,
+        "avgK_trial_rec": 0.8518,
+        "top_group_ge90_all": 45,
+        "top_group_ge90_pos": 23,
+        "K25": {
+          "sub_ge3": 0.7789,
+          "trial_rec": 0.7407,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.6,
+            "retrospective_cohort": 0.7368
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.8982,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 0.8947
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9158,
+          "trial_rec": 0.9259,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 0.9474
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.3665,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.8417,
+        "avgK_trial_rec": 0.8519,
+        "top_group_ge90_all": 61,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 0.65,
+          "trial_rec": 0.6667,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.5,
+          "sub_means": {
+            "Bangladesh": 0.8,
+            "India": 0.5
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.875,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.75,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.75
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 98.4164,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      }
+    },
+    "g35_flash_lite_1pass_full": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.6693,
+        "avgK_trial_rec": 0.6856,
+        "top_group_ge90_all": 76,
+        "top_group_ge90_pos": 22,
+        "K25": {
+          "sub_ge3": 0.5032,
+          "trial_rec": 0.4864,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.3667,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.3667,
+            "glatiramer_acetate": 0.05,
+            "interferon_beta": 0.3929,
+            "ivig": 0.575,
+            "other_immunomodulator": 0.3,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.6325,
+          "trial_rec": 0.6545,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.4833,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.4833,
+            "glatiramer_acetate": 0.35,
+            "interferon_beta": 0.6643,
+            "ivig": 0.7,
+            "other_immunomodulator": 0.6,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.8722,
+          "trial_rec": 0.9159,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.7667,
+          "sub_means": {
+            "anti_cd20": 0.85,
+            "cytotoxic_immunosuppressant": 0.7667,
+            "glatiramer_acetate": 0.725,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 15,
+          "unique_scores_in_top100": 3
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.4529,
+        "avgK_trial_rec": 0.3844,
+        "top_group_ge90_all": 271,
+        "top_group_ge90_pos": 109,
+        "K25": {
+          "sub_ge3": 0.1966,
+          "trial_rec": 0.1852,
+          "worst_ge3_group": "cecolin_2v",
+          "worst_ge3_val": 0.0667,
+          "sub_means": {
+            "2v_cervarix": 0.172,
+            "2v_vs_4v": 0.34,
+            "2v_vs_9v": 0.2333,
+            "4v_gardasil": 0.155,
+            "4v_vs_9v": 0.2125,
+            "9v_gardasil9": 0.45,
+            "cecolin_2v": 0.0667
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.4113,
+          "trial_rec": 0.35,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.25,
+          "sub_means": {
+            "2v_cervarix": 0.25,
+            "2v_vs_4v": 0.58,
+            "2v_vs_9v": 0.5167,
+            "4v_gardasil": 0.3625,
+            "4v_vs_9v": 0.475,
+            "9v_gardasil9": 0.65,
+            "cecolin_2v": 0.2833
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.7509,
+          "trial_rec": 0.618,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.384,
+          "sub_means": {
+            "2v_cervarix": 0.384,
+            "2v_vs_4v": 1.0,
+            "2v_vs_9v": 1.0,
+            "4v_gardasil": 0.705,
+            "4v_vs_9v": 0.75,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.6667
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 5,
+          "unique_scores_in_top100": 3
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 1.0,
+        "avgK_trial_rec": 1.0,
+        "top_group_ge90_all": 16,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 9,
+          "unique_scores_in_top100": 12
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.3858,
+        "avgK_trial_rec": 0.3573,
+        "top_group_ge90_all": 82,
+        "top_group_ge90_pos": 25,
+        "K25": {
+          "sub_ge3": 0.1873,
+          "trial_rec": 0.1667,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.0625,
+          "sub_means": {
+            "curcumin": 0.1591,
+            "green_tea": 0.1667,
+            "omega_3": 0.0625,
+            "resveratrol": 0.3611
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.3525,
+          "trial_rec": 0.3229,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.1656,
+          "sub_means": {
+            "curcumin": 0.3182,
+            "green_tea": 0.3375,
+            "omega_3": 0.1656,
+            "resveratrol": 0.5889
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.6176,
+          "trial_rec": 0.5823,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.3906,
+          "sub_means": {
+            "curcumin": 0.5409,
+            "green_tea": 0.6333,
+            "omega_3": 0.3906,
+            "resveratrol": 0.9056
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 13,
+          "unique_scores_in_top100": 3
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.6699,
+        "avgK_trial_rec": 0.6537,
+        "top_group_ge90_all": 64,
+        "top_group_ge90_pos": 23,
+        "K25": {
+          "sub_ge3": 0.4229,
+          "trial_rec": 0.3889,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.21,
+          "sub_means": {
+            "RCT": 0.6667,
+            "prospective_cohort": 0.21,
+            "retrospective_cohort": 0.3921
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.6806,
+          "trial_rec": 0.6667,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.59,
+          "sub_means": {
+            "RCT": 0.7833,
+            "prospective_cohort": 0.59,
+            "retrospective_cohort": 0.6684
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9061,
+          "trial_rec": 0.9056,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 0.9184
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 2,
+          "unique_scores_in_top100": 4
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.8788,
+        "avgK_trial_rec": 0.887,
+        "top_group_ge90_all": 75,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 0.7238,
+          "trial_rec": 0.7389,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.5875,
+          "sub_means": {
+            "Bangladesh": 0.86,
+            "India": 0.5875
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.9125,
+          "trial_rec": 0.9222,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.825,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.825
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 5,
+          "unique_scores_in_top100": 4
+        }
+      }
+    },
+    "g35_flash_lite_2pass_full": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.677,
+        "avgK_trial_rec": 0.7409,
+        "top_group_ge90_all": 52,
+        "top_group_ge90_pos": 21,
+        "K25": {
+          "sub_ge3": 0.3595,
+          "trial_rec": 0.4864,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.05,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.05,
+            "glatiramer_acetate": 0.1,
+            "interferon_beta": 0.2786,
+            "ivig": 1.0,
+            "other_immunomodulator": 0.7,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.7214,
+          "trial_rec": 0.7909,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.6,
+            "glatiramer_acetate": 0.5,
+            "interferon_beta": 0.8143,
+            "ivig": 1.0,
+            "other_immunomodulator": 0.95,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.95,
+          "trial_rec": 0.9455,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.85,
+          "sub_means": {
+            "anti_cd20": 0.85,
+            "cytotoxic_immunosuppressant": 1.0,
+            "glatiramer_acetate": 0.7,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 5,
+          "unique_scores_in_top100": 6
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 1.0,
+        "avgK_trial_rec": 1.0,
+        "top_group_ge90_all": 14,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 9,
+          "unique_scores_in_top100": 22
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.4567,
+        "avgK_trial_rec": 0.4229,
+        "top_group_ge90_all": 46,
+        "top_group_ge90_pos": 18,
+        "K25": {
+          "sub_ge3": 0.2307,
+          "trial_rec": 0.2031,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.0563,
+          "sub_means": {
+            "curcumin": 0.15,
+            "green_tea": 0.25,
+            "omega_3": 0.0563,
+            "resveratrol": 0.4667
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.4522,
+          "trial_rec": 0.4031,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.1625,
+          "sub_means": {
+            "curcumin": 0.3409,
+            "green_tea": 0.4167,
+            "omega_3": 0.1625,
+            "resveratrol": 0.8889
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.6873,
+          "trial_rec": 0.6625,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.5188,
+          "sub_means": {
+            "curcumin": 0.5636,
+            "green_tea": 0.7667,
+            "omega_3": 0.5188,
+            "resveratrol": 0.9
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 2,
+          "unique_scores_in_top100": 8
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.7151,
+        "avgK_trial_rec": 0.684,
+        "top_group_ge90_all": 55,
+        "top_group_ge90_pos": 21,
+        "K25": {
+          "sub_ge3": 0.48,
+          "trial_rec": 0.4111,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.19,
+          "sub_means": {
+            "RCT": 0.85,
+            "prospective_cohort": 0.19,
+            "retrospective_cohort": 0.4
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.763,
+          "trial_rec": 0.7278,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.56,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.56,
+            "retrospective_cohort": 0.7289
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9023,
+          "trial_rec": 0.913,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.77,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.77,
+            "retrospective_cohort": 0.9368
+          }
+        },
+        "tie_stats": {
+          "max_score": 97.5,
+          "n_tied_at_max": 5,
+          "unique_scores_in_top100": 7
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.9583,
+        "avgK_trial_rec": 0.963,
+        "top_group_ge90_all": 48,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 0.875,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.75,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.75
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 9
+        }
+      }
+    },
+    "g35_flash_lite_3pass_full": {
+      "PMC13567361": {
+        "avgK_sub_ge3": 1.0,
+        "avgK_trial_rec": 1.0,
+        "top_group_ge90_all": 15,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 9,
+          "unique_scores_in_top100": 32
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.4811,
+        "avgK_trial_rec": 0.4514,
+        "top_group_ge90_all": 35,
+        "top_group_ge90_pos": 17,
+        "K25": {
+          "sub_ge3": 0.2595,
+          "trial_rec": 0.2344,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.0875,
+          "sub_means": {
+            "curcumin": 0.1909,
+            "green_tea": 0.3042,
+            "omega_3": 0.0875,
+            "resveratrol": 0.4556
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.473,
+          "trial_rec": 0.4365,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.225,
+          "sub_means": {
+            "curcumin": 0.4545,
+            "green_tea": 0.4792,
+            "omega_3": 0.225,
+            "resveratrol": 0.7333
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.7107,
+          "trial_rec": 0.6833,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.5188,
+          "sub_means": {
+            "curcumin": 0.6364,
+            "green_tea": 0.7708,
+            "omega_3": 0.5188,
+            "resveratrol": 0.9167
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 2,
+          "unique_scores_in_top100": 11
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.7384,
+        "avgK_trial_rec": 0.7136,
+        "top_group_ge90_all": 41,
+        "top_group_ge90_pos": 21,
+        "K25": {
+          "sub_ge3": 0.4837,
+          "trial_rec": 0.3963,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.31,
+          "sub_means": {
+            "RCT": 0.7833,
+            "prospective_cohort": 0.31,
+            "retrospective_cohort": 0.3579
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.7982,
+          "trial_rec": 0.7815,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.6,
+            "retrospective_cohort": 0.7947
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9333,
+          "trial_rec": 0.963,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 96.6667,
+          "n_tied_at_max": 4,
+          "unique_scores_in_top100": 16
+        }
+      }
+    },
+    "g35_flash_lite_best_avail": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.677,
+        "avgK_trial_rec": 0.7409,
+        "top_group_ge90_all": 52,
+        "top_group_ge90_pos": 21,
+        "K25": {
+          "sub_ge3": 0.3595,
+          "trial_rec": 0.4864,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.05,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.05,
+            "glatiramer_acetate": 0.1,
+            "interferon_beta": 0.2786,
+            "ivig": 1.0,
+            "other_immunomodulator": 0.7,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.7214,
+          "trial_rec": 0.7909,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.6,
+            "glatiramer_acetate": 0.5,
+            "interferon_beta": 0.8143,
+            "ivig": 1.0,
+            "other_immunomodulator": 0.95,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.95,
+          "trial_rec": 0.9455,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.85,
+          "sub_means": {
+            "anti_cd20": 0.85,
+            "cytotoxic_immunosuppressant": 1.0,
+            "glatiramer_acetate": 0.7,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 5,
+          "unique_scores_in_top100": 6
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.4529,
+        "avgK_trial_rec": 0.3844,
+        "top_group_ge90_all": 271,
+        "top_group_ge90_pos": 109,
+        "K25": {
+          "sub_ge3": 0.1966,
+          "trial_rec": 0.1852,
+          "worst_ge3_group": "cecolin_2v",
+          "worst_ge3_val": 0.0667,
+          "sub_means": {
+            "2v_cervarix": 0.172,
+            "2v_vs_4v": 0.34,
+            "2v_vs_9v": 0.2333,
+            "4v_gardasil": 0.155,
+            "4v_vs_9v": 0.2125,
+            "9v_gardasil9": 0.45,
+            "cecolin_2v": 0.0667
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.4113,
+          "trial_rec": 0.35,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.25,
+          "sub_means": {
+            "2v_cervarix": 0.25,
+            "2v_vs_4v": 0.58,
+            "2v_vs_9v": 0.5167,
+            "4v_gardasil": 0.3625,
+            "4v_vs_9v": 0.475,
+            "9v_gardasil9": 0.65,
+            "cecolin_2v": 0.2833
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.7509,
+          "trial_rec": 0.618,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.384,
+          "sub_means": {
+            "2v_cervarix": 0.384,
+            "2v_vs_4v": 1.0,
+            "2v_vs_9v": 1.0,
+            "4v_gardasil": 0.705,
+            "4v_vs_9v": 0.75,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.6667
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 5,
+          "unique_scores_in_top100": 3
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 1.0,
+        "avgK_trial_rec": 1.0,
+        "top_group_ge90_all": 15,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 9,
+          "unique_scores_in_top100": 32
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.4811,
+        "avgK_trial_rec": 0.4514,
+        "top_group_ge90_all": 35,
+        "top_group_ge90_pos": 17,
+        "K25": {
+          "sub_ge3": 0.2595,
+          "trial_rec": 0.2344,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.0875,
+          "sub_means": {
+            "curcumin": 0.1909,
+            "green_tea": 0.3042,
+            "omega_3": 0.0875,
+            "resveratrol": 0.4556
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.473,
+          "trial_rec": 0.4365,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.225,
+          "sub_means": {
+            "curcumin": 0.4545,
+            "green_tea": 0.4792,
+            "omega_3": 0.225,
+            "resveratrol": 0.7333
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.7107,
+          "trial_rec": 0.6833,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.5188,
+          "sub_means": {
+            "curcumin": 0.6364,
+            "green_tea": 0.7708,
+            "omega_3": 0.5188,
+            "resveratrol": 0.9167
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 2,
+          "unique_scores_in_top100": 11
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.7384,
+        "avgK_trial_rec": 0.7136,
+        "top_group_ge90_all": 41,
+        "top_group_ge90_pos": 21,
+        "K25": {
+          "sub_ge3": 0.4837,
+          "trial_rec": 0.3963,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.31,
+          "sub_means": {
+            "RCT": 0.7833,
+            "prospective_cohort": 0.31,
+            "retrospective_cohort": 0.3579
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.7982,
+          "trial_rec": 0.7815,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.6,
+            "retrospective_cohort": 0.7947
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9333,
+          "trial_rec": 0.963,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 96.6667,
+          "n_tied_at_max": 4,
+          "unique_scores_in_top100": 16
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.9583,
+        "avgK_trial_rec": 0.963,
+        "top_group_ge90_all": 48,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 0.875,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.75,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.75
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.0,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 9
+        }
+      }
+    },
+    "g35_flash_lite_best_plus_medcpt_tb": {
+      "CD015443_PMC11384553": {
+        "avgK_sub_ge3": 0.6521,
+        "avgK_trial_rec": 0.7424,
+        "top_group_ge90_all": 52,
+        "top_group_ge90_pos": 21,
+        "K25": {
+          "sub_ge3": 0.3929,
+          "trial_rec": 0.5455,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.0,
+            "glatiramer_acetate": 0.0,
+            "interferon_beta": 0.4286,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.6468,
+          "trial_rec": 0.7727,
+          "worst_ge3_group": "cytotoxic_immunosuppressant",
+          "worst_ge3_val": 0.3333,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 0.3333,
+            "glatiramer_acetate": 0.5,
+            "interferon_beta": 0.8571,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9167,
+          "trial_rec": 0.9091,
+          "worst_ge3_group": "anti_cd20",
+          "worst_ge3_val": 0.75,
+          "sub_means": {
+            "anti_cd20": 0.75,
+            "cytotoxic_immunosuppressant": 1.0,
+            "glatiramer_acetate": 0.5,
+            "interferon_beta": 1.0,
+            "ivig": 1.0,
+            "other_immunomodulator": 1.0,
+            "s1p_modulator": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.4492,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "CD015364_PMC12640750": {
+        "avgK_sub_ge3": 0.373,
+        "avgK_trial_rec": 0.3661,
+        "top_group_ge90_all": 271,
+        "top_group_ge90_pos": 109,
+        "K25": {
+          "sub_ge3": 0.0617,
+          "trial_rec": 0.1475,
+          "worst_ge3_group": "2v_vs_4v",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.12,
+            "2v_vs_4v": 0.0,
+            "2v_vs_9v": 0.0,
+            "4v_gardasil": 0.25,
+            "4v_vs_9v": 0.0,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.3111,
+          "trial_rec": 0.3443,
+          "worst_ge3_group": "cecolin_2v",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "2v_cervarix": 0.2,
+            "2v_vs_4v": 0.2,
+            "2v_vs_9v": 0.6667,
+            "4v_gardasil": 0.55,
+            "4v_vs_9v": 0.25,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.7461,
+          "trial_rec": 0.6066,
+          "worst_ge3_group": "2v_cervarix",
+          "worst_ge3_val": 0.36,
+          "sub_means": {
+            "2v_cervarix": 0.36,
+            "2v_vs_4v": 1.0,
+            "2v_vs_9v": 1.0,
+            "4v_gardasil": 0.7,
+            "4v_vs_9v": 0.75,
+            "9v_gardasil9": 1.0,
+            "cecolin_2v": 0.6667
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.4486,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 97
+        }
+      },
+      "PMC13567361": {
+        "avgK_sub_ge3": 1.0,
+        "avgK_trial_rec": 1.0,
+        "top_group_ge90_all": 15,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "preschool_lt_6yr",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "preschool_lt_6yr": 1.0,
+            "school_age_ge_6yr": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.45,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13765097": {
+        "avgK_sub_ge3": 0.4874,
+        "avgK_trial_rec": 0.4514,
+        "top_group_ge90_all": 35,
+        "top_group_ge90_pos": 17,
+        "K25": {
+          "sub_ge3": 0.2677,
+          "trial_rec": 0.2292,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.0,
+          "sub_means": {
+            "curcumin": 0.1818,
+            "green_tea": 0.3333,
+            "omega_3": 0.0,
+            "resveratrol": 0.5556
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.48,
+          "trial_rec": 0.4375,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.1875,
+          "sub_means": {
+            "curcumin": 0.4545,
+            "green_tea": 0.5,
+            "omega_3": 0.1875,
+            "resveratrol": 0.7778
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.7146,
+          "trial_rec": 0.6875,
+          "worst_ge3_group": "omega_3",
+          "worst_ge3_val": 0.5,
+          "sub_means": {
+            "curcumin": 0.6364,
+            "green_tea": 0.8333,
+            "omega_3": 0.5,
+            "resveratrol": 0.8889
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.3732,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.7197,
+        "avgK_trial_rec": 0.7161,
+        "top_group_ge90_all": 41,
+        "top_group_ge90_pos": 21,
+        "K25": {
+          "sub_ge3": 0.4292,
+          "trial_rec": 0.4074,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.2,
+          "sub_means": {
+            "RCT": 0.6667,
+            "prospective_cohort": 0.2,
+            "retrospective_cohort": 0.4211
+          }
+        },
+        "K50": {
+          "sub_ge3": 0.7965,
+          "trial_rec": 0.7778,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.6,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.6,
+            "retrospective_cohort": 0.7895
+          }
+        },
+        "K100": {
+          "sub_ge3": 0.9333,
+          "trial_rec": 0.963,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.8,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.8,
+            "retrospective_cohort": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 97.1167,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      },
+      "PMC13853989": {
+        "avgK_sub_ge3": 0.9583,
+        "avgK_trial_rec": 0.963,
+        "top_group_ge90_all": 48,
+        "top_group_ge90_pos": 9,
+        "K25": {
+          "sub_ge3": 0.875,
+          "trial_rec": 0.8889,
+          "worst_ge3_group": "India",
+          "worst_ge3_val": 0.75,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 0.75
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "Bangladesh",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "Bangladesh": 1.0,
+            "India": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 100.4327,
+          "n_tied_at_max": 1,
+          "unique_scores_in_top100": 100
+        }
+      }
+    },
+    "g35_flash_1pass_full": {
+      "PMC13739964": {
+        "avgK_sub_ge3": 0.9302,
+        "avgK_trial_rec": 0.934,
+        "top_group_ge90_all": 34,
+        "top_group_ge90_pos": 26,
+        "K25": {
+          "sub_ge3": 0.7907,
+          "trial_rec": 0.8019,
+          "worst_ge3_group": "prospective_cohort",
+          "worst_ge3_val": 0.53,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 0.53,
+            "retrospective_cohort": 0.8421
+          }
+        },
+        "K50": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "RCT",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 1.0,
+            "retrospective_cohort": 1.0
+          }
+        },
+        "K100": {
+          "sub_ge3": 1.0,
+          "trial_rec": 1.0,
+          "worst_ge3_group": "RCT",
+          "worst_ge3_val": 1.0,
+          "sub_means": {
+            "RCT": 1.0,
+            "prospective_cohort": 1.0,
+            "retrospective_cohort": 1.0
+          }
+        },
+        "tie_stats": {
+          "max_score": 95.0,
+          "n_tied_at_max": 24,
+          "unique_scores_in_top100": 13
+        }
+      }
+    }
+  }
+}

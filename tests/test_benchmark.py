@@ -273,3 +273,60 @@ def test_standalone_pubmed_xml_parser_and_strict_llm_evaluator():
     assert mem2["n_matched_truth"] == 1
 
 
+def test_step3_rate_limiter_and_tiebreak_helpers():
+    """Verify retryDelay parsing and tie-breaking monotonicity in Step-3 ranker scripts."""
+    import sys
+
+    exp_dir = pathlib.Path(__file__).resolve().parents[1] / "experiments"
+    sys.path.insert(0, str(exp_dir))
+    from run_llm_ranker import _parse_retry_delay_seconds
+    from run_neural_reranker import blend_tiebreak
+
+    assert _parse_retry_delay_seconds('{"retryDelay": "28.5s"}') == pytest.approx(28.5)
+    assert _parse_retry_delay_seconds("Please retry in 14s.") == pytest.approx(14.0)
+    assert _parse_retry_delay_seconds("no delay here") is None
+
+    pmids = ["1", "2", "3", "4"]
+    base = {"1": 95.0, "2": 95.0, "3": 90.0, "4": 40.0}
+    rerank = {"1": -2.0, "2": 3.0, "3": 5.0, "4": 10.0}
+
+    exact = blend_tiebreak(base, rerank, pmids, mode="exact_tie")
+    # Strict ordering from base preserved (1,2 > 3 > 4), tie between 1 and 2 broken by rerank (2 > 1)
+    assert exact["2"] > exact["1"] > exact["3"] > exact["4"]
+
+    top90 = blend_tiebreak(base, rerank, pmids, mode="top_group", top_threshold=90.0)
+    # Inside >=90 (1,2,3), rerank takes over (3 > 2 > 1), all strictly above 4
+    assert top90["3"] > top90["2"] > top90["1"] > top90["4"]
+
+
+def test_step3_dev_scores_zero_test_peeking_and_zero_abstracts():
+    """Verify every committed dev_*_scores directory touches ONLY dev_6_probed and stores zero abstracts."""
+    import gzip
+    import json
+    from evidence_aperture.benchmark import load_benchmark_manifest
+
+    bdir = pathlib.Path(__file__).resolve().parents[1] / "benchmarks" / "ccby_v1"
+    manifest = load_benchmark_manifest(bdir / "manifest.json")
+    dev_ids = {r["review_id"] for r in manifest["reviews"] if r["eval_split"] == "dev_6_probed"}
+    assert len(dev_ids) == 6
+
+    forbidden = {"abstract", "title", "full_text", "body_text"}
+    score_dirs = sorted(bdir.glob("dev_*_scores"))
+    assert len(score_dirs) >= 5, f"Expected Step-3 dev score dirs, found {score_dirs}"
+    for sdir in score_dirs:
+        files = sorted(sdir.glob("*.scores.json.gz"))
+        assert files, f"No score maps in {sdir}"
+        for fpath in files:
+            with gzip.open(fpath, "rt", encoding="utf-8") as fh:
+                blob = json.load(fh)
+            assert blob["review_id"] in dev_ids, f"Test split leakage in {fpath}: {blob['review_id']}"
+            assert not (set(blob.keys()) & forbidden), f"Forbidden text key in {fpath}"
+
+    comp = json.loads((bdir / "dev_step3_ranker_comparison.json").read_text(encoding="utf-8"))
+    assert set(comp["dev_reviews"]) == dev_ids
+    for method, per_rev in comp["per_review"].items():
+        assert set(per_rev.keys()).issubset(dev_ids), f"Test leakage in {method}: {set(per_rev.keys()) - dev_ids}"
+
+
+
+

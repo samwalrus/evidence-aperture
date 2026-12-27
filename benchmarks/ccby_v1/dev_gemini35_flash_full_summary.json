@@ -1,0 +1,297 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "model_slug": "gemini35_flash_full",
+  "run_date": "2026-12-27",
+  "n_passes": 1,
+  "batch_size": 40,
+  "max_abstract_chars": 0,
+  "screen_prompt_sha256": "3dd087d8d572350f",
+  "note": "Free-tier AI Studio daily cap (20 RPD on gemini-3.5-flash / gemini-3.6-flash) reached after completing pass 1 of PMC13739964 (286/286 records, zero missing).",
+  "n_reviews": 1,
+  "per_review": {
+    "PMC13739964": {
+      "review_id": "PMC13739964",
+      "temporal_split": "post_cutoff",
+      "n_scored_by_model": 286,
+      "memorization_truth": {
+        "n_recalled": 0,
+        "n_matched_truth": 0,
+        "n_total_truth_trials": 29,
+        "matched_trials": []
+      },
+      "pass1_only": {
+        "pool_size": 286,
+        "records_scored": 286,
+        "records_missing": 0,
+        "in_pool_trials": 27,
+        "in_pool_distinct_papers": 27,
+        "primary_axis": "study_design",
+        "top_group_ge90_all": 34,
+        "top_group_ge90_pos": 26,
+        "top_group_ge85_all": 37,
+        "top_group_ge85_pos": 26,
+        "primary_mean_sub_ge3_K25_50_100": 0.9302,
+        "primary_mean_trial_rec_K25_50_100": 0.934,
+        "budgets": {
+          "2%": {
+            "k_screened": 5,
+            "trial_rec": 0.1648,
+            "paper_rec": 0.1648,
+            "sub_ge3": 0.1405,
+            "worst_ge3_group": "RCT",
+            "worst_ge3_val": 0.1,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 0.1,
+              "prospective_cohort": 0.14,
+              "retrospective_cohort": 0.1816
+            },
+            "re_info_share": 0.1905,
+            "pooled_re_found": -0.8289,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4365,
+            "pooled_rr_full": 0.4441
+          },
+          "5%": {
+            "k_screened": 14,
+            "trial_rec": 0.4537,
+            "paper_rec": 0.4537,
+            "sub_ge3": 0.4098,
+            "worst_ge3_group": "prospective_cohort",
+            "worst_ge3_val": 0.26,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 0.4667,
+              "prospective_cohort": 0.26,
+              "retrospective_cohort": 0.5026
+            },
+            "re_info_share": 0.5191,
+            "pooled_re_found": -0.855,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4253,
+            "pooled_rr_full": 0.4441
+          },
+          "10%": {
+            "k_screened": 28,
+            "trial_rec": 0.8593,
+            "paper_rec": 0.8593,
+            "sub_ge3": 0.8867,
+            "worst_ge3_group": "prospective_cohort",
+            "worst_ge3_val": 0.81,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 1.0,
+              "prospective_cohort": 0.81,
+              "retrospective_cohort": 0.85
+            },
+            "re_info_share": 0.969,
+            "pooled_re_found": -0.8205,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4402,
+            "pooled_rr_full": 0.4441
+          },
+          "K=25": {
+            "k_screened": 25,
+            "trial_rec": 0.8019,
+            "paper_rec": 0.8019,
+            "sub_ge3": 0.7907,
+            "worst_ge3_group": "prospective_cohort",
+            "worst_ge3_val": 0.53,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 1.0,
+              "prospective_cohort": 0.53,
+              "retrospective_cohort": 0.8421
+            },
+            "re_info_share": 0.9467,
+            "pooled_re_found": -0.8114,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4442,
+            "pooled_rr_full": 0.4441
+          },
+          "K=50": {
+            "k_screened": 50,
+            "trial_rec": 1.0,
+            "paper_rec": 1.0,
+            "sub_ge3": 1.0,
+            "worst_ge3_group": "RCT",
+            "worst_ge3_val": 1.0,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 1.0,
+              "prospective_cohort": 1.0,
+              "retrospective_cohort": 1.0
+            },
+            "re_info_share": 1.0,
+            "pooled_re_found": -0.8116,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4441,
+            "pooled_rr_full": 0.4441
+          },
+          "K=100": {
+            "k_screened": 100,
+            "trial_rec": 1.0,
+            "paper_rec": 1.0,
+            "sub_ge3": 1.0,
+            "worst_ge3_group": "RCT",
+            "worst_ge3_val": 1.0,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 1.0,
+              "prospective_cohort": 1.0,
+              "retrospective_cohort": 1.0
+            },
+            "re_info_share": 1.0,
+            "pooled_re_found": -0.8116,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4441,
+            "pooled_rr_full": 0.4441
+          }
+        }
+      },
+      "avg_n_passes": {
+        "pool_size": 286,
+        "records_scored": 286,
+        "records_missing": 0,
+        "in_pool_trials": 27,
+        "in_pool_distinct_papers": 27,
+        "primary_axis": "study_design",
+        "top_group_ge90_all": 34,
+        "top_group_ge90_pos": 26,
+        "top_group_ge85_all": 37,
+        "top_group_ge85_pos": 26,
+        "primary_mean_sub_ge3_K25_50_100": 0.9302,
+        "primary_mean_trial_rec_K25_50_100": 0.934,
+        "budgets": {
+          "2%": {
+            "k_screened": 5,
+            "trial_rec": 0.1648,
+            "paper_rec": 0.1648,
+            "sub_ge3": 0.1405,
+            "worst_ge3_group": "RCT",
+            "worst_ge3_val": 0.1,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 0.1,
+              "prospective_cohort": 0.14,
+              "retrospective_cohort": 0.1816
+            },
+            "re_info_share": 0.1905,
+            "pooled_re_found": -0.8289,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4365,
+            "pooled_rr_full": 0.4441
+          },
+          "5%": {
+            "k_screened": 14,
+            "trial_rec": 0.4537,
+            "paper_rec": 0.4537,
+            "sub_ge3": 0.4098,
+            "worst_ge3_group": "prospective_cohort",
+            "worst_ge3_val": 0.26,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 0.4667,
+              "prospective_cohort": 0.26,
+              "retrospective_cohort": 0.5026
+            },
+            "re_info_share": 0.5191,
+            "pooled_re_found": -0.855,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4253,
+            "pooled_rr_full": 0.4441
+          },
+          "10%": {
+            "k_screened": 28,
+            "trial_rec": 0.8593,
+            "paper_rec": 0.8593,
+            "sub_ge3": 0.8867,
+            "worst_ge3_group": "prospective_cohort",
+            "worst_ge3_val": 0.81,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 1.0,
+              "prospective_cohort": 0.81,
+              "retrospective_cohort": 0.85
+            },
+            "re_info_share": 0.969,
+            "pooled_re_found": -0.8205,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4402,
+            "pooled_rr_full": 0.4441
+          },
+          "K=25": {
+            "k_screened": 25,
+            "trial_rec": 0.8019,
+            "paper_rec": 0.8019,
+            "sub_ge3": 0.7907,
+            "worst_ge3_group": "prospective_cohort",
+            "worst_ge3_val": 0.53,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 1.0,
+              "prospective_cohort": 0.53,
+              "retrospective_cohort": 0.8421
+            },
+            "re_info_share": 0.9467,
+            "pooled_re_found": -0.8114,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4442,
+            "pooled_rr_full": 0.4441
+          },
+          "K=50": {
+            "k_screened": 50,
+            "trial_rec": 1.0,
+            "paper_rec": 1.0,
+            "sub_ge3": 1.0,
+            "worst_ge3_group": "RCT",
+            "worst_ge3_val": 1.0,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 1.0,
+              "prospective_cohort": 1.0,
+              "retrospective_cohort": 1.0
+            },
+            "re_info_share": 1.0,
+            "pooled_re_found": -0.8116,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4441,
+            "pooled_rr_full": 0.4441
+          },
+          "K=100": {
+            "k_screened": 100,
+            "trial_rec": 1.0,
+            "paper_rec": 1.0,
+            "sub_ge3": 1.0,
+            "worst_ge3_group": "RCT",
+            "worst_ge3_val": 1.0,
+            "small_missed": 0.0,
+            "small_total": 0,
+            "sub_means": {
+              "RCT": 1.0,
+              "prospective_cohort": 1.0,
+              "retrospective_cohort": 1.0
+            },
+            "re_info_share": 1.0,
+            "pooled_re_found": -0.8116,
+            "pooled_re_full": -0.8116,
+            "pooled_rr_found": 0.4441,
+            "pooled_rr_full": 0.4441
+          }
+        }
+      }
+    }
+  }
+}

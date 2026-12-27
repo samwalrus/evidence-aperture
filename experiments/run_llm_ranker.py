@@ -22,7 +22,9 @@ using Python's standard library only.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime
+import gzip
 import hashlib
 import json
 import math
@@ -30,9 +32,11 @@ import os
 import pathlib
 import re
 import sys
+import threading
 import time
+import urllib.error
 import urllib.request
-from typing import Dict, List, Sequence
+from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 
@@ -41,6 +45,30 @@ from evidence_aperture.benchmark import (
     load_benchmark_manifest,
     load_pool_pmids,
 )
+
+
+def _load_dotenv_if_present() -> None:
+    """Load key=value pairs from workspace `.env` or `~/.env` without overriding existing env vars."""
+    candidates = [
+        pathlib.Path(__file__).resolve().parents[1] / ".env",
+        pathlib.Path.cwd() / ".env",
+        pathlib.Path.home() / ".env",
+    ]
+    for path in candidates:
+        try:
+            if not path.is_file():
+                continue
+            for raw in path.read_text(encoding="utf-8").splitlines():
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and k not in os.environ:
+                    os.environ[k] = v
+        except OSError:
+            continue
 
 FROZEN_MEM_PROMPT = """MEMORIZATION AUDIT: Answer purely from parametric training memory.
 Review ID: {review_id}
@@ -111,15 +139,95 @@ def score_memorization_against_truth(recalled_trials: Sequence[str], rev: dict) 
     }
 
 
+class RateLimiter:
+    """Thread-safe RPM pacer with shared 429 cooldown coordination."""
+
+    def __init__(self, rpm: float = 0.0) -> None:
+        self.min_interval = (60.0 / rpm) if rpm and rpm > 0 else 0.0
+        self._lock = threading.Lock()
+        self._next_allowed = 0.0
+
+    def wait(self) -> None:
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                if now >= self._next_allowed:
+                    self._next_allowed = now + self.min_interval
+                    return
+                sleep_for = self._next_allowed - now
+            time.sleep(min(sleep_for, 5.0))
+
+    def backoff(self, seconds: float) -> None:
+        with self._lock:
+            target = time.monotonic() + max(0.0, seconds)
+            if target > self._next_allowed:
+                self._next_allowed = target
+
+
+def _parse_retry_delay_seconds(body_text: str) -> Optional[float]:
+    m = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', body_text)
+    if m:
+        return float(m.group(1))
+    m2 = re.search(r"Please retry in\s+(\d+(?:\.\d+)?)s", body_text)
+    if m2:
+        return float(m2.group(1))
+    return None
+
+
 def call_llm_json(
     prompt: str,
     *,
     provider: str,
     model: str,
     base_url: str = "",
-    timeout: int = 120,
+    timeout: int = 180,
+    max_http_retries: int = 8,
+    thinking_budget: Optional[int] = None,
+    rate_limiter: Optional[RateLimiter] = None,
 ) -> dict:
     """Call an OpenAI-compatible, Gemini, or Ollama endpoint and return parsed JSON."""
+    _load_dotenv_if_present()
+
+    def _post_with_retry(req: urllib.request.Request) -> dict:
+        last_err: Exception | None = None
+        for attempt in range(max_http_retries):
+            if rate_limiter is not None:
+                rate_limiter.wait()
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                last_err = exc
+                body_preview = ""
+                try:
+                    body_preview = exc.read().decode("utf-8", errors="replace")[:1500]
+                except Exception:
+                    pass
+                # Detect hard daily or zero quota exhaustion and fail fast instead of spinning
+                if exc.code == 429 and ("PerDay" in body_preview or "limit: 0" in body_preview):
+                    raise RuntimeError(
+                        f"HARD QUOTA LIMIT (HTTP 429) from {provider}/{model}: {body_preview}"
+                    ) from exc
+                if exc.code in {429, 500, 502, 503, 504} and attempt + 1 < max_http_retries:
+                    server_delay = _parse_retry_delay_seconds(body_preview) if exc.code == 429 else None
+                    delay = (server_delay + 1.5) if server_delay is not None else min(65.0, 3.0 * (2**attempt))
+                    if rate_limiter is not None:
+                        rate_limiter.backoff(delay)
+                    print(
+                        f"    [retry {attempt + 1}/{max_http_retries}] HTTP {exc.code} on {model}; sleeping {delay:.1f}s",
+                        flush=True,
+                    )
+                    time.sleep(delay)
+                    continue
+                raise RuntimeError(f"HTTP {exc.code} from {provider}/{model}: {body_preview}") from exc
+            except Exception as exc:
+                last_err = exc
+                if attempt + 1 < max_http_retries:
+                    time.sleep(min(30.0, 2.0 * (2**attempt)))
+                    continue
+                raise
+        raise RuntimeError(f"Request failed after {max_http_retries} retries: {last_err}")
+
     if provider in {"openai", "ollama"}:
         url = base_url or (
             "http://localhost:11434/v1/chat/completions"
@@ -139,8 +247,7 @@ def call_llm_json(
             "messages": [{"role": "user", "content": prompt}],
         }
         req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
+        body = _post_with_retry(req)
         content = body["choices"][0]["message"]["content"]
         return json.loads(content)
 
@@ -150,18 +257,23 @@ def call_llm_json(
             raise RuntimeError("GEMINI_API_KEY (or GOOGLE_API_KEY) environment variable is not set.")
         url = (
             base_url
-            or f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+            or f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         )
+        gen_cfg: dict = {"temperature": 0.0, "responseMimeType": "application/json"}
+        if thinking_budget is not None:
+            gen_cfg["thinkingConfig"] = {"thinkingBudget": int(thinking_budget)}
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"},
+            "generationConfig": gen_cfg,
         }
         req = urllib.request.Request(
-            url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"}
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        text = body["candidates"][0]["content"]["parts"][0]["text"]
+        body = _post_with_retry(req)
+        parts = body["candidates"][0]["content"]["parts"]
+        text = next((p["text"] for p in reversed(parts) if "text" in p and not p.get("thought")), parts[-1]["text"])
         return json.loads(text)
 
     raise ValueError(f"Unsupported provider '{provider}'. Use 'openai', 'gemini', or 'ollama'.")
@@ -279,6 +391,10 @@ def score_pool_one_pass(
     max_abstract_chars: int,
     shuffle_seed: int,
     max_retries: int = 3,
+    workers: int = 1,
+    thinking_budget: Optional[int] = None,
+    rate_limiter: Optional[RateLimiter] = None,
+    partial_ckpt: Optional[pathlib.Path] = None,
 ) -> Dict[str, int]:
     """Score every PMID in `pool_pmids` in shuffled batches, retrying any omitted records."""
     rng = np.random.default_rng(shuffle_seed)
@@ -286,35 +402,108 @@ def score_pool_one_pass(
     rng.shuffle(shuffled)
     proto = rev["protocol"]
     pass_scores: Dict[str, int] = {}
+    pool_set = set(shuffled)
+    if partial_ckpt is not None and partial_ckpt.exists():
+        for raw in partial_ckpt.read_text(encoding="utf-8").splitlines():
+            if not raw.strip():
+                continue
+            try:
+                obj = json.loads(raw)
+                for k, v in obj.items():
+                    if k in pool_set:
+                        pass_scores[str(k)] = int(v)
+            except Exception:
+                continue
+        if pass_scores:
+            print(
+                f"    Pass seed={shuffle_seed}: resumed {len(pass_scores)}/{len(shuffled)} PMIDs from {partial_ckpt.name}",
+                flush=True,
+            )
+    lock = threading.Lock()
+
+    def _append_partial(res: Dict[str, int]) -> None:
+        if partial_ckpt is not None and res:
+            partial_ckpt.parent.mkdir(parents=True, exist_ok=True)
+            with partial_ckpt.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(res) + "\n")
+
+    def _score_one_chunk(chunk: List[str]) -> Dict[str, int]:
+        lines = []
+        for p in chunk:
+            rec = cache.get(p, {})
+            t = (rec.get("title") or "").replace("\n", " ").strip()
+            a = (rec.get("abstract") or "").replace("\n", " ").strip()
+            if max_abstract_chars > 0:
+                a = a[:max_abstract_chars]
+            lines.append(f"PMID:{p} | TITLE:{t} | ABSTRACT:{a}")
+        prompt = FROZEN_SCREEN_PROMPT.format(
+            title=rev["title"],
+            population=proto.get("population", ""),
+            intervention=proto.get("intervention", ""),
+            comparator=proto.get("comparator", ""),
+            outcome=proto.get("outcome", ""),
+            study_design=proto.get("study_design", ""),
+            n_records=len(chunk),
+            records_block="\n".join(lines),
+        )
+        resp = call_llm_json(
+            prompt,
+            provider=provider,
+            model=model,
+            base_url=base_url,
+            thinking_budget=thinking_budget,
+            rate_limiter=rate_limiter,
+        )
+        out: Dict[str, int] = {}
+        chunk_set = set(chunk)
+        for row in resp.get("scores", []):
+            pid = str(row.get("pmid", "")).strip()
+            if pid in chunk_set:
+                out[pid] = int(max(0, min(100, round(float(row["score"])))))
+        return out
 
     def _score_chunks(todo: List[str], cur_batch: int) -> None:
-        for i in range(0, len(todo), cur_batch):
-            chunk = todo[i : i + cur_batch]
-            lines = []
-            for p in chunk:
-                rec = cache.get(p, {})
-                t = (rec.get("title") or "").replace("\n", " ").strip()
-                a = (rec.get("abstract") or "").replace("\n", " ").strip()
-                if max_abstract_chars > 0:
-                    a = a[:max_abstract_chars]
-                lines.append(f"PMID:{p} | TITLE:{t} | ABSTRACT:{a}")
-            prompt = FROZEN_SCREEN_PROMPT.format(
-                title=rev["title"],
-                population=proto.get("population", ""),
-                intervention=proto.get("intervention", ""),
-                comparator=proto.get("comparator", ""),
-                outcome=proto.get("outcome", ""),
-                study_design=proto.get("study_design", ""),
-                n_records=len(chunk),
-                records_block="\n".join(lines),
-            )
-            resp = call_llm_json(prompt, provider=provider, model=model, base_url=base_url)
-            for row in resp.get("scores", []):
-                pid = str(row.get("pmid", "")).strip()
-                if pid in chunk:
-                    pass_scores[pid] = int(max(0, min(100, round(float(row["score"])))))
+        if not todo:
+            return
+        chunks = [todo[i : i + cur_batch] for i in range(0, len(todo), cur_batch)]
+        done_chunks = 0
+        if workers <= 1 or len(chunks) <= 1:
+            for ch in chunks:
+                res = _score_one_chunk(ch)
+                pass_scores.update(res)
+                _append_partial(res)
+                done_chunks += 1
+                if done_chunks % 5 == 0 or done_chunks == len(chunks):
+                    print(
+                        f"    Pass seed={shuffle_seed}: scored {len(pass_scores)}/{len(shuffled)} records ({done_chunks}/{len(chunks)} batches)",
+                        flush=True,
+                    )
+        else:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+                futs = {ex.submit(_score_one_chunk, ch): ch for ch in chunks}
+                for fut in concurrent.futures.as_completed(futs):
+                    try:
+                        res = fut.result()
+                    except RuntimeError as exc:
+                        if "HARD QUOTA LIMIT" in str(exc) or "HTTP 403" in str(exc):
+                            raise
+                        print(f"    Pass seed={shuffle_seed} chunk error (will retry omitted): {exc}", flush=True)
+                        res = {}
+                    except Exception as exc:
+                        print(f"    Pass seed={shuffle_seed} chunk error (will retry omitted): {exc}", flush=True)
+                        res = {}
+                    with lock:
+                        pass_scores.update(res)
+                        _append_partial(res)
+                        done_chunks += 1
+                        if done_chunks % 5 == 0 or done_chunks == len(chunks):
+                            print(
+                                f"    Pass seed={shuffle_seed}: scored {len(pass_scores)}/{len(shuffled)} records ({done_chunks}/{len(chunks)} batches)",
+                                flush=True,
+                            )
 
-    _score_chunks(shuffled, batch_size)
+    initial_todo = [p for p in shuffled if p not in pass_scores]
+    _score_chunks(initial_todo, batch_size)
     for retry in range(1, max_retries + 1):
         missing = [p for p in shuffled if p not in pass_scores]
         if not missing:
@@ -342,8 +531,18 @@ def main() -> None:
     parser.add_argument("--review-id", required=True)
     parser.add_argument("--batch-size", type=int, default=30)
     parser.add_argument("--n-passes", type=int, default=3, help="Number of shuffled passes to average (eliminates era-drift & breaks ties).")
+    parser.add_argument("--workers", type=int, default=1, help="Concurrent request workers per pass.")
+    parser.add_argument("--rpm", type=float, default=0.0, help="Optional requests-per-minute cap (e.g. 13 for free-tier Gemini).")
+    parser.add_argument("--thinking-budget", type=int, default=None, help="Optional Gemini thinkingBudget (e.g. 0 to disable hidden reasoning).")
+    parser.add_argument("--checkpoint-dir", type=pathlib.Path, default=None, help="Optional dir to cache completed passes for resume.")
     parser.add_argument("--max-abstract-chars", type=int, default=0, help="0 = full abstract (recommended); >0 truncates.")
     parser.add_argument("--skip-mem-probe", action="store_true")
+    parser.add_argument(
+        "--allow-test-split",
+        action="store_true",
+        help="Required to score any review outside dev_6_probed (prevents accidental Test peeking).",
+    )
+    parser.add_argument("--save-scores-gz", type=pathlib.Path, default=None, help="Optional path to save PMID-only score map (.json.gz).")
     parser.add_argument("--output", type=pathlib.Path, required=True)
     args = parser.parse_args()
 
@@ -351,32 +550,67 @@ def main() -> None:
     rev = next((r for r in manifest["reviews"] if r["review_id"] == args.review_id), None)
     if rev is None:
         sys.exit(f"Review ID '{args.review_id}' not found in {args.benchmark_dir / 'manifest.json'}.")
+    if rev.get("eval_split") != "dev_6_probed" and not args.allow_test_split:
+        sys.exit(
+            f"Refusing to score '{args.review_id}' (eval_split={rev.get('eval_split')}) without --allow-test-split."
+        )
     cache = json.loads(args.cache_file.read_text(encoding="utf-8"))
     pool_pmids = load_pool_pmids(args.benchmark_dir / rev["pool_pmids_file"])
 
+    rate_limiter = RateLimiter(args.rpm) if args.rpm > 0 else None
     mem_result = None
     mem_truth = None
     if not args.skip_mem_probe:
         mem_prompt = FROZEN_MEM_PROMPT.format(**rev)
-        mem_result = call_llm_json(mem_prompt, provider=args.provider, model=args.model, base_url=args.base_url)
+        mem_result = call_llm_json(
+            mem_prompt,
+            provider=args.provider,
+            model=args.model,
+            base_url=args.base_url,
+            thinking_budget=args.thinking_budget,
+            rate_limiter=rate_limiter,
+        )
         mem_truth = score_memorization_against_truth(mem_result.get("recalled_trials", []), rev)
 
     all_passes: List[Dict[str, int]] = []
+    if args.checkpoint_dir is not None:
+        args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
     for p_idx in range(args.n_passes):
-        print(f"Scoring {args.review_id} pass {p_idx + 1}/{args.n_passes} (shuffled, N={len(pool_pmids)})...", flush=True)
-        all_passes.append(
-            score_pool_one_pass(
-                rev,
-                pool_pmids,
-                cache,
-                provider=args.provider,
-                model=args.model,
-                base_url=args.base_url,
-                batch_size=args.batch_size,
-                max_abstract_chars=args.max_abstract_chars,
-                shuffle_seed=1000 + p_idx,
-            )
+        ckpt = (
+            args.checkpoint_dir / f"{args.review_id}_{args.model.replace('/', '_')}_pass{p_idx}.json"
+            if args.checkpoint_dir is not None
+            else None
         )
+        partial_ckpt = (
+            args.checkpoint_dir / f"{args.review_id}_{args.model.replace('/', '_')}_pass{p_idx}_partial.jsonl"
+            if args.checkpoint_dir is not None
+            else None
+        )
+        if ckpt is not None and ckpt.exists():
+            cached_pass = json.loads(ckpt.read_text(encoding="utf-8"))
+            if all(p in cached_pass for p in pool_pmids):
+                print(f"Loaded cached pass {p_idx + 1}/{args.n_passes} for {args.review_id} from {ckpt}", flush=True)
+                all_passes.append(cached_pass)
+                continue
+        print(f"Scoring {args.review_id} pass {p_idx + 1}/{args.n_passes} (shuffled, N={len(pool_pmids)}, workers={args.workers})...", flush=True)
+        ps = score_pool_one_pass(
+            rev,
+            pool_pmids,
+            cache,
+            provider=args.provider,
+            model=args.model,
+            base_url=args.base_url,
+            batch_size=args.batch_size,
+            max_abstract_chars=args.max_abstract_chars,
+            shuffle_seed=1000 + p_idx,
+            workers=args.workers,
+            thinking_budget=args.thinking_budget,
+            rate_limiter=rate_limiter,
+            partial_ckpt=partial_ckpt,
+        )
+        if ckpt is not None:
+            ckpt.write_text(json.dumps(ps), encoding="utf-8")
+        all_passes.append(ps)
 
     avg_scores = {
         p: round(float(np.mean([ps[p] for ps in all_passes])), 3)
@@ -400,6 +634,24 @@ def main() -> None:
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    if args.save_scores_gz is not None:
+        import gzip
+
+        args.save_scores_gz.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(args.save_scores_gz, "wt", encoding="utf-8") as fh:
+            json.dump(
+                {
+                    "review_id": args.review_id,
+                    "provider": args.provider,
+                    "model": args.model,
+                    "run_date": payload["run_date"],
+                    "n_passes": args.n_passes,
+                    "max_abstract_chars": args.max_abstract_chars,
+                    "screen_prompt_sha256": payload["screen_prompt_sha256"],
+                    "scores": avg_scores,
+                },
+                fh,
+            )
     print(f"Wrote {args.output} | primary_mean_sub_ge3_K25_50_100={metrics['primary_mean_sub_ge3_K25_50_100']}")
 
 
