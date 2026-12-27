@@ -1,0 +1,3019 @@
+{
+  "benchmark": "benchmarks/synth_realistic_v1",
+  "prop_mode": "hybrid_clinical_tfidf",
+  "scores_dir": "benchmarks/synth_realistic_v1/llama31_8b_scores",
+  "k_subgroups": 6,
+  "plausible_top_m": 120,
+  "macro": {
+    "stage1_alone": {
+      "avgK_sub_ge3": 0.5151,
+      "avgK_trial_rec": 0.6308,
+      "K25_sub_ge3": 0.2592,
+      "K50_sub_ge3": 0.4751,
+      "K100_sub_ge3": 0.8109,
+      "K25_worst_ge3": 0.0
+    },
+    "embed_kmeans_rr": {
+      "avgK_sub_ge3": 0.4762,
+      "avgK_trial_rec": 0.5437,
+      "K25_sub_ge3": 0.1976,
+      "K50_sub_ge3": 0.4169,
+      "K100_sub_ge3": 0.8141,
+      "K25_worst_ge3": 0.0
+    },
+    "naive_all_attrs_rr": {
+      "avgK_sub_ge3": 0.5216,
+      "avgK_trial_rec": 0.5646,
+      "K25_sub_ge3": 0.2595,
+      "K50_sub_ge3": 0.491,
+      "K100_sub_ge3": 0.8141,
+      "K25_worst_ge3": 0.0982
+    },
+    "beam_sd_wracc_rr": {
+      "avgK_sub_ge3": 0.5322,
+      "avgK_trial_rec": 0.6416,
+      "K25_sub_ge3": 0.2882,
+      "K50_sub_ge3": 0.4943,
+      "K100_sub_ge3": 0.8141,
+      "K25_worst_ge3": 0.0
+    },
+    "cn2_sd_zscore_rr": {
+      "avgK_sub_ge3": 0.4896,
+      "avgK_trial_rec": 0.5875,
+      "K25_sub_ge3": 0.2183,
+      "K50_sub_ge3": 0.4363,
+      "K100_sub_ge3": 0.8141,
+      "K25_worst_ge3": 0.0
+    },
+    "dssd_van_leeuwen_rr": {
+      "avgK_sub_ge3": 0.5436,
+      "avgK_trial_rec": 0.6521,
+      "K25_sub_ge3": 0.2971,
+      "K50_sub_ge3": 0.5195,
+      "K100_sub_ge3": 0.8141,
+      "K25_worst_ge3": 0.0
+    },
+    "dssd_doc_aperture_rr": {
+      "avgK_sub_ge3": 0.5241,
+      "avgK_trial_rec": 0.6104,
+      "K25_sub_ge3": 0.2492,
+      "K50_sub_ge3": 0.509,
+      "K100_sub_ge3": 0.8141,
+      "K25_worst_ge3": 0.0357
+    },
+    "active_greedy": {
+      "avgK_sub_ge3": 0.668,
+      "avgK_trial_rec": 0.7666,
+      "K25_sub_ge3": 0.3198,
+      "K50_sub_ge3": 0.6841,
+      "K100_sub_ge3": 1.0,
+      "K25_worst_ge3": 0.0
+    },
+    "active_beam_sd": {
+      "avgK_sub_ge3": 0.6669,
+      "avgK_trial_rec": 0.7646,
+      "K25_sub_ge3": 0.3466,
+      "K50_sub_ge3": 0.6696,
+      "K100_sub_ge3": 0.9844,
+      "K25_worst_ge3": 0.0
+    },
+    "active_cn2_sd": {
+      "avgK_sub_ge3": 0.6392,
+      "avgK_trial_rec": 0.7229,
+      "K25_sub_ge3": 0.2594,
+      "K50_sub_ge3": 0.6739,
+      "K100_sub_ge3": 0.9844,
+      "K25_worst_ge3": 0.0
+    },
+    "active_dssd_van_leeuwen": {
+      "avgK_sub_ge3": 0.6916,
+      "avgK_trial_rec": 0.7667,
+      "K25_sub_ge3": 0.3575,
+      "K50_sub_ge3": 0.7171,
+      "K100_sub_ge3": 1.0,
+      "K25_worst_ge3": 0.0
+    },
+    "active_dssd_doc_aperture": {
+      "avgK_sub_ge3": 0.6428,
+      "avgK_trial_rec": 0.7104,
+      "K25_sub_ge3": 0.2727,
+      "K50_sub_ge3": 0.6712,
+      "K100_sub_ge3": 0.9844,
+      "K25_worst_ge3": 0.05
+    },
+    "oracle_axis_rr": {
+      "avgK_sub_ge3": 0.9167,
+      "avgK_trial_rec": 0.875,
+      "K25_sub_ge3": 0.7499,
+      "K50_sub_ge3": 1.0,
+      "K100_sub_ge3": 1.0,
+      "K25_worst_ge3": 0.3917
+    }
+  },
+  "per_review": {
+    "SYN01_CARDIO_SETTING": {
+      "review_id": "SYN01_CARDIO_SETTING",
+      "prop_mode": "hybrid_clinical_tfidf",
+      "n_pool": 400,
+      "n_plausible": 120,
+      "n_attr_cols": 42,
+      "methods": {
+        "stage1_alone": {
+          "avgK_sub_ge3": 0.557,
+          "avgK_trial_rec": 0.7104,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.45,
+              "sub_ge3": 0.2575,
+              "worst_ge3_val": 0.0,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "small_missed": 0.0,
+              "abs_effect_error": 2.9916
+            },
+            "K=50": {
+              "trial_rec": 0.7288,
+              "sub_ge3": 0.5323,
+              "worst_ge3_val": 0.0167,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "small_missed": 0.0,
+              "abs_effect_error": 1.7544
+            },
+            "K=100": {
+              "trial_rec": 0.9525,
+              "sub_ge3": 0.8812,
+              "worst_ge3_val": 0.525,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "small_missed": 0.0,
+              "abs_effect_error": 0.4239
+            }
+          }
+        },
+        "embed_kmeans_rr": {
+          "avgK_sub_ge3": 0.5472,
+          "avgK_trial_rec": 0.6333,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.325,
+              "sub_ge3": 0.2542,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.35,
+                "community_hic": 0.5,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.1667
+              },
+              "abs_effect_error": 1.3314,
+              "info_share_re": 0.3255
+            },
+            "K=50": {
+              "trial_rec": 0.625,
+              "sub_ge3": 0.5125,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.65,
+                "community_hic": 0.9,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.5
+              },
+              "abs_effect_error": 1.3543,
+              "info_share_re": 0.6079
+            },
+            "K=100": {
+              "trial_rec": 0.95,
+              "sub_ge3": 0.875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.5,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.4458,
+              "info_share_re": 0.9416
+            }
+          }
+        },
+        "naive_all_attrs_rr": {
+          "avgK_sub_ge3": 0.643,
+          "avgK_trial_rec": 0.7,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.4,
+              "sub_ge3": 0.3708,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.25,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.4,
+                "community_hic": 0.5,
+                "rural_lmic_sparse": 0.25,
+                "urban_lmic": 0.3333
+              },
+              "abs_effect_error": 0.8098,
+              "info_share_re": 0.3977
+            },
+            "K=50": {
+              "trial_rec": 0.75,
+              "sub_ge3": 0.6833,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.25,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.75,
+                "community_hic": 0.9,
+                "rural_lmic_sparse": 0.25,
+                "urban_lmic": 0.8333
+              },
+              "abs_effect_error": 0.6773,
+              "info_share_re": 0.7374
+            },
+            "K=100": {
+              "trial_rec": 0.95,
+              "sub_ge3": 0.875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.5,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.4458,
+              "info_share_re": 0.9416
+            }
+          }
+        },
+        "beam_sd_wracc_rr": {
+          "avgK_sub_ge3": 0.4458,
+          "avgK_trial_rec": 0.5917,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.35,
+              "sub_ge3": 0.1875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.65,
+                "community_hic": 0.1,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 2.9456,
+              "info_share_re": 0.3627
+            },
+            "K=50": {
+              "trial_rec": 0.475,
+              "sub_ge3": 0.275,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.8,
+                "community_hic": 0.3,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 2.8764,
+              "info_share_re": 0.4886
+            },
+            "K=100": {
+              "trial_rec": 0.95,
+              "sub_ge3": 0.875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.5,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.4458,
+              "info_share_re": 0.9416
+            }
+          }
+        },
+        "cn2_sd_zscore_rr": {
+          "avgK_sub_ge3": 0.5444,
+          "avgK_trial_rec": 0.6917,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.425,
+              "sub_ge3": 0.25,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.7,
+                "community_hic": 0.3,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 2.7633,
+              "info_share_re": 0.4358
+            },
+            "K=50": {
+              "trial_rec": 0.7,
+              "sub_ge3": 0.5083,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.9,
+                "community_hic": 0.8,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.3333
+              },
+              "abs_effect_error": 2.0555,
+              "info_share_re": 0.6939
+            },
+            "K=100": {
+              "trial_rec": 0.95,
+              "sub_ge3": 0.875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.5,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.4458,
+              "info_share_re": 0.9416
+            }
+          }
+        },
+        "dssd_van_leeuwen_rr": {
+          "avgK_sub_ge3": 0.5806,
+          "avgK_trial_rec": 0.725,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.475,
+              "sub_ge3": 0.2875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.75,
+                "community_hic": 0.4,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 2.7558,
+              "info_share_re": 0.4858
+            },
+            "K=50": {
+              "trial_rec": 0.75,
+              "sub_ge3": 0.5792,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.95,
+                "community_hic": 0.7,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.6667
+              },
+              "abs_effect_error": 1.4512,
+              "info_share_re": 0.7466
+            },
+            "K=100": {
+              "trial_rec": 0.95,
+              "sub_ge3": 0.875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.5,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.4458,
+              "info_share_re": 0.9416
+            }
+          }
+        },
+        "dssd_doc_aperture_rr": {
+          "avgK_sub_ge3": 0.5403,
+          "avgK_trial_rec": 0.6833,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.375,
+              "sub_ge3": 0.2,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.7,
+                "community_hic": 0.1,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 3.0626,
+              "info_share_re": 0.3857
+            },
+            "K=50": {
+              "trial_rec": 0.725,
+              "sub_ge3": 0.5458,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.25,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 0.6,
+                "rural_lmic_sparse": 0.25,
+                "urban_lmic": 0.3333
+              },
+              "abs_effect_error": 1.4383,
+              "info_share_re": 0.7324
+            },
+            "K=100": {
+              "trial_rec": 0.95,
+              "sub_ge3": 0.875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.5,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.4458,
+              "info_share_re": 0.9416
+            }
+          }
+        },
+        "active_greedy": {
+          "avgK_sub_ge3": 0.6861,
+          "avgK_trial_rec": 0.8,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.5,
+              "sub_ge3": 0.2875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.85,
+                "community_hic": 0.3,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 2.9491,
+              "info_share_re": 0.5149
+            },
+            "K=50": {
+              "trial_rec": 0.9,
+              "sub_ge3": 0.7708,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.25,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.25,
+                "urban_lmic": 0.8333
+              },
+              "abs_effect_error": 0.8542,
+              "info_share_re": 0.8901
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "academic_hic",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 1.0,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_beam_sd": {
+          "avgK_sub_ge3": 0.6625,
+          "avgK_trial_rec": 0.7833,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.5,
+              "sub_ge3": 0.2875,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.85,
+                "community_hic": 0.3,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 2.9491,
+              "info_share_re": 0.5149
+            },
+            "K=50": {
+              "trial_rec": 0.875,
+              "sub_ge3": 0.7625,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.25,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 0.8,
+                "rural_lmic_sparse": 0.25,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.8812,
+              "info_share_re": 0.8649
+            },
+            "K=100": {
+              "trial_rec": 0.975,
+              "sub_ge3": 0.9375,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.75,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.75,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.2263,
+              "info_share_re": 0.9707
+            }
+          }
+        },
+        "active_cn2_sd": {
+          "avgK_sub_ge3": 0.6083,
+          "avgK_trial_rec": 0.7583,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.525,
+              "sub_ge3": 0.3125,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.85,
+                "community_hic": 0.4,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 2.7863,
+              "info_share_re": 0.5392
+            },
+            "K=50": {
+              "trial_rec": 0.775,
+              "sub_ge3": 0.575,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 0.8,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.5
+              },
+              "abs_effect_error": 1.4881,
+              "info_share_re": 0.7751
+            },
+            "K=100": {
+              "trial_rec": 0.975,
+              "sub_ge3": 0.9375,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.75,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.75,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.2263,
+              "info_share_re": 0.9707
+            }
+          }
+        },
+        "active_dssd_van_leeuwen": {
+          "avgK_sub_ge3": 0.7042,
+          "avgK_trial_rec": 0.8083,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.525,
+              "sub_ge3": 0.3125,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.85,
+                "community_hic": 0.4,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 2.7863,
+              "info_share_re": 0.5392
+            },
+            "K=50": {
+              "trial_rec": 0.9,
+              "sub_ge3": 0.8,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.25,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.95,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.25,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.7679,
+              "info_share_re": 0.8874
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "academic_hic",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 1.0,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_dssd_doc_aperture": {
+          "avgK_sub_ge3": 0.6486,
+          "avgK_trial_rec": 0.775,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.475,
+              "sub_ge3": 0.3,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.7,
+                "community_hic": 0.5,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.0
+              },
+              "abs_effect_error": 2.5721,
+              "info_share_re": 0.4802
+            },
+            "K=50": {
+              "trial_rec": 0.875,
+              "sub_ge3": 0.7083,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.0,
+                "urban_lmic": 0.8333
+              },
+              "abs_effect_error": 1.1534,
+              "info_share_re": 0.8607
+            },
+            "K=100": {
+              "trial_rec": 0.975,
+              "sub_ge3": 0.9375,
+              "worst_ge3_group": "rural_lmic_sparse",
+              "worst_ge3_val": 0.75,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 0.75,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.2263,
+              "info_share_re": 0.9707
+            }
+          }
+        },
+        "oracle_axis_rr": {
+          "avgK_sub_ge3": 0.925,
+          "avgK_trial_rec": 0.875,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.625,
+              "sub_ge3": 0.775,
+              "worst_ge3_group": "academic_hic",
+              "worst_ge3_val": 0.4,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 0.4,
+                "community_hic": 0.7,
+                "rural_lmic_sparse": 1.0,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 1.3571,
+              "info_share_re": 0.6202
+            },
+            "K=50": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "academic_hic",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 1.0,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "academic_hic",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "academic_hic": 1.0,
+                "community_hic": 1.0,
+                "rural_lmic_sparse": 1.0,
+                "urban_lmic": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        }
+      },
+      "discovered_rules": {
+        "active_beam_sd": [
+          "comparator_type=usual_care AND population_group=adult_hypertension (sup=67, mean_p=0.50)",
+          "population_group=adult_hypertension AND reporting_quality=structured_consort (sup=109, mean_p=0.36)",
+          "population_group=adult_hypertension (sup=112, mean_p=0.35)",
+          "comparator_type=usual_care AND reporting_quality=structured_consort (sup=122, mean_p=0.32)",
+          "comparator_type=usual_care AND reported_direction=benefit (sup=111, mean_p=0.33)",
+          "comparator_type=usual_care AND intervention_substance=antihypertensive_polypill (sup=58, mean_p=0.49)"
+        ],
+        "active_cn2_sd": [
+          "population_group=adult_hypertension AND term_standard=1 (sup=30, mean_p=0.71)",
+          "term_group=1 AND term_usual=1 (sup=12, mean_p=0.92)",
+          "comparator_type=usual_care AND term_once_daily=1 (sup=8, mean_p=1.00)",
+          "study_design=cluster_or_stepped_wedge (sup=11, mean_p=1.00)",
+          "comparator_type=usual_care AND term_triple=1 (sup=14, mean_p=0.79)",
+          "term_care=1 AND term_randomized_trial=1 (sup=10, mean_p=1.00)"
+        ],
+        "active_dssd_van_leeuwen": [
+          "population_group=adult_hypertension AND term_standard=1 (sup=30, mean_p=0.71)",
+          "term_group=1 AND term_usual=1 (sup=12, mean_p=0.92)",
+          "comparator_type=usual_care AND population_group=adult_hypertension (sup=67, mean_p=0.50)",
+          "comparator_type=usual_care AND region_income=lmic (sup=46, mean_p=0.47)",
+          "term_randomized_trial=1 (sup=37, mean_p=0.46)",
+          "term_control=1 AND term_group=1 (sup=43, mean_p=0.43)"
+        ],
+        "active_dssd_doc_aperture": [
+          "study_design=cluster_or_stepped_wedge (sup=11, mean_p=1.00)",
+          "term_dual=1 AND term_once_daily=1 (sup=8, mean_p=1.00)",
+          "term_triple=1 AND term_usual=1 (sup=6, mean_p=1.00)",
+          "abstract_len_bin=medium_75_139 AND reported_direction=null_or_mixed (sup=3, mean_p=1.00)",
+          "intervention_substance=low_dose_quadruple_polypill AND term_care=1 (sup=5, mean_p=1.00)",
+          "term_controlled=1 AND term_triple=1 (sup=9, mean_p=0.89)"
+        ],
+        "beam_sd_wracc_rr": [
+          "population_group=adult_hypertension (sup=112, mean_p=0.69)",
+          "intervention_substance=antihypertensive_polypill (sup=98, mean_p=0.69)",
+          "study_design=rct (sup=95, mean_p=0.70)",
+          "reporting_quality=structured_consort (sup=197, mean_p=0.46)",
+          "reported_direction=benefit (sup=183, mean_p=0.45)",
+          "term_primary_hypertension=1 (sup=51, mean_p=0.89)"
+        ],
+        "cn2_sd_zscore_rr": [
+          "population_group=adult_hypertension AND study_design=rct (sup=67, mean_p=0.88)",
+          "comparator_type=usual_care AND population_group=adult_hypertension (sup=67, mean_p=0.79)",
+          "term_primary_hypertension=1 (sup=51, mean_p=0.89)",
+          "reported_direction=benefit AND term_randomized_trial=1 (sup=36, mean_p=0.90)",
+          "study_design=rct AND term_controlled=1 (sup=56, mean_p=0.73)",
+          "population_group=adult_hypertension (sup=112, mean_p=0.69)"
+        ],
+        "dssd_van_leeuwen_rr": [
+          "population_group=adult_hypertension AND study_design=rct (sup=67, mean_p=0.88)",
+          "population_group=adult_hypertension (sup=112, mean_p=0.69)",
+          "study_design=rct (sup=95, mean_p=0.70)",
+          "reporting_quality=structured_consort (sup=197, mean_p=0.46)",
+          "term_safety=1 (sup=79, mean_p=0.55)",
+          "term_control=1 (sup=93, mean_p=0.45)"
+        ],
+        "dssd_doc_aperture_rr": [
+          "abstract_len_bin=long_ge140 AND term_triple=1 (sup=20, mean_p=0.94)",
+          "term_care=1 AND term_usual=1 (sup=16, mean_p=0.89)",
+          "struct_headings=no AND term_randomized_trial=1 (sup=15, mean_p=0.85)",
+          "sample_size_bin=large_ge400 AND term_randomized_trial=1 (sup=11, mean_p=0.93)",
+          "term_multicenter=1 AND term_once_daily=1 (sup=5, mean_p=0.98)",
+          "struct_headings=no AND term_combination_antihypertensive=1 (sup=10, mean_p=0.92)"
+        ]
+      }
+    },
+    "SYN02_ONCO_FORMULATION": {
+      "review_id": "SYN02_ONCO_FORMULATION",
+      "prop_mode": "hybrid_clinical_tfidf",
+      "n_pool": 400,
+      "n_plausible": 120,
+      "n_attr_cols": 42,
+      "methods": {
+        "stage1_alone": {
+          "avgK_sub_ge3": 0.6107,
+          "avgK_trial_rec": 0.6517,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.3787,
+              "sub_ge3": 0.3272,
+              "worst_ge3_val": 0.0,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "small_missed": 0.0,
+              "abs_effect_error": 0.2928
+            },
+            "K=50": {
+              "trial_rec": 0.6563,
+              "sub_ge3": 0.6074,
+              "worst_ge3_val": 0.3271,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "small_missed": 0.0,
+              "abs_effect_error": 0.1493
+            },
+            "K=100": {
+              "trial_rec": 0.92,
+              "sub_ge3": 0.8976,
+              "worst_ge3_val": 0.8,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "small_missed": 0.0,
+              "abs_effect_error": 0.0314
+            }
+          }
+        },
+        "embed_kmeans_rr": {
+          "avgK_sub_ge3": 0.4913,
+          "avgK_trial_rec": 0.5333,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.225,
+              "sub_ge3": 0.1913,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.1429,
+                "curcumin_bioavail": 0.4,
+                "omega3_epadh": 0.2222,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.374,
+              "info_share_re": 0.2615
+            },
+            "K=50": {
+              "trial_rec": 0.45,
+              "sub_ge3": 0.3821,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.4286,
+                "curcumin_bioavail": 0.6,
+                "omega3_epadh": 0.5,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.2548,
+              "info_share_re": 0.4752
+            },
+            "K=100": {
+              "trial_rec": 0.925,
+              "sub_ge3": 0.9004,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.8,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.8571,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 0.9444,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.0253,
+              "info_share_re": 0.9377
+            }
+          }
+        },
+        "naive_all_attrs_rr": {
+          "avgK_sub_ge3": 0.5786,
+          "avgK_trial_rec": 0.5667,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.275,
+              "sub_ge3": 0.3024,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 0.1429,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.1429,
+                "curcumin_bioavail": 0.5,
+                "omega3_epadh": 0.1667,
+                "tart_cherry_polyphenol": 0.4
+              },
+              "abs_effect_error": 0.2818,
+              "info_share_re": 0.2612
+            },
+            "K=50": {
+              "trial_rec": 0.5,
+              "sub_ge3": 0.5329,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 0.1429,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.1429,
+                "curcumin_bioavail": 0.8,
+                "omega3_epadh": 0.3889,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.1438,
+              "info_share_re": 0.4909
+            },
+            "K=100": {
+              "trial_rec": 0.925,
+              "sub_ge3": 0.9004,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.8,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.8571,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 0.9444,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.0253,
+              "info_share_re": 0.9377
+            }
+          }
+        },
+        "beam_sd_wracc_rr": {
+          "avgK_sub_ge3": 0.7091,
+          "avgK_trial_rec": 0.7333,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.475,
+              "sub_ge3": 0.429,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.5714,
+                "curcumin_bioavail": 0.7,
+                "omega3_epadh": 0.4444,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.2722,
+              "info_share_re": 0.4945
+            },
+            "K=50": {
+              "trial_rec": 0.8,
+              "sub_ge3": 0.798,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 0.7143,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.7143,
+                "curcumin_bioavail": 0.9,
+                "omega3_epadh": 0.7778,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.1121,
+              "info_share_re": 0.8053
+            },
+            "K=100": {
+              "trial_rec": 0.925,
+              "sub_ge3": 0.9004,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.8,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.8571,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 0.9444,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.0253,
+              "info_share_re": 0.9377
+            }
+          }
+        },
+        "cn2_sd_zscore_rr": {
+          "avgK_sub_ge3": 0.6008,
+          "avgK_trial_rec": 0.6583,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.4,
+              "sub_ge3": 0.354,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.5714,
+                "curcumin_bioavail": 0.4,
+                "omega3_epadh": 0.4444,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.1908,
+              "info_share_re": 0.4334
+            },
+            "K=50": {
+              "trial_rec": 0.65,
+              "sub_ge3": 0.548,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.7143,
+                "curcumin_bioavail": 0.7,
+                "omega3_epadh": 0.7778,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.0869,
+              "info_share_re": 0.6885
+            },
+            "K=100": {
+              "trial_rec": 0.925,
+              "sub_ge3": 0.9004,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.8,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.8571,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 0.9444,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.0253,
+              "info_share_re": 0.9377
+            }
+          }
+        },
+        "dssd_van_leeuwen_rr": {
+          "avgK_sub_ge3": 0.6684,
+          "avgK_trial_rec": 0.725,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.525,
+              "sub_ge3": 0.4567,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.5714,
+                "curcumin_bioavail": 0.7,
+                "omega3_epadh": 0.5556,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.2228,
+              "info_share_re": 0.552
+            },
+            "K=50": {
+              "trial_rec": 0.725,
+              "sub_ge3": 0.648,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.2,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.7143,
+                "curcumin_bioavail": 0.9,
+                "omega3_epadh": 0.7778,
+                "tart_cherry_polyphenol": 0.2
+              },
+              "abs_effect_error": 0.1436,
+              "info_share_re": 0.7484
+            },
+            "K=100": {
+              "trial_rec": 0.925,
+              "sub_ge3": 0.9004,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.8,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.8571,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 0.9444,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.0253,
+              "info_share_re": 0.9377
+            }
+          }
+        },
+        "dssd_doc_aperture_rr": {
+          "avgK_sub_ge3": 0.6717,
+          "avgK_trial_rec": 0.6583,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.375,
+              "sub_ge3": 0.419,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 0.1429,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.1429,
+                "curcumin_bioavail": 0.4,
+                "omega3_epadh": 0.3333,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.1402,
+              "info_share_re": 0.4088
+            },
+            "K=50": {
+              "trial_rec": 0.675,
+              "sub_ge3": 0.6956,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 0.5714,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.5714,
+                "curcumin_bioavail": 0.8,
+                "omega3_epadh": 0.6111,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.1518,
+              "info_share_re": 0.672
+            },
+            "K=100": {
+              "trial_rec": 0.925,
+              "sub_ge3": 0.9004,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.8,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.8571,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 0.9444,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.0253,
+              "info_share_re": 0.9377
+            }
+          }
+        },
+        "active_greedy": {
+          "avgK_sub_ge3": 0.7474,
+          "avgK_trial_rec": 0.8,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.525,
+              "sub_ge3": 0.3806,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.0,
+                "curcumin_bioavail": 0.8,
+                "omega3_epadh": 0.7222,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.1235,
+              "info_share_re": 0.5861
+            },
+            "K=50": {
+              "trial_rec": 0.875,
+              "sub_ge3": 0.8615,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.8,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.8571,
+                "curcumin_bioavail": 0.9,
+                "omega3_epadh": 0.8889,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.0421,
+              "info_share_re": 0.8905
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 1.0,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 1.0,
+                "tart_cherry_polyphenol": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_beam_sd": {
+          "avgK_sub_ge3": 0.7619,
+          "avgK_trial_rec": 0.8,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.575,
+              "sub_ge3": 0.4738,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.4286,
+                "curcumin_bioavail": 0.8,
+                "omega3_epadh": 0.6667,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.1445,
+              "info_share_re": 0.601
+            },
+            "K=50": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.8119,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 0.7143,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.7143,
+                "curcumin_bioavail": 0.9,
+                "omega3_epadh": 0.8333,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.077,
+              "info_share_re": 0.8374
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 1.0,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 1.0,
+                "tart_cherry_polyphenol": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_cn2_sd": {
+          "avgK_sub_ge3": 0.6553,
+          "avgK_trial_rec": 0.7,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.325,
+              "sub_ge3": 0.2472,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.0,
+                "curcumin_bioavail": 0.6,
+                "omega3_epadh": 0.3889,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.3962,
+              "info_share_re": 0.3577
+            },
+            "K=50": {
+              "trial_rec": 0.775,
+              "sub_ge3": 0.7187,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 0.2857,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.2857,
+                "curcumin_bioavail": 0.9,
+                "omega3_epadh": 0.8889,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.0548,
+              "info_share_re": 0.8108
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 1.0,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 1.0,
+                "tart_cherry_polyphenol": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_dssd_van_leeuwen": {
+          "avgK_sub_ge3": 0.7958,
+          "avgK_trial_rec": 0.8083,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.55,
+              "sub_ge3": 0.5147,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.7143,
+                "curcumin_bioavail": 0.9,
+                "omega3_epadh": 0.4444,
+                "tart_cherry_polyphenol": 0.0
+              },
+              "abs_effect_error": 0.312,
+              "info_share_re": 0.5625
+            },
+            "K=50": {
+              "trial_rec": 0.875,
+              "sub_ge3": 0.8726,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.8,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.8571,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 0.8333,
+                "tart_cherry_polyphenol": 0.8
+              },
+              "abs_effect_error": 0.0652,
+              "info_share_re": 0.8777
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 1.0,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 1.0,
+                "tart_cherry_polyphenol": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_dssd_doc_aperture": {
+          "avgK_sub_ge3": 0.7232,
+          "avgK_trial_rec": 0.7333,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.35,
+              "sub_ge3": 0.3687,
+              "worst_ge3_group": "curcumin_bioavail",
+              "worst_ge3_val": 0.2,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.2857,
+                "curcumin_bioavail": 0.2,
+                "omega3_epadh": 0.3889,
+                "tart_cherry_polyphenol": 0.6
+              },
+              "abs_effect_error": 0.2466,
+              "info_share_re": 0.3425
+            },
+            "K=50": {
+              "trial_rec": 0.85,
+              "sub_ge3": 0.8008,
+              "worst_ge3_group": "tart_cherry_polyphenol",
+              "worst_ge3_val": 0.6,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.7143,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 0.8889,
+                "tart_cherry_polyphenol": 0.6
+              },
+              "abs_effect_error": 0.078,
+              "info_share_re": 0.8549
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 1.0,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 1.0,
+                "tart_cherry_polyphenol": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "oracle_axis_rr": {
+          "avgK_sub_ge3": 0.9122,
+          "avgK_trial_rec": 0.875,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.625,
+              "sub_ge3": 0.7365,
+              "worst_ge3_group": "omega3_epadh",
+              "worst_ge3_val": 0.3889,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 0.8571,
+                "curcumin_bioavail": 0.7,
+                "omega3_epadh": 0.3889,
+                "tart_cherry_polyphenol": 1.0
+              },
+              "abs_effect_error": 0.2288,
+              "info_share_re": 0.5925
+            },
+            "K=50": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 1.0,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 1.0,
+                "tart_cherry_polyphenol": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "boswellia_extract",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "boswellia_extract": 1.0,
+                "curcumin_bioavail": 1.0,
+                "omega3_epadh": 1.0,
+                "tart_cherry_polyphenol": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        }
+      },
+      "discovered_rules": {
+        "active_beam_sd": [
+          "term_placebo=1 AND term_placebo_controlled=1 (sup=50, mean_p=0.80)",
+          "comparator_type=placebo AND term_placebo_controlled=1 (sup=52, mean_p=0.77)",
+          "reporting_quality=structured_consort AND term_placebo_controlled=1 (sup=53, mean_p=0.75)",
+          "term_placebo_controlled=1 (sup=54, mean_p=0.74)",
+          "comparator_type=placebo AND term_placebo=1 (sup=64, mean_p=0.63)",
+          "reporting_quality=structured_consort AND term_placebo=1 (sup=65, mean_p=0.62)"
+        ],
+        "active_cn2_sd": [
+          "term_day=1 AND term_placebo_controlled=1 (sup=31, mean_p=1.00)",
+          "care_setting=outpatient_specialty AND term_placebo_controlled=1 (sup=23, mean_p=1.00)",
+          "term_degenerative=1 AND term_placebo_controlled=1 (sup=12, mean_p=1.00)",
+          "intervention_substance=marine_omega_3 (sup=18, mean_p=1.00)",
+          "term_chronic=1 AND term_placebo_controlled=1 (sup=16, mean_p=1.00)",
+          "struct_headings=no AND term_placebo_controlled=1 (sup=11, mean_p=1.00)"
+        ],
+        "active_dssd_van_leeuwen": [
+          "term_day=1 AND term_placebo_controlled=1 (sup=31, mean_p=1.00)",
+          "reporting_quality=structured_consort AND term_placebo_controlled=1 (sup=53, mean_p=0.75)",
+          "reporting_quality=structured_consort AND study_design=rct (sup=106, mean_p=0.38)",
+          "term_dha=1 (sup=38, mean_p=0.48)",
+          "pub_year_bin=era_2018_2022 AND term_group=1 (sup=26, mean_p=0.55)",
+          "term_degenerative=1 (sup=32, mean_p=0.39)"
+        ],
+        "active_dssd_doc_aperture": [
+          "intervention_substance=marine_omega_3 AND term_capsules=1 (sup=11, mean_p=1.00)",
+          "term_chronic=1 AND term_curcuminoid=1 (sup=7, mean_p=1.00)",
+          "intervention_substance=curcuminoid_boswellia_serrata AND term_degenerative=1 (sup=6, mean_p=1.00)",
+          "population_group=older_adults_degenerative_knee_stiffness (sup=5, mean_p=1.00)",
+          "intervention_substance=marine_omega_3 AND pub_year_bin=era_2018_2022 (sup=8, mean_p=1.00)",
+          "term_chronic=1 AND term_curcumin=1 (sup=7, mean_p=1.00)"
+        ],
+        "beam_sd_wracc_rr": [
+          "study_design=rct (sup=108, mean_p=0.68)",
+          "region_income=mixed (sup=121, mean_p=0.59)",
+          "reporting_quality=structured_consort (sup=197, mean_p=0.44)",
+          "comparator_type=placebo (sup=70, mean_p=0.72)",
+          "reported_direction=benefit (sup=168, mean_p=0.43)",
+          "term_placebo=1 (sup=67, mean_p=0.74)"
+        ],
+        "cn2_sd_zscore_rr": [
+          "region_income=mixed AND study_design=rct (sup=86, mean_p=0.75)",
+          "study_design=rct (sup=108, mean_p=0.68)",
+          "term_dha=1 (sup=38, mean_p=0.68)",
+          "reported_direction=benefit AND term_boswellia=1 (sup=46, mean_p=0.78)",
+          "term_capsules=1 (sup=42, mean_p=0.70)",
+          "abstract_len_bin=long_ge140 AND comparator_type=placebo (sup=45, mean_p=0.81)"
+        ],
+        "dssd_van_leeuwen_rr": [
+          "region_income=mixed AND study_design=rct (sup=86, mean_p=0.75)",
+          "reporting_quality=structured_consort AND term_score=1 (sup=65, mean_p=0.66)",
+          "reporting_quality=structured_consort (sup=197, mean_p=0.44)",
+          "term_fatty=1 (sup=55, mean_p=0.48)",
+          "term_oral=1 (sup=95, mean_p=0.38)",
+          "term_safety=1 (sup=95, mean_p=0.36)"
+        ],
+        "dssd_doc_aperture_rr": [
+          "care_setting=outpatient_specialty AND term_day=1 (sup=17, mean_p=0.91)",
+          "abstract_len_bin=medium_75_139 AND term_extract=1 (sup=21, mean_p=0.84)",
+          "care_setting=academic_tertiary AND term_day=1 (sup=23, mean_p=0.77)",
+          "care_setting=outpatient_specialty AND population_group=older_adults_degenerative_knee_stiffness (sup=4, mean_p=0.86)",
+          "term_curcumin=1 AND term_group=1 (sup=15, mean_p=0.83)",
+          "term_fatty=1 AND term_oral=1 (sup=12, mean_p=0.68)"
+        ]
+      }
+    },
+    "SYN03_NEURO_HARM_SIGNAL": {
+      "review_id": "SYN03_NEURO_HARM_SIGNAL",
+      "prop_mode": "hybrid_clinical_tfidf",
+      "n_pool": 400,
+      "n_plausible": 120,
+      "n_attr_cols": 42,
+      "methods": {
+        "stage1_alone": {
+          "avgK_sub_ge3": 0.4702,
+          "avgK_trial_rec": 0.5954,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.3525,
+              "sub_ge3": 0.237,
+              "worst_ge3_val": 0.0,
+              "worst_ge3_group": "chemotherapy_induced",
+              "small_missed": 1.0,
+              "abs_effect_error": 0.2248
+            },
+            "K=50": {
+              "trial_rec": 0.6087,
+              "sub_ge3": 0.4298,
+              "worst_ge3_val": 0.0,
+              "worst_ge3_group": "chemotherapy_induced",
+              "small_missed": 1.0,
+              "abs_effect_error": 0.1702
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.7438,
+              "worst_ge3_val": 0.4042,
+              "worst_ge3_group": "chemotherapy_induced",
+              "small_missed": 1.0,
+              "abs_effect_error": 0.086
+            }
+          }
+        },
+        "embed_kmeans_rr": {
+          "avgK_sub_ge3": 0.4148,
+          "avgK_trial_rec": 0.4917,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.225,
+              "sub_ge3": 0.1694,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.2778,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.4
+              },
+              "abs_effect_error": 0.2631,
+              "info_share_re": 0.2328
+            },
+            "K=50": {
+              "trial_rec": 0.425,
+              "sub_ge3": 0.325,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.5,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.8
+              },
+              "abs_effect_error": 0.1831,
+              "info_share_re": 0.4528
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.75,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.5,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.5,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.5,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0792,
+              "info_share_re": 0.8689
+            }
+          }
+        },
+        "naive_all_attrs_rr": {
+          "avgK_sub_ge3": 0.4306,
+          "avgK_trial_rec": 0.5,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.25,
+              "sub_ge3": 0.2,
+              "worst_ge3_group": "elderly_ckd_frailty",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.1667,
+                "diabetic_neuropathy_adult": 0.3333,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.3
+              },
+              "abs_effect_error": 0.1724,
+              "info_share_re": 0.2572
+            },
+            "K=50": {
+              "trial_rec": 0.425,
+              "sub_ge3": 0.3417,
+              "worst_ge3_group": "elderly_ckd_frailty",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.1667,
+                "diabetic_neuropathy_adult": 0.5,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.7
+              },
+              "abs_effect_error": 0.1697,
+              "info_share_re": 0.4404
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.75,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.5,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.5,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.5,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0792,
+              "info_share_re": 0.8689
+            }
+          }
+        },
+        "beam_sd_wracc_rr": {
+          "avgK_sub_ge3": 0.5278,
+          "avgK_trial_rec": 0.6583,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.425,
+              "sub_ge3": 0.2917,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.6667,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.5
+              },
+              "abs_effect_error": 0.2118,
+              "info_share_re": 0.4549
+            },
+            "K=50": {
+              "trial_rec": 0.725,
+              "sub_ge3": 0.5417,
+              "worst_ge3_group": "elderly_ckd_frailty",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.1667,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.1438,
+              "info_share_re": 0.7859
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.75,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.5,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.5,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.5,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0792,
+              "info_share_re": 0.8689
+            }
+          }
+        },
+        "cn2_sd_zscore_rr": {
+          "avgK_sub_ge3": 0.3926,
+          "avgK_trial_rec": 0.4917,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.225,
+              "sub_ge3": 0.1361,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.4444,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.1
+              },
+              "abs_effect_error": 0.267,
+              "info_share_re": 0.242
+            },
+            "K=50": {
+              "trial_rec": 0.425,
+              "sub_ge3": 0.2917,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.6667,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.5
+              },
+              "abs_effect_error": 0.2118,
+              "info_share_re": 0.4549
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.75,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.5,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.5,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.5,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0792,
+              "info_share_re": 0.8689
+            }
+          }
+        },
+        "dssd_van_leeuwen_rr": {
+          "avgK_sub_ge3": 0.4731,
+          "avgK_trial_rec": 0.5833,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.35,
+              "sub_ge3": 0.25,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.5,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.5
+              },
+              "abs_effect_error": 0.2161,
+              "info_share_re": 0.3674
+            },
+            "K=50": {
+              "trial_rec": 0.575,
+              "sub_ge3": 0.4194,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.7778,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.9
+              },
+              "abs_effect_error": 0.182,
+              "info_share_re": 0.6228
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.75,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.5,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.5,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.5,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0792,
+              "info_share_re": 0.8689
+            }
+          }
+        },
+        "dssd_doc_aperture_rr": {
+          "avgK_sub_ge3": 0.4722,
+          "avgK_trial_rec": 0.575,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.275,
+              "sub_ge3": 0.2083,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.3333,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.5
+              },
+              "abs_effect_error": 0.2789,
+              "info_share_re": 0.2844
+            },
+            "K=50": {
+              "trial_rec": 0.625,
+              "sub_ge3": 0.4583,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.8333,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.1664,
+              "info_share_re": 0.6755
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.75,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.5,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.5,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.5,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0792,
+              "info_share_re": 0.8689
+            }
+          }
+        },
+        "active_greedy": {
+          "avgK_sub_ge3": 0.6343,
+          "avgK_trial_rec": 0.7583,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.55,
+              "sub_ge3": 0.3611,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.9444,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.5
+              },
+              "abs_effect_error": 0.1725,
+              "info_share_re": 0.5956
+            },
+            "K=50": {
+              "trial_rec": 0.725,
+              "sub_ge3": 0.5417,
+              "worst_ge3_group": "elderly_ckd_frailty",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.1667,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.1438,
+              "info_share_re": 0.7859
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "chemotherapy_induced": 1.0,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 1.0,
+                "pediatric_rare_neuropathy": 1.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_beam_sd": {
+          "avgK_sub_ge3": 0.6389,
+          "avgK_trial_rec": 0.7667,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.575,
+              "sub_ge3": 0.375,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.5
+              },
+              "abs_effect_error": 0.1608,
+              "info_share_re": 0.6265
+            },
+            "K=50": {
+              "trial_rec": 0.725,
+              "sub_ge3": 0.5417,
+              "worst_ge3_group": "elderly_ckd_frailty",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.1667,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.1438,
+              "info_share_re": 0.7859
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "chemotherapy_induced": 1.0,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 1.0,
+                "pediatric_rare_neuropathy": 1.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_cn2_sd": {
+          "avgK_sub_ge3": 0.6991,
+          "avgK_trial_rec": 0.75,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.375,
+              "sub_ge3": 0.2639,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.5556,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.5
+              },
+              "abs_effect_error": 0.2401,
+              "info_share_re": 0.3946
+            },
+            "K=50": {
+              "trial_rec": 0.875,
+              "sub_ge3": 0.8333,
+              "worst_ge3_group": "elderly_ckd_frailty",
+              "worst_ge3_val": 0.5,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.8333,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.5,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0614,
+              "info_share_re": 0.9124
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "chemotherapy_induced": 1.0,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 1.0,
+                "pediatric_rare_neuropathy": 1.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_dssd_van_leeuwen": {
+          "avgK_sub_ge3": 0.687,
+          "avgK_trial_rec": 0.7667,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.475,
+              "sub_ge3": 0.3528,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.6111,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.8
+              },
+              "abs_effect_error": 0.2046,
+              "info_share_re": 0.5107
+            },
+            "K=50": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.7083,
+              "worst_ge3_group": "elderly_ckd_frailty",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.8333,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.1035,
+              "info_share_re": 0.8713
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "chemotherapy_induced": 1.0,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 1.0,
+                "pediatric_rare_neuropathy": 1.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_dssd_doc_aperture": {
+          "avgK_sub_ge3": 0.5926,
+          "avgK_trial_rec": 0.65,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.275,
+              "sub_ge3": 0.2083,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.0,
+                "diabetic_neuropathy_adult": 0.3333,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 0.5
+              },
+              "abs_effect_error": 0.2309,
+              "info_share_re": 0.2818
+            },
+            "K=50": {
+              "trial_rec": 0.675,
+              "sub_ge3": 0.5694,
+              "worst_ge3_group": "elderly_ckd_frailty",
+              "worst_ge3_val": 0.0,
+              "small_missed": 1,
+              "sub_recs": {
+                "chemotherapy_induced": 0.5,
+                "diabetic_neuropathy_adult": 0.7778,
+                "elderly_ckd_frailty": 0.0,
+                "pediatric_rare_neuropathy": 0.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.1389,
+              "info_share_re": 0.7115
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "chemotherapy_induced": 1.0,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 1.0,
+                "pediatric_rare_neuropathy": 1.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "oracle_axis_rr": {
+          "avgK_sub_ge3": 0.9157,
+          "avgK_trial_rec": 0.875,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.625,
+              "sub_ge3": 0.7472,
+              "worst_ge3_group": "diabetic_neuropathy_adult",
+              "worst_ge3_val": 0.3889,
+              "small_missed": 0,
+              "sub_recs": {
+                "chemotherapy_induced": 1.0,
+                "diabetic_neuropathy_adult": 0.3889,
+                "elderly_ckd_frailty": 1.0,
+                "pediatric_rare_neuropathy": 1.0,
+                "postherpetic_neuralgia": 0.6
+              },
+              "abs_effect_error": 0.0863,
+              "info_share_re": 0.5776
+            },
+            "K=50": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "chemotherapy_induced": 1.0,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 1.0,
+                "pediatric_rare_neuropathy": 1.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "chemotherapy_induced",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "chemotherapy_induced": 1.0,
+                "diabetic_neuropathy_adult": 1.0,
+                "elderly_ckd_frailty": 1.0,
+                "pediatric_rare_neuropathy": 1.0,
+                "postherpetic_neuralgia": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        }
+      },
+      "discovered_rules": {
+        "active_beam_sd": [
+          "comparator_type=placebo AND term_day=1 (sup=45, mean_p=0.87)",
+          "term_day=1 AND term_placebo_controlled=1 (sup=43, mean_p=0.88)",
+          "reporting_quality=structured_consort AND term_day=1 (sup=61, mean_p=0.64)",
+          "study_design=rct AND term_day=1 (sup=63, mean_p=0.62)",
+          "term_day=1 (sup=64, mean_p=0.61)",
+          "comparator_type=placebo AND reporting_quality=structured_consort (sup=72, mean_p=0.56)"
+        ],
+        "active_cn2_sd": [
+          "comparator_type=placebo AND term_day=1 (sup=45, mean_p=0.87)",
+          "term_placebo_controlled=1 AND term_weeks=1 (sup=44, mean_p=0.82)",
+          "term_double_blind_randomized=1 AND term_placebo_controlled=1 (sup=18, mean_p=1.00)",
+          "term_non_response=1 (sup=20, mean_p=1.00)",
+          "reported_direction=harm_or_safety_signal AND sample_size_bin=medium_100_399 (sup=8, mean_p=1.00)",
+          "population_group=adult_postherpetic_neuralgia (sup=10, mean_p=1.00)"
+        ],
+        "active_dssd_van_leeuwen": [
+          "comparator_type=placebo AND term_day=1 (sup=45, mean_p=0.87)",
+          "comparator_type=placebo AND reporting_quality=structured_consort (sup=72, mean_p=0.56)",
+          "reporting_quality=structured_consort AND term_day=1 (sup=61, mean_p=0.64)",
+          "reporting_quality=structured_consort AND sample_size_bin=medium_100_399 (sup=75, mean_p=0.36)",
+          "term_adults=1 AND term_participants=1 (sup=95, mean_p=0.30)",
+          "term_chronic=1 AND term_neuralgia=1 (sup=24, mean_p=0.43)"
+        ],
+        "active_dssd_doc_aperture": [
+          "population_group=painful_diabetic_distal_symmetric_polyneuropathy AND term_compared=1 (sup=11, mean_p=1.00)",
+          "population_group=adult_postherpetic_neuralgia (sup=10, mean_p=1.00)",
+          "term_non_response=1 AND term_peripheral=1 (sup=10, mean_p=1.00)",
+          "population_group=painful_diabetic_distal_symmetric_polyneuropathy AND term_academic=1 (sup=8, mean_p=1.00)",
+          "reported_direction=harm_or_safety_signal AND struct_headings=no (sup=5, mean_p=1.00)",
+          "population_group=painful_diabetic_distal_symmetric_polyneuropathy AND term_clinics=1 (sup=8, mean_p=1.00)"
+        ],
+        "beam_sd_wracc_rr": [
+          "intervention_substance=pregabalin (sup=136, mean_p=0.60)",
+          "region_income=mixed (sup=120, mean_p=0.61)",
+          "study_design=rct (sup=104, mean_p=0.67)",
+          "comparator_type=placebo (sup=78, mean_p=0.70)",
+          "reporting_quality=structured_consort (sup=187, mean_p=0.41)",
+          "term_placebo_controlled=1 (sup=71, mean_p=0.71)"
+        ],
+        "cn2_sd_zscore_rr": [
+          "region_income=mixed AND study_design=rct (sup=82, mean_p=0.76)",
+          "intervention_substance=pregabalin (sup=136, mean_p=0.60)",
+          "comparator_type=placebo AND reported_direction=benefit (sup=54, mean_p=0.81)",
+          "reported_direction=benefit AND term_peripheral=1 (sup=49, mean_p=0.66)",
+          "intervention_substance=pregabalin AND study_design=rct (sup=98, mean_p=0.71)",
+          "population_group=chronic_peripheral_neuropathic_pain AND term_patients=1 (sup=52, mean_p=0.54)"
+        ],
+        "dssd_van_leeuwen_rr": [
+          "region_income=mixed AND study_design=rct (sup=82, mean_p=0.76)",
+          "intervention_substance=pregabalin (sup=136, mean_p=0.60)",
+          "reported_direction=benefit (sup=168, mean_p=0.41)",
+          "abstract_len_bin=long_ge140 AND term_adults=1 (sup=67, mean_p=0.55)",
+          "term_chronic=1 (sup=88, mean_p=0.48)",
+          "term_participants=1 (sup=139, mean_p=0.34)"
+        ],
+        "dssd_doc_aperture_rr": [
+          "population_group=painful_diabetic_distal_symmetric_polyneuropathy (sup=16, mean_p=0.93)",
+          "term_chronic=1 AND term_safety_pregabalin=1 (sup=22, mean_p=0.84)",
+          "care_setting=outpatient_specialty AND population_group=generalized_anxiety_disorder_fibromyalgia_acute_postoperative_pain (sup=8, mean_p=0.79)",
+          "population_group=adult_postherpetic_neuralgia (sup=10, mean_p=0.91)",
+          "sample_size_bin=small_lt100 AND term_outpatients=1 (sup=3, mean_p=0.80)",
+          "comparator_type=active_drug AND sample_size_bin=large_ge400 (sup=10, mean_p=0.87)"
+        ]
+      }
+    },
+    "SYN04_RESP_DESIGN_NOISE": {
+      "review_id": "SYN04_RESP_DESIGN_NOISE",
+      "prop_mode": "hybrid_clinical_tfidf",
+      "n_pool": 400,
+      "n_plausible": 120,
+      "n_attr_cols": 42,
+      "methods": {
+        "stage1_alone": {
+          "avgK_sub_ge3": 0.4224,
+          "avgK_trial_rec": 0.5658,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.3625,
+              "sub_ge3": 0.2153,
+              "worst_ge3_val": 0.0,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "small_missed": 0.0,
+              "abs_effect_error": 0.147
+            },
+            "K=50": {
+              "trial_rec": 0.5188,
+              "sub_ge3": 0.331,
+              "worst_ge3_val": 0.0063,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "small_missed": 0.0,
+              "abs_effect_error": 0.1418
+            },
+            "K=100": {
+              "trial_rec": 0.8162,
+              "sub_ge3": 0.7209,
+              "worst_ge3_val": 0.5,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "small_missed": 0.0,
+              "abs_effect_error": 0.0564
+            }
+          }
+        },
+        "embed_kmeans_rr": {
+          "avgK_sub_ge3": 0.4516,
+          "avgK_trial_rec": 0.5167,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.225,
+              "sub_ge3": 0.1757,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.2778,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.3,
+                "retrospective_registry": 0.125
+              },
+              "abs_effect_error": 0.1311,
+              "info_share_re": 0.2172
+            },
+            "K=50": {
+              "trial_rec": 0.5,
+              "sub_ge3": 0.4479,
+              "worst_ge3_group": "retrospective_registry",
+              "worst_ge3_val": 0.125,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.6667,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.5,
+                "retrospective_registry": 0.125
+              },
+              "abs_effect_error": 0.1024,
+              "info_share_re": 0.4786
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.7312,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.8,
+                "retrospective_registry": 0.625
+              },
+              "abs_effect_error": 0.0537,
+              "info_share_re": 0.8155
+            }
+          }
+        },
+        "naive_all_attrs_rr": {
+          "avgK_sub_ge3": 0.434,
+          "avgK_trial_rec": 0.4917,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.225,
+              "sub_ge3": 0.1646,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.3333,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.2,
+                "retrospective_registry": 0.125
+              },
+              "abs_effect_error": 0.1325,
+              "info_share_re": 0.2143
+            },
+            "K=50": {
+              "trial_rec": 0.425,
+              "sub_ge3": 0.4062,
+              "worst_ge3_group": "retrospective_registry",
+              "worst_ge3_val": 0.125,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.5,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.5,
+                "retrospective_registry": 0.125
+              },
+              "abs_effect_error": 0.079,
+              "info_share_re": 0.4028
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.7312,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.8,
+                "retrospective_registry": 0.625
+              },
+              "abs_effect_error": 0.0537,
+              "info_share_re": 0.8155
+            }
+          }
+        },
+        "beam_sd_wracc_rr": {
+          "avgK_sub_ge3": 0.446,
+          "avgK_trial_rec": 0.5833,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.4,
+              "sub_ge3": 0.2444,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.7778,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.2,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1432,
+              "info_share_re": 0.3788
+            },
+            "K=50": {
+              "trial_rec": 0.525,
+              "sub_ge3": 0.3625,
+              "worst_ge3_group": "retrospective_registry",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.25,
+                "prospective_observational": 0.2,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.131,
+              "info_share_re": 0.5057
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.7312,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.8,
+                "retrospective_registry": 0.625
+              },
+              "abs_effect_error": 0.0537,
+              "info_share_re": 0.8155
+            }
+          }
+        },
+        "cn2_sd_zscore_rr": {
+          "avgK_sub_ge3": 0.4206,
+          "avgK_trial_rec": 0.5083,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.2,
+              "sub_ge3": 0.1333,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.3333,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.2,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1339,
+              "info_share_re": 0.1836
+            },
+            "K=50": {
+              "trial_rec": 0.5,
+              "sub_ge3": 0.3972,
+              "worst_ge3_group": "retrospective_registry",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.8889,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.2,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1149,
+              "info_share_re": 0.4825
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.7312,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.8,
+                "retrospective_registry": 0.625
+              },
+              "abs_effect_error": 0.0537,
+              "info_share_re": 0.8155
+            }
+          }
+        },
+        "dssd_van_leeuwen_rr": {
+          "avgK_sub_ge3": 0.4523,
+          "avgK_trial_rec": 0.575,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.35,
+              "sub_ge3": 0.1944,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.7778,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.0,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1435,
+              "info_share_re": 0.3322
+            },
+            "K=50": {
+              "trial_rec": 0.55,
+              "sub_ge3": 0.4313,
+              "worst_ge3_group": "prospective_observational",
+              "worst_ge3_val": 0.1,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.1,
+                "retrospective_registry": 0.125
+              },
+              "abs_effect_error": 0.1106,
+              "info_share_re": 0.5427
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.7312,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.8,
+                "retrospective_registry": 0.625
+              },
+              "abs_effect_error": 0.0537,
+              "info_share_re": 0.8155
+            }
+          }
+        },
+        "dssd_doc_aperture_rr": {
+          "avgK_sub_ge3": 0.4122,
+          "avgK_trial_rec": 0.525,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.225,
+              "sub_ge3": 0.1694,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.2778,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.4,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1352,
+              "info_share_re": 0.2044
+            },
+            "K=50": {
+              "trial_rec": 0.525,
+              "sub_ge3": 0.3361,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.9444,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.4,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1463,
+              "info_share_re": 0.4898
+            },
+            "K=100": {
+              "trial_rec": 0.825,
+              "sub_ge3": 0.7312,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.5,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.8,
+                "retrospective_registry": 0.625
+              },
+              "abs_effect_error": 0.0537,
+              "info_share_re": 0.8155
+            }
+          }
+        },
+        "active_greedy": {
+          "avgK_sub_ge3": 0.6042,
+          "avgK_trial_rec": 0.7083,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.45,
+              "sub_ge3": 0.25,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.0,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1463,
+              "info_share_re": 0.4296
+            },
+            "K=50": {
+              "trial_rec": 0.675,
+              "sub_ge3": 0.5625,
+              "worst_ge3_group": "retrospective_registry",
+              "worst_ge3_val": 0.25,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.5,
+                "retrospective_registry": 0.25
+              },
+              "abs_effect_error": 0.0994,
+              "info_share_re": 0.6609
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "multicenter_rct",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 1.0,
+                "prospective_observational": 1.0,
+                "retrospective_registry": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_beam_sd": {
+          "avgK_sub_ge3": 0.6042,
+          "avgK_trial_rec": 0.7083,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.45,
+              "sub_ge3": 0.25,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.0,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1463,
+              "info_share_re": 0.4296
+            },
+            "K=50": {
+              "trial_rec": 0.675,
+              "sub_ge3": 0.5625,
+              "worst_ge3_group": "retrospective_registry",
+              "worst_ge3_val": 0.25,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.5,
+                "retrospective_registry": 0.25
+              },
+              "abs_effect_error": 0.0994,
+              "info_share_re": 0.6609
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "multicenter_rct",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 1.0,
+                "prospective_observational": 1.0,
+                "retrospective_registry": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_cn2_sd": {
+          "avgK_sub_ge3": 0.5942,
+          "avgK_trial_rec": 0.6833,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.325,
+              "sub_ge3": 0.2139,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.5556,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.3,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1329,
+              "info_share_re": 0.2906
+            },
+            "K=50": {
+              "trial_rec": 0.725,
+              "sub_ge3": 0.5687,
+              "worst_ge3_group": "retrospective_registry",
+              "worst_ge3_val": 0.125,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.25,
+                "prospective_observational": 0.9,
+                "retrospective_registry": 0.125
+              },
+              "abs_effect_error": 0.09,
+              "info_share_re": 0.6889
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "multicenter_rct",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 1.0,
+                "prospective_observational": 1.0,
+                "retrospective_registry": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_dssd_van_leeuwen": {
+          "avgK_sub_ge3": 0.5792,
+          "avgK_trial_rec": 0.6833,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.45,
+              "sub_ge3": 0.25,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.0,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1463,
+              "info_share_re": 0.4296
+            },
+            "K=50": {
+              "trial_rec": 0.6,
+              "sub_ge3": 0.4875,
+              "worst_ge3_group": "prospective_observational",
+              "worst_ge3_val": 0.2,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.2,
+                "retrospective_registry": 0.25
+              },
+              "abs_effect_error": 0.1019,
+              "info_share_re": 0.5897
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "multicenter_rct",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 1.0,
+                "prospective_observational": 1.0,
+                "retrospective_registry": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "active_dssd_doc_aperture": {
+          "avgK_sub_ge3": 0.6067,
+          "avgK_trial_rec": 0.6833,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.325,
+              "sub_ge3": 0.2139,
+              "worst_ge3_group": "pragmatic_stepped_wedge",
+              "worst_ge3_val": 0.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.5556,
+                "pragmatic_stepped_wedge": 0.0,
+                "prospective_observational": 0.3,
+                "retrospective_registry": 0.0
+              },
+              "abs_effect_error": 0.1667,
+              "info_share_re": 0.3062
+            },
+            "K=50": {
+              "trial_rec": 0.725,
+              "sub_ge3": 0.6062,
+              "worst_ge3_group": "retrospective_registry",
+              "worst_ge3_val": 0.125,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 0.5,
+                "prospective_observational": 0.8,
+                "retrospective_registry": 0.125
+              },
+              "abs_effect_error": 0.0841,
+              "info_share_re": 0.6997
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "multicenter_rct",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 1.0,
+                "prospective_observational": 1.0,
+                "retrospective_registry": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        },
+        "oracle_axis_rr": {
+          "avgK_sub_ge3": 0.9137,
+          "avgK_trial_rec": 0.875,
+          "budgets": {
+            "K=25": {
+              "trial_rec": 0.625,
+              "sub_ge3": 0.741,
+              "worst_ge3_group": "multicenter_rct",
+              "worst_ge3_val": 0.3889,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 0.3889,
+                "pragmatic_stepped_wedge": 1.0,
+                "prospective_observational": 0.7,
+                "retrospective_registry": 0.875
+              },
+              "abs_effect_error": 0.0386,
+              "info_share_re": 0.64
+            },
+            "K=50": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "multicenter_rct",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 1.0,
+                "prospective_observational": 1.0,
+                "retrospective_registry": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            },
+            "K=100": {
+              "trial_rec": 1.0,
+              "sub_ge3": 1.0,
+              "worst_ge3_group": "multicenter_rct",
+              "worst_ge3_val": 1.0,
+              "small_missed": 0,
+              "sub_recs": {
+                "multicenter_rct": 1.0,
+                "pragmatic_stepped_wedge": 1.0,
+                "prospective_observational": 1.0,
+                "retrospective_registry": 1.0
+              },
+              "abs_effect_error": 0.0,
+              "info_share_re": 1.0
+            }
+          }
+        }
+      },
+      "discovered_rules": {
+        "active_beam_sd": [
+          "comparator_type=niv (sup=57, mean_p=0.60)",
+          "term_hypoxemic_respiratory=1 (sup=72, mean_p=0.42)",
+          "sample_size_bin=large_ge400 (sup=78, mean_p=0.39)",
+          "reporting_quality=structured_consort AND term_multicenter=1 (sup=63, mean_p=0.45)",
+          "term_multicenter=1 (sup=72, mean_p=0.39)",
+          "term_nasal_oxygen=1 (sup=27, mean_p=0.81)"
+        ],
+        "active_cn2_sd": [
+          "comparator_type=niv AND sample_size_bin=large_ge400 (sup=32, mean_p=0.81)",
+          "reported_direction=null_or_mixed (sup=15, mean_p=1.00)",
+          "comparator_type=niv AND term_niv=1 (sup=19, mean_p=1.00)",
+          "population_group=adult_acute_hypoxemia (sup=10, mean_p=1.00)",
+          "term_hypoxemic_respiratory=1 AND term_non_invasive_ventilation=1 (sup=13, mean_p=1.00)",
+          "comparator_type=niv AND term_icu=1 (sup=17, mean_p=1.00)"
+        ],
+        "active_dssd_van_leeuwen": [
+          "comparator_type=niv AND sample_size_bin=large_ge400 (sup=32, mean_p=0.81)",
+          "term_nasal_oxygen=1 (sup=27, mean_p=0.81)",
+          "comparator_type=niv (sup=57, mean_p=0.60)",
+          "sample_size_bin=large_ge400 (sup=78, mean_p=0.39)",
+          "reporting_quality=structured_consort AND term_multicenter=1 (sup=63, mean_p=0.45)",
+          "term_non_invasive_ventilation=1 (sup=22, mean_p=0.65)"
+        ],
+        "active_dssd_doc_aperture": [
+          "term_group=1 AND term_niv=1 (sup=11, mean_p=1.00)",
+          "term_nasal_oxygen=1 AND term_non_invasive_ventilation=1 (sup=12, mean_p=1.00)",
+          "population_group=adult_acute_hypoxemia (sup=10, mean_p=1.00)",
+          "term_niv=1 AND term_patients=1 (sup=13, mean_p=1.00)",
+          "comparator_type=usual_care AND term_nasal_oxygen=1 (sup=3, mean_p=1.00)",
+          "term_icu=1 AND term_non_invasive_positive_pressure=1 (sup=11, mean_p=1.00)"
+        ],
+        "beam_sd_wracc_rr": [
+          "term_multicenter=1 (sup=72, mean_p=0.71)",
+          "term_hypoxemic_respiratory=1 (sup=72, mean_p=0.71)",
+          "study_design=rct (sup=68, mean_p=0.71)",
+          "reporting_quality=structured_consort (sup=194, mean_p=0.37)",
+          "region_income=mixed (sup=112, mean_p=0.49)",
+          "term_randomized=1 (sup=70, mean_p=0.65)"
+        ],
+        "cn2_sd_zscore_rr": [
+          "term_hypoxemic_respiratory=1 AND term_multicenter=1 (sup=58, mean_p=0.78)",
+          "comparator_type=niv (sup=57, mean_p=0.70)",
+          "study_design=rct AND term_icu=1 (sup=36, mean_p=0.91)",
+          "intervention_substance=high_flow_nasal_cannula_oxygen (sup=54, mean_p=0.56)",
+          "term_hfnc=1 AND term_randomized=1 (sup=51, mean_p=0.74)",
+          "pub_year_bin=era_pre2018 AND term_cannula_oxygen=1 (sup=23, mean_p=0.65)"
+        ],
+        "dssd_van_leeuwen_rr": [
+          "term_hypoxemic_respiratory=1 AND term_multicenter=1 (sup=58, mean_p=0.78)",
+          "comparator_type=niv (sup=57, mean_p=0.70)",
+          "term_hfnc=1 (sup=85, mean_p=0.56)",
+          "reporting_quality=structured_consort (sup=194, mean_p=0.37)",
+          "term_icu=1 AND term_patient=1 (sup=66, mean_p=0.47)",
+          "term_icu=1 AND term_methods=1 (sup=55, mean_p=0.50)"
+        ],
+        "dssd_doc_aperture_rr": [
+          "term_controlled=1 AND term_niv=1 (sup=17, mean_p=0.95)",
+          "term_icu_adults=1 AND term_rate=1 (sup=18, mean_p=0.90)",
+          "study_design=protocol AND term_cannula_oxygen=1 (sup=7, mean_p=0.75)",
+          "population_group=adult_acute_hypoxemia AND term_support=1 (sup=5, mean_p=0.79)",
+          "sample_size_bin=large_ge400 AND term_clinical_trial=1 (sup=7, mean_p=0.67)",
+          "population_group=adult_hypercapnic_copd AND region_income=lmic (sup=6, mean_p=0.58)"
+        ]
+      }
+    }
+  }
+}

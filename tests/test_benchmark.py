@@ -327,6 +327,20 @@ def test_step3_dev_scores_zero_test_peeking_and_zero_abstracts():
     for method, per_rev in comp["per_review"].items():
         assert set(per_rev.keys()).issubset(dev_ids), f"Test leakage in {method}: {set(per_rev.keys()) - dev_ids}"
 
+    # Verify clinical propositionalization tables & DSSD study JSONs touch ONLY dev_6_probed
+    clin_dir = bdir / "dev_llama31_8b_clinical_tables"
+    if clin_dir.exists():
+        for fpath in sorted(clin_dir.glob("*.clinical.json.gz")):
+            with gzip.open(fpath, "rt", encoding="utf-8") as fh:
+                blob = json.load(fh)
+            assert blob["review_id"] in dev_ids, f"Test split leakage in {fpath}: {blob['review_id']}"
+            assert not (set(blob.keys()) & forbidden), f"Forbidden text key in {fpath}"
+    for sf in ("dev_dssd_tfidf_study.json", "dev_dssd_clinical_study.json", "dev_dssd_hybrid_study.json"):
+        sp = bdir / sf
+        if sp.exists():
+            sblob = json.loads(sp.read_text(encoding="utf-8"))
+            assert set(sblob["per_review"].keys()).issubset(dev_ids), f"Test leakage in {sf}"
+
 
 
 

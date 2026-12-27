@@ -283,6 +283,25 @@ An audit of all 38 CLEF TAR 2019 Intervention Cochrane reviews found **`0 / 38` 
   * **Stronger frontier model (`gemini-3.5-flash`, bare API, 20 RPD Free Tier cap):** Completed Pass 1 on `PMC13739964` (`286/286`, `0/29` memorized) and jumped to **`93.0%` `AvgK Sub`** (`K=50` & `K=100`: **`100.0%`**) vs `73.8%` for 3-pass `gemini-3.5-flash-lite` (`+19.2 pts`).
   * **Remaining gaps justify testing interleaving in Step 4:** Small-trial reviews hit 100% at $K \ge 50$ once ranked well (`PMC13567361`, `PMC13853989`, `PMC13739964` under `gemini-3.5-flash`), but tight budgets ($K=25$) and trial-dense reviews keep large stratum disparities even after multi-pass/frontier ranking: `PMC13765097` 3-pass (`K=50`: `resveratrol` 73.3% vs **`omega_3` 22.5%**), `CD015443` 2-pass (`K=25`: `ivig`/`s1p` 100% vs **`cytotoxic` 5.0%**), `CD015364` (`K=100`: `9v` 100% vs **`2v_cervarix` 38.4%**), and `gemini-3.5-flash` on `PMC13739964` at `K=25` (`RCT` 100% vs **`prospective_cohort` 53.0%**).
 
+* **Blind Document Subgroup Discovery (SD / DSSD) Study on `synth_realistic_v1` & Real `ccby_v1` Dev-6 (0 / 25 Test reviews touched):** Because classical DSSD (van Leeuwen & Knobbe, 2012) operates on attribute tables rather than unstructured prose, `src/evidence_aperture/propositionalize.py` + `src/evidence_aperture/dssd.py` compare zero-LLM TF-IDF concept tables (`tfidf_concepts`) and a blind domain-general 9-column clinical table (`llm_clinical`, extracted locally via `Llama-3.1-8B-Instruct-4bit` — zero circularity with `Qwen2.5` or `Gemini`, zero access to hidden axes) across **Standard Beam SD**, **CN2-SD** (Lavrač et al., 2004), **Original Cover-Based DSSD** (van Leeuwen & Knobbe, 2012), and our **Two-Scale Document-Adapted DSSD** (`dssd_doc_aperture`, balancing full-pool relevance lift against cohesive plausible-pool support $\left(\frac{|G \cap P|}{|P|}\right)^\beta\left(1 - \frac{|G \cap P|}{|P|}\right)$) in both zero-feedback (`_rr`) and strictly equalized online active-feedback (`active_*`) arms:
+
+| Algorithm (Blind 9-Col Clinical Table, `llm_clinical`) | `synth_realistic_v1` (`N=4`, `Llama-3.1-8B`) `AvgK Sub` (`K=25 Wst`) | Real `ccby_v1` Dev-6 (`N=6`, `Gemini 3.5 FL`) `AvgK Sub` | Real Dev-6 `K=25 Sub` | Real Dev-6 `AvgK Tri` |
+| :--- | :---: | :---: | :---: | :---: |
+| `stage1_alone` (no subgroups) | 51.5% (0.0%) | 71.8% | 52.9% | 70.9% |
+| `embed_kmeans_rr` (unsupervised clustering) | 47.6% (0.0%) | 69.4% | 49.1% | 68.6% |
+| `naive_all_attrs_rr` (raw attributes, no DSSD) | 53.1% (8.6%) | 66.0% | 48.0% | 61.0% |
+| `beam_sd_wracc_rr` (Standard Top-$k$ Beam SD) | **55.1%** (0.0%) | 65.8% | 49.3% | 67.6% |
+| `cn2_sd_zscore_rr` (CN2-SD, Lavrač 2004) | 47.1% (0.0%) | 66.7% | 45.9% | 67.0% |
+| `dssd_van_leeuwen_rr` (Original DSSD, 2012) | 52.4% (0.0%) | 62.1% | 38.2% | 61.7% |
+| `dssd_doc_aperture_rr` (Two-Scale Doc-DSSD, 0-fb) | 53.5% (**11.1%**) | **71.8%** | **55.1%** | 68.2% |
+| `active_greedy` (equalized active feedback) | 66.0% (0.0%) | 70.2% | 52.3% | **73.1%** |
+| `active_cn2_sd` (equalized active CN2-SD) | 62.5% (0.0%) | 71.2% | 53.9% | 70.0% |
+| `active_dssd_van_leeuwen` (equalized active DSSD) | 65.0% (0.0%) | 65.1% | 42.5% | 67.3% |
+| **`active_dssd_doc_aperture` (Active Doc-DSSD)** | **67.2%** (**9.7%**) | **73.3%** | **59.0%** | **72.5%** |
+| `oracle_axis_rr` (hidden-axis upper bound) | 91.7% (39.2%) | 93.2% | 83.8% | 89.7% |
+
+  * **Key takeaways (Dev-6 & `synth_realistic_v1`):** (1) On real Dev-6, **`active_dssd_doc_aperture` is the only blind method beating both `stage1_alone` (`73.3%` vs `71.8%`; `K=25`: `+6.1 pts` `59.0%` vs `52.9%`, trial recall `+1.6 pts`) and equalized `active_greedy` (`+3.1 pts`; `K=25`: `+6.7 pts`)** — preventing `active_greedy`'s severe monoculture collapse on `CD015364` (`46.5%` vs `30.7%`; blindly recovering `hpv16_18`, `9vhpv`, `quadrivalent`, and `active_drug` arms!) while causing zero harm on saturated reviews (`100%` `PMC13567361`, `95.8%` `PMC13853989`). (2) Unadapted `dssd_van_leeuwen` works well on dense hybrid synthetic tables (`69.2%` active vs `66.8%` `active_greedy`), but breaks on partially propositionalized real pools (`62.1%` / `65.1%`) where 3,000+ `"unknown"` background rows inflate non-unknown tags — motivating our two-scale plausible-pool quality function. (3) Honest failure mode: on `PMC13765097`, all 6 blind Doc-DSSD slots stayed inside `population_group` rather than splitting across `intervention_substance` (`50.4%` vs `51.9%` `active_greedy`).
+
 ### F. Pre-Specified 2×2 Go/No-Go Benchmark Protocol (Next Milestones)
 Algorithm tuning remains paused. Work proceeds in three strict steps:
 
@@ -307,11 +326,20 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev,synergy]"
 
-# Run unit & benchmark-integrity tests (27 tests: rAUC identity, Holder/Renyi + tempered optimum,
+# Run unit & benchmark-integrity tests (32 tests: rAUC identity, Holder/Renyi + tempered optimum,
 # sparse-facet boundedness, yield throttling, conditioned audit, DerSimonian-Laird, standalone NCBI XML parser,
 # strict zero-missing LLM evaluator, Step-3 rate-limiter/tie-break helpers, zero-Test-peeking guard,
-# 31-review ccby_v1 gates, & 1,600-abstract synth_realistic_v1 anti-leakage integrity checks)
+# 31-review ccby_v1 gates, 1,600-abstract synth_realistic_v1 checks, & Beam SD / CN2-SD / DSSD / Active-DSSD suite)
 pytest
+
+# Run the blind Document-DSSD comparative study on synth_realistic_v1 or ccby_v1 Dev-6
+python experiments/run_dssd_document_study.py \
+  --benchmark-dir benchmarks/ccby_v1 \
+  --records-cache data/ccby_v1_cache/pubmed_records.json \
+  --scores-dir benchmarks/ccby_v1/dev_gemini35_flash_lite_multipass_scores \
+  --clinical-tables-dir benchmarks/ccby_v1/dev_llama31_8b_clinical_tables \
+  --prop-mode llm_clinical \
+  --output-json benchmarks/ccby_v1/dev_dssd_clinical_study.json
 
 # Audit & run baselines on the local realistic synthetic-abstract benchmark (MLX / Ollama / template)
 python experiments/run_synth_realistic_baseline.py --with-medcpt

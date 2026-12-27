@@ -1,0 +1,1006 @@
+"""Subgroup Discovery (SD), Diverse Subgroup Set Discovery (DSSD), and Anytime Interleaving.
+
+Implements faithful tabular Subgroup Discovery algorithms alongside document-adapted
+variants for fixed-budget rapid evidence reviews:
+
+1. `beam_sd`: Standard top-k beam search Subgroup Discovery (no diversity penalty;
+   demonstrates classic redundancy / "20 copies of the same Mona Lisa").
+2. `cn2_sd`: Sequential weighted-covering Subgroup Discovery (Lavrac et al., 2004),
+   iteratively discovering subgroups while downweighting previously covered positive mass.
+3. `dssd_van_leeuwen`: Original Cover-Based Diverse Subgroup Set Discovery
+   (van Leeuwen & Knobbe, 2012, Data Mining and Knowledge Discovery):
+     - Diverse beam selection at every search depth via cover-based weighting:
+         Omega(G, Sel) = (1 / |G|) * sum_{t in G} w(t, Sel)
+       with multiplicative tuple weights w(t, Sel) = alpha^{c(t, Sel)} (or additive
+       1 / (1 + c(t, Sel))), combined with dominance pruning.
+     - Cover-based final subgroup set selection (CBSS) over the candidate pool.
+4. `dssd_document_aperture`: Document-adapted DSSD for rapid systematic reviews:
+     - Operates over Stage-1 predicted relevance scores p_hat in [0, 1] (no ground-truth
+       labels observed before screening), optionally restricted to the plausible candidate
+       region, weighting cover novelty by predicted-positive mass p_hat_t * alpha^{c(t, Sel)}
+       and using tempered size scaling |G|^beta (e.g. beta=0.5, z-score analog) so rare
+       clinical subgroups (4-8 trials) are not drowned out by 20-trial dominant strata.
+5. Anytime interleavers turning any discovered set of subgroups {S_1, ..., S_k} into a
+   budget-transferable reading queue:
+     - `round_robin_interleave` (plain turn-taking with overlap credit)
+     - `yield_throttled_interleave` (Empirical-Bayes yield throttling as human labels arrive)
+     - `aperture_dssd_interleave` (bounded alpha-nDCG novelty + yield throttle + overlap credit)
+6. Non-SD comparison baseline: `embedding_cluster_interleave` (k-means/k-medoids clustering
+   on TF-IDF or dense embeddings inside the plausible pool + turn-taking).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+import pandas as pd
+
+
+@dataclass(frozen=True)
+class Condition:
+    """Single atomic attribute=value selector."""
+
+    attribute: str
+    value: str
+
+    def __str__(self) -> str:
+        return f"{self.attribute}={self.value}"
+
+
+@dataclass
+class Subgroup:
+    """An interpretable conjunctive subgroup over tabular document attributes."""
+
+    conditions: Tuple[Condition, ...]
+    mask: np.ndarray  # boolean array of length N
+    quality: float
+    support: int
+    mean_target: float
+    cover_score: float = 0.0
+    metadata: Dict[str, float] = field(default_factory=dict)
+
+    @property
+    def description(self) -> str:
+        if not self.conditions:
+            return "ALL"
+        return " AND ".join(str(c) for c in self.conditions)
+
+    @property
+    def attributes_used(self) -> frozenset[str]:
+        return frozenset(c.attribute for c in self.conditions)
+
+
+def extract_atomic_selectors(
+    df: pd.DataFrame,
+    *,
+    min_support: int = 3,
+    max_support_frac: float = 0.85,
+    ignore_values: Sequence[str] = ("unknown", "none", "n/a", "", "0", "false", "False"),
+) -> List[Tuple[Condition, np.ndarray]]:
+    """Build atomic (attribute=value, bool_mask) selectors from a tabular DataFrame.
+
+    Supports both categorical string columns and binary 0/1 indicator columns (where only
+    the positive indicator `1` / `True` becomes a selector to avoid trivial negative rules).
+    """
+    n = len(df)
+    if n == 0:
+        return []
+    ignore_set = {str(v).strip().lower() for v in ignore_values}
+    max_sup = max(min_support, int(np.floor(max_support_frac * n)))
+    selectors: List[Tuple[Condition, np.ndarray]] = []
+
+    for col in df.columns:
+        series = df[col]
+        # Binary numeric/bool column -> only select positive indicator
+        if pd.api.types.is_bool_dtype(series) or (
+            pd.api.types.is_numeric_dtype(series) and set(series.dropna().unique()).issubset({0, 1, 0.0, 1.0})
+        ):
+            mask = (series.fillna(0).to_numpy(dtype=float) > 0.5)
+            sup = int(mask.sum())
+            if min_support <= sup <= max_sup:
+                selectors.append((Condition(str(col), "1"), mask))
+            continue
+
+        # Categorical / string column -> one selector per informative level
+        vals = series.fillna("unknown").astype(str).str.strip().to_numpy()
+        unique_vals, counts = np.unique(vals, return_counts=True)
+        for v, cnt in zip(unique_vals, counts):
+            if str(v).lower() in ignore_set:
+                continue
+            if min_support <= int(cnt) <= max_sup:
+                selectors.append((Condition(str(col), str(v)), vals == v))
+
+    return selectors
+
+
+def subgroup_quality(
+    mask: np.ndarray,
+    target: np.ndarray,
+    *,
+    sample_weights: Optional[np.ndarray] = None,
+    metric: str = "wracc",
+    size_exponent: float = 1.0,
+) -> Tuple[float, int, float]:
+    """Compute subgroup quality for binary or continuous numeric target.
+
+    Metrics:
+      - `wracc`: Weighted Relative Accuracy = (W(G) / W_all) * (mean_w(G) - mean_w(all))
+      - `zscore`: Square-root size scaling = sqrt(W(G) / W_all) * (mean_w(G) - mean_w(all))
+      - `tempered`: General (W(G) / W_all)^size_exponent * (mean_w(G) - mean_w(all))
+      - `mean_pos`: High-mean target inside plausible sets = (W(G) / W_all)^size_exponent * mean_w(G)
+    """
+    sup = int(mask.sum())
+    if sup == 0:
+        return -1e9, 0, 0.0
+
+    y = np.asarray(target, dtype=float)
+    if sample_weights is None:
+        w = np.ones_like(y, dtype=float)
+    else:
+        w = np.asarray(sample_weights, dtype=float)
+
+    w_all = float(w.sum())
+    w_g = float(w[mask].sum())
+    if w_all <= 1e-12 or w_g <= 1e-12:
+        return -1e9, sup, float(y[mask].mean())
+
+    mean_all = float(np.dot(w, y) / w_all)
+    mean_g = float(np.dot(w[mask], y[mask]) / w_g)
+    frac = w_g / w_all
+
+    if metric == "wracc":
+        q = frac * (mean_g - mean_all)
+    elif metric == "zscore":
+        q = float(np.sqrt(frac)) * (mean_g - mean_all)
+    elif metric == "tempered":
+        q = float(frac ** size_exponent) * (mean_g - mean_all)
+    elif metric == "mean_pos":
+        q = float(frac ** size_exponent) * mean_g
+    elif metric == "balanced_pos":
+        # Peaks naturally at frac = beta / (1 + beta) (~25-33% of plausible set), automatically
+        # preferring cohesive clinical subgroups over global catch-all inclusion predicates.
+        q = float(frac ** size_exponent) * float(max(0.0, 1.0 - frac)) * mean_g
+    else:
+        raise ValueError(f"Unknown quality metric '{metric}'")
+
+    return float(q), sup, float(y[mask].mean())
+
+
+def _cover_bonus(
+    mask: np.ndarray,
+    cover_counts: np.ndarray,
+    *,
+    scheme: str = "multiplicative",
+    alpha: float = 0.5,
+    relevance_weights: Optional[np.ndarray] = None,
+) -> float:
+    """Compute cover-based novelty factor Omega(G, Sel) in (0, 1] (van Leeuwen & Knobbe, 2012).
+
+    - `multiplicative`: w(t, Sel) = alpha^{c(t, Sel)}
+    - `additive`:       w(t, Sel) = 1 / (1 + c(t, Sel))
+    When `relevance_weights` is provided (document-adapted DSSD), averages w(t, Sel) weighted
+    by predicted relevance p_hat_t so novelty focuses on uncovered plausible papers.
+    """
+    if not mask.any():
+        return 0.0
+    c = cover_counts[mask]
+    if scheme == "multiplicative":
+        w_cov = np.power(float(alpha), c)
+    elif scheme == "additive":
+        w_cov = 1.0 / (1.0 + c)
+    else:
+        raise ValueError(f"Unknown cover scheme '{scheme}'")
+
+    if relevance_weights is not None:
+        rw = np.maximum(1e-6, relevance_weights[mask])
+        return float(np.dot(rw, w_cov) / rw.sum())
+    return float(w_cov.mean())
+
+
+def _jaccard(m1: np.ndarray, m2: np.ndarray) -> float:
+    inter = int(np.logical_and(m1, m2).sum())
+    union = int(np.logical_or(m1, m2).sum())
+    return float(inter / union) if union > 0 else 0.0
+
+
+def _select_cover_diverse(
+    candidates: List[Subgroup],
+    k: int,
+    n_instances: int,
+    *,
+    cover_scheme: str = "multiplicative",
+    alpha: float = 0.5,
+    max_jaccard: float = 0.85,
+    relevance_weights: Optional[np.ndarray] = None,
+    distinct_attributes_bonus: float = 0.0,
+) -> List[Subgroup]:
+    """Cover-Based Subgroup Selection (CBSS; van Leeuwen & Knobbe, 2012).
+
+    Greedily selects up to `k` subgroups maximizing:
+      score(G | Sel) = max(quality(G), 0) * Omega(G, Sel) * attr_bonus
+    while skipping near-duplicate extensions (Jaccard >= max_jaccard).
+    """
+    if not candidates or k <= 0:
+        return []
+
+    # Keep only positive-quality candidates if any exist; otherwise fall back to top raw quality
+    pos_cands = [g for g in candidates if g.quality > 0.0]
+    pool = list(pos_cands) if pos_cands else sorted(candidates, key=lambda g: -g.quality)[: max(k * 4, 20)]
+
+    selected: List[Subgroup] = []
+    cover_counts = np.zeros(n_instances, dtype=float)
+    used_indices = set()
+    used_attr_sets: List[frozenset[str]] = []
+
+    for _ in range(min(k, len(pool))):
+        best_idx = -1
+        best_score = -1e18
+        best_omega = 0.0
+
+        for idx, g in enumerate(pool):
+            if idx in used_indices:
+                continue
+            if any(_jaccard(g.mask, s.mask) >= max_jaccard for s in selected):
+                continue
+            omega = _cover_bonus(
+                g.mask,
+                cover_counts,
+                scheme=cover_scheme,
+                alpha=alpha,
+                relevance_weights=relevance_weights,
+            )
+            base_q = g.quality if g.quality > 0.0 else (g.quality - 1e-6)
+            score = base_q * omega if base_q > 0 else base_q / max(omega, 1e-6)
+            if distinct_attributes_bonus > 0.0 and used_attr_sets:
+                if g.attributes_used not in used_attr_sets:
+                    score *= (1.0 + distinct_attributes_bonus)
+            if score > best_score:
+                best_score = score
+                best_idx = idx
+                best_omega = omega
+
+        if best_idx < 0:
+            break
+        chosen = pool[best_idx]
+        chosen_copy = Subgroup(
+            conditions=chosen.conditions,
+            mask=chosen.mask,
+            quality=chosen.quality,
+            support=chosen.support,
+            mean_target=chosen.mean_target,
+            cover_score=float(best_score),
+            metadata={"omega": round(best_omega, 4)},
+        )
+        selected.append(chosen_copy)
+        used_indices.add(best_idx)
+        used_attr_sets.append(chosen.attributes_used)
+        cover_counts[chosen.mask] += 1.0
+
+    return selected
+
+
+def _deduplicate_by_mask(cands: List[Subgroup]) -> List[Subgroup]:
+    """Keep the highest-quality (and shortest) description for identical coverage masks."""
+    by_key: Dict[bytes, Subgroup] = {}
+    for g in cands:
+        key = np.packbits(g.mask).tobytes()
+        prev = by_key.get(key)
+        if prev is None or (g.quality > prev.quality + 1e-12) or (
+            abs(g.quality - prev.quality) <= 1e-12 and len(g.conditions) < len(prev.conditions)
+        ):
+            by_key[key] = g
+    return list(by_key.values())
+
+
+def beam_sd(
+    df: pd.DataFrame,
+    target: np.ndarray,
+    *,
+    k: int = 6,
+    beam_width: int = 20,
+    max_depth: int = 2,
+    min_support: int = 3,
+    max_support_frac: float = 0.85,
+    metric: str = "wracc",
+    size_exponent: float = 1.0,
+    sample_weights: Optional[np.ndarray] = None,
+) -> List[Subgroup]:
+    """Standard top-k Beam Search Subgroup Discovery (no diversity selection)."""
+    selectors = extract_atomic_selectors(df, min_support=min_support, max_support_frac=max_support_frac)
+    if not selectors:
+        return []
+
+    n = len(df)
+    all_cands: List[Subgroup] = []
+    # Depth 1
+    beam: List[Subgroup] = []
+    for cond, mask in selectors:
+        q, sup, mt = subgroup_quality(
+            mask, target, sample_weights=sample_weights, metric=metric, size_exponent=size_exponent
+        )
+        sg = Subgroup((cond,), mask, q, sup, mt)
+        beam.append(sg)
+        all_cands.append(sg)
+
+    beam = sorted(_deduplicate_by_mask(beam), key=lambda g: -g.quality)[:beam_width]
+
+    for _depth in range(2, max_depth + 1):
+        next_level: List[Subgroup] = []
+        seen_conds = set()
+        for parent in beam:
+            used_attrs = parent.attributes_used
+            for cond, sel_mask in selectors:
+                if cond.attribute in used_attrs:
+                    continue
+                new_conds = tuple(sorted(parent.conditions + (cond,), key=lambda c: (c.attribute, c.value)))
+                if new_conds in seen_conds:
+                    continue
+                seen_conds.add(new_conds)
+                new_mask = np.logical_and(parent.mask, sel_mask)
+                if int(new_mask.sum()) < min_support:
+                    continue
+                q, sup, mt = subgroup_quality(
+                    new_mask, target, sample_weights=sample_weights, metric=metric, size_exponent=size_exponent
+                )
+                # Dominance pruning: only keep specialization if it improves quality over parent
+                if q <= parent.quality + 1e-9:
+                    continue
+                sg = Subgroup(new_conds, new_mask, q, sup, mt)
+                next_level.append(sg)
+                all_cands.append(sg)
+        if not next_level:
+            break
+        beam = sorted(_deduplicate_by_mask(next_level), key=lambda g: -g.quality)[:beam_width]
+
+    dedup = sorted(_deduplicate_by_mask(all_cands), key=lambda g: -g.quality)
+    return dedup[:k]
+
+
+def cn2_sd(
+    df: pd.DataFrame,
+    target: np.ndarray,
+    *,
+    k: int = 6,
+    beam_width: int = 15,
+    max_depth: int = 2,
+    min_support: int = 3,
+    max_support_frac: float = 0.85,
+    metric: str = "wracc",
+    size_exponent: float = 1.0,
+    weight_scheme: str = "additive",
+    gamma: float = 0.5,
+    max_jaccard: float = 0.85,
+) -> List[Subgroup]:
+    """CN2-SD sequential weighted covering Subgroup Discovery (Lavrac et al., 2004).
+
+    Repeatedly finds the highest-quality subgroup under current instance weights and
+    downweights covered positive-mass instances (y_i > mean(y)) after each selection.
+    """
+    y = np.asarray(target, dtype=float)
+    n = len(df)
+    if n == 0 or k <= 0:
+        return []
+    pos_thresh = float(y.mean())
+    cover_counts = np.zeros(n, dtype=float)
+    selected: List[Subgroup] = []
+
+    for _ in range(k):
+        if weight_scheme == "additive":
+            weights = 1.0 / (1.0 + cover_counts)
+        elif weight_scheme == "multiplicative":
+            weights = np.power(float(gamma), cover_counts)
+        else:
+            raise ValueError(f"Unknown CN2-SD weight scheme '{weight_scheme}'")
+
+        cands = beam_sd(
+            df,
+            y,
+            k=max(beam_width, 10),
+            beam_width=beam_width,
+            max_depth=max_depth,
+            min_support=min_support,
+            max_support_frac=max_support_frac,
+            metric=metric,
+            size_exponent=size_exponent,
+            sample_weights=weights,
+        )
+        chosen = None
+        for g in cands:
+            if any(_jaccard(g.mask, s.mask) >= max_jaccard for s in selected):
+                continue
+            chosen = g
+            break
+        if chosen is None:
+            break
+        selected.append(chosen)
+        # Reweight covered instances above background prevalence (classic CN2-SD positive covering)
+        covered_pos = np.logical_and(chosen.mask, y > pos_thresh)
+        if not covered_pos.any():
+            covered_pos = chosen.mask
+        cover_counts[covered_pos] += 1.0
+
+    return selected
+
+
+def dssd_van_leeuwen(
+    df: pd.DataFrame,
+    target: np.ndarray,
+    *,
+    k: int = 6,
+    beam_width: int = 20,
+    max_depth: int = 2,
+    min_support: int = 3,
+    max_support_frac: float = 0.85,
+    metric: str = "wracc",
+    size_exponent: float = 1.0,
+    cover_scheme: str = "multiplicative",
+    alpha: float = 0.5,
+    max_jaccard: float = 0.80,
+    relevance_weighted_cover: bool = False,
+    distinct_attributes_bonus: float = 0.0,
+) -> List[Subgroup]:
+    """Original Cover-Based Diverse Subgroup Set Discovery (van Leeuwen & Knobbe, 2012).
+
+    Uses cover-based selection BOTH inside every beam-search depth (diverse beam) AND for
+    selecting the final non-redundant set of `k` subgroups (CBSS).
+    """
+    selectors = extract_atomic_selectors(df, min_support=min_support, max_support_frac=max_support_frac)
+    if not selectors:
+        return []
+
+    y = np.asarray(target, dtype=float)
+    n = len(df)
+    rel_w = np.maximum(0.0, y) if relevance_weighted_cover else None
+
+    # Depth 1 candidates
+    depth1: List[Subgroup] = []
+    for cond, mask in selectors:
+        q, sup, mt = subgroup_quality(mask, y, metric=metric, size_exponent=size_exponent)
+        depth1.append(Subgroup((cond,), mask, q, sup, mt))
+
+    all_cands: List[Subgroup] = list(depth1)
+    # Diverse cover-based beam selection at Depth 1
+    beam = _select_cover_diverse(
+        _deduplicate_by_mask(depth1),
+        k=beam_width,
+        n_instances=n,
+        cover_scheme=cover_scheme,
+        alpha=alpha,
+        max_jaccard=0.92,
+        relevance_weights=rel_w,
+    )
+
+    for _depth in range(2, max_depth + 1):
+        next_level: List[Subgroup] = []
+        seen_conds = set()
+        for parent in beam:
+            used_attrs = parent.attributes_used
+            for cond, sel_mask in selectors:
+                if cond.attribute in used_attrs:
+                    continue
+                new_conds = tuple(sorted(parent.conditions + (cond,), key=lambda c: (c.attribute, c.value)))
+                if new_conds in seen_conds:
+                    continue
+                seen_conds.add(new_conds)
+                new_mask = np.logical_and(parent.mask, sel_mask)
+                if int(new_mask.sum()) < min_support:
+                    continue
+                q, sup, mt = subgroup_quality(new_mask, y, metric=metric, size_exponent=size_exponent)
+                # Dominance pruning: refinement must strictly improve quality over parent
+                if q <= parent.quality + 1e-9:
+                    continue
+                next_level.append(Subgroup(new_conds, new_mask, q, sup, mt))
+
+        if not next_level:
+            break
+        all_cands.extend(next_level)
+        beam = _select_cover_diverse(
+            _deduplicate_by_mask(next_level),
+            k=beam_width,
+            n_instances=n,
+            cover_scheme=cover_scheme,
+            alpha=alpha,
+            max_jaccard=0.92,
+            relevance_weights=rel_w,
+        )
+
+    # Final Cover-Based Subgroup Set Selection (CBSS) over all discovered depths
+    dedup_all = _deduplicate_by_mask(all_cands)
+    return _select_cover_diverse(
+        dedup_all,
+        k=k,
+        n_instances=n,
+        cover_scheme=cover_scheme,
+        alpha=alpha,
+        max_jaccard=max_jaccard,
+        relevance_weights=rel_w,
+        distinct_attributes_bonus=distinct_attributes_bonus,
+    )
+
+
+def dssd_document_aperture(
+    df: pd.DataFrame,
+    stage1_scores: np.ndarray,
+    *,
+    k: int = 6,
+    plausible_top_m: Optional[int] = None,
+    plausible_min_score: Optional[float] = None,
+    beam_width: int = 24,
+    max_depth: int = 2,
+    min_support: int = 3,
+    max_support_frac: float = 0.55,
+    size_exponent: float = 0.4,
+    alpha: float = 0.25,
+    max_jaccard: float = 0.75,
+) -> List[Subgroup]:
+    """Document-adapted DSSD for fixed-budget evidence screening.
+
+    Adapts van Leeuwen & Knobbe (2012) DSSD to document screening pools with Stage-1
+    predicted relevance scores `stage1_scores` via a two-scale quality function:
+
+        phi_DocDSSD(G; P, D) = max(0, mean_D(G) - mean_D(D))
+                               * (|G cap P| / |P|)^beta * (1 - |G cap P| / |P|)
+
+      1. Full-pool relevance enrichment `mean_D(G) - mean_D(D)` eliminates irrelevant
+         background tags that happen to touch a few plausible records.
+      2. Plausible-set balanced support `frac^beta * (1 - frac)` with `max_support_frac`
+         eliminates global inclusion criteria (e.g. "adult" or the main drug name) that
+         lump all plausible papers together instead of isolating distinct clinical strata.
+      3. Relevance-weighted multiplicative cover selection (van Leeuwen & Knobbe, 2012)
+         over `P` forces each new subgroup to uncover distinct plausible papers.
+    """
+    scores = np.asarray(stage1_scores, dtype=float)
+    n = len(df)
+    if n == 0 or k <= 0:
+        return []
+
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p_hat = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+    mean_full = float(p_hat.mean())
+
+    # Identify plausible candidate mask P
+    p_mask = np.zeros(n, dtype=bool)
+    if plausible_top_m is not None and plausible_top_m < n:
+        top_idx = np.argsort(-p_hat)[:plausible_top_m]
+        p_mask[top_idx] = True
+        if plausible_min_score is not None:
+            p_mask |= (scores >= plausible_min_score)
+    elif plausible_min_score is not None:
+        above = scores >= plausible_min_score
+        if int(above.sum()) >= max(min_support * 2, 10):
+            p_mask = above
+        else:
+            p_mask[:] = True
+    else:
+        p_mask[:] = True
+
+    n_plaus = int(p_mask.sum())
+    max_plaus_sup = max(min_support, int(np.floor(max_support_frac * n_plaus)))
+    # Extract atomic selectors across full df, keeping only those with valid support inside P
+    raw_selectors = extract_atomic_selectors(df, min_support=min_support, max_support_frac=0.95)
+    selectors: List[Tuple[Condition, np.ndarray]] = []
+    for cond, full_m in raw_selectors:
+        psup = int(np.logical_and(full_m, p_mask).sum())
+        if min_support <= psup <= max_plaus_sup:
+            selectors.append((cond, full_m))
+    if not selectors:
+        return []
+
+    def _doc_quality(full_m: np.ndarray) -> Tuple[float, int, float, int]:
+        sup_full = int(full_m.sum())
+        pm = np.logical_and(full_m, p_mask)
+        sup_p = int(pm.sum())
+        if sup_full == 0 or sup_p < min_support or sup_p > max_plaus_sup:
+            return -1e9, sup_full, 0.0, sup_p
+        mean_g = float(p_hat[full_m].mean())
+        lift = mean_g - mean_full
+        if lift <= 0.0:
+            return float(lift), sup_full, mean_g, sup_p
+        frac_p = sup_p / max(1, n_plaus)
+        q = lift * float(frac_p ** size_exponent) * float(max(0.0, 1.0 - frac_p))
+        return float(q), sup_full, mean_g, sup_p
+
+    # Relevance weights restricted to plausible set P for cover-based diversity selection
+    p_rel_weights = np.where(p_mask, np.maximum(1e-6, p_hat), 0.0)
+
+    depth1: List[Subgroup] = []
+    for cond, full_m in selectors:
+        q, sup_f, mg, sup_p = _doc_quality(full_m)
+        if q > 0.0:
+            depth1.append(Subgroup((cond,), full_m, q, sup_f, mg, metadata={"plausible_support": sup_p}))
+    if not depth1:
+        return []
+
+    all_cands: List[Subgroup] = list(depth1)
+    beam = _select_cover_diverse(
+        _deduplicate_by_mask(depth1),
+        k=beam_width,
+        n_instances=n,
+        cover_scheme="multiplicative",
+        alpha=alpha,
+        max_jaccard=0.92,
+        relevance_weights=p_rel_weights,
+    )
+
+    for _depth in range(2, max_depth + 1):
+        next_level: List[Subgroup] = []
+        seen_conds = set()
+        for parent in beam:
+            used_attrs = parent.attributes_used
+            for cond, sel_mask in selectors:
+                if cond.attribute in used_attrs:
+                    continue
+                new_conds = tuple(sorted(parent.conditions + (cond,), key=lambda c: (c.attribute, c.value)))
+                if new_conds in seen_conds:
+                    continue
+                seen_conds.add(new_conds)
+                new_mask = np.logical_and(parent.mask, sel_mask)
+                q, sup_f, mg, sup_p = _doc_quality(new_mask)
+                if q <= parent.quality + 1e-9:
+                    continue
+                next_level.append(Subgroup(new_conds, new_mask, q, sup_f, mg, metadata={"plausible_support": sup_p}))
+        if not next_level:
+            break
+        all_cands.extend(next_level)
+        beam = _select_cover_diverse(
+            _deduplicate_by_mask(next_level),
+            k=beam_width,
+            n_instances=n,
+            cover_scheme="multiplicative",
+            alpha=alpha,
+            max_jaccard=0.92,
+            relevance_weights=p_rel_weights,
+        )
+
+    return _select_cover_diverse(
+        _deduplicate_by_mask(all_cands),
+        k=k,
+        n_instances=n,
+        cover_scheme="multiplicative",
+        alpha=alpha,
+        max_jaccard=max_jaccard,
+        relevance_weights=p_rel_weights,
+    )
+
+
+def interleave_subgroups(
+    subgroups: Sequence[Subgroup],
+    base_scores: np.ndarray,
+    *,
+    mode: str = "round_robin",
+    labels: Optional[np.ndarray] = None,
+    seed_indices: Sequence[int] = (),
+    budget_limit: Optional[int] = None,
+    min_score_ratio: float = 0.0,
+    yield_prior: float = 2.0,
+    alpha_ndcg: float = 0.5,
+    diversity_weight: float = 0.5,
+) -> List[int]:
+    """Turn discovered subgroups + Stage-1 relevance scores into an anytime reading order.
+
+    Modes:
+      - `round_robin`: Plain turn-taking over discovered subgroups (highest-scoring unread
+        paper from each subgroup in turn, with overlap credit so a paper belonging to
+        multiple subgroups advances all of them). When subgroups exhaust or drop below
+        `min_score_ratio`, falls back cleanly to remaining base_scores order.
+      - `yield_throttled`: Round-robin turn-taking where each subgroup's selection priority
+        is multiplied by an Empirical-Bayes relevance yield factor computed strictly from
+        already-read papers (`labels`), protecting against false-positive subgroups.
+      - `aperture_bounded`: Scores every remaining record by
+            p_norm(d) * [(1 - w) + w * (marginal_alpha_ndcg_gain(d) / gain_cap)]
+        with optional online Empirical-Bayes yield throttling over the discovered subgroups.
+    """
+    scores = np.asarray(base_scores, dtype=float)
+    n = scores.size
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p_norm = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+
+    limit = n if budget_limit is None else min(n, int(budget_limit))
+    seen = np.zeros(n, dtype=bool)
+    order: List[int] = []
+    for idx in seed_indices:
+        if 0 <= idx < n and not seen[idx]:
+            seen[idx] = True
+            order.append(int(idx))
+
+    if not subgroups:
+        rem = [i for i in np.argsort(-scores) if not seen[i]]
+        return (order + rem)[:limit]
+
+    k = len(subgroups)
+    masks = np.vstack([np.asarray(sg.mask, dtype=bool) for sg in subgroups])  # (k, n)
+    # Track reads and (if labels provided) positive hits per subgroup
+    reads = np.zeros(k, dtype=float)
+    hits = np.zeros(k, dtype=float)
+    if order:
+        for idx in order:
+            in_g = masks[:, idx]
+            reads[in_g] += 1.0
+            if labels is not None and labels[idx] > 0:
+                hits[in_g] += 1.0
+
+    # Pre-sort member indices by Stage-1 score descending for fast round-robin lookup
+    sorted_members = [
+        [int(i) for i in np.where(masks[g])[0][np.argsort(-scores[masks[g]])]]
+        for g in range(k)
+    ]
+    ptrs = [0] * k
+    global_order = [int(i) for i in np.argsort(-scores)]
+    global_ptr = 0
+
+    def _pop_best_in_group(g: int) -> Optional[int]:
+        lst = sorted_members[g]
+        while ptrs[g] < len(lst):
+            cand = lst[ptrs[g]]
+            ptrs[g] += 1
+            if not seen[cand]:
+                if min_score_ratio > 0.0 and p_norm[cand] < min_score_ratio:
+                    return None
+                return cand
+        return None
+
+    def _pop_global() -> Optional[int]:
+        nonlocal global_ptr
+        while global_ptr < n:
+            cand = global_order[global_ptr]
+            global_ptr += 1
+            if not seen[cand]:
+                return cand
+        return None
+
+    def _yield_mult() -> np.ndarray:
+        if labels is None:
+            return np.ones(k, dtype=float)
+        # Empirical-Bayes shrinkage toward overall observed positive rate (prior pseudo-count)
+        tot_r = float(reads.sum())
+        tot_h = float(hits.sum())
+        base_rate = (tot_h + 1.0) / (tot_r + 4.0)
+        g_rate = (hits + yield_prior * base_rate) / (reads + yield_prior)
+        return np.clip(g_rate / max(base_rate, 1e-4), 0.15, 1.5)
+
+    if mode in {"round_robin", "yield_throttled"}:
+        # Turn counter advances smoothly with overlap credit: always pick the subgroup with
+        # minimum effective reads (reads / yield_multiplier) that still has unread members!
+        while len(order) < limit:
+            ym = _yield_mult() if mode == "yield_throttled" else np.ones(k, dtype=float)
+            # Effective quota deficit: fewest reads adjusted by yield multiplier
+            best_g = -1
+            best_key = (1e18, 1e18)
+            for g in range(k):
+                # Peek next unread member without consuming
+                while ptrs[g] < len(sorted_members[g]) and seen[sorted_members[g][ptrs[g]]]:
+                    ptrs[g] += 1
+                if ptrs[g] >= len(sorted_members[g]):
+                    continue
+                top_cand = sorted_members[g][ptrs[g]]
+                if min_score_ratio > 0.0 and p_norm[top_cand] < min_score_ratio:
+                    continue
+                eff_reads = reads[g] / max(ym[g], 1e-4)
+                key = (eff_reads, -float(scores[top_cand]))
+                if key < best_key:
+                    best_key = key
+                    best_g = g
+
+            if best_g >= 0:
+                pick = _pop_best_in_group(best_g)
+            else:
+                pick = _pop_global()
+
+            if pick is None:
+                break
+            seen[pick] = True
+            order.append(pick)
+            in_g = masks[:, pick]
+            reads[in_g] += 1.0
+            if labels is not None and labels[pick] > 0:
+                hits[in_g] += 1.0
+        return order
+
+    if mode == "aperture_bounded":
+        w = float(diversity_weight)
+        # Equal target q* across discovered non-redundant subgroups (1/k each)
+        q_star = np.full(k, 1.0 / k, dtype=float)
+        while len(order) < limit:
+            rem_idx = np.where(~seen)[0]
+            if rem_idx.size == 0:
+                break
+            ym = _yield_mult()
+            # Marginal alpha-nDCG novelty gain per subgroup for next read (or hit if labels given)
+            counts = hits if labels is not None else reads
+            # (1 - alpha)^counts * q_star * yield_mult
+            marg_g = q_star * np.power(1.0 - float(alpha_ndcg), counts) * ym
+            # Record gain = sum over subgroups containing record d
+            gains = masks[:, rem_idx].T.astype(float) @ marg_g
+            gain_cap = float(marg_g.sum())
+            bonus = (gains / gain_cap) if gain_cap > 1e-12 else np.zeros_like(gains)
+            comb = p_norm[rem_idx] * ((1.0 - w) + w * np.clip(bonus, 0.0, 1.0))
+            pick = int(rem_idx[int(np.argmax(comb))])
+            seen[pick] = True
+            order.append(pick)
+            in_g = masks[:, pick]
+            reads[in_g] += 1.0
+            if labels is not None and labels[pick] > 0:
+                hits[in_g] += 1.0
+        return order
+
+    raise ValueError(f"Unknown interleave mode '{mode}'")
+
+
+def embedding_cluster_subgroups(
+    feature_matrix: np.ndarray,
+    stage1_scores: np.ndarray,
+    *,
+    k: int = 6,
+    plausible_top_m: int = 120,
+    seed: int = 42,
+) -> List[Subgroup]:
+    """Non-SD unsupervised baseline: spherical k-means clusters inside the Stage-1 plausible set."""
+    from sklearn.cluster import KMeans
+    from sklearn.preprocessing import normalize
+
+    scores = np.asarray(stage1_scores, dtype=float)
+    n = scores.size
+    m = min(n, max(k * 2, plausible_top_m))
+    top_idx = np.sort(np.argsort(-scores)[:m])
+    X_sub = normalize(np.asarray(feature_matrix[top_idx], dtype=float))
+    n_clusters = min(k, len(top_idx))
+    km = KMeans(n_clusters=n_clusters, n_init=10, random_state=seed)
+    c_labels = km.fit_predict(X_sub)
+
+    subgroups: List[Subgroup] = []
+    for cid in range(n_clusters):
+        full_mask = np.zeros(n, dtype=bool)
+        members = top_idx[c_labels == cid]
+        if members.size == 0:
+            continue
+        full_mask[members] = True
+        mt = float(scores[full_mask].mean())
+        subgroups.append(
+            Subgroup(
+                conditions=(Condition("embed_cluster", str(cid)),),
+                mask=full_mask,
+                quality=mt,
+                support=int(full_mask.sum()),
+                mean_target=mt,
+            )
+        )
+    subgroups.sort(key=lambda g: -g.mean_target)
+    return subgroups
+
+
+def active_dssd_screen(
+    df_attr: pd.DataFrame,
+    X_features: np.ndarray,
+    stage1_scores: np.ndarray,
+    labels: np.ndarray,
+    *,
+    strategy: str = "dssd_doc_aperture",
+    k_subgroups: int = 6,
+    refresh_every: int = 10,
+    plausible_top_m: int = 120,
+    min_support: int = 3,
+    budget_limit: Optional[int] = None,
+    seed: int = 42,
+) -> Tuple[List[int], List[Subgroup]]:
+    """Equalized online active screening comparing greedy vs Active-SD / Active-DSSD.
+
+    Every strategy shares the EXACT same online relevance estimator p_t(d) — blending
+    normalized Stage-1 LLM scores with an L2 logistic regression trained on human labels
+    read so far (`X_features`). This isolates strictly what discovering & interleaving
+    diverse subgroups adds ON TOP of feedback-denoised relevance ranking!
+
+    Strategies:
+      - `active_greedy`: pure greedy ranking by p_t(d) (equalized active comparator).
+      - `active_beam_sd`: refreshes `beam_sd` on p_t(d) + yield-throttled interleaving.
+      - `active_cn2_sd`: refreshes `cn2_sd` on p_t(d) + yield-throttled interleaving.
+      - `active_dssd_van_leeuwen`: refreshes original van Leeuwen DSSD on p_t(d) + interleaving.
+      - `active_dssd_doc_aperture`: refreshes two-scale Document-DSSD on p_t(d) + yield-throttled interleaving.
+    """
+    from sklearn.linear_model import LogisticRegression
+
+    scores = np.asarray(stage1_scores, dtype=float)
+    y_true = np.asarray(labels, dtype=int)
+    n = scores.size
+    limit = n if budget_limit is None else min(n, int(budget_limit))
+
+    rng = np.random.default_rng(seed)
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p0 = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+    p0_j = p0 + rng.uniform(0.0, 1e-6, size=n)
+
+    seen = np.zeros(n, dtype=bool)
+    order: List[int] = []
+    p_cur = p0_j.copy()
+    last_subgroups: List[Subgroup] = []
+
+    def _update_relevance() -> np.ndarray:
+        if len(order) < 8:
+            return p0_j.copy()
+        y_obs = y_true[order]
+        if int(y_obs.sum()) < 2 or int((1 - y_obs).sum()) < 2:
+            return p0_j.copy()
+        clf = LogisticRegression(max_iter=300, class_weight="balanced")
+        clf.fit(X_features[order], y_obs)
+        p_fb = clf.predict_proba(X_features)[:, 1]
+        # Smoothly ramp feedback weight eta from 0.25 at t=10 up to 0.55 as evidence accumulates
+        eta = min(0.55, 0.20 + 0.35 * (len(order) / 60.0))
+        p_blend = (1.0 - eta) * p0 + eta * p_fb
+        # Clamp already-known labels to exact 0/1 so DSSD sees true labels on read records!
+        p_blend[order] = y_true[order].astype(float)
+        return p_blend + rng.uniform(0.0, 1e-6, size=n)
+
+    def _discover(p_vec: np.ndarray) -> List[Subgroup]:
+        m_eff = min(n, max(40, plausible_top_m))
+        if strategy == "active_beam_sd":
+            return beam_sd(df_attr, p_vec, k=k_subgroups, max_depth=2, min_support=min_support, metric="wracc")
+        if strategy == "active_cn2_sd":
+            return cn2_sd(
+                df_attr, p_vec, k=k_subgroups, max_depth=2, min_support=min_support,
+                metric="zscore", weight_scheme="multiplicative", gamma=0.3,
+            )
+        if strategy == "active_dssd_van_leeuwen":
+            return dssd_van_leeuwen(
+                df_attr, p_vec, k=k_subgroups, max_depth=2, min_support=min_support,
+                metric="zscore", alpha=0.3,
+            )
+        if strategy == "active_dssd_doc_aperture":
+            # Restrict plausible pool to unread+read high-p_vec records
+            top_cut = float(np.sort(p_vec)[::-1][min(n - 1, m_eff - 1)])
+            n_ab = int(np.sum(p_vec >= max(0.55, top_cut)))
+            eff_m = max(30, min(m_eff, n_ab))
+            return dssd_document_aperture(
+                df_attr, p_vec, k=k_subgroups, plausible_top_m=eff_m,
+                max_depth=2, min_support=min_support, max_support_frac=0.55,
+                size_exponent=0.4, alpha=0.25,
+            )
+        return []
+
+    while len(order) < limit:
+        p_cur = _update_relevance()
+        step_size = min(refresh_every, limit - len(order))
+        rem_idx = np.where(~seen)[0]
+        if rem_idx.size == 0:
+            break
+
+        if strategy == "active_greedy":
+            picks = rem_idx[np.argsort(-p_cur[rem_idx])[:step_size]]
+            for idx in picks:
+                seen[int(idx)] = True
+                order.append(int(idx))
+            continue
+
+        # Discover subgroups on current feedback-refined relevance p_cur
+        sgs = _discover(p_cur)
+        last_subgroups = sgs
+        if not sgs:
+            picks = rem_idx[np.argsort(-p_cur[rem_idx])[:step_size]]
+            for idx in picks:
+                seen[int(idx)] = True
+                order.append(int(idx))
+            continue
+
+        # Take next `step_size` reads via yield-throttled interleaving starting from current `order`
+        # with an adaptive plausibility floor so irrelevant papers are never dragged above plausible ones
+        rem_sorted = np.sort(p_cur[rem_idx])[::-1]
+        p_floor = max(0.45, float(rem_sorted[min(rem_sorted.size - 1, max(step_size * 4, 30))]))
+        p_min, p_max = float(p_cur.min()), float(p_cur.max())
+        msr = (p_floor - p_min) / max(p_max - p_min, 1e-9)
+
+        next_order = interleave_subgroups(
+            sgs,
+            p_cur,
+            mode="yield_throttled",
+            labels=y_true,
+            seed_indices=order,
+            budget_limit=len(order) + step_size,
+            min_score_ratio=msr,
+        )
+        for idx in next_order[len(order) :]:
+            if not seen[int(idx)]:
+                seen[int(idx)] = True
+                order.append(int(idx))
+
+    return order, last_subgroups
+
