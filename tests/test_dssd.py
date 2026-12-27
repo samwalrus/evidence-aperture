@@ -255,3 +255,143 @@ def test_active_dssd_equalized_online_loop():
     assert len(set(ord_g[:20]) & set(range(34, 44))) == 0
     assert len(set(ord_d[:20]) & set(range(34, 44))) >= 1
 
+
+def test_pysubgroup_official_dssd_and_direct_metric_optimization():
+    """Verify official pysubgroup v2 DSSD & BeamSearch wrappers and direct-metric optimization."""
+    from evidence_aperture.benchmark import evaluate_trial_utility_curves
+    from evidence_aperture.dssd import (
+        active_dssd_screen,
+        pysubgroup_beam_sd,
+        pysubgroup_dssd,
+    )
+
+    df, y = _make_mona_lisa_tabular_dataset()
+    sgs_ps_beam = pysubgroup_beam_sd(df, y, k=4, max_depth=2, min_support=3, size_exponent=1.0)
+    sgs_ps_dssd = pysubgroup_dssd(df, y, k=4, selection="cover", max_depth=2, min_support=3, size_exponent=0.5, alpha=0.5)
+    sgs_ps_plaus = pysubgroup_dssd(df, y, k=4, selection="cover", max_depth=2, min_support=3, max_support_frac=0.55, plausible_top_m=60)
+    assert len(sgs_ps_beam) >= 2
+    assert len(sgs_ps_dssd) >= 3
+    assert len(sgs_ps_plaus) >= 3
+    clusters = [set(range(0, 24)), set(range(24, 34)), set(range(34, 40)), set(range(40, 44))]
+    def _n_iso(sgs):
+        hit = 0
+        for cl in clusters:
+            for g in sgs:
+                gset = set(np.where(g.mask)[0])
+                if len(cl | gset) > 0 and (len(cl & gset) / len(cl | gset)) >= 0.65:
+                    hit += 1
+                    break
+        return hit
+    # Official pysubgroup DSSD isolates at least as many distinct clusters as BeamSearch
+    assert _n_iso(sgs_ps_dssd) >= _n_iso(sgs_ps_beam)
+
+    # Active direct-metric optimization strategies run cleanly and surface rare clusters
+    X = pd.get_dummies(df).to_numpy(dtype=float)
+    labels = np.zeros(len(df), dtype=int)
+    labels[:44] = 1
+    for strat in ("active_pysubgroup_dssd", "active_ea_direct_andcg", "active_ea_direct_holder"):
+        ord_s, _ = active_dssd_screen(df, X, y, labels, strategy=strat, budget_limit=30)
+        assert len(ord_s) == 30 and len(set(ord_s)) == 30
+
+    # Verify trial-level continuous curve metrics satisfy rAUC nesting at gamma=1.0
+    pool = [f"P{i}" for i in range(40)]
+    rev = {
+        "review_id": "T1",
+        "trials": [
+            {"trial_id": f"TR{i}", "pmids": [f"P{i}"], "subgroups": {"arm": "A" if i < 6 else "B"}}
+            for i in range(10)
+        ],
+    }
+    order_diverse = [0, 6, 1, 7, 2, 8, 3, 9, 4, 5] + list(range(10, 40))
+    order_mono = list(range(40))
+    c_div = evaluate_trial_utility_curves(rev, pool, order_diverse, axis="arm", k_max=20, gamma=0.5, alpha_ndcg=0.5)
+    c_mono = evaluate_trial_utility_curves(rev, pool, order_mono, axis="arm", k_max=20, gamma=0.5, alpha_ndcg=0.5)
+    c_nest = evaluate_trial_utility_curves(rev, pool, order_diverse, axis="arm", k_max=20, gamma=1.0, alpha_ndcg=0.5)
+    # Identical recall curve => identical rAUC, but diverse order strictly wins rU_aNDCG, rU_temp, and rU_eq!
+    assert abs(c_div["rAUC_trial"] - c_mono["rAUC_trial"]) < 1e-9
+    assert c_div["rU_aNDCG_trial"] > c_mono["rU_aNDCG_trial"] + 0.05
+    assert c_div["rU_temp_trial"] > c_mono["rU_temp_trial"] + 0.02
+    assert c_div["rU_eq_trial"] > c_mono["rU_eq_trial"] + 0.02
+    # Exact Millard rAUC nesting at gamma=1.0
+    assert abs(c_nest["rU_temp_trial"] - c_nest["rAUC_trial"]) < 1e-9
+    assert abs(c_nest["rU_eq_trial"] - c_nest["rAUC_trial"]) < 1e-9
+
+
+def test_soft_wordification_soft_bias_lens_and_direct_ru_evidence_aperture():
+    """Verify Soft Wordification, scale-normalized SoftBiasLens override math, and Direct-rU Aperture."""
+    from evidence_aperture.dssd import (
+        active_evidence_aperture_screen,
+        default_clinical_lens,
+        discover_soft_aperture_subgroups,
+        equity_setting_lens,
+        flat_unbiased_lens,
+        intervention_focus_lens,
+        rank_direct_expected_ru,
+    )
+    from evidence_aperture.propositionalize import TfidfSvdEncoder, soft_transformer_wordify
+
+    # 1. Scale-normalized SoftBiasLens override ratio is prevalence-invariant and never a hard filter
+    lens = default_clinical_lens()
+    ratio = lens.override_ratio("sample_size_bin", "intervention_substance")
+    assert 1.1 < ratio < 3.0  # inspectable finite override ratio (~1.53x), NEVER infinity
+    # First 2 slots of same column pay no repeat penalty; 3rd slot smoothly decays
+    assert abs(lens.bias_factor(["population_group"], {"population_group": 0}) - 1.0) < 1e-9
+    assert abs(lens.bias_factor(["population_group"], {"population_group": 1}) - 1.0) < 1e-9
+    assert 0.4 < lens.bias_factor(["population_group"], {"population_group": 2}) < 0.85
+    # Flat lens has factor 1.0 everywhere
+    flat = flat_unbiased_lens()
+    assert abs(flat.bias_factor(["sample_size_bin", "reporting_quality"], {"sample_size_bin": 5}) - 1.0) < 1e-9
+    # Equity lens gives zero cost to region/setting while intervention lens gives zero cost to intervention
+    assert equity_setting_lens().attribute_cost("region_income") == 0.0
+    assert intervention_focus_lens().attribute_cost("intervention_substance") == 0.0
+
+    # 2. Soft Wordification builds continuous [0, 1] memberships + imputed hard_df offline
+    recs = (
+        [{"title": "Curcumin randomized trial for knee osteoarthritis pain", "abstract": "Curcumin reduced WOMAC knee pain in adults."} for _ in range(12)]
+        + [{"title": "Omega 3 marine fatty acids knee osteoarthritis", "abstract": "Omega 3 fatty acid supplementation for knee arthritis."} for _ in range(8)]
+        + [{"title": "Rural Ghana polypill clinic blood pressure", "abstract": "Primary rural clinic in Ghana hypertension trial."} for _ in range(6)]
+        + [{"title": "Background unrelated cardiology observational registry", "abstract": "Hospital administrative billing coding audit."} for _ in range(54)]
+    )
+    df_clin = pd.DataFrame(
+        {
+            "intervention_substance": ["curcumin"] * 10 + ["unknown"] * 2 + ["omega_3"] * 6 + ["unknown"] * 2 + ["polypill"] * 5 + ["unknown"] * 55,
+            "care_setting": ["academic_tertiary"] * 18 + ["unknown"] * 2 + ["rural_district"] * 6 + ["unknown"] * 54,
+            "sample_size_bin": ["large_ge400"] * 26 + ["unknown"] * 54,
+        }
+    )
+    scores = np.array([0.95] * 12 + [0.88] * 8 + [0.80] * 6 + [0.10] * 54, dtype=float)
+    labels = np.array([1] * 26 + [0] * 54, dtype=int)
+    plaus_idx = np.argsort(-scores)[:30]
+
+    soft_tbl = soft_transformer_wordify(
+        recs, df_hard=df_clin, plausible_indices=plaus_idx, encoder=TfidfSvdEncoder(n_components=16)
+    )
+    assert soft_tbl.memberships.shape[0] == len(recs)
+    assert soft_tbl.memberships.shape[1] >= 3
+    assert float(soft_tbl.memberships.min()) >= 0.0
+    assert float(soft_tbl.memberships.max()) <= 1.0
+    # Un-extracted curcumin records (indices 10, 11) receive positive soft membership for curcumin!
+    curc_cols = [j for j, w in enumerate(soft_tbl.witems) if w.value == "curcumin"]
+    assert curc_cols and float(soft_tbl.memberships[10:12, curc_cols[0]].mean()) > 0.1
+
+    # 3. Direct-rU Evidence Aperture discovers diverse soft subgroups & surfaces all 3 groups early
+    sgs_ea = discover_soft_aperture_subgroups(soft_tbl, scores, lens=lens, k=4, plausible_top_m=30, min_plaus_mass=2.0)
+    assert len(sgs_ea) >= 3
+    for conc in ("alpha_ndcg", "holder"):
+        ord_ea = rank_direct_expected_ru(sgs_ea, scores, concavity=conc, budget_limit=15)
+        top10 = set(ord_ea[:10])
+        # Plain score order reads only curcumin (0..9); Direct-rU Aperture surfaces all 3 clinical groups inside K=10!
+        assert len(top10 & set(range(0, 12))) >= 1
+        assert len(top10 & set(range(12, 20))) >= 1
+        assert len(top10 & set(range(20, 26))) >= 1
+
+    # 4. Equalized active Evidence Aperture loop runs cleanly
+    X_feat = soft_tbl.doc_embeddings
+    ord_act, act_sgs = active_evidence_aperture_screen(
+        soft_tbl, X_feat, scores, labels, lens=lens, concavity="alpha_ndcg", budget_limit=20
+    )
+    assert len(ord_act) == 20 and len(set(ord_act)) == 20
+    assert len(act_sgs) >= 2
+
+
+

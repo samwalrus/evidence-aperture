@@ -421,6 +421,116 @@ def evaluate_benchmark_order(
     }
 
 
+def evaluate_trial_utility_curves(
+    review: Dict[str, Any],
+    pool_pmids: Sequence[str],
+    order: Sequence[int],
+    seed_pmids: Sequence[str] = (),
+    *,
+    axis: str,
+    k_max: int = 100,
+    gamma: float = 0.5,
+    alpha_ndcg: float = 0.5,
+) -> Dict[str, float]:
+    """Compute exact trial-deduplicated continuous rate-weighted curve metrics on [0, k_max].
+
+    Generalizes Millard, Flach, & Higgins (2014) rAUC to unknown-budget paper screening
+    evaluated on deduplicated clinical trials grouped by `axis`:
+      - `rAUC_trial`:     Uniform[0, k_max/N] integral of trial-level recall curve.
+      - `rU_aNDCG_trial`: Uniform[0, k_max/N] integral of trial-level alpha-nDCG (equal q*).
+      - `rU_temp_trial`:  Uniform[0, k_max/N] integral of trial-level Holder rU_{q*, gamma}
+                          with tempered target q*_g proportional to n_g^{0.5}.
+      - `rU_eq_trial`:    Uniform[0, k_max/N] integral of trial-level Holder rU_{q*, gamma}
+                          with equal-breadth target q*_g = 1 / m.
+    """
+    from evidence_aperture.metrics import RateDistribution
+
+    n_pool = len(pool_pmids)
+    if n_pool == 0:
+        raise ValueError("pool_pmids cannot be empty.")
+
+    order_arr = np.asarray(order, dtype=int)
+    pmid_to_rank = {str(pool_pmids[int(idx)]): pos + 1 for pos, idx in enumerate(order_arr.tolist())}
+    seed_pmid_set = {str(p) for p in seed_pmids}
+    pool_set = {str(p) for p in pool_pmids}
+
+    # Map each non-seed in-pool trial to its subgroup and earliest discovery paper step (1..N)
+    groups: List[str] = []
+    group_to_col: Dict[str, int] = {}
+    trial_entries: List[Tuple[int, int]] = []  # (first_rank_1based, group_col)
+
+    for tr in review["trials"]:
+        tr_pmids = [str(p) for p in tr.get("pmids", []) if str(p) in pool_set]
+        if not tr_pmids:
+            continue
+        if any(p in seed_pmid_set for p in tr_pmids):
+            continue
+        g = tr.get("subgroups", {}).get(axis)
+        if g is None:
+            continue
+        g_str = str(g)
+        if g_str not in group_to_col:
+            group_to_col[g_str] = len(groups)
+            groups.append(g_str)
+        ranks = [pmid_to_rank[p] for p in tr_pmids if p in pmid_to_rank]
+        if not ranks:
+            continue
+        trial_entries.append((min(ranks), group_to_col[g_str]))
+
+    if not trial_entries or not groups:
+        return {
+            "k_max": float(min(n_pool, k_max)),
+            "rAUC_trial": float("nan"),
+            "rU_aNDCG_trial": float("nan"),
+            "rU_temp_trial": float("nan"),
+            "rU_eq_trial": float("nan"),
+        }
+
+    m_groups = len(groups)
+    # Increment matrix at paper steps 0..N
+    deltas = np.zeros((n_pool + 1, m_groups), dtype=float)
+    n_g = np.zeros(m_groups, dtype=float)
+    for first_rank, col in trial_entries:
+        deltas[first_rank, col] += 1.0
+        n_g[col] += 1.0
+
+    cum_x = np.cumsum(deltas, axis=0)  # shape (N+1, m_groups)
+    tot_trials = float(n_g.sum())
+    tpr_curve_tr = cum_x.sum(axis=1) / tot_trials
+
+    # Equal target q* = 1/m
+    q_eq = np.full(m_groups, 1.0 / m_groups, dtype=float)
+    # Tempered target q*_g proportional to n_g^0.5
+    q_temp = np.sqrt(n_g)
+    q_temp = q_temp / q_temp.sum()
+
+    # Alpha-nDCG trial curve (equal q*)
+    ideal_andcg = 1.0 - np.power(1.0 - float(alpha_ndcg), n_g)
+    gain_andcg = 1.0 - np.power(1.0 - float(alpha_ndcg), cum_x)
+    andcg_curve = (gain_andcg / np.maximum(ideal_andcg, 1e-12)) @ q_eq
+
+    # Holder rU_{q*, gamma} trial curves (tempered & equal)
+    w_temp = np.power(q_temp, 1.0 - float(gamma))
+    denom_temp = float(np.sum(w_temp * np.power(n_g, float(gamma))))
+    u_temp_curve = (np.power(cum_x, float(gamma)) @ w_temp) / max(denom_temp, 1e-12)
+
+    w_eq = np.power(q_eq, 1.0 - float(gamma))
+    denom_eq = float(np.sum(w_eq * np.power(n_g, float(gamma))))
+    u_eq_curve = (np.power(cum_x, float(gamma)) @ w_eq) / max(denom_eq, 1e-12)
+
+    eff_k_max = min(n_pool, max(1, int(k_max)))
+    r_max = eff_k_max / float(n_pool)
+    dist = RateDistribution.uniform(r_max)
+
+    return {
+        "k_max": float(eff_k_max),
+        "rAUC_trial": float(dist.integrate_curve(tpr_curve_tr)),
+        "rU_aNDCG_trial": float(dist.integrate_curve(andcg_curve)),
+        "rU_temp_trial": float(dist.integrate_curve(u_temp_curve)),
+        "rU_eq_trial": float(dist.integrate_curve(u_eq_curve)),
+    }
+
+
 def load_benchmark_manifest(path: pathlib.Path) -> Dict[str, Any]:
     """Load a CC-BY benchmark manifest JSON file."""
     return json.loads(path.read_text(encoding="utf-8"))

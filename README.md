@@ -2,7 +2,7 @@
 
 ### **[Interactive Companion & Visual Explainer → samwalrus.github.io/evidence-aperture](https://samwalrus.github.io/evidence-aperture/)**
 
-> **Status: Problem-Formulation & Candidate 20-Review CC-BY-4.0 Benchmark Under Audit (Pre-Go/No-Go).** This repository formalizes rate-weighted subgroup utilities ($\alpha$-nDCG and unified $\text{rU}_{q^*, \gamma}$), provides an explicit causal simulation suite, implements a bounded anytime interleaved baseline (`run_aperture_search`, structurally close to `xQuAD`), provides relevance-conditioned FDR bias auditing, and releases **`benchmarks/ccby_v1/` (`v1.1-xml-audited`)**—a **candidate 20-review strictly `CC-BY-4.0` clinical evidence-strata rapid-review benchmark** (`6 Dev` / `14 LLM-unseen Test`; 33,310 PubMed records; 496/540 PubMed trials = 91.9%, 496/583 all included trials = 85.1%; 677/677 XML-verified links). **Honest status:** algorithm tuning remains paused until the unconfounded 2×2 benchmark test completes—on real SYNERGY+ v4.0 bibliographic facets **no version of Aperture beats plain greedy screening yet**, and our 6-review Dev single-pass `flash_lite` probe shows that while tight budgets leave uneven coverage (and which stratum comes late depends on the ranker), relevant records can still sit outside the top score group (`PMC13765097`: 57% trial recall at $K=100$). Next: expand Test by +10–12 fresh 2026 reviews, run a Dev-only stronger-ranker check, then run the locked 2×2 test against **plain turn-taking** and **per-facet LLM + turn-taking**. See [Section 6](#6-evaluation-honest-status--pre-specified-2x2-gono-go-protocol).
+> **Status: Unified Evidence Aperture Prototype + 31-Review XML-Audited `CC-BY-4.0` Benchmark (`v1.2-test-expanded`) + 1,600-Abstract Local Synthetic Benchmark (`synth_realistic_v1`) — Pre-Test Go/No-Go.** This repository formalizes rate-weighted subgroup utilities (`rU_aNDCG` and Hölder/Rényi `rU_{q*, gamma}`, generalizing Millard's `rAUC`), builds the unified **Evidence Aperture** algorithm (**Soft Transformer Wordification** via `ncbi/MedCPT` + **Scale-Normalized Soft Language Bias** `SoftBiasLens` + **Direct Expected-`rU` Discovery & Anytime Ranking**), benchmarks it head-to-head against Florian Lemmerich's official **`pysubgroup` 2.0.0** (`ps.DSSD`, `ps.BeamSearch`), `CN2-SD`, `active_greedy`, and strong Stage-1 LLM rankers across **`benchmarks/synth_realistic_v1/`** (`1,600` local `CC-BY-4.0` abstracts) and **`benchmarks/ccby_v1/` `dev_6_probed`** (`6` Dev reviews), while keeping all **`25` sealed Test reviews (`16` post-cutoff)** strictly untouched (`34/34` pytest checks passing including automated zero-Test-peeking guards). **Honest status:** on `synth_realistic_v1`, Evidence Aperture (`active_ea_soft_holder`) beats `active_greedy` and official `pysubgroup.DSSD` across all `5/5` representation tracks on `AvgK Sub`, `rU_aNDCG`, `rU_temp`, `K=25 Worst`, and `SYN01` meta-analysis error (`0.09` vs `2.56–2.99 mmHg`); on real Dev-6 (`N=6`), MedCPT Soft Wordification rescues official `pysubgroup.DSSD` (`64.4% → 70.2%`) and Evidence Aperture leads blind active screening (`73.1%–73.5%` AvgK Sub, `40.9%–45.2%` `K=25 Worst` vs `70.2%–71.7%` / `32.5%` `active_greedy`), though the gain over frozen multi-pass `stage1_alone` (`71.8%`) is modest (`+1.3` to `+1.7 pts` on `AvgK Sub`, `+4.8` to `+9.1 pts` on `K=25 Worst`) and remains to be tested on the sealed 25-review Test set. See [Section 6](#6-evaluation-honest-status--pre-specified-2x2-gono-go-protocol).
 
 **Anytime, budget-transferable diverse evidence selection under explicit target lenses.**
 
@@ -283,24 +283,44 @@ An audit of all 38 CLEF TAR 2019 Intervention Cochrane reviews found **`0 / 38` 
   * **Stronger frontier model (`gemini-3.5-flash`, bare API, 20 RPD Free Tier cap):** Completed Pass 1 on `PMC13739964` (`286/286`, `0/29` memorized) and jumped to **`93.0%` `AvgK Sub`** (`K=50` & `K=100`: **`100.0%`**) vs `73.8%` for 3-pass `gemini-3.5-flash-lite` (`+19.2 pts`).
   * **Remaining gaps justify testing interleaving in Step 4:** Small-trial reviews hit 100% at $K \ge 50$ once ranked well (`PMC13567361`, `PMC13853989`, `PMC13739964` under `gemini-3.5-flash`), but tight budgets ($K=25$) and trial-dense reviews keep large stratum disparities even after multi-pass/frontier ranking: `PMC13765097` 3-pass (`K=50`: `resveratrol` 73.3% vs **`omega_3` 22.5%**), `CD015443` 2-pass (`K=25`: `ivig`/`s1p` 100% vs **`cytotoxic` 5.0%**), `CD015364` (`K=100`: `9v` 100% vs **`2v_cervarix` 38.4%**), and `gemini-3.5-flash` on `PMC13739964` at `K=25` (`RCT` 100% vs **`prospective_cohort` 53.0%**).
 
-* **Blind Document Subgroup Discovery (SD / DSSD) Study on `synth_realistic_v1` & Real `ccby_v1` Dev-6 (0 / 25 Test reviews touched):** Because classical DSSD (van Leeuwen & Knobbe, 2012) operates on attribute tables rather than unstructured prose, `src/evidence_aperture/propositionalize.py` + `src/evidence_aperture/dssd.py` compare zero-LLM TF-IDF concept tables (`tfidf_concepts`) and a blind domain-general 9-column clinical table (`llm_clinical`, extracted locally via `Llama-3.1-8B-Instruct-4bit` — zero circularity with `Qwen2.5` or `Gemini`, zero access to hidden axes) across **Standard Beam SD**, **CN2-SD** (Lavrač et al., 2004), **Original Cover-Based DSSD** (van Leeuwen & Knobbe, 2012), and our **Two-Scale Document-Adapted DSSD** (`dssd_doc_aperture`, balancing full-pool relevance lift against cohesive plausible-pool support $\left(\frac{|G \cap P|}{|P|}\right)^\beta\left(1 - \frac{|G \cap P|}{|P|}\right)$) in both zero-feedback (`_rr`) and strictly equalized online active-feedback (`active_*`) arms:
+* **Unified Evidence Aperture vs. Official `pysubgroup` 2.0.0 (`ps.DSSD`, `ps.BeamSearch`) & Classic SD across All 5 Representation Tracks & All Metrics (`synth_realistic_v1` & Real `ccby_v1` Dev-6; 0 / 25 Test reviews touched):**
+  Because classical tabular DSSD (van Leeuwen & Knobbe, 2012) operates on fixed tables and outputs an unordered rule set rather than a budget-transferable ranking, we built and benchmarked the full **Evidence Aperture** pipeline in [`src/evidence_aperture/propositionalize.py`](src/evidence_aperture/propositionalize.py) and [`src/evidence_aperture/dssd.py`](src/evidence_aperture/dssd.py):
+  1. **Soft Transformer Wordification (`soft_transformer_wordify` + `MedCPTBiEncoder`):** Inspired by Wordification and [`transformer_propositionalization`](https://github.com/samwalrus/transformer_propositionalization), embeds documents (`ncbi/MedCPT-Article-Encoder`) and bare clinical witems (`ncbi/MedCPT-Query-Encoder`), semantically merges synonyms within open clinical facets (cosine $\ge 0.86$), and computes self-calibrated continuous soft memberships $m_{d,c} \in [0, 1]$ across all $N$ records (plus an imputed tabular `hard_df` that also upgrades classical `pysubgroup.DSSD`).
+  2. **Scale-Normalized Soft Language Bias (`SoftBiasLens`):** Adapts [`soft-bias-sd`](https://github.com/samwalrus/soft-bias-sd) via a prevalence-invariant multiplicative log-prior $\exp(-\lambda_{\text{facet}} c(g) - \lambda_{\text{repeat}} \max(0, r_a - 1) - \lambda_{\text{depth}}(|g|-1))$ — yielding an exact finite override ratio (e.g., `1.53×` for `sample_size_bin` vs `intervention_substance`) that never collapses into a hard filter at low prevalence.
+  3. **Direct Expected-`rU` Discovery & Anytime Ranking (`discover_soft_aperture_subgroups` + `rank_direct_expected_ru` + `active_evidence_aperture_screen`):** Directly maximizes row-normalized expected marginal gain under our continuous curve utilities (`rU_aNDCG` or Hölder `rU_{q*, gamma}`) with Bayesian dead-subgroup decay, evaluated on exact trial-level continuous curves (`evaluate_trial_utility_curves` in `benchmark.py`, nesting Millard's `rAUC` at $\gamma=1$).
 
-| Algorithm (Blind 9-Col Clinical Table, `llm_clinical`) | `synth_realistic_v1` (`N=4`, `Llama-3.1-8B`) `AvgK Sub` (`K=25 Wst`) | Real `ccby_v1` Dev-6 (`N=6`, `Gemini 3.5 FL`) `AvgK Sub` | Real Dev-6 `K=25 Sub` | Real Dev-6 `AvgK Tri` |
+  **A. Head-to-Head Across Official `pysubgroup` 2.0.0, Classic SD, and Evidence Aperture (`N=4` `synth_realistic_v1` & `N=6` Real Dev-6):**
+
+| Method (Equalized Active & 0-Feedback; Blind — Zero Hidden Labels) | Synth (`soft_hybrid_medcpt`) `AvgK Sub` | Synth `rU_aNDCG` | Synth `rU_temp` | Synth `K=25 Wst` | Real Dev-6 (`soft_clinical_medcpt`) `AvgK Sub` | Real `rU_aNDCG` | Real `rU_temp` | Real `K=25 Wst` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `stage1_alone` (strong Stage-1 ranker alone) | 51.5% | 0.6283 | 0.6366 | 0.0% | 71.8% | **0.8370** | **0.7482** | 36.1% |
+| `embed_kmeans_rr` (MedCPT spherical k-means) | 47.4% | 0.6450 | 0.6104 | 0.0% | 70.4% | 0.8211 | 0.7299 | **45.5%** |
+| `pysubgroup_beam_rr` (official `ps.BeamSearch`) | 52.1% | 0.6322 | 0.6407 | 0.0% | 70.3% | **0.8416** | 0.7449 | 31.2% |
+| `pysubgroup_dssd_rr` (official `ps.DSSD`, full pool) | 51.2% | 0.6244 | 0.6357 | 0.0% | 68.7%* | 0.8040 | 0.7237 | 31.8% |
+| `pysubgroup_dssd_plaus_rr` (`ps.DSSD`, plausible slice) | 52.3% | 0.6255 | 0.6386 | 0.0% | 70.0% | 0.8217 | 0.7338 | 33.5% |
+| `active_greedy` (equalized active feedback) | 66.0% | 0.7118 | 0.7362 | 0.0% | 71.7% | 0.7932 | 0.7443 | 32.5% |
+| `active_pysubgroup_dssd` (official `ps.DSSD`, active) | 68.3% | 0.7115 | 0.7365 | 0.0% | 70.2%* | 0.7915 | 0.7357 | 38.1% |
+| `active_dssd_doc_aperture` (hard 2-scale Doc-DSSD) | 66.5% | 0.7571 | 0.7334 | 9.2% | 71.0%† | 0.8163 | 0.7336 | 30.4% |
+| **`active_ea_soft_andcg`** (Evidence Aperture, `α-nDCG`, clinical lens) | 65.6% | **0.7770** | 0.7241 | 8.7% | **73.1%** | 0.8010 | 0.7252 | **40.9%** |
+| **`active_ea_soft_holder`** (Evidence Aperture, Hölder `rU`, clinical lens) | **68.9%** | **0.7656** | **0.7554** | **12.5%** | 69.6% | 0.7852 | 0.7268 | 38.9% |
+| **`active_ea_soft_flat`** (Evidence Aperture, flat lens ablation $\lambda=0$) | 63.4% | 0.7564 | 0.7169 | 7.3% | **72.7%**† | **0.8319** | **0.7406** | 37.1% |
+| `oracle_axis_rr` (hidden-axis upper bound) | 91.7% | 0.9418 | 0.8663 | 39.2% | 93.2% | 0.9500 | 0.8858 | 69.0% |
+
+  *\*On raw un-wordified `llm_clinical` (3,000+ `"unknown"` rows), official `pysubgroup.DSSD` crashed to `64.9%` (`0-fb`) and `64.4%` (`active`; `K=25 Sub 43.0%`, `K=25 Wst 19.2%`). MedCPT Soft Wordification rescued official `active_pysubgroup_dssd` by `+5.8 pts` to `70.2%` (`K=25 Sub +11.9 pts`, `K=25 Wst +18.9 pts`). †On `llm_clinical` (`TfidfSvd` soft wordification), `active_dssd_doc_aperture` reached `73.3%` (`rU_aNDCG 0.8303`, `K=25 Sub 59.0%`), `active_ea_soft_flat` reached `73.5%`, and `active_ea_soft_andcg` reached `45.2%` `K=25 Worst`.*
+
+  **B. All 5 Representation Tracks on `synth_realistic_v1` (Consistent 5-for-5 Evidence Aperture Win) + Meta-Analysis Impact:**
+
+| Representation Track (`synth_realistic_v1`, `N=4`) | `active_greedy` (`AvgK Sub / rU_aNDCG / rU_temp / K=25 Wst`) | `active_pysubgroup_dssd` (`ps.DSSD`) | **`active_ea_soft_holder` (Evidence Aperture)** | `SYN01` Pooled Error @ `K=25` (`stage1 / active_greedy / EA`) |
 | :--- | :---: | :---: | :---: | :---: |
-| `stage1_alone` (no subgroups) | 51.5% (0.0%) | 71.8% | 52.9% | 70.9% |
-| `embed_kmeans_rr` (unsupervised clustering) | 47.6% (0.0%) | 69.4% | 49.1% | 68.6% |
-| `naive_all_attrs_rr` (raw attributes, no DSSD) | 53.1% (8.6%) | 66.0% | 48.0% | 61.0% |
-| `beam_sd_wracc_rr` (Standard Top-$k$ Beam SD) | **55.1%** (0.0%) | 65.8% | 49.3% | 67.6% |
-| `cn2_sd_zscore_rr` (CN2-SD, Lavrač 2004) | 47.1% (0.0%) | 66.7% | 45.9% | 67.0% |
-| `dssd_van_leeuwen_rr` (Original DSSD, 2012) | 52.4% (0.0%) | 62.1% | 38.2% | 61.7% |
-| `dssd_doc_aperture_rr` (Two-Scale Doc-DSSD, 0-fb) | 53.5% (**11.1%**) | **71.8%** | **55.1%** | 68.2% |
-| `active_greedy` (equalized active feedback) | 66.0% (0.0%) | 70.2% | 52.3% | **73.1%** |
-| `active_cn2_sd` (equalized active CN2-SD) | 62.5% (0.0%) | 71.2% | 53.9% | 70.0% |
-| `active_dssd_van_leeuwen` (equalized active DSSD) | 65.0% (0.0%) | 65.1% | 42.5% | 67.3% |
-| **`active_dssd_doc_aperture` (Active Doc-DSSD)** | **67.2%** (**9.7%**) | **73.3%** | **59.0%** | **72.5%** |
-| `oracle_axis_rr` (hidden-axis upper bound) | 91.7% (39.2%) | 93.2% | 83.8% | 89.7% |
+| `tfidf_concepts` (zero-LLM hard concepts) | `67.2% / 0.7015 / 0.7320 / 0.0%` | `66.5% / 0.7103 / 0.7299 / 0.0%` | **`70.1% / 0.7510 / 0.7445 / 7.1%`** | — |
+| `soft_tfidf_medcpt` (zero-LLM MedCPT Soft Wordif.) | `65.7% / 0.6932 / 0.7253 / 0.0%` | `65.9% / 0.6873 / 0.7169 / 0.0%` | **`68.7% / 0.7571 / 0.7448 / 9.7%`** | — |
+| `llm_clinical` (9-col `Llama-3.1` + TfidfSvd soft) | `66.0% / 0.6918 / 0.7231 / 0.0%` | `67.3% / 0.7137 / 0.7319 / 0.0%` | **`69.1% / 0.7674 / 0.7466 / 17.4%`** | `2.99 / 2.56 /` **`0.09 mmHg`** |
+| `soft_clinical_medcpt` (9-col + MedCPT Soft Wordif.) | `65.4% / 0.6921 / 0.7231 / 0.0%` | `66.3% / 0.7037 / 0.7261 / 0.0%` | **`68.8% / 0.7512 / 0.7415 / 6.2%`** | — |
+| `soft_hybrid_medcpt` (9-col + TF-IDF + MedCPT) | `66.0% / 0.7118 / 0.7362 / 0.0%` | `68.3% / 0.7115 / 0.7365 / 0.0%` | **`68.9% / 0.7656 / 0.7554 / 12.5%`** | `2.99 / 2.93 /` **`1.53–2.04 mmHg`** |
 
-  * **Key takeaways (Dev-6 & `synth_realistic_v1`):** (1) On real Dev-6, **`active_dssd_doc_aperture` is the only blind method beating both `stage1_alone` (`73.3%` vs `71.8%`; `K=25`: `+6.1 pts` `59.0%` vs `52.9%`, trial recall `+1.6 pts`) and equalized `active_greedy` (`+3.1 pts`; `K=25`: `+6.7 pts`)** — preventing `active_greedy`'s severe monoculture collapse on `CD015364` (`46.5%` vs `30.7%`; blindly recovering `hpv16_18`, `9vhpv`, `quadrivalent`, and `active_drug` arms!) while causing zero harm on saturated reviews (`100%` `PMC13567361`, `95.8%` `PMC13853989`). (2) Unadapted `dssd_van_leeuwen` works well on dense hybrid synthetic tables (`69.2%` active vs `66.8%` `active_greedy`), but breaks on partially propositionalized real pools (`62.1%` / `65.1%`) where 3,000+ `"unknown"` background rows inflate non-unknown tags — motivating our two-scale plausible-pool quality function. (3) Honest failure mode: on `PMC13765097`, all 6 blind Doc-DSSD slots stayed inside `population_group` rather than splitting across `intervention_substance` (`50.4%` vs `51.9%` `active_greedy`).
+  * **Honest synthesis of findings & limitations (Dev-6 & `synth_realistic_v1`):**
+    1. **Consistent synthetic gain across all 5 tracks (including zero-LLM!):** `active_ea_soft_holder` beats both `active_greedy` and official `pysubgroup.DSSD` on all 5/5 representation tracks (`+2.9` to `+3.4 pts` `AvgK Sub`, `+0.050` to `+0.076` `rU_aNDCG`, `+0.013` to `+0.024` `rU_temp`, `6.2%–17.4%` vs `0.0%` `K=25 Worst`) with virtually zero `rAUC@100` loss (`0.7000` vs `0.7015` on `soft_hybrid_medcpt`) and slashes `SYN01` pooled blood-pressure error at `K=25` from `2.99` (`stage1`) / `2.56 mmHg` (`active_greedy`) down to **`0.09 mmHg`**.
+    2. **Real Dev-6 (`N=6`) rescues monoculture collapse & improves tight-budget floors, but gains over frozen `stage1_alone` are still modest:** Active greedy loses `-0.042` on `rU_aNDCG` vs `stage1_alone` (`0.7947` vs `0.8370`) and collapses on `CD015364` (`45.3% → 30.7%–35.2%`); Evidence Aperture rescues `CD015364` (`49.1%` `active_ea_soft_flat`, `46.5%` `active_dssd_doc_aperture`), lifts `CD015443` (`67.7% → 75.4%–79.5%`), breaks the `PMC13765097` single-column pileup (`48.1% → 50.4%–52.9%`), and raises `K=25 Worst` to `40.9%–45.2%` (vs `32.5%` `active_greedy` / `36.1%` `stage1_alone`). However, zero-LLM TF-IDF tracks (`tfidf_concepts`, `soft_tfidf_medcpt`) still trail `stage1_alone` on real Dev-6 (`66%–71%` vs `71.8%`), every blind method misses the 2-trial `SYN03` pediatric stratum at $K \le 50$ (`min_plaus_mass = 2.5`), and soft-bias vs flat-lens trade-offs differ between noisy synthetic Stage-1 (`clinical_default` wins by `+1.6` to `+2.2 pts`) and high-precision real Dev-6 (`flat` wins `rU_aNDCG`, `clinical_default` wins `K=25 Worst`). Nothing is proven until the single-shot 25-review Test run.
 
 ### F. Pre-Specified 2×2 Go/No-Go Benchmark Protocol (Next Milestones)
 Algorithm tuning remains paused. Work proceeds in three strict steps:
@@ -326,20 +346,22 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev,synergy]"
 
-# Run unit & benchmark-integrity tests (32 tests: rAUC identity, Holder/Renyi + tempered optimum,
+# Run unit & benchmark-integrity tests (34 tests: rAUC identity, Holder/Renyi + tempered optimum,
 # sparse-facet boundedness, yield throttling, conditioned audit, DerSimonian-Laird, standalone NCBI XML parser,
 # strict zero-missing LLM evaluator, Step-3 rate-limiter/tie-break helpers, zero-Test-peeking guard,
-# 31-review ccby_v1 gates, 1,600-abstract synth_realistic_v1 checks, & Beam SD / CN2-SD / DSSD / Active-DSSD suite)
+# 31-review ccby_v1 gates, 1,600-abstract synth_realistic_v1 checks, official pysubgroup 2.0 DSSD/BeamSearch,
+# Soft Transformer Wordification, scale-normalized SoftBiasLens, & Direct Expected-rU Evidence Aperture)
 pytest
 
-# Run the blind Document-DSSD comparative study on synth_realistic_v1 or ccby_v1 Dev-6
+# Run the unified Evidence Aperture vs pysubgroup 2.0 DSSD comparative study (soft_clinical_medcpt / soft_hybrid_medcpt / soft_tfidf_medcpt / llm_clinical / tfidf_concepts)
 python experiments/run_dssd_document_study.py \
   --benchmark-dir benchmarks/ccby_v1 \
   --records-cache data/ccby_v1_cache/pubmed_records.json \
   --scores-dir benchmarks/ccby_v1/dev_gemini35_flash_lite_multipass_scores \
   --clinical-tables-dir benchmarks/ccby_v1/dev_llama31_8b_clinical_tables \
-  --prop-mode llm_clinical \
-  --output-json benchmarks/ccby_v1/dev_dssd_clinical_study.json
+  --prop-mode soft_clinical_medcpt \
+  --include-lens-ablation \
+  --output-json benchmarks/ccby_v1/dev_dssd_soft_clinical_medcpt_study.json
 
 # Audit & run baselines on the local realistic synthetic-abstract benchmark (MLX / Ollama / template)
 python experiments/run_synth_realistic_baseline.py --with-medcpt

@@ -665,6 +665,197 @@ def dssd_document_aperture(
     )
 
 
+def _pysubgroup_prepare_task(
+    df: pd.DataFrame,
+    target: np.ndarray,
+    *,
+    k: int,
+    max_depth: int,
+    min_support: int,
+    max_support_frac: float,
+    size_exponent: float,
+    ignore_values: Sequence[str] = ("unknown", "none", "n/a", "", "0", "0.0", "false", "False"),
+):
+    """Build a pysubgroup v2 SubgroupDiscoveryTask over categorical/binary tabular features."""
+    import pysubgroup as ps
+
+    ignore_set = {str(v).strip().lower() for v in ignore_values}
+    df_clean = pd.DataFrame(index=range(len(df)))
+    for col in df.columns:
+        ser = df[col]
+        if pd.api.types.is_bool_dtype(ser) or (
+            pd.api.types.is_numeric_dtype(ser) and set(ser.dropna().unique()).issubset({0, 1, 0.0, 1.0})
+        ):
+            df_clean[str(col)] = (ser.fillna(0).to_numpy(dtype=float) > 0.5).astype(int)
+        else:
+            df_clean[str(col)] = ser.fillna("unknown").astype(str).str.strip().to_numpy()
+
+    raw_space = ps.generate_conditions(df_clean, n_bins=None, max_categories=200)
+    space = []
+    for cond in raw_space:
+        val_str = str(getattr(cond, "value", "")).strip().lower()
+        if val_str in ignore_set:
+            continue
+        space.append(cond)
+
+    df_task = df_clean.copy()
+    target_col = "__ea_target__"
+    df_task[target_col] = np.asarray(target, dtype=float)
+    ps_target = ps.NumericTarget()
+    ps_target.fit(df_task, target_col)
+
+    n_rows = len(df_task)
+    max_sup = max(min_support, int(np.floor(max_support_frac * n_rows)))
+    filters = [ps.MinSizeFilter(int(min_support)), ps.MaxSizeFilter(int(max_sup))]
+    qf = ps.StandardQFNumeric(a=float(size_exponent))
+    task = ps.SubgroupDiscoveryTask(
+        data=df_task,
+        target=ps_target,
+        search_space=space,
+        qf=qf,
+        result_set_size=int(k),
+        depth=int(max_depth),
+        filters=filters,
+    )
+    return task, df_task
+
+
+def _pysubgroup_rules_to_subgroups(
+    ps_result,
+    df_full_task: pd.DataFrame,
+    y_full: np.ndarray,
+    *,
+    min_support: int = 1,
+) -> List[Subgroup]:
+    """Convert pysubgroup v2 `(quality, Rule)` results into Evidence Aperture `Subgroup` objects."""
+    import pysubgroup as ps
+
+    if not ps_result:
+        return []
+    covers = ps.subgroup_covers(ps_result, df_full_task)
+    subgroups: List[Subgroup] = []
+    for idx, (q, rule) in enumerate(ps_result):
+        mask = np.asarray(covers[idx], dtype=bool)
+        sup = int(mask.sum())
+        if sup < min_support:
+            continue
+        conds = tuple(
+            Condition(str(getattr(c, "attribute", str(c))), str(getattr(c, "value", "")))
+            for c in getattr(rule, "conditions", ())
+        )
+        subgroups.append(
+            Subgroup(
+                conditions=conds,
+                mask=mask,
+                quality=float(q),
+                support=sup,
+                mean_target=float(y_full[mask].mean()) if sup > 0 else 0.0,
+            )
+        )
+    return subgroups
+
+
+def pysubgroup_beam_sd(
+    df: pd.DataFrame,
+    target: np.ndarray,
+    *,
+    k: int = 6,
+    beam_width: int = 20,
+    max_depth: int = 2,
+    min_support: int = 3,
+    max_support_frac: float = 0.85,
+    size_exponent: float = 1.0,
+) -> List[Subgroup]:
+    """Official `pysubgroup` v2 BeamSearch baseline (Florian Lemmerich's pysubgroup package)."""
+    import pysubgroup as ps
+
+    y = np.asarray(target, dtype=float)
+    if len(df) == 0 or k <= 0:
+        return []
+    task, df_task = _pysubgroup_prepare_task(
+        df,
+        y,
+        k=k,
+        max_depth=max_depth,
+        min_support=min_support,
+        max_support_frac=max_support_frac,
+        size_exponent=size_exponent,
+    )
+    if not task.search_space:
+        return []
+    res = ps.BeamSearch(beam_width=int(beam_width)).execute(task)
+    return _pysubgroup_rules_to_subgroups(res, df_task, y, min_support=min_support)
+
+
+def pysubgroup_dssd(
+    df: pd.DataFrame,
+    target: np.ndarray,
+    *,
+    k: int = 6,
+    selection: str = "cover",
+    beam_width: int = 25,
+    pool_size: int = 500,
+    max_depth: int = 2,
+    min_support: int = 3,
+    max_support_frac: float = 0.85,
+    size_exponent: float = 0.5,
+    alpha: float = 0.5,
+    plausible_top_m: Optional[int] = None,
+) -> List[Subgroup]:
+    """Official `pysubgroup` v2 DSSD implementation (van Leeuwen & Knobbe, 2012, Algorithm 1).
+
+    When `plausible_top_m` is None, runs standard out-of-the-box `pysubgroup.DSSD` over the
+    entire dataset. When `plausible_top_m` is set, runs `pysubgroup.DSSD` inside the top-M
+    Stage-1 plausible slice and projects the discovered rules back onto full-pool masks.
+    """
+    import pysubgroup as ps
+
+    y = np.asarray(target, dtype=float)
+    n = len(df)
+    if n == 0 or k <= 0:
+        return []
+
+    # Build full cleaned frame once so rules discovered on a plausible slice evaluate cleanly on full pool
+    full_task, df_full_task = _pysubgroup_prepare_task(
+        df,
+        y,
+        k=k,
+        max_depth=max_depth,
+        min_support=min_support,
+        max_support_frac=max_support_frac,
+        size_exponent=size_exponent,
+    )
+    if plausible_top_m is not None and plausible_top_m < n:
+        top_idx = np.argsort(-y)[: int(plausible_top_m)]
+        sub_df = df.iloc[top_idx].reset_index(drop=True)
+        sub_y = y[top_idx]
+        task, _ = _pysubgroup_prepare_task(
+            sub_df,
+            sub_y,
+            k=k,
+            max_depth=max_depth,
+            min_support=min_support,
+            max_support_frac=max_support_frac,
+            size_exponent=size_exponent,
+        )
+    else:
+        task = full_task
+
+    if not task.search_space:
+        return []
+
+    alg = ps.DSSD(
+        selection=selection,
+        beam_width=int(beam_width),
+        pool_size=max(int(pool_size), int(k) * 10),
+        alpha=float(alpha),
+        n_bins=None,
+        dominance_pruning=True,
+    )
+    res = alg.execute(task)
+    return _pysubgroup_rules_to_subgroups(res, df_full_task, y, min_support=min_support)
+
+
 def interleave_subgroups(
     subgroups: Sequence[Subgroup],
     base_scores: np.ndarray,
@@ -676,6 +867,8 @@ def interleave_subgroups(
     min_score_ratio: float = 0.0,
     yield_prior: float = 2.0,
     alpha_ndcg: float = 0.5,
+    holder_gamma: float = 0.5,
+    concavity: str = "alpha_ndcg",
     diversity_weight: float = 0.5,
 ) -> List[int]:
     """Turn discovered subgroups + Stage-1 relevance scores into an anytime reading order.
@@ -802,21 +995,39 @@ def interleave_subgroups(
         w = float(diversity_weight)
         # Equal target q* across discovered non-redundant subgroups (1/k each)
         q_star = np.full(k, 1.0 / k, dtype=float)
+        # Precompute plausibility gate so aperture_bounded never drags irrelevant records above plausible ones
         while len(order) < limit:
             rem_idx = np.where(~seen)[0]
             if rem_idx.size == 0:
                 break
+            if min_score_ratio > 0.0:
+                plaus_rem = rem_idx[p_norm[rem_idx] >= min_score_ratio]
+                cand_idx = plaus_rem if plaus_rem.size > 0 else rem_idx
+            else:
+                cand_idx = rem_idx
+
             ym = _yield_mult()
-            # Marginal alpha-nDCG novelty gain per subgroup for next read (or hit if labels given)
             counts = hits if labels is not None else reads
-            # (1 - alpha)^counts * q_star * yield_mult
-            marg_g = q_star * np.power(1.0 - float(alpha_ndcg), counts) * ym
-            # Record gain = sum over subgroups containing record d
-            gains = masks[:, rem_idx].T.astype(float) @ marg_g
+            if concavity == "alpha_ndcg":
+                # Direct marginal alpha-nDCG gain: q*_g * (1 - alpha)^{c_g} * yield_mult
+                marg_g = q_star * np.power(1.0 - float(alpha_ndcg), counts) * ym
+            elif concavity == "holder":
+                # Direct marginal Holder rU_{q*, gamma} gain: (q*_g)^{1-gamma} * [(c_g+1)^gamma - c_g^gamma] * ym
+                g_exp = float(holder_gamma)
+                marg_g = (
+                    np.power(q_star, 1.0 - g_exp)
+                    * (np.power(counts + 1.0, g_exp) - np.power(counts, g_exp))
+                    * ym
+                )
+            else:
+                raise ValueError(f"Unknown concavity '{concavity}' (expected 'alpha_ndcg' or 'holder')")
+
+            # Record gain = sum over subgroups containing record d (automatic overlap credit!)
+            gains = masks[:, cand_idx].T.astype(float) @ marg_g
             gain_cap = float(marg_g.sum())
             bonus = (gains / gain_cap) if gain_cap > 1e-12 else np.zeros_like(gains)
-            comb = p_norm[rem_idx] * ((1.0 - w) + w * np.clip(bonus, 0.0, 1.0))
-            pick = int(rem_idx[int(np.argmax(comb))])
+            comb = p_norm[cand_idx] * ((1.0 - w) + w * np.clip(bonus, 0.0, 1.0))
+            pick = int(cand_idx[int(np.argmax(comb))])
             seen[pick] = True
             order.append(pick)
             in_g = masks[:, pick]
@@ -945,7 +1156,16 @@ def active_dssd_screen(
                 df_attr, p_vec, k=k_subgroups, max_depth=2, min_support=min_support,
                 metric="zscore", alpha=0.3,
             )
-        if strategy == "active_dssd_doc_aperture":
+        if strategy == "active_pysubgroup_dssd":
+            return pysubgroup_dssd(
+                df_attr, p_vec, k=k_subgroups, selection="cover", max_depth=2,
+                min_support=min_support, size_exponent=0.5, alpha=0.5,
+            )
+        if strategy in {
+            "active_dssd_doc_aperture",
+            "active_ea_direct_andcg",
+            "active_ea_direct_holder",
+        }:
             # Restrict plausible pool to unread+read high-p_vec records
             top_cut = float(np.sort(p_vec)[::-1][min(n - 1, m_eff - 1)])
             n_ab = int(np.sum(p_vec >= max(0.55, top_cut)))
@@ -988,10 +1208,19 @@ def active_dssd_screen(
         p_min, p_max = float(p_cur.min()), float(p_cur.max())
         msr = (p_floor - p_min) / max(p_max - p_min, 1e-9)
 
+        if strategy == "active_ea_direct_andcg":
+            imode, iconc = "aperture_bounded", "alpha_ndcg"
+        elif strategy == "active_ea_direct_holder":
+            imode, iconc = "aperture_bounded", "holder"
+        else:
+            imode, iconc = "yield_throttled", "alpha_ndcg"
+
         next_order = interleave_subgroups(
             sgs,
             p_cur,
-            mode="yield_throttled",
+            mode=imode,
+            concavity=iconc,
+            diversity_weight=0.55,
             labels=y_true,
             seed_indices=order,
             budget_limit=len(order) + step_size,
@@ -1003,4 +1232,579 @@ def active_dssd_screen(
                 order.append(int(idx))
 
     return order, last_subgroups
+
+
+# ---------------------------------------------------------------------------
+# Evidence Aperture: Scale-Normalized Soft Language Bias + Soft-Membership
+# Direct Expected-rU Discovery & Anytime Ranking
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class SoftBiasLens:
+    """Scale-normalized Soft Language Bias lens (prevalence-invariant analog of soft-bias-sd).
+
+    Applies a multiplicative prior in (0, 1]:
+        BiasFactor(g | S) = exp(-lambda_facet * cost(g)
+                                -lambda_repeat * max(0, repeat_count(attr, S) - repeat_free_slots)
+                                -lambda_depth * (len(g) - 1))
+
+    Unlike raw additive penalties on WRAcc (which silently become hard filters at low
+    prevalence because max(WRAcc) <= p(1-p)), a multiplicative log-prior is strictly
+    prevalence-invariant and yields an exact, inspectable override ratio:
+        Q(g2) / Q(g1) > exp(lambda_facet * (cost(g2) - cost(g1)))
+    """
+
+    name: str
+    facet_costs: Dict[str, float]
+    default_cost: float = 0.25
+    tfidf_term_cost: float = 0.45
+    lambda_facet: float = 0.65
+    lambda_repeat: float = 0.45
+    repeat_free_slots: int = 1
+    lambda_depth: float = 0.12
+
+    def attribute_cost(self, attribute: str) -> float:
+        if attribute in self.facet_costs:
+            return float(self.facet_costs[attribute])
+        if attribute.startswith("term_"):
+            return float(self.tfidf_term_cost)
+        return float(self.default_cost)
+
+    def override_ratio(self, attr_high_cost: str, attr_low_cost: str) -> float:
+        """Exact quality multiplier required for `attr_high_cost` to override `attr_low_cost`."""
+        diff = self.attribute_cost(attr_high_cost) - self.attribute_cost(attr_low_cost)
+        return float(np.exp(self.lambda_facet * diff))
+
+    def bias_factor(
+        self,
+        attributes: Sequence[str],
+        selected_attr_counts: Dict[str, int],
+    ) -> float:
+        if not attributes:
+            return 1.0
+        c_max = max(self.attribute_cost(a) for a in attributes)
+        # Repeat count tracks the most-repeated attribute used by this candidate
+        rep_excess = max(
+            max(0, int(selected_attr_counts.get(a, 0)) - int(self.repeat_free_slots))
+            for a in attributes
+        )
+        depth_excess = max(0, len(attributes) - 1)
+        exponent = (
+            -float(self.lambda_facet) * c_max
+            - float(self.lambda_repeat) * rep_excess
+            - float(self.lambda_depth) * depth_excess
+        )
+        return float(np.exp(exponent))
+
+
+def default_clinical_lens() -> SoftBiasLens:
+    """Default clinical rapid-review soft bias lens: prefers PICO-S evidence axes over metadata."""
+    return SoftBiasLens(
+        name="clinical_default",
+        facet_costs={
+            "intervention_substance": 0.0,
+            "population_group": 0.0,
+            "comparator_type": 0.05,
+            "care_setting": 0.0,
+            "region_income": 0.0,
+            "study_design": 0.05,
+            "reported_direction": 0.15,
+            "sample_size_bin": 0.65,
+            "reporting_quality": 0.65,
+            "struct_headings": 0.70,
+            "abstract_len_bin": 0.70,
+            "pub_year_bin": 0.65,
+        },
+        tfidf_term_cost=0.45,
+        lambda_facet=0.65,
+        lambda_repeat=0.45,
+        repeat_free_slots=1,
+        lambda_depth=0.12,
+    )
+
+
+def equity_setting_lens() -> SoftBiasLens:
+    """Equity & reporting-context lens: zero penalty on setting, region, population, and reporting."""
+    return SoftBiasLens(
+        name="equity_setting",
+        facet_costs={
+            "region_income": 0.0,
+            "care_setting": 0.0,
+            "population_group": 0.0,
+            "reporting_quality": 0.0,
+            "intervention_substance": 0.25,
+            "comparator_type": 0.35,
+            "study_design": 0.25,
+            "reported_direction": 0.10,
+            "sample_size_bin": 0.60,
+        },
+        tfidf_term_cost=0.45,
+        lambda_facet=0.80,
+        lambda_repeat=0.45,
+        repeat_free_slots=1,
+        lambda_depth=0.12,
+    )
+
+
+def intervention_focus_lens() -> SoftBiasLens:
+    """Intervention-arm lens: prioritizes treatments & comparators while keeping other axes overridable."""
+    return SoftBiasLens(
+        name="intervention_focus",
+        facet_costs={
+            "intervention_substance": 0.0,
+            "comparator_type": 0.0,
+            "population_group": 0.25,
+            "study_design": 0.25,
+            "care_setting": 0.30,
+            "region_income": 0.30,
+            "reported_direction": 0.25,
+            "sample_size_bin": 0.70,
+            "reporting_quality": 0.70,
+        },
+        tfidf_term_cost=0.45,
+        lambda_facet=0.80,
+        lambda_repeat=0.35,
+        repeat_free_slots=2,
+        lambda_depth=0.12,
+    )
+
+
+def flat_unbiased_lens() -> SoftBiasLens:
+    """Flat ablation lens (all soft-bias penalties zeroed out)."""
+    return SoftBiasLens(
+        name="flat_unbiased",
+        facet_costs={},
+        default_cost=0.0,
+        tfidf_term_cost=0.0,
+        lambda_facet=0.0,
+        lambda_repeat=0.0,
+        repeat_free_slots=999,
+        lambda_depth=0.0,
+    )
+
+
+@dataclass
+class SoftSubgroup:
+    """A soft-membership subgroup discovered over Soft Transformer Wordification witems."""
+
+    conditions: Tuple[Condition, ...]
+    membership: np.ndarray  # continuous float array in [0, 1] of length N
+    quality: float
+    soft_support: float
+    plausible_mass: float
+    mean_target: float
+    bias_factor: float = 1.0
+    aliases: Tuple[str, ...] = ()
+
+    @property
+    def description(self) -> str:
+        return " AND ".join(str(c) for c in self.conditions) if self.conditions else "ALL"
+
+    @property
+    def attributes_used(self) -> Tuple[str, ...]:
+        return tuple(c.attribute for c in self.conditions)
+
+
+def discover_soft_aperture_subgroups(
+    soft_table,  # SoftWordificationTable
+    relevance_scores: np.ndarray,
+    *,
+    lens: Optional[SoftBiasLens] = None,
+    k: int = 6,
+    plausible_top_m: Optional[int] = 120,
+    max_depth: int = 2,
+    min_plaus_mass: float = 2.5,
+    max_plaus_frac: float = 0.58,
+    size_exponent: float = 0.45,
+    alpha_cover: float = 0.25,
+    max_cos_redundancy: float = 0.80,
+    beam_width: int = 24,
+) -> List[SoftSubgroup]:
+    """Discover a diverse, soft-bias-guided set of soft-membership clinical subgroups.
+
+    Generalizes Two-Scale Document-DSSD to:
+      1. Continuous soft memberships m_c(d) in [0, 1] from Soft Transformer Wordification
+         (using product t-norm m_{A & B}(d) = m_A(d) * m_B(d) for depth-2 conjunctions).
+      2. Scale-normalized Soft Language Bias (`SoftBiasLens`) governing clinical facet
+         priorities and cross-facet spread with an inspectable prevalence-invariant override ratio.
+      3. Continuous relevance-weighted cover novelty over the plausible set P.
+    """
+    active_lens = lens if lens is not None else default_clinical_lens()
+    scores = np.asarray(relevance_scores, dtype=float)
+    n = scores.size
+    witems = soft_table.witems
+    M = np.asarray(soft_table.memberships, dtype=float)  # (N, C)
+    if n == 0 or len(witems) == 0 or k <= 0:
+        return []
+
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p_hat = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+    mean_full = float(p_hat.mean())
+
+    # Identify plausible mask P
+    p_mask = np.zeros(n, dtype=bool)
+    if plausible_top_m is not None and plausible_top_m < n:
+        p_mask[np.argsort(-p_hat)[: int(plausible_top_m)]] = True
+    else:
+        p_mask[:] = True
+
+    p_weights = np.where(p_mask, np.maximum(1e-6, p_hat), 0.0)
+    tot_p_mass = float(p_weights.sum())
+    if tot_p_mass <= 1e-9:
+        return []
+
+    def _soft_quality(m_vec: np.ndarray) -> Tuple[float, float, float, float]:
+        s_full = float(m_vec.sum())
+        if s_full < 1.5:
+            return -1e9, s_full, 0.0, 0.0
+        p_mass = float(np.dot(m_vec, p_weights))
+        if p_mass < min_plaus_mass:
+            return -1e9, s_full, p_mass, 0.0
+        frac_p = p_mass / tot_p_mass
+        if frac_p > max_plaus_frac:
+            return -1e9, s_full, p_mass, 0.0
+        mean_g = float(np.dot(m_vec, p_hat) / s_full)
+        lift = mean_g - mean_full
+        if lift <= 0.0:
+            return float(lift), s_full, p_mass, mean_g
+        q = lift * float(frac_p ** size_exponent) * float(max(0.0, 1.0 - frac_p))
+        return float(q), s_full, p_mass, mean_g
+
+    def _cos_p(m1: np.ndarray, m2: np.ndarray) -> float:
+        v1 = m1[p_mask]
+        v2 = m2[p_mask]
+        denom = float(np.linalg.norm(v1) * np.linalg.norm(v2))
+        return float(np.dot(v1, v2) / denom) if denom > 1e-12 else 0.0
+
+    def _select_soft_set(cands: List[SoftSubgroup], target_k: int, cos_limit: float) -> List[SoftSubgroup]:
+        if not cands:
+            return []
+        selected: List[SoftSubgroup] = []
+        cover_counts = np.zeros(n, dtype=float)
+        attr_counts: Dict[str, int] = {}
+        remaining = list(cands)
+
+        while remaining and len(selected) < target_k:
+            best_i = -1
+            best_score = -1e18
+            best_bf = 1.0
+            for idx, cand in enumerate(remaining):
+                if any(_cos_p(cand.membership, s.membership) >= cos_limit for s in selected):
+                    continue
+                mp = cand.membership * p_weights
+                denom = float(mp.sum())
+                if denom <= 1e-12:
+                    continue
+                nov = float(np.dot(mp, np.power(float(alpha_cover), cover_counts)) / denom)
+                bf = active_lens.bias_factor(cand.attributes_used, attr_counts)
+                sc = cand.quality * nov * bf
+                if sc > best_score:
+                    best_score = sc
+                    best_i = idx
+                    best_bf = bf
+            if best_i < 0:
+                break
+            chosen = remaining.pop(best_i)
+            chosen.bias_factor = best_bf
+            selected.append(chosen)
+            cover_counts += chosen.membership
+            for a in chosen.attributes_used:
+                attr_counts[a] = attr_counts.get(a, 0) + 1
+        return selected
+
+    # Depth 1 candidates
+    depth1: List[SoftSubgroup] = []
+    valid_atomics: List[Tuple[int, SoftSubgroup]] = []
+    for j, w in enumerate(witems):
+        m_j = M[:, j]
+        q, sf, pm, mg = _soft_quality(m_j)
+        if q > 0.0:
+            sg = SoftSubgroup(
+                conditions=(Condition(w.attribute, w.value),),
+                membership=m_j,
+                quality=q,
+                soft_support=sf,
+                plausible_mass=pm,
+                mean_target=mg,
+                aliases=w.aliases,
+            )
+            depth1.append(sg)
+            valid_atomics.append((j, sg))
+
+    if not depth1:
+        return []
+
+    all_cands: List[SoftSubgroup] = list(depth1)
+    if max_depth >= 2:
+        beam = _select_soft_set(depth1, target_k=beam_width, cos_limit=0.92)
+        seen_keys = {tuple(sorted((c.attribute, c.value) for c in g.conditions)) for g in depth1}
+        for _d in range(2, max_depth + 1):
+            next_lvl: List[SoftSubgroup] = []
+            for parent in beam:
+                used = set(parent.attributes_used)
+                for j, atom in valid_atomics:
+                    attr_j = atom.conditions[0].attribute
+                    if attr_j in used:
+                        continue
+                    key = tuple(sorted((c.attribute, c.value) for c in (parent.conditions + atom.conditions)))
+                    if key in seen_keys:
+                        continue
+                    seen_keys.add(key)
+                    # Smooth fuzzy conjunction (equals exact AND on binary {0, 1})
+                    m_conj = parent.membership * atom.membership
+                    q, sf, pm, mg = _soft_quality(m_conj)
+                    if q <= parent.quality * 1.03:
+                        continue
+                    next_lvl.append(
+                        SoftSubgroup(
+                            conditions=tuple(sorted(parent.conditions + atom.conditions, key=lambda c: (c.attribute, c.value))),
+                            membership=m_conj,
+                            quality=q,
+                            soft_support=sf,
+                            plausible_mass=pm,
+                            mean_target=mg,
+                        )
+                    )
+            if not next_lvl:
+                break
+            all_cands.extend(next_lvl)
+            beam = _select_soft_set(next_lvl, target_k=beam_width, cos_limit=0.92)
+
+    return _select_soft_set(all_cands, target_k=k, cos_limit=max_cos_redundancy)
+
+
+def rank_direct_expected_ru(
+    subgroups: Sequence[SoftSubgroup],
+    relevance_scores: np.ndarray,
+    *,
+    concavity: str = "alpha_ndcg",
+    target_mode: str = "equal",
+    alpha_ndcg: float = 0.5,
+    holder_gamma: float = 0.5,
+    labels: Optional[np.ndarray] = None,
+    seed_indices: Sequence[int] = (),
+    budget_limit: Optional[int] = None,
+    min_score_ratio: float = 0.0,
+    yield_prior: float = 2.0,
+    base_floor: float = 0.04,
+) -> List[int]:
+    """Direct expected-marginal-rU anytime ranking over soft-membership subgroups.
+
+    At every budget step t, selects the next plausible paper d* maximizing exact
+    row-normalized expected marginal utility gain under our continuous curve metric:
+        score(d | S_t) = p_norm(d) * [ sum_g m_tilde(d, g) * Delta_u_g(x_g(t)) * yield_g(t)
+                                       + base_floor * max_g(Delta_u_g * yield_g) ]
+
+    where:
+      - `m_tilde(d, g) = m(d, g) / max(1, sum_h m(d, h))` prevents multi-tag dominant papers
+        from double-counting utility over rare single-subgroup papers.
+      - `Delta_u_g` is the exact discrete marginal derivative of our metric:
+          * `alpha_ndcg`: q*_g * (1 - alpha)^{x_g}
+          * `holder`:     (q*_g)^{1 - gamma} * [(x_g + 1)^gamma - x_g^gamma]
+      - No broken `gain_cap = sum(marg_g)` dilution: an uncovered rare subgroup naturally
+        commands full marginal derivative against a saturated dominant subgroup!
+    """
+    scores = np.asarray(relevance_scores, dtype=float)
+    n = scores.size
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p_norm = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+
+    limit = n if budget_limit is None else min(n, int(budget_limit))
+    seen = np.zeros(n, dtype=bool)
+    order: List[int] = []
+    for idx in seed_indices:
+        if 0 <= idx < n and not seen[idx]:
+            seen[idx] = True
+            order.append(int(idx))
+
+    if not subgroups:
+        rem = [int(i) for i in np.argsort(-scores) if not seen[i]]
+        return (order + rem)[:limit]
+
+    k = len(subgroups)
+    M_s = np.vstack([np.asarray(g.membership, dtype=float) for g in subgroups])  # (k, n)
+    # Row-normalized soft membership per document so overlapping tags cannot double-count
+    col_sums = M_s.sum(axis=0)  # (n,)
+    M_tilde = M_s / np.maximum(1.0, col_sums)[None, :]  # (k, n)
+
+    # Target distribution q* over discovered subgroups
+    if target_mode == "tempered":
+        masses = np.array([max(1e-6, float(g.plausible_mass)) for g in subgroups], dtype=float)
+        q_star = np.sqrt(masses)
+        q_star = q_star / q_star.sum()
+    else:
+        q_star = np.full(k, 1.0 / k, dtype=float)
+
+    # Track soft credit x_g (hits if labels observed else expected relevance p_norm) & attempts a_g
+    x_credit = np.zeros(k, dtype=float)
+    a_attempts = np.zeros(k, dtype=float)
+    for idx in order:
+        m_d = M_s[:, idx]
+        a_attempts += m_d
+        if labels is not None:
+            x_credit += m_d * float(labels[idx] > 0)
+        else:
+            x_credit += m_d * float(p_norm[idx])
+
+    def _yield_mult() -> np.ndarray:
+        if labels is None:
+            return np.ones(k, dtype=float)
+        tot_a = float(a_attempts.sum())
+        tot_x = float(x_credit.sum())
+        base_r = (tot_x + 1.0) / (tot_a + 4.0)
+        g_r = (x_credit + yield_prior * base_r) / (a_attempts + yield_prior)
+        return np.clip(g_r / max(base_r, 1e-4), 0.02, 1.5)
+
+    while len(order) < limit:
+        rem_idx = np.where(~seen)[0]
+        if rem_idx.size == 0:
+            break
+        if min_score_ratio > 0.0:
+            plaus_rem = rem_idx[p_norm[rem_idx] >= min_score_ratio]
+            cand_idx = plaus_rem if plaus_rem.size > 0 else rem_idx
+        else:
+            cand_idx = rem_idx
+
+        ym = _yield_mult()
+        # Account for failed reads (misses) in effective exploration budget so dead false-positive
+        # subgroups cannot stay pinned at x_credit = 0 forever while real subgroups saturate.
+        x_eff = x_credit + 0.30 * np.maximum(0.0, a_attempts - x_credit) if labels is not None else x_credit
+        if concavity == "alpha_ndcg":
+            delta_u = q_star * np.power(1.0 - float(alpha_ndcg), x_eff) * ym
+        elif concavity == "holder":
+            g_exp = float(holder_gamma)
+            delta_u = (
+                np.power(q_star, 1.0 - g_exp)
+                * (np.power(x_eff + 1.0, g_exp) - np.power(x_eff, g_exp))
+                * ym
+            )
+        else:
+            raise ValueError(f"Unknown concavity '{concavity}'")
+
+        max_du = float(delta_u.max()) if delta_u.size else 0.0
+        marg_gain = M_tilde[:, cand_idx].T @ delta_u + float(base_floor) * max_du
+        expected_gain = p_norm[cand_idx] * marg_gain
+        pick = int(cand_idx[int(np.argmax(expected_gain))])
+        seen[pick] = True
+        order.append(pick)
+
+        m_d = M_s[:, pick]
+        a_attempts += m_d
+        if labels is not None:
+            x_credit += m_d * float(labels[pick] > 0)
+        else:
+            x_credit += m_d * float(p_norm[pick])
+
+    return order
+
+
+def active_evidence_aperture_screen(
+    soft_table,  # SoftWordificationTable
+    X_features: np.ndarray,
+    stage1_scores: np.ndarray,
+    labels: np.ndarray,
+    *,
+    lens: Optional[SoftBiasLens] = None,
+    concavity: str = "alpha_ndcg",
+    target_mode: str = "equal",
+    k_subgroups: int = 6,
+    refresh_every: int = 10,
+    plausible_top_m: int = 120,
+    budget_limit: Optional[int] = None,
+    seed: int = 42,
+) -> Tuple[List[int], List[SoftSubgroup]]:
+    """Equalized online Evidence Aperture screening loop.
+
+    Uses the EXACT same online relevance model p_t(d) as `active_dssd_screen` / `active_greedy`
+    (blending Stage-1 scores with an L2 logistic regression trained on human labels read so far
+    over the exact same `X_features`), isolating strictly the gain of:
+      1. Soft Transformer Wordification (`soft_table`),
+      2. Scale-Normalized Soft Language Bias (`lens`), and
+      3. Direct Expected-`rU` Discovery & Anytime Ranking (`discover_soft_aperture_subgroups` + `rank_direct_expected_ru`).
+    """
+    from sklearn.linear_model import LogisticRegression
+
+    scores = np.asarray(stage1_scores, dtype=float)
+    y_true = np.asarray(labels, dtype=int)
+    n = scores.size
+    limit = n if budget_limit is None else min(n, int(budget_limit))
+
+    rng = np.random.default_rng(seed)
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p0 = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+    p0_j = p0 + rng.uniform(0.0, 1e-6, size=n)
+
+    seen = np.zeros(n, dtype=bool)
+    order: List[int] = []
+    last_subgroups: List[SoftSubgroup] = []
+
+    def _update_relevance() -> np.ndarray:
+        if len(order) < 8:
+            return p0_j.copy()
+        y_obs = y_true[order]
+        if int(y_obs.sum()) < 2 or int((1 - y_obs).sum()) < 2:
+            return p0_j.copy()
+        clf = LogisticRegression(max_iter=300, class_weight="balanced")
+        clf.fit(X_features[order], y_obs)
+        p_fb = clf.predict_proba(X_features)[:, 1]
+        eta = min(0.55, 0.20 + 0.35 * (len(order) / 60.0))
+        p_blend = (1.0 - eta) * p0 + eta * p_fb
+        p_blend[order] = y_true[order].astype(float)
+        return p_blend + rng.uniform(0.0, 1e-6, size=n)
+
+    while len(order) < limit:
+        p_cur = _update_relevance()
+        step_size = min(refresh_every, limit - len(order))
+        rem_idx = np.where(~seen)[0]
+        if rem_idx.size == 0:
+            break
+
+        m_eff = min(n, max(40, plausible_top_m))
+        top_cut = float(np.sort(p_cur)[::-1][min(n - 1, m_eff - 1)])
+        n_ab = int(np.sum(p_cur >= max(0.55, top_cut)))
+        eff_m = max(30, min(m_eff, n_ab))
+
+        sgs = discover_soft_aperture_subgroups(
+            soft_table,
+            p_cur,
+            lens=lens,
+            k=k_subgroups,
+            plausible_top_m=eff_m,
+            max_depth=2,
+            min_plaus_mass=2.5,
+            max_plaus_frac=0.58,
+            size_exponent=0.45,
+            alpha_cover=0.25,
+        )
+        last_subgroups = sgs
+        if not sgs:
+            picks = rem_idx[np.argsort(-p_cur[rem_idx])[:step_size]]
+            for idx in picks:
+                seen[int(idx)] = True
+                order.append(int(idx))
+            continue
+
+        rem_sorted = np.sort(p_cur[rem_idx])[::-1]
+        p_floor = max(0.45, float(rem_sorted[min(rem_sorted.size - 1, max(step_size * 4, 30))]))
+        p_min, p_max = float(p_cur.min()), float(p_cur.max())
+        msr = (p_floor - p_min) / max(p_max - p_min, 1e-9)
+
+        next_order = rank_direct_expected_ru(
+            sgs,
+            p_cur,
+            concavity=concavity,
+            target_mode=target_mode,
+            labels=y_true,
+            seed_indices=order,
+            budget_limit=len(order) + step_size,
+            min_score_ratio=msr,
+        )
+        for idx in next_order[len(order) :]:
+            if not seen[int(idx)]:
+                seen[int(idx)] = True
+                order.append(int(idx))
+
+    return order, last_subgroups
+
 

@@ -31,6 +31,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 from evidence_aperture.benchmark import (
     evaluate_benchmark_order,
+    evaluate_trial_utility_curves,
     load_benchmark_manifest,
     load_pool_pmids,
 )
@@ -38,17 +39,29 @@ from evidence_aperture.dssd import (
     Condition,
     Subgroup,
     active_dssd_screen,
+    active_evidence_aperture_screen,
     beam_sd,
     cn2_sd,
+    default_clinical_lens,
+    discover_soft_aperture_subgroups,
     dssd_document_aperture,
     dssd_van_leeuwen,
     embedding_cluster_subgroups,
+    equity_setting_lens,
     extract_atomic_selectors,
+    flat_unbiased_lens,
     interleave_subgroups,
+    intervention_focus_lens,
+    pysubgroup_beam_sd,
+    pysubgroup_dssd,
+    rank_direct_expected_ru,
 )
 from evidence_aperture.propositionalize import (
+    MedCPTBiEncoder,
+    TfidfSvdEncoder,
     canonicalize_clinical_table,
     propositionalize_tfidf_concepts,
+    soft_transformer_wordify,
 )
 
 
@@ -76,9 +89,16 @@ def _eval_order_summary(rev: dict, pool_pmids: List[str], order: List[int]) -> d
             entry["info_share_re"] = round(float(ev["synthesis"]["info_share_re_overall"]), 4)
         budgets[f"K={kf}"] = entry
 
+    curves = evaluate_trial_utility_curves(
+        rev, pool_pmids, order, seed_pmids=[], axis=axis, k_max=100, gamma=0.5, alpha_ndcg=0.5
+    )
     return {
         "avgK_sub_ge3": round(float(np.mean([budgets[k]["sub_ge3"] for k in ("K=25", "K=50", "K=100")])), 4),
         "avgK_trial_rec": round(float(np.mean([budgets[k]["trial_rec"] for k in ("K=25", "K=50", "K=100")])), 4),
+        "rAUC_100": round(float(curves["rAUC_trial"]), 4),
+        "rU_aNDCG_100": round(float(curves["rU_aNDCG_trial"]), 4),
+        "rU_temp_100": round(float(curves["rU_temp_trial"]), 4),
+        "rU_eq_100": round(float(curves["rU_eq_trial"]), 4),
         "budgets": budgets,
     }
 
@@ -139,14 +159,16 @@ def run_study_on_review(
     *,
     prop_mode: str = "tfidf_concepts",
     clinical_table: Optional[pd.DataFrame] = None,
+    soft_encoder: Optional[object] = None,
     k_subgroups: int = 6,
     plausible_top_m: int = 120,
+    include_lens_ablation: bool = False,
 ) -> dict:
     n = len(pool_pmids)
     pos_set = {str(p) for tr in rev["trials"] if tr["in_pubmed_pool"] for p in tr["in_pool_pmids"]}
     labels = np.array([1 if p in pos_set else 0 for p in pool_pmids], dtype=int)
 
-    # Deterministic slight jitter on exact ties averaged over 10 tie-breaks for Stage-1 alone
+    # Deterministic slight jitter on exact ties averaged over 20 tie-breaks for Stage-1 alone
     # and fixed seed=42 for deterministic subgroup interleaving
     rng = np.random.default_rng(42)
     scores_j = scores + rng.uniform(0.0, 1e-6, size=n)
@@ -155,19 +177,66 @@ def run_study_on_review(
     plaus_idx = np.argsort(-scores_j)[:m_plaus]
     rec_list = [records.get(p, {"title": "", "abstract": ""}) for p in pool_pmids]
 
+    soft_table = None
+    rid = rev["review_id"]
     if prop_mode == "tfidf_concepts":
         df_attr = propositionalize_tfidf_concepts(
             rec_list, plausible_indices=plaus_idx, max_concepts=60, min_df=3, max_df_frac=0.55
         )
+        soft_table = soft_transformer_wordify(
+            rec_list, df_hard=df_attr, plausible_indices=plaus_idx, encoder=TfidfSvdEncoder()
+        )
     elif prop_mode == "llm_clinical":
         assert clinical_table is not None and len(clinical_table) == n
         df_attr = clinical_table.reset_index(drop=True)
+        soft_table = soft_transformer_wordify(
+            rec_list, df_hard=df_attr, plausible_indices=plaus_idx, encoder=TfidfSvdEncoder()
+        )
     elif prop_mode == "hybrid_clinical_tfidf":
         assert clinical_table is not None and len(clinical_table) == n
         df_tf = propositionalize_tfidf_concepts(
             rec_list, plausible_indices=plaus_idx, max_concepts=30, min_df=3, max_df_frac=0.55
         )
         df_attr = pd.concat([clinical_table.reset_index(drop=True), df_tf.reset_index(drop=True)], axis=1)
+        soft_table = soft_transformer_wordify(
+            rec_list, df_hard=df_attr, plausible_indices=plaus_idx, encoder=TfidfSvdEncoder()
+        )
+    elif prop_mode == "soft_tfidf_medcpt":
+        soft_table = soft_transformer_wordify(
+            rec_list,
+            df_hard=None,
+            plausible_indices=plaus_idx,
+            encoder=soft_encoder,
+            cache_key=rid,
+            max_tfidf_witems=50,
+            min_hard_support=3,
+        )
+        df_attr = soft_table.hard_df
+    elif prop_mode == "soft_clinical_medcpt":
+        assert clinical_table is not None and len(clinical_table) == n
+        soft_table = soft_transformer_wordify(
+            rec_list,
+            df_hard=clinical_table.reset_index(drop=True),
+            plausible_indices=plaus_idx,
+            encoder=soft_encoder,
+            cache_key=rid,
+            include_tfidf_witems=False,
+            min_hard_support=2,
+        )
+        df_attr = soft_table.hard_df
+    elif prop_mode == "soft_hybrid_medcpt":
+        assert clinical_table is not None and len(clinical_table) == n
+        soft_table = soft_transformer_wordify(
+            rec_list,
+            df_hard=clinical_table.reset_index(drop=True),
+            plausible_indices=plaus_idx,
+            encoder=soft_encoder,
+            cache_key=rid,
+            include_tfidf_witems=True,
+            max_tfidf_witems=30,
+            min_hard_support=2,
+        )
+        df_attr = soft_table.hard_df
     else:
         raise ValueError(f"Unknown prop_mode '{prop_mode}'")
 
@@ -175,9 +244,10 @@ def run_study_on_review(
     s_min, s_max = float(scores.min()), float(scores.max())
     y_hat = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
 
-    # Compute dense TF-IDF document representation for embedding k-means baseline
+    # Compute dense TF-IDF document representation (and reuse MedCPT doc embeddings when available for k-means)
     texts = [f"{r.get('title', '')}. {r.get('abstract', '')}" for r in rec_list]
     X_tfidf = TfidfVectorizer(max_features=4000, ngram_range=(1, 2), stop_words="english").fit_transform(texts).toarray()
+    X_cluster = soft_table.doc_embeddings if prop_mode.endswith("_medcpt") else X_tfidf
 
     # 1. Stage-1 alone (averaged over 20 tie-breaks so ties are evaluated fairly)
     s1_evals = []
@@ -188,6 +258,10 @@ def run_study_on_review(
     stage1_summary = {
         "avgK_sub_ge3": round(float(np.mean([e["avgK_sub_ge3"] for e in s1_evals])), 4),
         "avgK_trial_rec": round(float(np.mean([e["avgK_trial_rec"] for e in s1_evals])), 4),
+        "rAUC_100": round(float(np.mean([e["rAUC_100"] for e in s1_evals])), 4),
+        "rU_aNDCG_100": round(float(np.mean([e["rU_aNDCG_100"] for e in s1_evals])), 4),
+        "rU_temp_100": round(float(np.mean([e["rU_temp_100"] for e in s1_evals])), 4),
+        "rU_eq_100": round(float(np.mean([e["rU_eq_100"] for e in s1_evals])), 4),
         "budgets": {
             bk: {
                 "trial_rec": round(float(np.mean([e["budgets"][bk]["trial_rec"] for e in s1_evals])), 4),
@@ -215,6 +289,7 @@ def run_study_on_review(
         "active_greedy",
         "active_beam_sd",
         "active_cn2_sd",
+        "active_pysubgroup_dssd",
         "active_dssd_van_leeuwen",
         "active_dssd_doc_aperture",
     ):
@@ -239,8 +314,46 @@ def run_study_on_review(
                 f"{g.description} (sup={g.support}, mean_p={g.mean_target:.2f})" for g in a_sgs
             ]
 
+    # 1c. Unified Evidence Aperture (Soft Wordification + Scale-Normalized Soft Language Bias + Direct Expected-rU)
+    # Uses the EXACT SAME equalized X_joint online relevance model as active_greedy!
+    ea_active_specs = [
+        ("active_ea_soft_andcg", default_clinical_lens(), "alpha_ndcg", "equal"),
+        ("active_ea_soft_holder", default_clinical_lens(), "holder", "tempered"),
+        ("active_ea_soft_flat", flat_unbiased_lens(), "alpha_ndcg", "equal"),
+    ]
+    if include_lens_ablation:
+        ea_active_specs.extend(
+            [
+                ("active_ea_lens_equity", equity_setting_lens(), "alpha_ndcg", "equal"),
+                ("active_ea_lens_interv", intervention_focus_lens(), "alpha_ndcg", "equal"),
+            ]
+        )
+    for ename, elens, econc, etarg in ea_active_specs:
+        ea_ord, ea_sgs = active_evidence_aperture_screen(
+            soft_table,
+            X_joint,
+            scores,
+            labels,
+            lens=elens,
+            concavity=econc,
+            target_mode=etarg,
+            k_subgroups=k_subgroups,
+            refresh_every=10,
+            plausible_top_m=m_plaus,
+            budget_limit=min(n, 150),
+        )
+        if len(ea_ord) < n:
+            seen_set = set(ea_ord)
+            ea_ord = ea_ord + [int(i) for i in np.argsort(-scores_j) if int(i) not in seen_set]
+        active_results[ename] = _eval_order_summary(rev, pool_pmids, ea_ord)
+        if ea_sgs:
+            active_last_rules[ename] = [
+                f"{g.description} (pmass={g.plausible_mass:.1f}, bf={g.bias_factor:.2f}, mean_p={g.mean_target:.2f})"
+                for g in ea_sgs
+            ]
+
     # 2. Discover subgroups with each static SD / non-SD algorithm
-    sgs_kmeans = embedding_cluster_subgroups(X_tfidf, scores_j, k=k_subgroups, plausible_top_m=m_plaus)
+    sgs_kmeans = embedding_cluster_subgroups(X_cluster, scores_j, k=k_subgroups, plausible_top_m=m_plaus)
 
     # Naive all raw atomic selectors inside plausible pool (no DSSD filtering!)
     raw_sels = extract_atomic_selectors(df_attr.iloc[plaus_idx], min_support=3, max_support_frac=0.60)
@@ -256,6 +369,8 @@ def run_study_on_review(
         if int(fm.sum()) >= 3:
             sgs_naive.append(Subgroup((cond,), fm, float(y_hat[fm].mean()), int(fm.sum()), float(y_hat[fm].mean())))
 
+    sgs_ps_beam = pysubgroup_beam_sd(df_attr, y_hat, k=k_subgroups, max_depth=2, min_support=3, size_exponent=1.0)
+    sgs_ps_dssd = pysubgroup_dssd(df_attr, y_hat, k=k_subgroups, selection="cover", max_depth=2, min_support=3, size_exponent=0.5, alpha=0.5)
     sgs_beam = beam_sd(df_attr, y_hat, k=k_subgroups, max_depth=2, min_support=3, metric="wracc")
     sgs_cn2 = cn2_sd(df_attr, y_hat, k=k_subgroups, max_depth=2, min_support=3, metric="zscore", weight_scheme="multiplicative", gamma=0.3)
     sgs_dssd_orig = dssd_van_leeuwen(df_attr, y_hat, k=k_subgroups, max_depth=2, min_support=3, metric="zscore", alpha=0.3)
@@ -269,6 +384,11 @@ def run_study_on_review(
     n_above_floor = int(np.sum(((scores - s_min) / max(s_max - s_min, 1e-9)) >= plaus_ratio))
     eff_plaus_m = max(30, min(m_plaus, n_above_floor))
 
+    sgs_ps_dssd_plaus = pysubgroup_dssd(
+        df_attr, y_hat, k=k_subgroups, selection="cover", max_depth=2,
+        min_support=3, max_support_frac=0.55, size_exponent=0.5, alpha=0.5,
+        plausible_top_m=eff_plaus_m,
+    )
     sgs_dssd_doc = dssd_document_aperture(
         df_attr,
         scores_j,
@@ -280,26 +400,61 @@ def run_study_on_review(
         size_exponent=0.4,
         alpha=0.25,
     )
+    # Zero-feedback unified Evidence Aperture (Soft Wordification + Soft Language Bias + Direct Expected-rU)
+    sgs_ea_clin = discover_soft_aperture_subgroups(
+        soft_table, scores_j, lens=default_clinical_lens(), k=k_subgroups, plausible_top_m=eff_plaus_m
+    )
+    sgs_ea_flat = discover_soft_aperture_subgroups(
+        soft_table, scores_j, lens=flat_unbiased_lens(), k=k_subgroups, plausible_top_m=eff_plaus_m
+    )
     sgs_oracle = _oracle_subgroups(rev, pool_pmids, scores_j)
 
     methods: Dict[str, dict] = {"stage1_alone": stage1_summary}
     discovered_rules: Dict[str, List[str]] = dict(active_last_rules)
 
     specs = [
-        ("embed_kmeans_rr", sgs_kmeans, "round_robin", None, plaus_ratio),
-        ("naive_all_attrs_rr", sgs_naive, "round_robin", None, plaus_ratio),
-        ("beam_sd_wracc_rr", sgs_beam, "round_robin", None, plaus_ratio),
-        ("cn2_sd_zscore_rr", sgs_cn2, "round_robin", None, plaus_ratio),
-        ("dssd_van_leeuwen_rr", sgs_dssd_orig, "round_robin", None, plaus_ratio),
-        ("dssd_doc_aperture_rr", sgs_dssd_doc, "round_robin", None, plaus_ratio),
+        ("embed_kmeans_rr", sgs_kmeans, "round_robin", "alpha_ndcg", None, plaus_ratio),
+        ("naive_all_attrs_rr", sgs_naive, "round_robin", "alpha_ndcg", None, plaus_ratio),
+        ("pysubgroup_beam_rr", sgs_ps_beam, "round_robin", "alpha_ndcg", None, plaus_ratio),
+        ("beam_sd_wracc_rr", sgs_beam, "round_robin", "alpha_ndcg", None, plaus_ratio),
+        ("cn2_sd_zscore_rr", sgs_cn2, "round_robin", "alpha_ndcg", None, plaus_ratio),
+        ("pysubgroup_dssd_rr", sgs_ps_dssd, "round_robin", "alpha_ndcg", None, plaus_ratio),
+        ("pysubgroup_dssd_plaus_rr", sgs_ps_dssd_plaus, "round_robin", "alpha_ndcg", None, plaus_ratio),
+        ("dssd_van_leeuwen_rr", sgs_dssd_orig, "round_robin", "alpha_ndcg", None, plaus_ratio),
+        ("dssd_doc_aperture_rr", sgs_dssd_doc, "round_robin", "alpha_ndcg", None, plaus_ratio),
     ]
-    for mname, sgs, imode, ilab, msr in specs:
-        ord_m = interleave_subgroups(sgs, scores_j, mode=imode, labels=ilab, min_score_ratio=msr)
+    for mname, sgs, imode, iconc, ilab, msr in specs:
+        ord_m = interleave_subgroups(
+            sgs, scores_j, mode=imode, concavity=iconc, diversity_weight=0.55, labels=ilab, min_score_ratio=msr
+        )
         methods[mname] = _eval_order_summary(rev, pool_pmids, ord_m)
-        if mname in {"beam_sd_wracc_rr", "cn2_sd_zscore_rr", "dssd_van_leeuwen_rr", "dssd_doc_aperture_rr"}:
+        if mname in {
+            "pysubgroup_beam_rr",
+            "pysubgroup_dssd_rr",
+            "pysubgroup_dssd_plaus_rr",
+            "beam_sd_wracc_rr",
+            "cn2_sd_zscore_rr",
+            "dssd_van_leeuwen_rr",
+            "dssd_doc_aperture_rr",
+        }:
             discovered_rules[mname] = [
                 f"{g.description} (sup={g.support}, mean_p={g.mean_target:.2f})" for g in sgs
             ]
+
+    # Zero-feedback direct expected-rU Evidence Aperture rankings
+    for ename, sgs_e, econc, etarg in (
+        ("ea_soft_andcg_0fb", sgs_ea_clin, "alpha_ndcg", "equal"),
+        ("ea_soft_holder_0fb", sgs_ea_clin, "holder", "tempered"),
+        ("ea_soft_flat_0fb", sgs_ea_flat, "alpha_ndcg", "equal"),
+    ):
+        ord_e = rank_direct_expected_ru(
+            sgs_e, scores_j, concavity=econc, target_mode=etarg, min_score_ratio=plaus_ratio
+        )
+        methods[ename] = _eval_order_summary(rev, pool_pmids, ord_e)
+    discovered_rules["ea_soft_andcg_0fb"] = [
+        f"{g.description} (pmass={g.plausible_mass:.1f}, bf={g.bias_factor:.2f}, aliases={len(g.aliases)}, mean_p={g.mean_target:.2f})"
+        for g in sgs_ea_clin
+    ]
     # Add equalized active-feedback methods
     for astrat, ares in active_results.items():
         methods[astrat] = ares
@@ -310,9 +465,16 @@ def run_study_on_review(
     return {
         "review_id": rev["review_id"],
         "prop_mode": prop_mode,
+        "encoder": soft_table.encoder_name,
         "n_pool": n,
         "n_plausible": m_plaus,
         "n_attr_cols": len(df_attr.columns),
+        "n_soft_witems": len(soft_table.witems),
+        "n_merged_aliases": int(sum(max(0, len(w.aliases) - 1) for w in soft_table.witems)),
+        "mean_witem_reliability": round(
+            float(np.mean([w.semantic_reliability for w in soft_table.witems])) if soft_table.witems else 0.0,
+            4,
+        ),
         "methods": methods,
         "discovered_rules": discovered_rules,
     }
@@ -324,7 +486,21 @@ def main() -> None:
     parser.add_argument("--records-cache", type=pathlib.Path, default=None, help="Shared pubmed_records.json (for ccby_v1).")
     parser.add_argument("--scores-dir", type=pathlib.Path, default=None, help="Directory of Stage-1 <rid>.scores.json.gz files.")
     parser.add_argument("--clinical-tables-dir", type=pathlib.Path, default=None, help="Directory of LLM-extracted <rid>.clinical.json.gz tables.")
-    parser.add_argument("--prop-mode", choices=["tfidf_concepts", "llm_clinical", "hybrid_clinical_tfidf"], default="tfidf_concepts")
+    parser.add_argument(
+        "--prop-mode",
+        choices=[
+            "tfidf_concepts",
+            "llm_clinical",
+            "hybrid_clinical_tfidf",
+            "soft_tfidf_medcpt",
+            "soft_clinical_medcpt",
+            "soft_hybrid_medcpt",
+        ],
+        default="tfidf_concepts",
+    )
+    parser.add_argument("--hf-cache-dir", type=pathlib.Path, default=pathlib.Path("data/hf_cache"))
+    parser.add_argument("--embed-cache-dir", type=pathlib.Path, default=pathlib.Path("data/medcpt_embed_cache"))
+    parser.add_argument("--include-lens-ablation", action="store_true")
     parser.add_argument("--k-subgroups", type=int, default=6)
     parser.add_argument("--plausible-top-m", type=int, default=120)
     parser.add_argument("--output-json", type=pathlib.Path, required=True)
@@ -339,6 +515,11 @@ def main() -> None:
         assert len(reviews) == 6, "Expected exactly 6 dev_6_probed reviews."
 
     shared_cache = json.loads(args.records_cache.read_text(encoding="utf-8")) if args.records_cache else None
+    soft_enc = (
+        MedCPTBiEncoder(hf_cache_dir=args.hf_cache_dir, embed_cache_dir=args.embed_cache_dir, local_files_only=True)
+        if args.prop_mode.endswith("_medcpt")
+        else None
+    )
 
     per_review: Dict[str, dict] = {}
     for rev in reviews:
@@ -352,8 +533,8 @@ def main() -> None:
 
         scores = _load_stage1_scores(bdir, rev, pool, args.scores_dir, records)
         clin_df = None
-        if args.prop_mode in {"llm_clinical", "hybrid_clinical_tfidf"}:
-            assert args.clinical_tables_dir is not None, "--clinical-tables-dir required for llm_clinical mode"
+        if args.prop_mode in {"llm_clinical", "hybrid_clinical_tfidf", "soft_clinical_medcpt", "soft_hybrid_medcpt"}:
+            assert args.clinical_tables_dir is not None, "--clinical-tables-dir required for clinical prop_mode"
             with gzip.open(args.clinical_tables_dir / f"{rid}.clinical.json.gz", "rt", encoding="utf-8") as fh:
                 raw_map = json.load(fh)["rows"]
             clin_df = canonicalize_clinical_table([raw_map.get(p, {}) for p in pool])
@@ -365,8 +546,10 @@ def main() -> None:
             scores,
             prop_mode=args.prop_mode,
             clinical_table=clin_df,
+            soft_encoder=soft_enc,
             k_subgroups=args.k_subgroups,
             plausible_top_m=args.plausible_top_m,
+            include_lens_ablation=args.include_lens_ablation,
         )
         per_review[rid] = res
 
@@ -374,11 +557,17 @@ def main() -> None:
     method_names = list(next(iter(per_review.values()))["methods"].keys())
     macro = {}
     print(f"\n=== DOCUMENT-DSSD STUDY: {bdir.name} | prop={args.prop_mode} | N_rev={len(per_review)} ===")
-    print(f"{'Method':<24} | {'AvgK Sub':>8} | {'AvgK Tri':>8} | {'K=25 Sub':>8} | {'K=50 Sub':>8} | {'K=100 Sub':>9} | {'K=25 Wst':>8}")
-    print("-" * 92)
+    print(
+        f"{'Method':<26} | {'AvgK Sub':>8} | {'AvgK Tri':>8} | {'rU_aNDCG':>8} | {'rU_temp':>7} | {'rAUC@100':>8} | {'K=25 Sub':>8} | {'K=25 Wst':>8}"
+    )
+    print("-" * 107)
     for m in method_names:
         avg_s = float(np.mean([per_review[r]["methods"][m]["avgK_sub_ge3"] for r in per_review]))
         avg_t = float(np.mean([per_review[r]["methods"][m]["avgK_trial_rec"] for r in per_review]))
+        ru_andcg = float(np.mean([per_review[r]["methods"][m]["rU_aNDCG_100"] for r in per_review]))
+        ru_temp = float(np.mean([per_review[r]["methods"][m]["rU_temp_100"] for r in per_review]))
+        ru_eq = float(np.mean([per_review[r]["methods"][m]["rU_eq_100"] for r in per_review]))
+        rauc_100 = float(np.mean([per_review[r]["methods"][m]["rAUC_100"] for r in per_review]))
         k25_s = float(np.mean([per_review[r]["methods"][m]["budgets"]["K=25"]["sub_ge3"] for r in per_review]))
         k50_s = float(np.mean([per_review[r]["methods"][m]["budgets"]["K=50"]["sub_ge3"] for r in per_review]))
         k100_s = float(np.mean([per_review[r]["methods"][m]["budgets"]["K=100"]["sub_ge3"] for r in per_review]))
@@ -386,17 +575,26 @@ def main() -> None:
         macro[m] = {
             "avgK_sub_ge3": round(avg_s, 4),
             "avgK_trial_rec": round(avg_t, 4),
+            "rAUC_100": round(rauc_100, 4),
+            "rU_aNDCG_100": round(ru_andcg, 4),
+            "rU_temp_100": round(ru_temp, 4),
+            "rU_eq_100": round(ru_eq, 4),
             "K25_sub_ge3": round(k25_s, 4),
             "K50_sub_ge3": round(k50_s, 4),
             "K100_sub_ge3": round(k100_s, 4),
             "K25_worst_ge3": round(k25_w, 4),
         }
-        print(f"{m:<24} | {avg_s:>7.1%} | {avg_t:>7.1%} | {k25_s:>7.1%} | {k50_s:>7.1%} | {k100_s:>8.1%} | {k25_w:>7.1%}")
+        print(
+            f"{m:<26} | {avg_s:>7.1%} | {avg_t:>7.1%} | {ru_andcg:>8.4f} | {ru_temp:>7.4f} | {rauc_100:>8.4f} | {k25_s:>7.1%} | {k25_w:>7.1%}"
+        )
 
-    print("\n--- Sample Discovered Subgroups (dssd_doc_aperture_rr) ---")
+    print("\n--- Sample Discovered Subgroups (ea_soft_andcg_0fb) ---")
     for rid, res in per_review.items():
-        print(f"  [{rid}]")
-        for rule in res["discovered_rules"]["dssd_doc_aperture_rr"]:
+        print(
+            f"  [{rid}] witems={res['n_soft_witems']} merged_aliases={res['n_merged_aliases']} "
+            f"mean_rel={res['mean_witem_reliability']:.2f}"
+        )
+        for rule in res["discovered_rules"].get("ea_soft_andcg_0fb", []):
             print(f"    * {rule}")
 
     out = {
