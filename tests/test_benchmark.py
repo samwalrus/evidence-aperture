@@ -167,7 +167,7 @@ def test_committed_ccby_v1_manifest_is_valid():
     bdir = pathlib.Path(__file__).resolve().parents[1] / "benchmarks" / "ccby_v1"
     manifest = load_benchmark_manifest(bdir / "manifest.json")
     assert manifest["license"] == "CC-BY-4.0"
-    assert len(manifest["reviews"]) == 20
+    assert len(manifest["reviews"]) == 31
 
     splits = {"pre_cutoff": 0, "post_cutoff": 0}
     eval_splits = Counter()
@@ -215,8 +215,12 @@ def test_committed_ccby_v1_manifest_is_valid():
         for p, ts in shared.items():
             assert len(ts) <= 3, f"{rev['review_id']} PMID {p} linked to >3 trials: {ts}"
 
-    assert splits == {"pre_cutoff": 10, "post_cutoff": 10}
-    assert eval_splits == {"dev_6_probed": 6, "test_14_unseen_by_llm": 14}
+    assert splits == {"pre_cutoff": 10, "post_cutoff": 21}
+    assert eval_splits == {
+        "dev_6_probed": 6,
+        "test_14_unseen_by_llm": 14,
+        "test_2026_untouched": 11,
+    }
 
 
 def test_standalone_pubmed_xml_parser_and_strict_llm_evaluator():

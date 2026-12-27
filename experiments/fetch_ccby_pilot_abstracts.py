@@ -81,7 +81,9 @@ def parse_pubmed_xml_articles(xml_bytes: bytes) -> Dict[str, dict]:
         if pmid_el is None or not pmid_el.text:
             continue
         pmid = pmid_el.text.strip()
-        title_el = bart.find(".//BookDocument/ArticleTitle") or bart.find(".//BookDocument/Book/BookTitle")
+        title_el = bart.find(".//BookDocument/ArticleTitle")
+        if title_el is None:
+            title_el = bart.find(".//BookDocument/Book/BookTitle")
         title = " ".join("".join(title_el.itertext()).split()) if title_el is not None else ""
         abs_parts = [
             " ".join("".join(ab.itertext()).split())

@@ -1,15 +1,18 @@
 {
   "benchmark_name": "evidence-aperture-ccby-v1",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "created_utc": "2026-12-25T09:54:37Z",
   "license": "CC-BY-4.0",
-  "copyright_hygiene": "All 20 source systematic reviews are verified strictly CC-BY-4.0 in Europe PMC JATS XML. Zero PubMed titles, abstracts, or full texts are redistributed in this repository; use experiments/fetch_ccby_pilot_abstracts.py --benchmark-dir benchmarks/ccby_v1 to hydrate abstracts locally.",
+  "copyright_hygiene": "All 31 source systematic reviews are verified strictly CC-BY-4.0 in Europe PMC / NCBI PMC JATS XML. Zero PubMed titles, abstracts, or full texts are redistributed in this repository; use experiments/fetch_ccby_pilot_abstracts.py --benchmark-dir benchmarks/ccby_v1 to hydrate abstracts locally.",
   "summary": {
-    "n_reviews": 20,
+    "n_reviews": 31,
     "n_pre_cutoff": 10,
-    "n_post_cutoff": 10,
-    "total_pool_records": 34915,
-    "total_in_pool_trials": 503
+    "n_post_cutoff": 21,
+    "total_pool_records": 43596,
+    "total_in_pool_trials": 660,
+    "total_trials_with_pubmed_record": 709,
+    "total_included_trials_all": 757,
+    "total_distinct_in_pool_papers": 833
   },
   "reviews": [
     {
@@ -382,7 +385,7 @@
       "pmcid": "PMC9363242",
       "pmid": "35944931",
       "doi": "10.1002/14651858.CD015207",
-      "title": "Replacing salt with low\u2010sodium salt substitutes (LSSS) for cardiovascular health in adults, children and pregnant women",
+      "title": "Replacing salt with low‐sodium salt substitutes (LSSS) for cardiovascular health in adults, children and pregnant women",
       "journal": "The Cochrane Database of Systematic Reviews",
       "pub_date": "2022-08-10",
       "license": "CC-BY-4.0",
@@ -1355,7 +1358,7 @@
       "pmcid": "PMC9936832",
       "pmid": "36800489",
       "doi": "10.1002/14651858.CD013649.pub2",
-      "title": "Drugs to reduce bleeding and transfusion in major open vascular or endovascular surgery: a systematic review and network meta\u2010analysis",
+      "title": "Drugs to reduce bleeding and transfusion in major open vascular or endovascular surgery: a systematic review and network meta‐analysis",
       "journal": "The Cochrane Database of Systematic Reviews",
       "pub_date": "2023-02-17",
       "license": "CC-BY-4.0",
@@ -2970,8 +2973,8 @@
             "other_psychosocial_low_intensity": 7
           },
           "axis_type": "formal_pre_specified_subgroup",
-          "published_interaction_stat": "Analysis 1.1 test for subgroup differences: Chi\u00b2 = 27.45, df = 2 (P < 0.001, exact p \u2248 1.1e-6; I\u00b2 = 92.7%)",
-          "source_sentence": "Methods & Results: 'we performed subgroup analyses on the category of intervention (i.e. Cognitive Behavioural Therapies, Behavioural Therapies and low-intensity psychosocial interventions)... Chi\u00b2 = 27.45, df = 2 (P < 0.001, I\u00b2 = 92.7%).'"
+          "published_interaction_stat": "Analysis 1.1 test for subgroup differences: Chi² = 27.45, df = 2 (P < 0.001, exact p ≈ 1.1e-6; I² = 92.7%)",
+          "source_sentence": "Methods & Results: 'we performed subgroup analyses on the category of intervention (i.e. Cognitive Behavioural Therapies, Behavioural Therapies and low-intensity psychosocial interventions)... Chi² = 27.45, df = 2 (P < 0.001, I² = 92.7%).'"
         }
       },
       "trials": [
@@ -3430,7 +3433,7 @@
           ]
         },
         {
-          "trial_id": "Sur\u00eds 2013",
+          "trial_id": "Surís 2013",
           "pmids": [
             "23325750",
             "25269124",
@@ -5517,7 +5520,7 @@
           ]
         },
         {
-          "trial_id": "K\u00e4mpf, U et al. 2001 [57]",
+          "trial_id": "Kämpf, U et al. 2001 [57]",
           "pmids": [],
           "in_pubmed_pool": false,
           "subgroups": {
@@ -5866,7 +5869,7 @@
           ]
         },
         {
-          "trial_id": "H\u00f8vding and Aasved (1987)",
+          "trial_id": "Høvding and Aasved (1987)",
           "pmids": [
             "3321877"
           ],
@@ -5908,7 +5911,7 @@
           ]
         },
         {
-          "trial_id": "Els\u00e5s et al. (1991)",
+          "trial_id": "Elsås et al. (1991)",
           "pmids": [
             "1743354"
           ],
@@ -5936,7 +5939,7 @@
           ]
         },
         {
-          "trial_id": "Berge\u00e5 et al. (1994)",
+          "trial_id": "Bergeå et al. (1994)",
           "pmids": [
             "8079617"
           ],
@@ -6188,7 +6191,7 @@
           ]
         },
         {
-          "trial_id": "Boji\u0107 et al. (2003)",
+          "trial_id": "Bojić et al. (2003)",
           "pmids": [
             "14746165"
           ],
@@ -6202,7 +6205,7 @@
           ]
         },
         {
-          "trial_id": "Ka\u0142uzny et al. (2003)",
+          "trial_id": "Kałuzny et al. (2003)",
           "pmids": [
             "12859261"
           ],
@@ -6244,7 +6247,7 @@
           ]
         },
         {
-          "trial_id": "Ka\u0142uzny et al. (2008)",
+          "trial_id": "Kałuzny et al. (2008)",
           "pmids": [
             "18721251"
           ],
@@ -6557,7 +6560,7 @@
           },
           "axis_type": "exploratory_subgroup",
           "published_interaction_stat": "Exploratory mixed-effects meta-regression for irritability by age (<6 vs >=6 yr): Q_M = 4.27, p = 0.039 (authors explicitly label exploratory/hypothesis-generating)",
-          "source_sentence": "Section 2.8.7 & 3.5: 'Exploratory mixed-effects meta-regressions examined three moderators\u2014intervention dose, participant age (<6 vs. >=6 years), and duration... age (Q_M = 4.27, p = 0.039).'"
+          "source_sentence": "Section 2.8.7 & 3.5: 'Exploratory mixed-effects meta-regressions examined three moderators—intervention dose, participant age (<6 vs. >=6 years), and duration... age (Q_M = 4.27, p = 0.039).'"
         },
         "dha_dose": {
           "description": "Pre-specified DHA dose subgroup (<700 vs >=700 mg DHA/day; published irritability Q_M=4.84, p=0.028)",
@@ -7050,7 +7053,7 @@
           "axis_type": "comparison_or_treatment_arm",
           "published_interaction_p": null,
           "published_interaction_stat": null,
-          "source_sentence": "Review synthesizes four bioactive compounds separately in Appendix Tables A1\u2013A4 (omega-3, curcumin, resveratrol, green tea/EGCG); authors note metabolic-phenotype subgroup analysis was not feasible."
+          "source_sentence": "Review synthesizes four bioactive compounds separately in Appendix Tables A1–A4 (omega-3, curcumin, resveratrol, green tea/EGCG); authors note metabolic-phenotype subgroup analysis was not feasible."
         }
       },
       "trials": [
@@ -7107,7 +7110,7 @@
           ]
         },
         {
-          "trial_id": "Kj\u00e6r et al., 2017 (150 mg) (resveratrol)",
+          "trial_id": "Kjær et al., 2017 (150 mg) (resveratrol)",
           "pmids": [
             "28182820"
           ],
@@ -7133,7 +7136,7 @@
           ]
         },
         {
-          "trial_id": "Heeb\u00f8ll et al., 2016 (resveratrol)",
+          "trial_id": "Heebøll et al., 2016 (resveratrol)",
           "pmids": [
             "26784973"
           ],
@@ -7552,7 +7555,7 @@
           ]
         },
         {
-          "trial_id": "Sim\u00e3o et al., 2012 (omega_3)",
+          "trial_id": "Simão et al., 2012 (omega_3)",
           "pmids": [
             "22313793"
           ],
@@ -7637,7 +7640,7 @@
           ]
         },
         {
-          "trial_id": "Sim\u00e3o et al., 2014 (omega_3)",
+          "trial_id": "Simão et al., 2014 (omega_3)",
           "pmids": [
             "24290606"
           ],
@@ -8610,7 +8613,7 @@
       "pmcid": "PMC13812938",
       "pmid": "43105491",
       "doi": "10.1155/da/3694394",
-      "title": "The Comprehensive Impact of Exercise Intervention on the Mental Health of Patients With Depression and Anxiety: A Systematic Review and Meta\u2010Analysis",
+      "title": "The Comprehensive Impact of Exercise Intervention on the Mental Health of Patients With Depression and Anxiety: A Systematic Review and Meta‐Analysis",
       "journal": "Depression and Anxiety",
       "pub_date": "2026-11-27",
       "license": "CC-BY-4.0",
@@ -8662,7 +8665,7 @@
           },
           "axis_type": "published_subgroup_analysis",
           "published_interaction_p": null,
-          "published_interaction_stat": "Subgroup analyses by four exercise modalities across anxiety and depression outcomes (Figures 3\u20136)",
+          "published_interaction_stat": "Subgroup analyses by four exercise modalities across anxiety and depression outcomes (Figures 3–6)",
           "source_sentence": "Methods & Results: 'Subgroup analyses were performed to examine exercise-type-specific effects... the same four exercise-modality subgroups were used for both anxiety and depressive symptoms: aerobic exercise, yoga/stretching, resistance/strength exercise, and Tai Chi/Qigong.'"
         }
       },
@@ -8759,7 +8762,7 @@
           ]
         },
         {
-          "trial_id": "Broman\u2010Fulks et al. [18]",
+          "trial_id": "Broman‐Fulks et al. [18]",
           "pmids": [
             "14975776"
           ],
@@ -8772,7 +8775,7 @@
           ]
         },
         {
-          "trial_id": "Broman\u2010Fulks and Storey [19]",
+          "trial_id": "Broman‐Fulks and Storey [19]",
           "pmids": [
             "18350391"
           ],
@@ -9561,7 +9564,7 @@
           "in_pool_pmids": []
         },
         {
-          "trial_id": "Szaszk\u00f3 et al. [81]",
+          "trial_id": "Szaszkó et al. [81]",
           "pmids": [
             "37931334"
           ],
@@ -10037,9 +10040,3160 @@
         ],
         "implication": "Facets extracted from this protocol text must be treated as declared facets shared across all methods, not blind discovery."
       }
+    },
+    {
+      "review_id": "PMC13233350",
+      "pmcid": "PMC13233350",
+      "pmid": "42254613",
+      "doi": "10.3389/fpubh.2026.1831762",
+      "title": "Depression as a prognostic factor for conversion from mild cognitive impairment to all-cause dementia and Alzheimer's disease: a systematic review and meta-analysis of longitudinal studies",
+      "journal": "Frontiers in Public Health",
+      "pub_date": "2026-05-21",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13233350.pmids.txt.gz",
+      "primary_subgroup_axis": "progression_outcome",
+      "protocol": {
+        "population": "Adults diagnosed with mild cognitive impairment (MCI) using recognized diagnostic criteria",
+        "intervention": "Baseline depression defined by clinical diagnosis/records or validated depression scales (exposure)",
+        "comparator": "Adults with MCI without baseline depression",
+        "outcome": "Conversion from MCI to all-cause dementia or Alzheimer's disease (hazard ratios)",
+        "study_design": "Longitudinal observational cohort studies"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": true,
+        "named_axis_values": [
+          "all-cause dementia",
+          "Alzheimer's disease"
+        ],
+        "implication": "Facets extracted from this protocol text must be treated as declared facets shared across all methods, not blind discovery."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Cognitive Dysfunction\"[MeSH] OR \"Mild Cognitive Impairment\"[tiab] OR MCI[tiab]) AND (\"Depression\"[MeSH] OR \"Depressive Disorder\"[MeSH] OR \"depressive symptoms\"[tiab] OR depression[tiab] OR anxiety[tiab] OR \"Anxiety Disorders\"[MeSH] OR apathy[tiab] OR \"neuropsychiatric symptoms\"[tiab] OR \"neurobehavioral symptoms\"[tiab]) AND (\"Alzheimer Disease\"[MeSH] OR \"Dementia\"[MeSH] OR \"Alzheimer's disease\"[tiab] OR dementia[tiab] OR conversion[tiab] OR progression[tiab] OR transition[tiab]) AND (longitudinal[tiab] OR cohort[tiab] OR \"prospective study\"[tiab] OR \"follow-up\"[tiab]) NOT (\"Randomized Controlled Trial\"[Publication Type] OR \"randomized controlled trial\"[tiab] OR \"Review\"[Publication Type] OR review[tiab]) AND english[Filter] AND humans[Filter] AND (\"1900/01/01\"[dp]:\"2025/12/31\"[dp])"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2025-12-31",
+        "notes": "Reconstructed from published example PubMed search strategy (executed December 2025; English, humans, no year limits; standard MeSH term Cognitive Dysfunction applied for Mild Cognitive Impairment)."
+      },
+      "pool_stats": {
+        "pool_size": 1110,
+        "total_included_trials_all": 17,
+        "trials_with_pubmed_record": 17,
+        "trials_in_pool": 17,
+        "pubmed_recovery_rate": 1.0,
+        "all_trial_recovery_rate": 1.0,
+        "distinct_in_pool_papers": 17,
+        "total_in_pool_trial_paper_links": 17,
+        "in_pool_paper_prevalence": 0.01532
+      },
+      "subgroup_axes": {
+        "progression_outcome": {
+          "description": "Published subgroup analysis by dementia progression outcome (MCI-to-AD vs MCI-to-all-cause dementia)",
+          "pre_specified": false,
+          "axis_type": "published_subgroup_analysis",
+          "published_interaction_p": null,
+          "published_interaction_stat": "Unadjusted AD HR 1.57 (1.15-2.15) vs all-cause dementia HR 1.95 (0.85-4.48); adjusted all-cause HR 1.24 (1.01-1.52)",
+          "source": "Section 2.7 Meta-analysis plan, Table 1 & Figure 2",
+          "source_sentence": "Subgroup analyses were conducted by progression outcome (MCI-to-AD vs. MCI-to-all-cause dementia).",
+          "all_trial_counts": {
+            "all_cause_dementia": 9,
+            "alzheimer_disease": 8
+          },
+          "in_pool_trial_counts": {
+            "all_cause_dementia": 9,
+            "alzheimer_disease": 8
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Modrego 2004 [23]",
+          "pmids": [
+            "15313849"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "alzheimer_disease"
+          },
+          "in_pool_pmids": [
+            "15313849"
+          ]
+        },
+        {
+          "trial_id": "Palmer 2010 [24]",
+          "pmids": [
+            "20164594"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "alzheimer_disease"
+          },
+          "in_pool_pmids": [
+            "20164594"
+          ]
+        },
+        {
+          "trial_id": "Rosenberg 2013 [25]",
+          "pmids": [
+            "23567400"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "all_cause_dementia"
+          },
+          "in_pool_pmids": [
+            "23567400"
+          ]
+        },
+        {
+          "trial_id": "Van Der Mussele 2014 [26]",
+          "pmids": [
+            "25024328"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "alzheimer_disease"
+          },
+          "in_pool_pmids": [
+            "25024328"
+          ]
+        },
+        {
+          "trial_id": "Forrester 2016 [27]",
+          "pmids": [
+            "26209222"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "all_cause_dementia"
+          },
+          "in_pool_pmids": [
+            "26209222"
+          ]
+        },
+        {
+          "trial_id": "Kida 2016 [28]",
+          "pmids": [
+            "26890740"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "alzheimer_disease"
+          },
+          "in_pool_pmids": [
+            "26890740"
+          ]
+        },
+        {
+          "trial_id": "Makizako 2016 [29]",
+          "pmids": [
+            "27589518"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "all_cause_dementia"
+          },
+          "in_pool_pmids": [
+            "27589518"
+          ]
+        },
+        {
+          "trial_id": "Cova 2017 [30]",
+          "pmids": [
+            "28840743"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "all_cause_dementia"
+          },
+          "in_pool_pmids": [
+            "28840743"
+          ]
+        },
+        {
+          "trial_id": "Defrancesco 2017 [31]",
+          "pmids": [
+            "28731429"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "alzheimer_disease"
+          },
+          "in_pool_pmids": [
+            "28731429"
+          ]
+        },
+        {
+          "trial_id": "Ruthirakuhan 2019 [32]",
+          "pmids": [
+            "30910421"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "alzheimer_disease"
+          },
+          "in_pool_pmids": [
+            "30910421"
+          ]
+        },
+        {
+          "trial_id": "van de Beek 2020 [33]",
+          "pmids": [
+            "32048343"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "all_cause_dementia"
+          },
+          "in_pool_pmids": [
+            "32048343"
+          ]
+        },
+        {
+          "trial_id": "Marquie 2023 [34]",
+          "pmids": [
+            "36674881"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "all_cause_dementia"
+          },
+          "in_pool_pmids": [
+            "36674881"
+          ]
+        },
+        {
+          "trial_id": "Qin 2023 [35]",
+          "pmids": [
+            "36220593"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "all_cause_dementia"
+          },
+          "in_pool_pmids": [
+            "36220593"
+          ]
+        },
+        {
+          "trial_id": "Willmott 2024 [36]",
+          "pmids": [
+            "38782606"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "all_cause_dementia"
+          },
+          "in_pool_pmids": [
+            "38782606"
+          ]
+        },
+        {
+          "trial_id": "Baik 2025 [37]",
+          "pmids": [
+            "41073395"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "alzheimer_disease"
+          },
+          "in_pool_pmids": [
+            "41073395"
+          ]
+        },
+        {
+          "trial_id": "Ding 2025 [38]",
+          "pmids": [
+            "40816362"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "alzheimer_disease"
+          },
+          "in_pool_pmids": [
+            "40816362"
+          ]
+        },
+        {
+          "trial_id": "Oh 2026 [39]",
+          "pmids": [
+            "41457929"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "progression_outcome": "all_cause_dementia"
+          },
+          "in_pool_pmids": [
+            "41457929"
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13793176",
+      "pmcid": "PMC13793176",
+      "pmid": "43080482",
+      "doi": "10.3389/fendo.2026.1981282",
+      "title": "Dose-formulation risk gradients of gastrointestinal adverse events with subcutaneous and oral semaglutide in type 2 diabetes: a systematic review and dose-response network meta-analysis",
+      "journal": "Frontiers in Endocrinology",
+      "pub_date": "2026-11-10",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13793176.pmids.txt.gz",
+      "primary_subgroup_axis": "administration_route",
+      "protocol": {
+        "population": "Adult patients (>=18 years) diagnosed with type 2 diabetes mellitus (T2DM)",
+        "intervention": "Semaglutide administered orally (3-14 mg) or subcutaneously (0.5-2.0 mg)",
+        "comparator": "Placebo, other GLP-1 receptor agonists, antidiabetic comparators, or alternative semaglutide doses",
+        "outcome": "Incidence and severity of gastrointestinal adverse events (nausea, vomiting, diarrhea, discontinuation)",
+        "study_design": "Randomized controlled trials"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": true,
+        "named_axis_values": [
+          "oral",
+          "subcutaneous"
+        ],
+        "implication": "Facets extracted from this protocol text must be treated as declared facets shared across all methods, not blind discovery."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Semaglutide\"[Mesh] OR \"Semaglutide\"[Title/Abstract] OR \"Ozempic\"[Title/Abstract] OR \"Rybelsus\"[Title/Abstract] OR \"GLP-1 receptor agonist\"[Title/Abstract]) AND (\"Diabetes Mellitus, Type 2\"[Mesh] OR \"type 2 diabetes\"[Title/Abstract] OR \"T2DM\"[Title/Abstract] OR \"type 2 diabetic\"[Title/Abstract]) AND (\"Randomized Controlled Trial\"[Publication Type] OR \"randomized\"[Title/Abstract] OR \"placebo\"[Title/Abstract] OR \"trial\"[Title/Abstract]) AND (\"1900/01/01\"[dp]:\"2025/06/30\"[dp])"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2025-06-30",
+        "notes": "Reconstructed from published PubMed (Medline) search string in Methods (inception to June 2025)."
+      },
+      "pool_stats": {
+        "pool_size": 1146,
+        "total_included_trials_all": 20,
+        "trials_with_pubmed_record": 20,
+        "trials_in_pool": 20,
+        "pubmed_recovery_rate": 1.0,
+        "all_trial_recovery_rate": 1.0,
+        "distinct_in_pool_papers": 20,
+        "total_in_pool_trial_paper_links": 20,
+        "in_pool_paper_prevalence": 0.01745
+      },
+      "subgroup_axes": {
+        "administration_route": {
+          "description": "Semaglutide formulation route (subcutaneous injection vs oral tablet)",
+          "pre_specified": false,
+          "axis_type": "comparison_or_treatment_arm",
+          "published_interaction_p": null,
+          "published_interaction_stat": "Oral 14 mg vs subcutaneous 1.0 mg GI AE OR 0.96 (0.67-1.36, p=0.804); oral 14 mg vs oral 3 mg OR 2.53 (1.74-3.69, p<0.001)",
+          "source": "Section 3.4 & Table 1 (Basic characteristics of included studies)",
+          "source_sentence": "Based on the different intervention strategies, a total of 15 treatment modalities were included in the network, namely: subcutaneous semaglutide (0.5 mg, 1.0 mg, 2.0 mg), oral semaglutide (3 mg, 7 mg, 14 mg), and active/placebo comparators.",
+          "all_trial_counts": {
+            "oral": 7,
+            "subcutaneous": 13
+          },
+          "in_pool_trial_counts": {
+            "oral": 7,
+            "subcutaneous": 13
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Sorli 2017 [14]",
+          "pmids": [
+            "28110911"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "28110911"
+          ]
+        },
+        {
+          "trial_id": "Ahren 2017 [15]",
+          "pmids": [
+            "28385659"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "28385659"
+          ]
+        },
+        {
+          "trial_id": "Ahmann 2018 [16]",
+          "pmids": [
+            "29246950"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "29246950"
+          ]
+        },
+        {
+          "trial_id": "Aroda 2017 [17]",
+          "pmids": [
+            "28344112"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "28344112"
+          ]
+        },
+        {
+          "trial_id": "Rodbard 2018 [18]",
+          "pmids": [
+            "29688502"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "29688502"
+          ]
+        },
+        {
+          "trial_id": "Marso 2016 [4]",
+          "pmids": [
+            "27633186"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "27633186"
+          ]
+        },
+        {
+          "trial_id": "Pratley 2018 [19]",
+          "pmids": [
+            "29397376"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "29397376"
+          ]
+        },
+        {
+          "trial_id": "Zinman 2019a [20]",
+          "pmids": [
+            "30833170"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "30833170"
+          ]
+        },
+        {
+          "trial_id": "Capehorn 2020 [21]",
+          "pmids": [
+            "31539622"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "31539622"
+          ]
+        },
+        {
+          "trial_id": "Kellerer 2022 [22]",
+          "pmids": [
+            "35546450"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "35546450"
+          ]
+        },
+        {
+          "trial_id": "Ji 2021 [23]",
+          "pmids": [
+            "33074557"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "33074557"
+          ]
+        },
+        {
+          "trial_id": "Frias 2021 [24]",
+          "pmids": [
+            "34293304"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "34293304"
+          ]
+        },
+        {
+          "trial_id": "Rodbard 2019 [25]",
+          "pmids": [
+            "31530666"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "oral"
+          },
+          "in_pool_pmids": [
+            "31530666"
+          ]
+        },
+        {
+          "trial_id": "Pratley 2019 [5]",
+          "pmids": [
+            "31186120"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "oral"
+          },
+          "in_pool_pmids": [
+            "31186120"
+          ]
+        },
+        {
+          "trial_id": "Mosenzon 2019 [26]",
+          "pmids": [
+            "31189517"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "oral"
+          },
+          "in_pool_pmids": [
+            "31189517"
+          ]
+        },
+        {
+          "trial_id": "Pieber 2019 [27]",
+          "pmids": [
+            "31189520"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "oral"
+          },
+          "in_pool_pmids": [
+            "31189520"
+          ]
+        },
+        {
+          "trial_id": "Zinman 2019b [28]",
+          "pmids": [
+            "31530667"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "oral"
+          },
+          "in_pool_pmids": [
+            "31530667"
+          ]
+        },
+        {
+          "trial_id": "Wang 2024 [29]",
+          "pmids": [
+            "38985162"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "oral"
+          },
+          "in_pool_pmids": [
+            "38985162"
+          ]
+        },
+        {
+          "trial_id": "Ji 2024 [30]",
+          "pmids": [
+            "38985161"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "oral"
+          },
+          "in_pool_pmids": [
+            "38985161"
+          ]
+        },
+        {
+          "trial_id": "Heise 2022 [31]",
+          "pmids": [
+            "35468322"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "administration_route": "subcutaneous"
+          },
+          "in_pool_pmids": [
+            "35468322"
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13806644",
+      "pmcid": "PMC13806644",
+      "pmid": "43092970",
+      "doi": "10.3390/nu18223853",
+      "title": "Effects of Polyphenol Supplementation Combined with Exercise Training Beyond Exercise Alone on Body Composition, Physical Performance, and Inflammatory Biomarkers in Older Adults: A Systematic Review and Meta-Analysis",
+      "journal": "Nutrients",
+      "pub_date": "2026-11-19",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13806644.pmids.txt.gz",
+      "primary_subgroup_axis": "intervention_duration",
+      "protocol": {
+        "population": "Older adults (overall mean age >=60 years), including healthy, sedentary, community-dwelling, prefrail, frail, sarcopenic, or stable chronic disease cohorts",
+        "intervention": "Polyphenol supplementation (isolated compound, mixture, or standardized polyphenol-rich extract) combined with structured exercise training",
+        "comparator": "Placebo plus identical exercise training (or exercise alone)",
+        "outcome": "Body composition (body fat, lean mass), physical performance, and inflammatory biomarkers",
+        "study_design": "Randomized controlled trials"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": false,
+        "named_axis_values": [],
+        "implication": "Protocol text does not explicitly name the <12 weeks vs >=12 weeks subgroup cutoff."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Polyphenols\"[Mesh] OR \"Flavonoids\"[Mesh] OR \"Catechin\"[Mesh] OR \"Resveratrol\"[Mesh] OR \"Curcumin\"[Mesh] OR \"Quercetin\"[Mesh] OR \"Anthocyanins\"[Mesh] OR polyphenol*[Title/Abstract] OR flavonoid*[Title/Abstract] OR catechin*[Title/Abstract] OR resveratrol[Title/Abstract] OR curcumin[Title/Abstract] OR quercetin[Title/Abstract] OR anthocyanin*[Title/Abstract] OR \"green tea\"[Title/Abstract] OR cocoa[Title/Abstract] OR grape*[Title/Abstract] OR berry*[Title/Abstract]) AND (\"Exercise\"[Mesh] OR \"Exercise Therapy\"[Mesh] OR \"Resistance Training\"[Mesh] OR exercis*[Title/Abstract] OR training[Title/Abstract] OR \"physical activity\"[Title/Abstract] OR \"resistance training\"[Title/Abstract] OR \"aerobic training\"[Title/Abstract] OR \"combined training\"[Title/Abstract] OR \"multicomponent exercise\"[Title/Abstract] OR walking[Title/Abstract]) AND (\"Aged\"[Mesh] OR \"Middle Aged\"[Mesh] OR \"Sarcopenia\"[Mesh] OR \"Frailty\"[Mesh] OR older[Title/Abstract] OR elderly[Title/Abstract] OR aging[Title/Abstract] OR ageing[Title/Abstract] OR sarcopenia[Title/Abstract] OR frailty[Title/Abstract] OR \"muscle strength\"[Title/Abstract] OR \"muscle mass\"[Title/Abstract] OR \"physical function\"[Title/Abstract] OR \"physical performance\"[Title/Abstract] OR \"gait speed\"[Title/Abstract] OR \"chair stand\"[Title/Abstract] OR SPPB[Title/Abstract] OR TUG[Title/Abstract] OR \"6-min walk\"[Title/Abstract]) AND (\"1966/01/01\"[dp]:\"2026/06/18\"[dp])"
+        ],
+        "date_from": "1966-01-01",
+        "date_to": "2026-06-18",
+        "notes": "Reconstructed from published illustrative PubMed search strategy in Section 2.1 (PubMed coverage 1966 to 18 June 2026). 15 reports deduplicated to 12 independent RCTs as explicitly reported by the authors."
+      },
+      "pool_stats": {
+        "pool_size": 1002,
+        "total_included_trials_all": 12,
+        "trials_with_pubmed_record": 12,
+        "trials_in_pool": 12,
+        "pubmed_recovery_rate": 1.0,
+        "all_trial_recovery_rate": 1.0,
+        "distinct_in_pool_papers": 14,
+        "total_in_pool_trial_paper_links": 14,
+        "in_pool_paper_prevalence": 0.01397
+      },
+      "subgroup_axes": {
+        "intervention_duration": {
+          "description": "Intervention duration subgroup (<12 weeks vs >=12 weeks)",
+          "pre_specified": false,
+          "axis_type": "published_subgroup_analysis",
+          "published_interaction_p": 0.717,
+          "published_interaction_stat": "Body fat duration subgroup difference p = 0.717 (<12 wk g = 0.30 vs >=12 wk)",
+          "source": "Section 3.4 Subgroup Analysis & Table 2",
+          "source_sentence": "For body fat, no significant subgroup differences were observed according to intervention duration (p = 0.717) or exercise modality (p = 0.127).",
+          "all_trial_counts": {
+            "long_ge_12wk": 7,
+            "short_lt_12wk": 5
+          },
+          "in_pool_trial_counts": {
+            "long_ge_12wk": 7,
+            "short_lt_12wk": 5
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Gliemann 2013 [22]",
+          "pmids": [
+            "23878368"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_lt_12wk"
+          },
+          "in_pool_pmids": [
+            "23878368"
+          ]
+        },
+        {
+          "trial_id": "Alway 2017 [48]",
+          "pmids": [
+            "28505227"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_ge_12wk"
+          },
+          "in_pool_pmids": [
+            "28505227"
+          ]
+        },
+        {
+          "trial_id": "Mafi 2019 [49]",
+          "pmids": [
+            "30299198"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_lt_12wk"
+          },
+          "in_pool_pmids": [
+            "30299198"
+          ]
+        },
+        {
+          "trial_id": "Osali 2020 [50]",
+          "pmids": [
+            "32256716"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_lt_12wk"
+          },
+          "in_pool_pmids": [
+            "32256716"
+          ]
+        },
+        {
+          "trial_id": "Moradi Kelardeh 2020 [51]",
+          "pmids": [
+            "32825982"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_ge_12wk"
+          },
+          "in_pool_pmids": [
+            "32825982"
+          ]
+        },
+        {
+          "trial_id": "Dani 2021 [52]",
+          "pmids": [
+            "33096120"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_lt_12wk"
+          },
+          "in_pool_pmids": [
+            "33096120"
+          ]
+        },
+        {
+          "trial_id": "Kinoshita 2021 [53]",
+          "pmids": [
+            "32162239"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_ge_12wk"
+          },
+          "in_pool_pmids": [
+            "32162239"
+          ]
+        },
+        {
+          "trial_id": "Otsuka 2022 [54]",
+          "pmids": [
+            "35873410"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_ge_12wk"
+          },
+          "in_pool_pmids": [
+            "35873410"
+          ]
+        },
+        {
+          "trial_id": "Flensted-Jensen 2025 [20,21]",
+          "pmids": [
+            "40830310",
+            "41496202"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_ge_12wk"
+          },
+          "in_pool_pmids": [
+            "40830310",
+            "41496202"
+          ]
+        },
+        {
+          "trial_id": "Juesas/Saez-Berlanga 2025 [55,56]",
+          "pmids": [
+            "39997069",
+            "40361833"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_ge_12wk"
+          },
+          "in_pool_pmids": [
+            "39997069",
+            "40361833"
+          ]
+        },
+        {
+          "trial_id": "Nishikawa 2025 [57]",
+          "pmids": [
+            "40063125"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_lt_12wk"
+          },
+          "in_pool_pmids": [
+            "40063125"
+          ]
+        },
+        {
+          "trial_id": "Makizako 2026 [58]",
+          "pmids": [
+            "42030620"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_ge_12wk"
+          },
+          "in_pool_pmids": [
+            "42030620"
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13259657",
+      "pmcid": "PMC13259657",
+      "pmid": "42291748",
+      "doi": "10.3389/fphys.2026.1825374",
+      "title": "The effects of exercise interventions on bone mineral density in middle-aged and older men: a systematic review and meta-analysis",
+      "journal": "Frontiers in Physiology",
+      "pub_date": "2026-05-29",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13259657.pmids.txt.gz",
+      "primary_subgroup_axis": "age_group",
+      "protocol": {
+        "population": "Middle-aged and older men (typically aged >=50 years)",
+        "intervention": "Structured exercise interventions (resistance training, aerobic training, impact/multicomponent training, football, Tai Chi, vibration)",
+        "comparator": "Usual care, sedentary control, or placebo",
+        "outcome": "Bone mineral density (BMD) at lumbar spine, total hip, and femoral neck",
+        "study_design": "Randomized controlled trials and semi-RCTs"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": false,
+        "named_axis_values": [],
+        "implication": "Protocol text describes middle-aged and older men generally without explicitly naming the <65 vs >=65 years subgroup cutoff."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "((Exercise[MeSH Terms] OR \"Exercise\"[Title/Abstract] OR \"Physical Activity\"[Title/Abstract] OR \"Resistance Training\"[Title/Abstract] OR \"Strength Training\"[Title/Abstract] OR \"Weight-bearing\"[Title/Abstract] OR \"Training\"[Title/Abstract] OR \"Exercise Therapy\"[MeSH Terms] OR \"Sport\"[Title/Abstract] OR \"Aerobic\"[Title/Abstract])) AND ((\"Bone Density\"[MeSH Terms] OR \"Bone Density\"[Title/Abstract] OR \"Bone Mineral Density\"[Title/Abstract] OR \"BMD\"[Title/Abstract] OR \"Bone Mineral Content\"[Title/Abstract] OR \"BMC\"[Title/Abstract] OR \"Osteoporosis\"[Title/Abstract] OR \"Osteopenia\"[Title/Abstract] OR \"Bone Mass\"[Title/Abstract])) AND ((\"Men\"[MeSH Terms] OR \"Male\"[MeSH Terms] OR \"Men\"[Title/Abstract] OR \"Male\"[Title/Abstract] OR \"Older\"[Title/Abstract] OR \"Elderly\"[Title/Abstract] OR \"Aging\"[Title/Abstract] OR \"Senior\"[Title/Abstract])) AND (randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR placebo[tiab] OR \"clinical trials as topic\"[mesh:noexp] OR randomly[tiab] OR trial[tiab]) NOT (animals[mesh] NOT humans[mesh]) AND (\"1900/01/01\"[dp]:\"2025/12/20\"[dp])"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2025-12-20",
+        "notes": "Reconstructed from Table 1 PubMed search strategy (inception to December 20, 2025; animal exclusion formatted as standard PubMed NOT (animals[mesh] NOT humans[mesh]))."
+      },
+      "pool_stats": {
+        "pool_size": 1422,
+        "total_included_trials_all": 13,
+        "trials_with_pubmed_record": 11,
+        "trials_in_pool": 11,
+        "pubmed_recovery_rate": 1.0,
+        "all_trial_recovery_rate": 0.8462,
+        "distinct_in_pool_papers": 11,
+        "total_in_pool_trial_paper_links": 11,
+        "in_pool_paper_prevalence": 0.00774
+      },
+      "subgroup_axes": {
+        "age_group": {
+          "description": "Age-stratified subgroup analysis (<65 years vs >=65 years mean baseline age)",
+          "pre_specified": false,
+          "axis_type": "published_subgroup_analysis",
+          "published_interaction_p": null,
+          "published_interaction_stat": "No significant between-subgroup differences across lumbar spine, total hip, or femoral neck BMD (all P > 0.05)",
+          "source": "Section 3.8 Subgroup analyses & Table 2 (Basic characteristics)",
+          "source_sentence": "Age-stratified analyses (<65 vs. >=65 years) showed no significant between-subgroup differences for lumbar spine, total hip, or femoral neck BMD.",
+          "all_trial_counts": {
+            "65_and_older": 7,
+            "under_65": 6
+          },
+          "in_pool_trial_counts": {
+            "65_and_older": 6,
+            "under_65": 5
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Mohamed 2018 [29]",
+          "pmids": [
+            "29068756"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "under_65"
+          },
+          "in_pool_pmids": [
+            "29068756"
+          ]
+        },
+        {
+          "trial_id": "Bjerre 2019 [3]",
+          "pmids": [
+            "30506427"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "65_and_older"
+          },
+          "in_pool_pmids": [
+            "30506427"
+          ]
+        },
+        {
+          "trial_id": "Bolam 2015 [5]",
+          "pmids": [
+            "26226987"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "under_65"
+          },
+          "in_pool_pmids": [
+            "26226987"
+          ]
+        },
+        {
+          "trial_id": "Harding 2020 [15]",
+          "pmids": [
+            "32176813"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "65_and_older"
+          },
+          "in_pool_pmids": [
+            "32176813"
+          ]
+        },
+        {
+          "trial_id": "Helge 2014 [18]",
+          "pmids": [
+            "24903207"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "65_and_older"
+          },
+          "in_pool_pmids": [
+            "24903207"
+          ]
+        },
+        {
+          "trial_id": "Kemmler 2020 [21]",
+          "pmids": [
+            "32270891"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "65_and_older"
+          },
+          "in_pool_pmids": [
+            "32270891"
+          ]
+        },
+        {
+          "trial_id": "Kim 2018 [23]",
+          "pmids": [
+            "28731882"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "65_and_older"
+          },
+          "in_pool_pmids": [
+            "28731882"
+          ]
+        },
+        {
+          "trial_id": "Kukuljan 2011 [24]",
+          "pmids": [
+            "21209030"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "under_65"
+          },
+          "in_pool_pmids": [
+            "21209030"
+          ]
+        },
+        {
+          "trial_id": "Naderi 2021 [30]",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "age_group": "65_and_older"
+          },
+          "in_pool_pmids": []
+        },
+        {
+          "trial_id": "Yanmei 2017 [50]",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "age_group": "under_65"
+          },
+          "in_pool_pmids": []
+        },
+        {
+          "trial_id": "Stewart 2005 [44]",
+          "pmids": [
+            "15894149"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "under_65"
+          },
+          "in_pool_pmids": [
+            "15894149"
+          ]
+        },
+        {
+          "trial_id": "Whiteford 2010 [46]",
+          "pmids": [
+            "20091404"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "under_65"
+          },
+          "in_pool_pmids": [
+            "20091404"
+          ]
+        },
+        {
+          "trial_id": "Woo 2007 [48]",
+          "pmids": [
+            "17356003"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "age_group": "65_and_older"
+          },
+          "in_pool_pmids": [
+            "17356003"
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13512540",
+      "pmcid": "PMC13512540",
+      "pmid": "42645008",
+      "doi": "10.3390/geriatrics11040104",
+      "title": "Long-Term Physical Activity Patterns and Risk of Future Frailty: A Systematic Review and Age-Stratified Meta-Analysis",
+      "journal": "Geriatrics",
+      "pub_date": "2026-08-11",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13512540.pmids.txt.gz",
+      "primary_subgroup_axis": "followup_duration",
+      "protocol": {
+        "population": "Middle-aged and older community-dwelling adults followed longitudinally for incident frailty",
+        "intervention": "Long-term physical activity trajectories (persistently high/moderate or inclining physical activity patterns across multiple time points)",
+        "comparator": "Persistently low or sedentary physical activity trajectory",
+        "outcome": "Incident frailty (Fried phenotype, Frailty Index, FRAIL scale, or Kihon Checklist)",
+        "study_design": "Longitudinal observational cohort studies"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": false,
+        "named_axis_values": [],
+        "implication": "Protocol text does not name the <16 years vs >=16 years follow-up duration subgroup cutoff."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Exercise\"[MeSH] OR \"Motor Activity\"[MeSH] OR \"physical activity\"[TIAB] OR \"Exercise\"[TIAB] OR \"aerobic exercise\"[TIAB] OR \"resistance exercise\"[TIAB] OR \"strength exercise\"[TIAB] OR \"isometric exercises\"[TIAB] OR \"daily activity\"[TIAB] OR \"daily physical activity\"[TIAB] OR \"leisure activity\"[TIAB] OR \"leisure-time physical activity\"[TIAB] OR \"activity level*\"[TIAB]) AND (\"Trajectories\"[TIAB] OR \"Patterns\"[TIAB] OR \"Long-Term\"[TIAB] OR \"Longitudinal\"[TIAB] OR \"incidence\"[TIAB] OR \"growth curve*\"[TIAB] OR \"follow-up\"[TIAB] OR \"prospective\"[TIAB] OR \"cohort\"[TIAB]) AND (\"Frailty\"[MeSH] OR \"Frail Elderly\"[MeSH] OR \"Frailty Syndrome\"[TIAB] OR \"frailty risk\"[TIAB] OR \"frailty incidence\"[TIAB]) AND (\"1900/01/01\"[dp]:\"2025/06/30\"[dp])"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2025-06-30",
+        "notes": "Reconstructed from published PubMed query in Section 2.2 (inception to June 2025)."
+      },
+      "pool_stats": {
+        "pool_size": 1423,
+        "total_included_trials_all": 10,
+        "trials_with_pubmed_record": 9,
+        "trials_in_pool": 8,
+        "pubmed_recovery_rate": 0.8889,
+        "all_trial_recovery_rate": 0.8,
+        "distinct_in_pool_papers": 8,
+        "total_in_pool_trial_paper_links": 8,
+        "in_pool_paper_prevalence": 0.00562
+      },
+      "subgroup_axes": {
+        "followup_duration": {
+          "description": "Cohort follow-up duration subgroup (<16 years vs >=16 years)",
+          "pre_specified": false,
+          "axis_type": "published_subgroup_analysis",
+          "published_interaction_p": null,
+          "published_interaction_stat": "Significant heterogeneity determinant: <16 yr showed ~30% frailty risk reduction vs >=16 yr ~50% risk reduction (Figure 2B)",
+          "source": "Section 3 Results & Table 1 (General characteristics of the included studies)",
+          "source_sentence": "In the investigation of sources for the high heterogeneity via subgroup analyses, length of follow-up arose as a significant determinant, explaining heterogeneity between studies to a significant degree: Studies spanning < 16 years of follow-up demonstrated an aggregate 30% reduced risk of frailty development, on average, whereas studies spanning > 16 years demonstrated a 50% risk reduction (Figure 2B).",
+          "all_trial_counts": {
+            "long_ge_16yr": 5,
+            "short_lt_16yr": 5
+          },
+          "in_pool_trial_counts": {
+            "long_ge_16yr": 4,
+            "short_lt_16yr": 4
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Savela 2013 [33]",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "followup_duration": "long_ge_16yr"
+          },
+          "in_pool_pmids": []
+        },
+        {
+          "trial_id": "Wang 2022 [34]",
+          "pmids": [
+            "36386976"
+          ],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "followup_duration": "short_lt_16yr"
+          },
+          "in_pool_pmids": []
+        },
+        {
+          "trial_id": "Borda 2020 [36]",
+          "pmids": [
+            "32588028"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "followup_duration": "short_lt_16yr"
+          },
+          "in_pool_pmids": [
+            "32588028"
+          ]
+        },
+        {
+          "trial_id": "Fung 2023 [41]",
+          "pmids": [
+            "36170551"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "followup_duration": "long_ge_16yr"
+          },
+          "in_pool_pmids": [
+            "36170551"
+          ]
+        },
+        {
+          "trial_id": "Lin 2022 [38]",
+          "pmids": [
+            "36384453"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "followup_duration": "long_ge_16yr"
+          },
+          "in_pool_pmids": [
+            "36384453"
+          ]
+        },
+        {
+          "trial_id": "Jung 2025 [40]",
+          "pmids": [
+            "39855648"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "followup_duration": "long_ge_16yr"
+          },
+          "in_pool_pmids": [
+            "39855648"
+          ]
+        },
+        {
+          "trial_id": "Haapanen 2024 [32]",
+          "pmids": [
+            "38557664"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "followup_duration": "long_ge_16yr"
+          },
+          "in_pool_pmids": [
+            "38557664"
+          ]
+        },
+        {
+          "trial_id": "Huang 2025 [35]",
+          "pmids": [
+            "40065345"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "followup_duration": "short_lt_16yr"
+          },
+          "in_pool_pmids": [
+            "40065345"
+          ]
+        },
+        {
+          "trial_id": "Hayashi 2021 [39]",
+          "pmids": [
+            "34670491"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "followup_duration": "short_lt_16yr"
+          },
+          "in_pool_pmids": [
+            "34670491"
+          ]
+        },
+        {
+          "trial_id": "Zhang 2021 [37]",
+          "pmids": [
+            "33527771"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "followup_duration": "short_lt_16yr"
+          },
+          "in_pool_pmids": [
+            "33527771"
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13846325",
+      "pmcid": "PMC13846325",
+      "pmid": "43155502",
+      "doi": "10.1186/s12872-026-06608-9",
+      "title": "Differential impact of catheter ablation across heart failure phenotypes in atrial fibrillation: a grade assessed systematic review and meta-analysis",
+      "journal": "BMC Cardiovascular Disorders",
+      "pub_date": "2026-09-18",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13846325.pmids.txt.gz",
+      "primary_subgroup_axis": "hf_phenotype",
+      "protocol": {
+        "population": "Adult patients with atrial fibrillation (AF) and heart failure (HFpEF or HFrEF)",
+        "intervention": "Catheter ablation (radiofrequency, cryoablation, pulmonary vein isolation, or pulsed field ablation)",
+        "comparator": "Antiarrhythmic / rate- or rhythm-control medical therapy",
+        "outcome": "All-cause mortality, cardiovascular mortality, cardiovascular hospitalization, LVEF change, 6MWT, NYHA class, and cerebrovascular events",
+        "study_design": "Randomized controlled trials and observational comparative cohort studies"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": true,
+        "named_axis_values": [
+          "HFpEF",
+          "HFrEF"
+        ],
+        "implication": "Facets extracted from this protocol text must be treated as declared facets shared across all methods, not blind discovery."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Atrial Fibrillation\"[Mesh] OR AF OR AFib) AND (\"Heart Failure\"[Mesh] OR HF OR HFpEF OR HFrEF) AND (\"Catheter Ablation\"[Mesh] OR ablation OR PVI OR RF OR cryoablation OR PFA) AND (\"Anti-Arrhythmia Agents\"[Mesh] OR \"medical therapy\" OR \"pharmacologic therapy\" OR \"drug therapy\") AND (\"1900/01/01\"[dp]:\"2025/12/31\"[dp])"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2025-12-31",
+        "notes": "Reconstructed from published core PubMed Boolean query in Methods (through December 2025)."
+      },
+      "pool_stats": {
+        "pool_size": 385,
+        "total_included_trials_all": 15,
+        "trials_with_pubmed_record": 15,
+        "trials_in_pool": 12,
+        "pubmed_recovery_rate": 0.8,
+        "all_trial_recovery_rate": 0.8,
+        "distinct_in_pool_papers": 12,
+        "total_in_pool_trial_paper_links": 12,
+        "in_pool_paper_prevalence": 0.03117
+      },
+      "subgroup_axes": {
+        "hf_phenotype": {
+          "description": "Prespecified heart failure phenotype subgroup (HFpEF vs HFrEF)",
+          "pre_specified": true,
+          "axis_type": "formal_pre_specified_subgroup",
+          "published_interaction_p": 0.0115,
+          "published_interaction_stat": "Meta-regression for LVEF: HFrEF status significantly moderated effect (beta = 12.45, 95% CI 3.54-21.35, p = 0.0115, R2 = 46.5%)",
+          "source": "Methods (Prespecified subgroup analyses), Table 1 & Meta-regression section",
+          "source_sentence": "Prespecified subgroup analyses were conducted according to heart failure phenotype (HFpEF vs HFrEF) for outcomes with sufficient data. Meta-regression identified HFrEF status significantly moderated the effect (beta = 12.45, 95% CI 3.54-21.35; p = 0.0115; R2 = 46.5%).",
+          "all_trial_counts": {
+            "HFpEF": 7,
+            "HFrEF": 8
+          },
+          "in_pool_trial_counts": {
+            "HFpEF": 7,
+            "HFrEF": 5
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "DeLuca 2024 [19]",
+          "pmids": [
+            "39447815"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFpEF"
+          },
+          "in_pool_pmids": [
+            "39447815"
+          ]
+        },
+        {
+          "trial_id": "Chieh Lee 2025 [20]",
+          "pmids": [
+            "41138073"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFpEF"
+          },
+          "in_pool_pmids": [
+            "41138073"
+          ]
+        },
+        {
+          "trial_id": "Long 2025 [21]",
+          "pmids": [
+            "39849381"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFpEF"
+          },
+          "in_pool_pmids": [
+            "39849381"
+          ]
+        },
+        {
+          "trial_id": "Song 2025 [22]",
+          "pmids": [
+            "40393692"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFrEF"
+          },
+          "in_pool_pmids": [
+            "40393692"
+          ]
+        },
+        {
+          "trial_id": "Sohns 2023 [23]",
+          "pmids": [
+            "37634135"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFrEF"
+          },
+          "in_pool_pmids": [
+            "37634135"
+          ]
+        },
+        {
+          "trial_id": "Jones 2013 [24]",
+          "pmids": [
+            "23500267"
+          ],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "hf_phenotype": "HFrEF"
+          },
+          "in_pool_pmids": []
+        },
+        {
+          "trial_id": "Kuck 2019 [25]",
+          "pmids": [
+            "31760819"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFrEF"
+          },
+          "in_pool_pmids": [
+            "31760819"
+          ]
+        },
+        {
+          "trial_id": "MacDonald 2011 [26]",
+          "pmids": [
+            "21051458"
+          ],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "hf_phenotype": "HFrEF"
+          },
+          "in_pool_pmids": []
+        },
+        {
+          "trial_id": "Fukui 2020 [27]",
+          "pmids": [
+            "31985099"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFpEF"
+          },
+          "in_pool_pmids": [
+            "31985099"
+          ]
+        },
+        {
+          "trial_id": "Xie 2023 [28]",
+          "pmids": [
+            "38099508"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFpEF"
+          },
+          "in_pool_pmids": [
+            "38099508"
+          ]
+        },
+        {
+          "trial_id": "Chieng 2023 [29]",
+          "pmids": [
+            "36868916"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFpEF"
+          },
+          "in_pool_pmids": [
+            "36868916"
+          ]
+        },
+        {
+          "trial_id": "Hunter 2014 [30]",
+          "pmids": [
+            "24382410"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFrEF"
+          },
+          "in_pool_pmids": [
+            "24382410"
+          ]
+        },
+        {
+          "trial_id": "Marrouche 2018 [31]",
+          "pmids": [
+            "29385358"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFrEF"
+          },
+          "in_pool_pmids": [
+            "29385358"
+          ]
+        },
+        {
+          "trial_id": "Prabhu 2017 [32]",
+          "pmids": [
+            "28855115"
+          ],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "hf_phenotype": "HFrEF"
+          },
+          "in_pool_pmids": []
+        },
+        {
+          "trial_id": "Patel 2024 [33]",
+          "pmids": [
+            "39714530"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "hf_phenotype": "HFpEF"
+          },
+          "in_pool_pmids": [
+            "39714530"
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13358839",
+      "pmcid": "PMC13358839",
+      "pmid": "42445148",
+      "doi": "10.3389/fmed.2026.1855676",
+      "title": "Effects of inspiratory muscle training on inspiratory muscle strength and exercise tolerance in patients with COPD: a meta-analysis and systematic review",
+      "journal": "Frontiers in Medicine",
+      "pub_date": "2026-06-29",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13358839.pmids.txt.gz",
+      "primary_subgroup_axis": "comparator_type",
+      "protocol": {
+        "population": "Patients with stable or post-exacerbation chronic obstructive pulmonary disease (COPD), excluding ICU or mechanically ventilated patients",
+        "intervention": "Structured inspiratory muscle training (IMT), standalone or added to pulmonary rehabilitation / exercise training",
+        "comparator": "Sham IMT, background-matched pulmonary rehabilitation / exercise training alone, or usual care / no intervention",
+        "outcome": "Inspiratory muscle strength (PImax/MIP), exercise tolerance (6MWT), and dyspnea",
+        "study_design": "Randomized controlled trials"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": true,
+        "named_axis_values": [
+          "sham",
+          "background-matched",
+          "usual care"
+        ],
+        "implication": "Facets extracted from this protocol text must be treated as declared facets shared across all methods, not blind discovery."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Pulmonary Disease, Chronic Obstructive\"[Mesh] OR COPD OR \"chronic obstructive pulmonary disease\") AND (\"Respiratory Muscles\"[Mesh] OR \"respiratory muscle training\" OR \"inspiratory muscle training\" OR IMT OR \"expiratory muscle training\" OR EMT OR \"ventilatory muscle training\") AND (randomized controlled trial[Publication Type] OR randomized OR randomised OR randomly OR trial) AND (\"1900/01/01\"[dp]:\"2026/03/01\"[dp])"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2026-03-01",
+        "notes": "Reconstructed from illustrative PubMed search string in Section 2.3 (inception to March 1, 2026)."
+      },
+      "pool_stats": {
+        "pool_size": 482,
+        "total_included_trials_all": 13,
+        "trials_with_pubmed_record": 13,
+        "trials_in_pool": 13,
+        "pubmed_recovery_rate": 1.0,
+        "all_trial_recovery_rate": 1.0,
+        "distinct_in_pool_papers": 13,
+        "total_in_pool_trial_paper_links": 13,
+        "in_pool_paper_prevalence": 0.02697
+      },
+      "subgroup_axes": {
+        "comparator_type": {
+          "description": "Exploratory subgroup analysis by comparator condition (sham-controlled vs background-matched PR/ET add-on vs usual care/control)",
+          "pre_specified": false,
+          "axis_type": "exploratory_subgroup",
+          "published_interaction_p": 0.062,
+          "published_interaction_stat": "Meta-regression by comparator type: QM = 5.57, p = 0.062, explaining 37.8% of heterogeneity (sham SMD 0.51 p=0.046; add-on SMD -0.05 p=0.875; usual care SMD 0.78 p=0.059)",
+          "source": "Results (Comparator-based subgroup analysis) & Table 1",
+          "source_sentence": "Meta-regression analysis revealed that comparator type accounted for approximately 37.8% of the observed heterogeneity, with a result approaching statistical significance (QM = 5.57, p = 0.062).",
+          "all_trial_counts": {
+            "background_matched_addon": 5,
+            "sham": 5,
+            "usual_care": 3
+          },
+          "in_pool_trial_counts": {
+            "background_matched_addon": 5,
+            "sham": 5,
+            "usual_care": 3
+          }
+        },
+        "combined_pr_et": {
+          "description": "Whether IMT was combined with pulmonary rehabilitation or exercise training (Yes vs No)",
+          "pre_specified": false,
+          "axis_type": "published_subgroup_analysis",
+          "published_interaction_p": null,
+          "published_interaction_stat": null,
+          "source": "Table 1 (Combined with PR/ET column)",
+          "source_sentence": "Table 1 explicitly stratifies all 13 RCTs on whether IMT was combined with pulmonary rehabilitation/exercise training (Yes vs No).",
+          "all_trial_counts": {
+            "no": 7,
+            "yes": 6
+          },
+          "in_pool_trial_counts": {
+            "no": 7,
+            "yes": 6
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Beaumont 2015 [13]",
+          "pmids": [
+            "26170421"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "background_matched_addon",
+            "combined_pr_et": "yes"
+          },
+          "in_pool_pmids": [
+            "26170421"
+          ]
+        },
+        {
+          "trial_id": "Chuang 2017 [14]",
+          "pmids": [
+            "28382660"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "usual_care",
+            "combined_pr_et": "no"
+          },
+          "in_pool_pmids": [
+            "28382660"
+          ]
+        },
+        {
+          "trial_id": "Langer 2018 [15]",
+          "pmids": [
+            "29543134"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "sham",
+            "combined_pr_et": "no"
+          },
+          "in_pool_pmids": [
+            "29543134"
+          ]
+        },
+        {
+          "trial_id": "Xu 2018 [16]",
+          "pmids": [
+            "30458805"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "sham",
+            "combined_pr_et": "no"
+          },
+          "in_pool_pmids": [
+            "30458805"
+          ]
+        },
+        {
+          "trial_id": "Schultz 2018 [17]",
+          "pmids": [
+            "29371382"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "sham",
+            "combined_pr_et": "yes"
+          },
+          "in_pool_pmids": [
+            "29371382"
+          ]
+        },
+        {
+          "trial_id": "Beaumont 2018 [18]",
+          "pmids": [
+            "29371379"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "background_matched_addon",
+            "combined_pr_et": "yes"
+          },
+          "in_pool_pmids": [
+            "29371379"
+          ]
+        },
+        {
+          "trial_id": "Cutrim 2019 [19]",
+          "pmids": [
+            "30853602"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "usual_care",
+            "combined_pr_et": "no"
+          },
+          "in_pool_pmids": [
+            "30853602"
+          ]
+        },
+        {
+          "trial_id": "Saka 2021 [20]",
+          "pmids": [
+            "34034036"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "sham",
+            "combined_pr_et": "no"
+          },
+          "in_pool_pmids": [
+            "34034036"
+          ]
+        },
+        {
+          "trial_id": "Tounsi 2021 [21]",
+          "pmids": [
+            "34555068"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "background_matched_addon",
+            "combined_pr_et": "yes"
+          },
+          "in_pool_pmids": [
+            "34555068"
+          ]
+        },
+        {
+          "trial_id": "Wu 2024 [22]",
+          "pmids": [
+            "39089392"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "usual_care",
+            "combined_pr_et": "no"
+          },
+          "in_pool_pmids": [
+            "39089392"
+          ]
+        },
+        {
+          "trial_id": "Dosbaba 2025 [23]",
+          "pmids": [
+            "40943858"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "sham",
+            "combined_pr_et": "no"
+          },
+          "in_pool_pmids": [
+            "40943858"
+          ]
+        },
+        {
+          "trial_id": "Elsayed 2026 [24]",
+          "pmids": [
+            "41287032"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "background_matched_addon",
+            "combined_pr_et": "yes"
+          },
+          "in_pool_pmids": [
+            "41287032"
+          ]
+        },
+        {
+          "trial_id": "Huang 2025 [25]",
+          "pmids": [
+            "39774113"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "comparator_type": "background_matched_addon",
+            "combined_pr_et": "yes"
+          },
+          "in_pool_pmids": [
+            "39774113"
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13281054",
+      "pmcid": "PMC13281054",
+      "pmid": "42325316",
+      "doi": "10.3389/fpsyg.2026.1764300",
+      "title": "Art-based interventions and non-motor outcomes in Parkinson's disease: a systematic review and meta-analysis",
+      "journal": "Frontiers in Psychology",
+      "pub_date": "2026-06-05",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13281054.pmids.txt.gz",
+      "primary_subgroup_axis": "art_modality",
+      "protocol": {
+        "population": "Individuals aged >=40 years clinically diagnosed with Parkinson's disease able to stand and walk independently",
+        "intervention": "Art-based interventions (dance, music, theater, and mind-body art/yoga/mindfulness practices)",
+        "comparator": "Usual care, waitlist, or non-art control intervention",
+        "outcome": "Non-motor outcomes including fear of falling (FES), quality of life (PDQ-39/PDQ-8), depression (BDI/HADS), anxiety, and cognition (MoCA)",
+        "study_design": "Randomized controlled trials"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": true,
+        "named_axis_values": [
+          "dance",
+          "music",
+          "theater",
+          "mind-body/yoga/mindfulness"
+        ],
+        "implication": "Facets extracted from this protocol text must be treated as declared facets shared across all methods, not blind discovery."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Parkinson Disease\"[MeSH] OR \"Idiopathic Parkinson's disease\"[Title/Abstract] OR \"Lewy body Parkinson's disease\"[Title/Abstract] OR \"Parkinson's disease\"[Title/Abstract] OR \"Parkinson disease\"[Title/Abstract] OR \"Primary Parkinsonism\"[Title/Abstract] OR \"Paralysis agitans\"[Title/Abstract]) AND (\"Art Therapy\"[MeSH] OR \"Art therapy\"[Title/Abstract] OR \"Art Intervention\"[Title/Abstract] OR \"Art Interventions\"[Title/Abstract] OR Singing[Title/Abstract] OR Dancing[Title/Abstract] OR Painting[Title/Abstract] OR Drawing[Title/Abstract] OR Calligraphy[Title/Abstract] OR Music[Title/Abstract] OR Sing[Title/Abstract] OR Paint[Title/Abstract] OR Draw[Title/Abstract] OR Dance[Title/Abstract] OR Movement[Title/Abstract] OR \"Dance movement\"[Title/Abstract] OR Psychodrama[Title/Abstract] OR Sculpture[Title/Abstract] OR Collage[Title/Abstract] OR Poetry[Title/Abstract] OR Drama[Title/Abstract] OR Theater[Title/Abstract] OR Clay[Title/Abstract] OR \"Visual arts therapy\"[Title/Abstract] OR \"Meditation therapy\"[Title/Abstract] OR Mindfulness[Title/Abstract] OR Yoga[Title/Abstract]) AND (\"Randomized controlled trial\"[Publication Type] OR Trial[Title/Abstract] OR Random*[Title/Abstract]) AND (\"1990/01/01\"[dp]:\"2025/09/30\"[dp])"
+        ],
+        "date_from": "1990-01-01",
+        "date_to": "2025-09-30",
+        "notes": "Reconstructed from Table 1 PubMed search strategy (1990 to September 30, 2025; quote-syntax typos in Table 1 normalized)."
+      },
+      "pool_stats": {
+        "pool_size": 1848,
+        "total_included_trials_all": 22,
+        "trials_with_pubmed_record": 22,
+        "trials_in_pool": 21,
+        "pubmed_recovery_rate": 0.9545,
+        "all_trial_recovery_rate": 0.9545,
+        "distinct_in_pool_papers": 21,
+        "total_in_pool_trial_paper_links": 21,
+        "in_pool_paper_prevalence": 0.01136
+      },
+      "subgroup_axes": {
+        "art_modality": {
+          "description": "Published subgroup analysis by art-based intervention modality (dance vs yoga/mindfulness MBI vs music/combined/theater)",
+          "pre_specified": false,
+          "axis_type": "published_subgroup_analysis",
+          "published_interaction_p": null,
+          "published_interaction_stat": "PDQ-39: dance SMD -0.05 (p=0.579), yoga/mindfulness SMD -0.38 (p=0.026), music SMD -0.82 (p=0.022), theater SMD -0.49 (p=0.281)",
+          "source": "Sections 3.4.1.2, 3.4.2.2, Table 2 & Table 3",
+          "source_sentence": "Subgroup analyses of FES and PDQ-39 outcomes were stratified by art-based intervention types (dance, music, theater, music+dance) alongside yoga and mindfulness (MBIs).",
+          "all_trial_counts": {
+            "dance": 11,
+            "mind_body_mbi": 7,
+            "music_or_theater": 4
+          },
+          "in_pool_trial_counts": {
+            "dance": 10,
+            "mind_body_mbi": 7,
+            "music_or_theater": 4
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Volpe 2013 [54]",
+          "pmids": [
+            "23731986"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "23731986"
+          ]
+        },
+        {
+          "trial_id": "Vitale 2024 [53]",
+          "pmids": [
+            "38929809"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "38929809"
+          ]
+        },
+        {
+          "trial_id": "Shanahan 2017 [50]",
+          "pmids": [
+            "28336345"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "28336345"
+          ]
+        },
+        {
+          "trial_id": "Rios Romenets 2015 [47]",
+          "pmids": [
+            "25847555"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "25847555"
+          ]
+        },
+        {
+          "trial_id": "Rodgers 2019 [48]",
+          "pmids": [
+            "30654854"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "mind_body_mbi"
+          },
+          "in_pool_pmids": [
+            "30654854"
+          ]
+        },
+        {
+          "trial_id": "Pohl 2020 [44]",
+          "pmids": [
+            "32070122"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "music_or_theater"
+          },
+          "in_pool_pmids": [
+            "32070122"
+          ]
+        },
+        {
+          "trial_id": "Solla/Paolo 2019 [43]",
+          "pmids": [
+            "30624952"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "30624952"
+          ]
+        },
+        {
+          "trial_id": "Ni 2016 [41]",
+          "pmids": [
+            "27062960"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "mind_body_mbi"
+          },
+          "in_pool_pmids": [
+            "27062960"
+          ]
+        },
+        {
+          "trial_id": "Modugno 2010 [40]",
+          "pmids": [
+            "21103799"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "music_or_theater"
+          },
+          "in_pool_pmids": [
+            "21103799"
+          ]
+        },
+        {
+          "trial_id": "Michels 2018 [39]",
+          "pmids": [
+            "30219460"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "30219460"
+          ]
+        },
+        {
+          "trial_id": "Lee 2018 [31]",
+          "pmids": [
+            "29650371"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "29650371"
+          ]
+        },
+        {
+          "trial_id": "Kwok 2019 [29]",
+          "pmids": [
+            "30958514"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "mind_body_mbi"
+          },
+          "in_pool_pmids": [
+            "30958514"
+          ]
+        },
+        {
+          "trial_id": "Kwok 2022 [28]",
+          "pmids": [
+            "35460239"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "mind_body_mbi"
+          },
+          "in_pool_pmids": [
+            "35460239"
+          ]
+        },
+        {
+          "trial_id": "Kunkel 2017 [27]",
+          "pmids": [
+            "28933613"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "28933613"
+          ]
+        },
+        {
+          "trial_id": "Haas 2024 [24]",
+          "pmids": [
+            "38056105"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "38056105"
+          ]
+        },
+        {
+          "trial_id": "Frisaldi 2021 [22]",
+          "pmids": [
+            "33743108"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": [
+            "33743108"
+          ]
+        },
+        {
+          "trial_id": "Cheung 2018 [14]",
+          "pmids": [
+            "30377537"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "mind_body_mbi"
+          },
+          "in_pool_pmids": [
+            "30377537"
+          ]
+        },
+        {
+          "trial_id": "Calabro 2019 [11]",
+          "pmids": [
+            "31174570"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "music_or_theater"
+          },
+          "in_pool_pmids": [
+            "31174570"
+          ]
+        },
+        {
+          "trial_id": "Buchwitz 2021 [10]",
+          "pmids": [
+            "34916997"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "mind_body_mbi"
+          },
+          "in_pool_pmids": [
+            "34916997"
+          ]
+        },
+        {
+          "trial_id": "Doshi 2025 [17]",
+          "pmids": [
+            "40697491"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "music_or_theater"
+          },
+          "in_pool_pmids": [
+            "40697491"
+          ]
+        },
+        {
+          "trial_id": "Advocat 2016 [1]",
+          "pmids": [
+            "27608621"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "art_modality": "mind_body_mbi"
+          },
+          "in_pool_pmids": [
+            "27608621"
+          ]
+        },
+        {
+          "trial_id": "Lee 2015 [32]",
+          "pmids": [
+            "25642060"
+          ],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "art_modality": "dance"
+          },
+          "in_pool_pmids": []
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13215817",
+      "pmcid": "PMC13215817",
+      "pmid": "42220379",
+      "doi": "10.3389/fpsyg.2026.1846067",
+      "title": "Exercise as a potent antidepressant intervention in Parkinson's disease: a systematic review and meta-analysis of randomised controlled trials",
+      "journal": "Frontiers in Psychology",
+      "pub_date": "2026-05-14",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13215817.pmids.txt.gz",
+      "primary_subgroup_axis": "intervention_duration",
+      "protocol": {
+        "population": "Adults diagnosed with Parkinson's disease based on validated clinical criteria",
+        "intervention": "Structured exercise interventions (aerobic, resistance, or multicomponent/mind-body exercise)",
+        "comparator": "Non-exercise control group (usual care, waitlist, no intervention, or non-exercise active control such as education/social activity)",
+        "outcome": "Depressive symptoms assessed by validated depression scales (BDI, HADS-D, GDS, MADRS)",
+        "study_design": "Randomized controlled trials"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": false,
+        "named_axis_values": [],
+        "implication": "Protocol text does not name the <=8 weeks vs >8 weeks intervention duration subgroup cutoff."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Parkinson Disease\"[Mesh] OR \"Parkinsonian Disorders\"[Mesh] OR parkinson*[tiab] OR \"parkinson's disease\"[tiab] OR \"idiopathic parkinson*\"[tiab] OR \"paralysis agitans\"[tiab]) AND (\"Exercise\"[Mesh] OR \"Exercise Therapy\"[Mesh] OR \"Physical Therapy Modalities\"[Mesh] OR \"Resistance Training\"[Mesh] OR \"Physical Conditioning, Human\"[Mesh] OR \"Sports\"[Mesh] OR \"Walking\"[Mesh] OR \"Running\"[Mesh] OR \"Yoga\"[Mesh] OR \"Tai Ji\"[Mesh] OR \"Dance Therapy\"[Mesh] OR \"Qigong\"[Mesh] OR \"Physical Fitness\"[Mesh] OR exercise*[tiab] OR \"physical activity\"[tiab] OR \"physical training\"[tiab] OR \"aerobic exercise\"[tiab] OR \"resistance training\"[tiab] OR \"strength training\"[tiab] OR \"balance training\"[tiab] OR \"endurance training\"[tiab] OR walking[tiab] OR running[tiab] OR jogging[tiab] OR cycling[tiab] OR swimming[tiab] OR yoga[tiab] OR \"tai chi\"[tiab] OR qigong[tiab] OR dance[tiab] OR pilates[tiab] OR \"aquatic exercise\"[tiab] OR \"high-intensity interval training\"[tiab] OR HIIT[tiab] OR \"multimodal exercise\"[tiab] OR \"combined exercise\"[tiab] OR \"mind-body exercise\"[tiab] OR \"physical therapy\"[tiab] OR physiotherapy[tiab]) AND (\"Depression\"[Mesh] OR \"Depressive Disorder\"[Mesh] OR \"Depressive Disorder, Major\"[Mesh] OR \"Mood Disorders\"[Mesh] OR depress*[tiab] OR \"depressive symptom*\"[tiab] OR \"mood disorder*\"[tiab] OR \"affective symptom*\"[tiab] OR \"emotional disorder*\"[tiab]) AND (\"1900/01/01\"[dp]:\"2025/12/15\"[dp])"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2025-12-15",
+        "notes": "Reconstructed from exact PubMed search terms in Methods (inception through December 15, 2025). Multi-arm rows (Hashimoto 2015, Moratelli 2025, Tollar 2018a) collapsed into 21 distinct RCTs."
+      },
+      "pool_stats": {
+        "pool_size": 945,
+        "total_included_trials_all": 21,
+        "trials_with_pubmed_record": 20,
+        "trials_in_pool": 20,
+        "pubmed_recovery_rate": 1.0,
+        "all_trial_recovery_rate": 0.9524,
+        "distinct_in_pool_papers": 20,
+        "total_in_pool_trial_paper_links": 20,
+        "in_pool_paper_prevalence": 0.02116
+      },
+      "subgroup_axes": {
+        "intervention_duration": {
+          "description": "Published subgroup analysis by intervention duration (<=8 weeks vs >8 weeks)",
+          "pre_specified": false,
+          "axis_type": "published_subgroup_analysis",
+          "published_interaction_p": null,
+          "published_interaction_stat": "Both durations effective; advantage more pronounced for interventions >8 weeks (Figure 5)",
+          "source": "Section 3.4, Section 4.3 & Figure 5 (Subgroup analysis by intervention duration)",
+          "source_sentence": "Both durations were effective, and the advantage was more evident in interventions lasting > 8 weeks (Figure 5: Subgroup analysis by intervention duration).",
+          "all_trial_counts": {
+            "long_gt_8wk": 12,
+            "short_le_8wk": 9
+          },
+          "in_pool_trial_counts": {
+            "long_gt_8wk": 11,
+            "short_le_8wk": 9
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Altmann 2016 [2]",
+          "pmids": [
+            "27655232"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "27655232"
+          ]
+        },
+        {
+          "trial_id": "Cugusi 2015 [9]",
+          "pmids": [
+            "26484516"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "26484516"
+          ]
+        },
+        {
+          "trial_id": "Dag 2022 [10]",
+          "pmids": [
+            "34499309"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_le_8wk"
+          },
+          "in_pool_pmids": [
+            "34499309"
+          ]
+        },
+        {
+          "trial_id": "Duarte 2023 [12]",
+          "pmids": [
+            "36730266"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "36730266"
+          ]
+        },
+        {
+          "trial_id": "Hashimoto 2015 [22]",
+          "pmids": [
+            "25847558"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "25847558"
+          ]
+        },
+        {
+          "trial_id": "Hortobagyi 2021 [26]",
+          "pmids": [
+            "34867721"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_le_8wk"
+          },
+          "in_pool_pmids": [
+            "34867721"
+          ]
+        },
+        {
+          "trial_id": "Kwok 2019 [34]",
+          "pmids": [
+            "30958514"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_le_8wk"
+          },
+          "in_pool_pmids": [
+            "30958514"
+          ]
+        },
+        {
+          "trial_id": "Kwok 2025 [31]",
+          "pmids": [
+            "40024243"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_le_8wk"
+          },
+          "in_pool_pmids": [
+            "40024243"
+          ]
+        },
+        {
+          "trial_id": "Lee 2015 [38]",
+          "pmids": [
+            "25642060"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_le_8wk"
+          },
+          "in_pool_pmids": [
+            "25642060"
+          ]
+        },
+        {
+          "trial_id": "Lee 2018 [37]",
+          "pmids": [
+            "29650371"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_le_8wk"
+          },
+          "in_pool_pmids": [
+            "29650371"
+          ]
+        },
+        {
+          "trial_id": "Li 2022 [42]",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": []
+        },
+        {
+          "trial_id": "Lima 2019 [44]",
+          "pmids": [
+            "31357229"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "31357229"
+          ]
+        },
+        {
+          "trial_id": "Moon 2020 [48]",
+          "pmids": [
+            "32379638"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "32379638"
+          ]
+        },
+        {
+          "trial_id": "Moratelli 2025 [49]",
+          "pmids": [
+            "40289666"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "40289666"
+          ]
+        },
+        {
+          "trial_id": "Schmitz-Hubsch 2006 [58]",
+          "pmids": [
+            "16229022"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "16229022"
+          ]
+        },
+        {
+          "trial_id": "Solla 2019 [63]",
+          "pmids": [
+            "30624952"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "30624952"
+          ]
+        },
+        {
+          "trial_id": "Tanaka 2009 [69]",
+          "pmids": [
+            "19006643"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "19006643"
+          ]
+        },
+        {
+          "trial_id": "Tollar 2018b [73]",
+          "pmids": [
+            "29886075"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_le_8wk"
+          },
+          "in_pool_pmids": [
+            "29886075"
+          ]
+        },
+        {
+          "trial_id": "Tollar 2018a [72]",
+          "pmids": [
+            "30368495"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_le_8wk"
+          },
+          "in_pool_pmids": [
+            "30368495"
+          ]
+        },
+        {
+          "trial_id": "Vitale 2024 [76]",
+          "pmids": [
+            "38929809"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "long_gt_8wk"
+          },
+          "in_pool_pmids": [
+            "38929809"
+          ]
+        },
+        {
+          "trial_id": "Wu 2021 [77]",
+          "pmids": [
+            "33876562"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "intervention_duration": "short_le_8wk"
+          },
+          "in_pool_pmids": [
+            "33876562"
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13610895",
+      "pmcid": "PMC13610895",
+      "pmid": "42796754",
+      "doi": "10.3390/pathogens15090986",
+      "title": "Efficacy of Potassium-Competitive Acid Blockers Versus Proton Pump Inhibitors in Eradication Regimens for Clarithromycin-Resistant Helicobacter pylori: A Systematic Review and Meta-Analysis",
+      "journal": "Pathogens",
+      "pub_date": "2026-09-17",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13610895.pmids.txt.gz",
+      "primary_subgroup_axis": "pcab_agent",
+      "protocol": {
+        "population": "Adult patients with confirmed Helicobacter pylori infection and documented clarithromycin-resistant strains",
+        "intervention": "Potassium-competitive acid blocker (P-CAB)-based eradication regimen (vonoprazan, tegoprazan, or keverprazan)",
+        "comparator": "Proton pump inhibitor (PPI)-based comparator regimen (for comparative studies) or single-arm P-CAB cohorts",
+        "outcome": "Clarithromycin-resistant H. pylori eradication rate (risk ratio for comparative studies; single-arm proportion for cohorts)",
+        "study_design": "Randomized controlled trials and observational comparative or single-arm cohort studies"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": true,
+        "named_axis_values": [
+          "vonoprazan",
+          "tegoprazan",
+          "keverprazan"
+        ],
+        "implication": "Facets extracted from this protocol text must be treated as declared facets shared across all methods, not blind discovery."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Helicobacter pylori\"[MeSH] OR \"Helicobacter pylori\" OR \"H. pylori\") AND (\"potassium-competitive acid blocker\" OR \"potassium competitive acid blocker\" OR \"P-CAB\" OR \"PCAB\" OR \"vonoprazan\" OR \"tegoprazan\" OR \"keverprazan\" OR \"fexuprazan\" OR \"revaprazan\") AND (\"clarithromycin\"[MeSH] OR \"clarithromycin\" OR \"clarithromycin resistance\" OR \"clarithromycin-resistant\" OR \"23S rRNA\" OR \"A2142G\" OR \"A2143G\" OR \"susceptibility\") AND (\"eradication\" OR \"eradication therapy\" OR \"treatment success\" OR \"treatment failure\") AND (\"2015/02/01\"[dp]:\"2026/03/31\"[dp])"
+        ],
+        "date_from": "2015-02-01",
+        "date_to": "2026-03-31",
+        "notes": "Reconstructed from published key PubMed query in Section 2.1 (1 February 2015 to 31 March 2026). All 20 unique studies across Table 1 (12 comparative) and Table 2 (8 additional non-comparative cohorts; Song 2024 deduplicated across both tables) included."
+      },
+      "pool_stats": {
+        "pool_size": 264,
+        "total_included_trials_all": 20,
+        "trials_with_pubmed_record": 20,
+        "trials_in_pool": 20,
+        "pubmed_recovery_rate": 1.0,
+        "all_trial_recovery_rate": 1.0,
+        "distinct_in_pool_papers": 20,
+        "total_in_pool_trial_paper_links": 20,
+        "in_pool_paper_prevalence": 0.07576
+      },
+      "subgroup_axes": {
+        "pcab_agent": {
+          "description": "Subgroup analysis according to P-CAB agent (vonoprazan vs tegoprazan vs keverprazan [rare <3 arm])",
+          "pre_specified": false,
+          "axis_type": "published_subgroup_analysis",
+          "published_interaction_p": null,
+          "published_interaction_stat": "Comparative RR: vonoprazan 1.78 (1.55-2.04, I2=82%, k=6) vs tegoprazan 1.26 (1.04-1.54, I2=41%, k=5); keverprazan k=1",
+          "source": "Section 3.3.3 Subgroup Analysis According to the P-CAB Agent, Table 1, Table 2 & Table 3",
+          "source_sentence": "Section 3.3.3 Subgroup Analysis According to the P-CAB Agent: Vonoprazan-based regimens RR 1.78 (95% CI 1.55-2.04; p < 0.00001) vs tegoprazan-based regimens RR 1.26 (95% CI 1.04-1.54; p = 0.03); Table 3 also lists keverprazan (k = 1).",
+          "all_trial_counts": {
+            "keverprazan": 1,
+            "tegoprazan": 7,
+            "vonoprazan": 12
+          },
+          "in_pool_trial_counts": {
+            "keverprazan": 1,
+            "tegoprazan": 7,
+            "vonoprazan": 12
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Murakami 2016 [26]",
+          "pmids": [
+            "26935876"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "26935876"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.71784,
+            "se": 0.123445,
+            "n_participants": 215,
+            "events_int": 82,
+            "n_int": 100,
+            "events_ctrl": 46,
+            "n_ctrl": 115
+          }
+        },
+        {
+          "trial_id": "Noda 2016 [27]",
+          "pmids": [
+            "27689190"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "27689190"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.485508,
+            "se": 0.265327,
+            "n_participants": 45,
+            "events_int": 28,
+            "n_int": 32,
+            "events_ctrl": 7,
+            "n_ctrl": 13
+          }
+        },
+        {
+          "trial_id": "Matsumoto 2016 [28]",
+          "pmids": [
+            "27659671"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "27659671"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.637856,
+            "se": 0.148876,
+            "n_participants": 143,
+            "events_int": 35,
+            "n_int": 46,
+            "events_ctrl": 39,
+            "n_ctrl": 97
+          }
+        },
+        {
+          "trial_id": "Kim 2021 [29]",
+          "pmids": [
+            "34296548"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "tegoprazan"
+          },
+          "in_pool_pmids": [
+            "34296548"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 2.072061,
+            "se": 1.44801,
+            "n_participants": 30,
+            "events_int": 4,
+            "n_int": 16,
+            "events_ctrl": 0,
+            "n_ctrl": 14
+          }
+        },
+        {
+          "trial_id": "Ang 2022 [30]",
+          "pmids": [
+            "35665947"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "35665947"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.068208,
+            "se": 0.216035,
+            "n_participants": 31,
+            "events_int": 10,
+            "n_int": 14,
+            "events_ctrl": 13,
+            "n_ctrl": 17
+          }
+        },
+        {
+          "trial_id": "Choi 2022 [18]",
+          "pmids": [
+            "35791797"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "tegoprazan"
+          },
+          "in_pool_pmids": [
+            "35791797"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": -0.993252,
+            "se": 1.05935,
+            "n_participants": 19,
+            "events_int": 1,
+            "n_int": 9,
+            "events_ctrl": 3,
+            "n_ctrl": 10
+          }
+        },
+        {
+          "trial_id": "Chey 2022 [21]",
+          "pmids": [
+            "35679950"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "35679950"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.747268,
+            "se": 0.18257,
+            "n_participants": 201,
+            "events_int": 87,
+            "n_int": 129,
+            "events_ctrl": 23,
+            "n_ctrl": 72
+          }
+        },
+        {
+          "trial_id": "Wang 2023 [31]",
+          "pmids": [
+            "37664169"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "37664169"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.165574,
+            "se": 0.09978,
+            "n_participants": 53,
+            "events_int": 25,
+            "n_int": 26,
+            "events_ctrl": 22,
+            "n_ctrl": 27
+          }
+        },
+        {
+          "trial_id": "Tan 2024 [32]",
+          "pmids": [
+            "39293772"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "keverprazan"
+          },
+          "in_pool_pmids": [
+            "39293772"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.080628,
+            "se": 0.061161,
+            "n_participants": 271,
+            "events_int": 121,
+            "n_int": 145,
+            "events_ctrl": 97,
+            "n_ctrl": 126
+          }
+        },
+        {
+          "trial_id": "Song 2024 [33]",
+          "pmids": [
+            "40502834"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "tegoprazan"
+          },
+          "in_pool_pmids": [
+            "40502834"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.798508,
+            "se": 0.647645,
+            "n_participants": 26,
+            "events_int": 10,
+            "n_int": 18,
+            "events_ctrl": 2,
+            "n_ctrl": 8
+          }
+        },
+        {
+          "trial_id": "Song 2025 [34]",
+          "pmids": [
+            "40846665"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "tegoprazan"
+          },
+          "in_pool_pmids": [
+            "40846665"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.094626,
+            "se": 0.062452,
+            "n_participants": 78,
+            "events_int": 34,
+            "n_int": 35,
+            "events_ctrl": 38,
+            "n_ctrl": 43
+          }
+        },
+        {
+          "trial_id": "Park 2026 [35]",
+          "pmids": [
+            "41531249"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "tegoprazan"
+          },
+          "in_pool_pmids": [
+            "41531249"
+          ],
+          "primary_outcome": {
+            "effect_measure": "log_rr",
+            "effect": 0.333412,
+            "se": 0.271764,
+            "n_participants": 80,
+            "events_int": 27,
+            "n_int": 51,
+            "events_ctrl": 11,
+            "n_ctrl": 29
+          }
+        },
+        {
+          "trial_id": "Sue 2017 [36]",
+          "pmids": [
+            "28566587"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "28566587"
+          ]
+        },
+        {
+          "trial_id": "Sue 2018 [37]",
+          "pmids": [
+            "29271026"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "29271026"
+          ]
+        },
+        {
+          "trial_id": "Suzuki 2020 [38]",
+          "pmids": [
+            "31915235"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "31915235"
+          ]
+        },
+        {
+          "trial_id": "Adachi 2023 [39]",
+          "pmids": [
+            "36631092"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "36631092"
+          ]
+        },
+        {
+          "trial_id": "Kwon 2023 [40]",
+          "pmids": [
+            "37369525"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "tegoprazan"
+          },
+          "in_pool_pmids": [
+            "37369525"
+          ]
+        },
+        {
+          "trial_id": "Sue 2023 [41]",
+          "pmids": [
+            "37685510"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "37685510"
+          ]
+        },
+        {
+          "trial_id": "Cho 2025 [42]",
+          "pmids": [
+            "41156866"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "tegoprazan"
+          },
+          "in_pool_pmids": [
+            "41156866"
+          ]
+        },
+        {
+          "trial_id": "Murata 2026 [22]",
+          "pmids": [
+            "41694406"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "pcab_agent": "vonoprazan"
+          },
+          "in_pool_pmids": [
+            "41694406"
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "PMC13817145",
+      "pmcid": "PMC13817145",
+      "pmid": "43115257",
+      "doi": "10.3389/fpubh.2026.1948809",
+      "title": "Heart rate variability changes following exercise interventions in children and adolescents with overweight or obesity: a systematic review and meta-analysis",
+      "journal": "Frontiers in Public Health",
+      "pub_date": "2026-11-16",
+      "license": "CC-BY-4.0",
+      "temporal_split": "post_cutoff",
+      "eval_split": "test_2026_untouched",
+      "pool_pmids_file": "pools/PMC13817145.pmids.txt.gz",
+      "primary_subgroup_axis": "weekly_frequency",
+      "protocol": {
+        "population": "Children and adolescents with overweight or obesity",
+        "intervention": "Structured exercise interventions (aerobic, resistance, interval, or multicomponent/game-based training)",
+        "comparator": "Pre-post within-arm change (and controlled trial comparators in sensitivity analyses)",
+        "outcome": "Resting heart rate variability (HRV) indices (RMSSD, SDNN, pNN50, HF, LF, LF/HF)",
+        "study_design": "Randomized controlled trials, non-randomized controlled trials, and quasi-experimental intervention studies"
+      },
+      "protocol_disclosure": {
+        "source": "extracted_from_finished_review_methods",
+        "names_primary_axis_values": false,
+        "named_axis_values": [],
+        "implication": "Protocol text does not name the 2-3 vs >=4 sessions/week weekly frequency subgroup cutoff."
+      },
+      "pubmed_query": {
+        "query_chunks": [
+          "(\"Exercise\"[MeSH Terms] OR \"Exercise Therapy\"[MeSH Terms] OR \"Sports\"[MeSH Terms] OR exercise*[tiab] OR \"physical activit*\"[tiab] OR training[tiab] OR \"exercise intervention*\"[tiab] OR \"exercise program*\"[tiab] OR \"aerobic training\"[tiab] OR \"aerobic exercise\"[tiab] OR \"resistance training\"[tiab] OR \"resistance exercise\"[tiab] OR \"strength training\"[tiab] OR \"interval training\"[tiab] OR HIIT[tiab] OR \"high-intensity interval training\"[tiab] OR MICT[tiab] OR \"moderate-intensity continuous training\"[tiab] OR walking[tiab] OR running[tiab] OR cycling[tiab] OR sport*[tiab] OR \"game-based exercise\"[tiab] OR exergam*[tiab]) AND (\"Obesity\"[MeSH Terms] OR \"Overweight\"[MeSH Terms] OR \"Body Mass Index\"[MeSH Terms] OR obes*[tiab] OR overweight[tiab] OR \"over weight\"[tiab] OR adipos*[tiab] OR \"excess weight\"[tiab] OR BMI[tiab] OR \"body mass index\"[tiab]) AND (\"Autonomic Nervous System\"[MeSH Terms] OR \"Heart Rate Variability\"[MeSH Terms] OR \"Sympathetic Nervous System\"[MeSH Terms] OR \"Parasympathetic Nervous System\"[MeSH Terms] OR autonomic[tiab] OR \"autonomic function\"[tiab] OR \"autonomic regulation\"[tiab] OR \"autonomic nervous system\"[tiab] OR \"cardiac autonomic\"[tiab] OR \"cardiac autonomic function\"[tiab] OR \"heart rate variab*\"[tiab] OR HRV[tiab] OR \"sympathovagal balance\"[tiab] OR \"vagal tone\"[tiab] OR \"parasympathetic activ*\"[tiab] OR \"sympathetic activ*\"[tiab] OR RMSSD[tiab] OR SDNN[tiab] OR pNN50[tiab] OR \"LF/HF\"[tiab] OR \"HF power\"[tiab] OR \"LF power\"[tiab]) AND (\"Child\"[MeSH Terms] OR \"Adolescent\"[MeSH Terms] OR child*[tiab] OR adolescen*[tiab] OR youth*[tiab] OR teen*[tiab] OR pediatric*[tiab] OR paediatric*[tiab] OR boy[tiab] OR boys[tiab] OR girl[tiab] OR girls[tiab] OR schoolchild*[tiab] OR \"school-age*\"[tiab] OR juvenile*[tiab]) AND (\"1900/01/01\"[dp]:\"2026/03/20\"[dp])"
+        ],
+        "date_from": "1900-01-01",
+        "date_to": "2026-03-20",
+        "notes": "Reconstructed from Table 1 PubMed search strategy (inception through March 20, 2026). Multi-arm rows (Farah, Hamila, Su, Trivino) collapsed into 11 distinct trials."
+      },
+      "pool_stats": {
+        "pool_size": 259,
+        "total_included_trials_all": 11,
+        "trials_with_pubmed_record": 10,
+        "trials_in_pool": 10,
+        "pubmed_recovery_rate": 1.0,
+        "all_trial_recovery_rate": 0.9091,
+        "distinct_in_pool_papers": 10,
+        "total_in_pool_trial_paper_links": 10,
+        "in_pool_paper_prevalence": 0.03861
+      },
+      "subgroup_axes": {
+        "weekly_frequency": {
+          "description": "Predefined exploratory subgroup analysis by weekly exercise frequency (low: 2-3 sessions/week vs high: >=4 sessions/week)",
+          "pre_specified": true,
+          "axis_type": "exploratory_subgroup",
+          "published_interaction_p": null,
+          "published_interaction_stat": "RMSSD: low frequency (2-3/wk) g = 0.322 (p=0.004) vs high frequency (>=4/wk) g = 0.448 (p=0.007); authors explicitly note no formal between-subgroup interaction tests were run",
+          "source": "Methods (predefined exploratory subgroups), Table 2 & Table 3",
+          "source_sentence": "Subgroup analyses were used to explore possible causes of heterogeneity based on the predefined classifications of exercise type, exercise intensity, weekly frequency, total intervention duration, and session duration. Formal tests of subgroup differences were not performed.",
+          "all_trial_counts": {
+            "high_ge_4_per_wk": 5,
+            "low_2_3_per_wk": 6
+          },
+          "in_pool_trial_counts": {
+            "high_ge_4_per_wk": 5,
+            "low_2_3_per_wk": 5
+          }
+        }
+      },
+      "trials": [
+        {
+          "trial_id": "Chen 2016 [23]",
+          "pmids": [
+            "27454114"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "high_ge_4_per_wk"
+          },
+          "in_pool_pmids": [
+            "27454114"
+          ]
+        },
+        {
+          "trial_id": "Costa 2026 [24]",
+          "pmids": [
+            "41638193"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "low_2_3_per_wk"
+          },
+          "in_pool_pmids": [
+            "41638193"
+          ]
+        },
+        {
+          "trial_id": "Farah 2014 [25]",
+          "pmids": [
+            "23447453"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "low_2_3_per_wk"
+          },
+          "in_pool_pmids": [
+            "23447453"
+          ]
+        },
+        {
+          "trial_id": "Farinatti 2016 [26]",
+          "pmids": [
+            "26820100"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "low_2_3_per_wk"
+          },
+          "in_pool_pmids": [
+            "26820100"
+          ]
+        },
+        {
+          "trial_id": "Gutin 1997 [27]",
+          "pmids": [
+            "9202616"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "high_ge_4_per_wk"
+          },
+          "in_pool_pmids": [
+            "9202616"
+          ]
+        },
+        {
+          "trial_id": "Gutin 2000 [28]",
+          "pmids": [
+            "10678254"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "high_ge_4_per_wk"
+          },
+          "in_pool_pmids": [
+            "10678254"
+          ]
+        },
+        {
+          "trial_id": "Hamila 2018 [29]",
+          "pmids": [],
+          "in_pubmed_pool": false,
+          "subgroups": {
+            "weekly_frequency": "low_2_3_per_wk"
+          },
+          "in_pool_pmids": []
+        },
+        {
+          "trial_id": "Huang 2019 [30]",
+          "pmids": [
+            "31802923"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "high_ge_4_per_wk"
+          },
+          "in_pool_pmids": [
+            "31802923"
+          ]
+        },
+        {
+          "trial_id": "Li 2022 [31]",
+          "pmids": [
+            "35720911"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "high_ge_4_per_wk"
+          },
+          "in_pool_pmids": [
+            "35720911"
+          ]
+        },
+        {
+          "trial_id": "Su 2024 [32]",
+          "pmids": [
+            "39500636"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "low_2_3_per_wk"
+          },
+          "in_pool_pmids": [
+            "39500636"
+          ]
+        },
+        {
+          "trial_id": "Trivino 2025 [33]",
+          "pmids": [
+            "40531756"
+          ],
+          "in_pubmed_pool": true,
+          "subgroups": {
+            "weekly_frequency": "low_2_3_per_wk"
+          },
+          "in_pool_pmids": [
+            "40531756"
+          ]
+        }
+      ]
     }
   ],
-  "benchmark_version": "1.1-xml-audited",
+  "benchmark_version": "1.2-test-expanded",
   "status": "candidate_under_audit",
   "split_protocol": {
     "dev_6_probed": [
@@ -10066,6 +13220,19 @@
       "PMC13812938",
       "PMC13833929"
     ],
-    "note": "Six reviews probed with flash_lite are designated as Dev; 14 reviews are unseen by any LLM (TF-IDF baseline diagnostics were previously run on all 20). Plan: add 10-12 fresh 2026 CC-BY reviews to Test before locking the single-shot 2x2 Go/No-Go run."
+    "test_2026_untouched": [
+      "PMC13215817",
+      "PMC13233350",
+      "PMC13259657",
+      "PMC13281054",
+      "PMC13358839",
+      "PMC13512540",
+      "PMC13610895",
+      "PMC13793176",
+      "PMC13806644",
+      "PMC13817145",
+      "PMC13846325"
+    ],
+    "note": "Six reviews probed with flash_lite are designated as Dev (dev_6_probed); 14 original reviews are unseen by any LLM (test_14_unseen_by_llm; TF-IDF diagnostics were previously run on all original 20); 11 newly curated 2026 CC-BY-4.0 reviews (test_2026_untouched) have NEVER been touched by either TF-IDF or any LLM. Total Test split = 25 reviews (16 post-cutoff 2026 reviews), reserved strictly for the single-shot 2x2 Go/No-Go run."
   }
 }

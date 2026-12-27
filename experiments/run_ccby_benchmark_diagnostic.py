@@ -128,18 +128,28 @@ def main() -> None:
     parser.add_argument("--rates", type=float, nargs="+", default=[0.05, 0.10])
     parser.add_argument("--fixed-ks", type=int, nargs="+", default=[25, 50, 100])
     parser.add_argument("--batch-size", type=int, default=20)
+    parser.add_argument(
+        "--include-untouched-test",
+        action="store_true",
+        help="Include eval_split=='test_2026_untouched' reviews (off by default to prevent peeking on held-out 2026 Test).",
+    )
     args = parser.parse_args()
 
     manifest = load_benchmark_manifest(args.benchmark_dir / "manifest.json")
     cache = json.loads(args.cache_file.read_text(encoding="utf-8"))
+    active_reviews = [
+        rev
+        for rev in manifest["reviews"]
+        if args.include_untouched_test or rev.get("eval_split") != "test_2026_untouched"
+    ]
 
     print("========================================================================================")
-    print(f"CC-BY-4.0 BENCHMARK DIAGNOSTIC ({len(manifest['reviews'])} REVIEWS, {args.n_seeds} SEEDS/REVIEW)")
+    print(f"CC-BY-4.0 BENCHMARK DIAGNOSTIC ({len(active_reviews)} REVIEWS, {args.n_seeds} SEEDS/REVIEW)")
     print("========================================================================================\n")
 
     per_review_results: List[dict] = []
 
-    for rev in manifest["reviews"]:
+    for rev in active_reviews:
         rid = rev["review_id"]
         axis = rev["primary_subgroup_axis"]
         pool_pmids = load_pool_pmids(args.benchmark_dir / rev["pool_pmids_file"])

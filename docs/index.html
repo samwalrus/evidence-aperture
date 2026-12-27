@@ -438,16 +438,16 @@
         <div class="stat-label">Unified primary Go metric: <strong>trial-level mean stratum recall (&ge;3 trials)</strong> averaged over <code>K=25, 50, 100</code> (plus <strong>&alpha;-nDCG</strong> &amp; <strong>rU<sub>q*,&gamma;</sub></strong> curves).</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num indigo">20 CC-BY Reviews</div>
-        <div class="stat-label">Candidate benchmark (<code>v1.1-xml-audited</code>): 33,310 PubMed records, 496/540 PubMed trials (496/583 all), <strong>677/677 XML-verified links</strong>.</div>
+        <div class="stat-num indigo">31 CC-BY Reviews</div>
+        <div class="stat-label">Expanded benchmark (<code>v1.2-test-expanded</code>): 6 Dev / <strong>25 Test (16 post-cutoff)</strong>, 43,596 records, 660/709 PubMed trials, <strong>843/843 XML-verified links</strong>.</div>
       </div>
       <div class="stat-card">
         <div class="stat-num amber">21 / 21 Tests</div>
-        <div class="stat-label">Verified: <code>rAUC</code> identity, bounded scoring, yield throttle, FDR audit, standalone NCBI XML parser, strict zero-missing evaluator, &amp; manifest invariants.</div>
+        <div class="stat-label">Verified: <code>rAUC</code> identity, bounded scoring, yield throttle, FDR audit, standalone NCBI XML parser, strict zero-missing evaluator, &amp; 31-review invariants.</div>
       </div>
       <div class="stat-card">
         <div class="stat-num rose">Not Yet Beating Greedy</div>
-        <div class="stat-label">Algorithm tuning paused. Next: expand Test (+10&ndash;12 2026 reviews), Dev-only stronger-ranker check, then 2&times;2 vs. plain turn-taking.</div>
+        <div class="stat-label">Algorithm tuning paused. Next: Dev-only stronger-ranker &amp; multi-pass check (6 Dev), then single-shot 2&times;2 on Test (25 reviews) vs. plain turn-taking.</div>
       </div>
     </div>
   </div>
@@ -797,14 +797,14 @@
 <!-- Section 5: Honest Benchmarks -->
 <section id="benchmarks">
   <div class="container">
-    <h2>5. Honest Benchmarks (Candidate 20-Review CC-BY v1.1 + Dev-6 LLM Probe + CLEF + Synthetic + SYNERGY+)</h2>
+    <h2>5. Honest Benchmarks (31-Review CC-BY v1.2 + Dev-6 LLM Probe + CLEF + Synthetic + SYNERGY+)</h2>
     <p class="sec-lead">
-      Because <code>0 / 38</code> CLEF TAR 2019 Cochrane reviews are strictly <code>CC-BY</code>, we built and XML-audited <strong><code>ccby_v1</code> (<code>v1.1-xml-audited</code>, candidate under audit)</strong>&mdash;20 strictly <code>CC-BY-4.0</code> clinical reviews (<code>6 Dev</code> / <code>14 LLM-unseen Test</code>; 33,310 PubMed records; 496/540 PubMed trials, 496/583 all trials; 677/677 XML-verified links)&mdash;alongside our Dev-6 single-pass <code>flash_lite</code> probe, synthetic checks, and SYNERGY+ status.
+      Because <code>0 / 38</code> CLEF TAR 2019 Cochrane reviews are strictly <code>CC-BY</code>, we built and XML-audited <strong><code>ccby_v1</code> (<code>v1.2-test-expanded</code>, candidate under audit)</strong>&mdash;31 strictly <code>CC-BY-4.0</code> clinical reviews (<code>6 Dev</code> / <code>14 LLM-unseen Test</code> / <strong><code>11 completely untouched 2026 Test</code></strong>; 43,596 PubMed records; 660/709 PubMed trials, 660/757 all trials; 843/843 XML-verified links)&mdash;alongside our Dev-6 single-pass <code>flash_lite</code> probe, synthetic checks, and SYNERGY+ status.
     </p>
 
     <div class="card">
       <div class="tabs" id="benchTabs">
-        <button class="tab active" data-bench="ccby20">20-Review CC-BY v1.1 (Audited)</button>
+        <button class="tab active" data-bench="ccby20">31-Review CC-BY v1.2 (20-Rev Diag)</button>
         <button class="tab" data-bench="llm">Dev-6 Single-Pass LLM Probe</button>
         <button class="tab" data-bench="clef5">5-Review CLEF Kill Test</button>
         <button class="tab" data-bench="synth">40 Fresh Synthetic Seeds</button>
@@ -826,22 +826,22 @@
 
     <div class="grid-3">
       <div class="phase-card done">
-        <span class="badge emerald">Done &middot; XML Answer-Key Repair &amp; Provenance Cleanup</span>
-        <h3>Candidate <code>ccby_v1.1</code> Audited</h3>
+        <span class="badge emerald">Done &middot; XML Audit &amp; 2026 Test Expansion</span>
+        <h3><code>ccby_v1.2</code> (31 Reviews &middot; 6 Dev / 25 Test)</h3>
         <ul>
-          <li>Repaired all 20 reviews directly against source Europe PMC CC-BY-4.0 JATS XMLs (<strong>677 / 677 verified links, 0 unverified</strong> via <code>verify_ccby_against_xml.py</code>; exact search date windows; typed published evidence strata with source sentences; <code>21 / 21</code> tests passing).</li>
+          <li>Repaired all 20 original reviews and curated <strong>11 brand-new strictly CC-BY-4.0 2026 Test reviews</strong> directly from source JATS XMLs (<strong>843 / 843 verified links, 0 unverified</strong> via <code>verify_ccby_against_xml.py</code>; <code>21 / 21</code> tests passing).</li>
           <li>Replaced hardcoded paths with standalone NCBI E-utilities fetcher; committed Dev-6 PMID-only score maps (<code>dev_flash_lite_scores/</code>) and upgraded <code>run_llm_ranker.py</code> to shuffled multi-pass scoring with zero-missing enforcement.</li>
-          <li>Designated the 6 probed reviews as <code>Dev</code> and kept the remaining 14 untouched by LLMs as <code>Test</code>.</li>
+          <li>Split locked: <code>6 Dev</code> (<code>dev_6_probed</code>), <code>14 Test</code> unseen by LLMs, and <strong><code>11 Test-2026-Untouched</code></strong> (zero TF-IDF or LLM runs) = <strong>25 Test reviews (16 post-cutoff)</strong>.</li>
         </ul>
       </div>
 
       <div class="phase-card next">
-        <span class="badge amber">Next &middot; Expand Test, Dev Ranker Check, &amp; Single-Shot 2&times;2</span>
+        <span class="badge amber">Next &middot; Dev Ranker Check &amp; Single-Shot 2&times;2</span>
         <h3>Strong Ranker + Interleaving vs. Plain Turn-Taking</h3>
         <ul>
-          <li><strong>Step 1 (Expand Test):</strong> Add <strong>10&ndash;12 fresh 2026 strictly CC-BY reviews</strong> to Test under the XML-verified pipeline so the post-cutoff split (~15&ndash;17 reviews) has real power.</li>
-          <li><strong>Step 2 (Dev-only ranker check):</strong> Test shuffled multi-pass averaging and stronger/reranked Stage 1 models on the <strong>6 Dev reviews only</strong>.</li>
-          <li><strong>Step 3 (Equalized 2&times;2 on Test):</strong> Same seeds, exclusions, and feedback in every cell; compare <strong>Strong ranker alone</strong>, <strong>plain turn-taking over declared facets</strong>, <strong>one LLM query per facet + turn-taking</strong>, <code>xQuAD</code>, and Aperture.</li>
+          <li><strong>Step 1 (Dev-only ranker check):</strong> Test shuffled multi-pass averaging (<code>--n-passes 3</code>) and stronger/reranked Stage 1 models on the <strong>6 Dev reviews only</strong>.</li>
+          <li><strong>Step 2 (Equalized 2&times;2 on 25-review Test):</strong> Same seeds, exclusions, and feedback in every cell; compare <strong>Strong ranker alone</strong>, <strong>plain turn-taking over declared facets</strong>, <strong>one LLM query per facet + turn-taking</strong>, <code>xQuAD</code>, and Aperture.</li>
+          <li><strong>Power &amp; safety:</strong> Report all 25 Test reviews, the 16 post-cutoff reviews, and formal pre-specified subgroup axes separately.</li>
         </ul>
       </div>
 
@@ -1119,10 +1119,10 @@ updateRuLab();
 // ==================== 3. Honest Benchmarks Tabs ====================
 const BENCH_VIEWS = {
   ccby20: `
-    <span class="badge emerald">Candidate Benchmark Under Audit (v1.1-xml-audited) &middot; 20 Strictly CC-BY-4.0 Reviews (6 Dev / 14 LLM-Unseen Test &middot; 33,310 PubMed Records &middot; 496/540 PubMed Trials, 496/583 All)</span>
-    <h3><code>benchmarks/ccby_v1/</code>: XML-Verified TF-IDF Diagnostic (10 Seeds/Review; 33,250 Retrieved: 29,810 w/ Abstract, 3,440 w/o)</h3>
+    <span class="badge emerald">Expanded Benchmark (v1.2-test-expanded) &middot; 31 Strictly CC-BY-4.0 Reviews (6 Dev / 14 LLM-Unseen Test / 11 Untouched 2026 Test &middot; 43,596 Records &middot; 660/709 PubMed Trials, 660/757 All)</span>
+    <h3><code>benchmarks/ccby_v1/</code>: Original 20-Review TF-IDF Diagnostic (11 Newly Added 2026 Test Reviews Kept 100% Untouched)</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      Every review passes automated validation (<code>21/21 pytest</code>) and XML cross-checking (<code>677/677</code> links verified, <code>0</code> unverified via <code>verify_ccby_against_xml.py</code>): strictly <code>CC-BY-4.0</code>, zero redistributed abstracts, exact search date windows, and typed published evidence strata (3 formal pre-specified subgroup axes with interaction <em>p</em>-values, 3 exploratory, 3 published subgroup analyses, 1 methodological stratification, 10 treatment-arm strata). <strong>Confound note:</strong> <code>pre_cutoff</code> is 10/10 Cochrane (median N=1,720) while <code>post_cutoff</code> is 1 Cochrane + 9 non-Cochrane (median N=997), so percentage-budget pre/post contrasts reflect pool size rather than memorization (at fixed K=50, 55.3% vs 50.2%).
+      All 31 reviews pass automated validation (<code>21/21 pytest</code>) and XML cross-checking (<code>843/843</code> links verified, <code>0</code> unverified via <code>verify_ccby_against_xml.py</code>): strictly <code>CC-BY-4.0</code>, zero redistributed abstracts, exact search date windows, and typed published evidence strata (4 formal pre-specified subgroup axes with interaction/moderation tests, 5 exploratory, 10 published subgroup analyses, 1 methodological stratification, 11 treatment-arm strata; 2/31 with exact XML 2&times;2 outcome data). The <strong>11 newly added 2026 Test reviews</strong> (<code>test_2026_untouched</code>; 10,286 pool records, median N=1,002; 164/169 PubMed trials = 97.0%) have <strong>zero TF-IDF or LLM runs</strong>; the table below summarizes the 20 previously diagnosed reviews (33,250 retrieved: 29,810 w/ abstract, 3,440 w/o).
     </p>
     <div class="table-wrap">
       <table>
@@ -1151,7 +1151,7 @@ const BENCH_VIEWS = {
       </table>
     </div>
     <div class="callout amber" style="margin-top:12px;">
-      <strong>Protocol leakage disclosure:</strong> Protocol PICOS strings were written from finished reviews and name primary-axis values in 16/20 reviews (logged in <code>manifest.json</code>). Facets derived from them are therefore <strong>declared facets shared across all methods</strong>, not blind discovery.
+      <strong>Protocol leakage disclosure:</strong> Protocol PICOS strings were written from finished reviews and name primary-axis values in 22/31 reviews (9/31 do not; logged in <code>manifest.json</code>). Facets derived from them are therefore <strong>declared facets shared across all methods</strong>, not blind discovery.
     </div>
   `,
   llm: `

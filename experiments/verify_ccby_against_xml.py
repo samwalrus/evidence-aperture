@@ -35,12 +35,21 @@ def _norm_study_id(s: str) -> str:
 
 
 def _fetch_epmc_xml(pmcid: str, dest: pathlib.Path) -> pathlib.Path:
-    url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(url, headers={"User-Agent": "evidence-aperture/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        dest.write_bytes(resp.read())
-    return dest
+    urls = [
+        f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML",
+        f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={pmcid}&retmode=xml",
+    ]
+    last_err: Optional[Exception] = None
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "evidence-aperture/1.2"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                dest.write_bytes(resp.read())
+            return dest
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"Failed to fetch JATS XML for {pmcid}: {last_err}")
 
 
 def _resolve_xml(pmcid: str, xml_dirs: List[pathlib.Path], download_dir: Optional[pathlib.Path]) -> pathlib.Path:
@@ -144,12 +153,13 @@ def main() -> None:
                 bib_by_num[str(idx)] = r
             for tr in rev["trials"]:
                 tid = tr["trial_id"]
-                m_num = re.search(r"\[(\d+)\]", tid)
-                ref_num = m_num.group(1) if m_num else None
+                m_nums = re.search(r"\[(\d+(?:\s*,\s*\d+)*)\]", tid)
+                ref_nums = [x.strip() for x in m_nums.group(1).split(",")] if m_nums else []
+                target_refs = [bib_by_num[n] for n in ref_nums if n in bib_by_num]
                 for p in tr.get("in_pool_pmids", [x for x in tr["pmids"] if str(x) in pool]):
                     rec = cache.get(str(p), {})
-                    if ref_num and ref_num in bib_by_num:
-                        ok = _ref_matches_pubmed_rec(bib_by_num[ref_num], str(p), rec)
+                    if target_refs:
+                        ok = any(_ref_matches_pubmed_rec(r, str(p), rec) for r in target_refs)
                     else:
                         ok = any(_ref_matches_pubmed_rec(r, str(p), rec) for r in bib)
                     if ok:
