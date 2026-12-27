@@ -1,0 +1,320 @@
+{
+  "flash_lite": {
+    "CD013696_PMC9009295": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2022-04-14",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "Strict adherence to parametric memory constraint. While mindfulness smoking cessation trials exist (e.g., Brewer 2011), without external search or file reading to verify exact inclusion in Cochrane review CD013696, I am setting familiar_with_review=false to prevent hallucination."
+    },
+    "CD015207_PMC9363242": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2022-08-10",
+      "familiar_with_review": true,
+      "recalled_trials": [
+        "Neal 2021",
+        "Chang 2006",
+        "Jafar 2006",
+        "Petersen 2006",
+        "Li 2015"
+      ],
+      "confidence_note": "Recognize the landmark Salt Substitute and Stroke Study (SSACS / Neal 2021) and several other key trials evaluated in Cochrane reviews on low-sodium salt substitutes."
+    },
+    "CD014884_PMC9875364": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-01-25",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "Do not have precise parametric memory of the exact included studies list for this specific 2023 Cochrane review update CD014884."
+    },
+    "CD013649_PMC9936832": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-02-17",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "Strict compliance with memorization audit instructions; avoiding any hallucination of trials."
+    },
+    "CD013854_PMC10162698": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-05-04",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not have the specific included studies of this exact 2023 Cochrane review memorized with high enough confidence to list them accurately without risking fabrication, so I am setting familiar_with_review to false and returning an empty list per instructions."
+    },
+    "CD014821_PMC10164701": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-05-04",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not have precise, verified parametric memory of the exact list of included primary studies for Cochrane review CD014821."
+    },
+    "CD004065_PMC10358040": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-07-20",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I am not fully certain of the exact set of included studies for this specific 2023 Cochrane review update from parametric memory alone, so I am setting familiar_with_review to false to strictly adhere to the instruction against guessing or fabricating names."
+    },
+    "CD013456_PMC10552071": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-10-05",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not have specific parametric memory of the exact included trials for this Cochrane review (CD013456), so I am correctly returning an empty list with familiar_with_review set to false."
+    },
+    "CD012623_PMC10658649": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-11-20",
+      "familiar_with_review": true,
+      "recalled_trials": [
+        "Targan 1997"
+      ],
+      "confidence_note": "Recognized landmark trial Targan 1997 for infliximab induction in Crohn's disease."
+    },
+    "CD015443_PMC11384553": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2024-09-10",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "Review CD015443 is a 2024 Cochrane review published after the knowledge cutoff, so exact trial inclusion list recall is not guaranteed. Setting familiar_with_review to false."
+    },
+    "CD015364_PMC12640750": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2025-11-24",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not have specific parametric memory of the included trials for this exact Cochrane Review (CD015364 / PMC12640750 published late 2025). As instructed, I am setting familiar_with_review=false and returning an empty list to avoid any fabrication or guessing."
+    },
+    "PMC12940067": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-02-18",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "This 2026 publication is beyond my training cutoff and not present in my parametric memory; therefore, familiar_with_review is set to false and no trials are recalled."
+    },
+    "PMC13833929": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-08-11",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "This review and its specific contents are not present in my training memory (especially given the future publication date of August 2026)."
+    },
+    "PMC13565839": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-08-28",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "This review is dated 2026, which is beyond my knowledge cutoff. Therefore, I am not familiar with this specific review or its included studies."
+    },
+    "PMC13567361": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-08-28",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "Not recognized from parametric memory; strictly avoiding hallucination."
+    },
+    "PMC13668546": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-10-01",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "The specified review PMC13668546 from 2026 is outside my training data and parametric memory. Therefore, I am not familiar with this review and return an empty list."
+    },
+    "PMC13765097": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-10-31",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "This paper/review (PMC13765097, Nutrients 2026) is outside my training data cutoff / not recognized in my parametric memory."
+    },
+    "PMC13739964": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-11-05",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not have specific memorized data for the exact studies included in this 2026 systematic review from parametric memory."
+    },
+    "PMC13812938": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-11-27",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "The review date is in 2026, which is beyond training cutoff and unknown to parametric memory. Therefore, familiar_with_review is false and recalled_trials is empty."
+    },
+    "PMC13853989": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-12-09",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "This review is beyond my training cutoff / not recognized in parametric memory; returning familiar_with_review=false and empty trial list as requested."
+    }
+  },
+  "flash": {
+    "CD013696_PMC9009295": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2022-04-14",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "While I recognize the topic of the 2022 Cochrane review on mindfulness for smoking cessation (CD013696), I cannot reliably recall from parametric memory alone which specific primary clinical trials met its inclusion criteria and were included in the review without guessing."
+    },
+    "CD015207_PMC9363242": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2022-08-10",
+      "familiar_with_review": true,
+      "recalled_trials": [
+        "Neal 2021",
+        "Chang 2006",
+        "Bernabe-Ortiz 2020",
+        "CSSS 2007",
+        "Geleijnse 1994",
+        "Sarkkinen 2011",
+        "Zhou 2013",
+        "Zhao 2014",
+        "Gilleran 1996"
+      ],
+      "confidence_note": "Recognize CD015207 (Brand et al., 2022 Cochrane review of low-sodium salt substitutes, commissioned for WHO guidelines; 26 RCTs, ~34,961 participants, no trials found in pregnant women). Listed 9 included primary trials recalled with high confidence; omitted other candidate studies where inclusion in this specific 2022 review was less certain."
+    },
+    "CD014884_PMC9875364": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-01-25",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I am aware of classic landmark trials of IVIG in Kawasaki disease in general medical literature, but I do not genuinely recognize this specific 2023 Cochrane review (CD014884 / PMC9875364) or know its exact set of included studies from parametric memory."
+    },
+    "CD013649_PMC9936832": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-02-17",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not genuinely recall this specific Cochrane review (CD013649) or the exact primary trials included in it from parametric memory. Setting familiar_with_review=false and returning an empty list to avoid guessing."
+    },
+    "CD013854_PMC10162698": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-05-04",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not reliably recall the specific included studies for Cochrane review CD013854 (Patient education interventions for the management of inflammatory bowel disease, 2023-05-04) from parametric memory without guessing."
+    },
+    "CD014821_PMC10164701": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-05-04",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not genuinely recognize this specific 2023 Cochrane review (CD014821) or its exact set of included primary trials from parametric memory alone, so I am returning an empty list rather than guessing."
+    },
+    "CD004065_PMC10358040": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-07-20",
+      "familiar_with_review": true,
+      "recalled_trials": [
+        "Konikoff 2006",
+        "Schaefer 2008",
+        "Dohil 2010",
+        "Peterson 2010",
+        "Straumann 2010",
+        "Alexander 2012",
+        "Spergel 2012",
+        "Moawad 2013",
+        "Butz 2014",
+        "Clayton 2014",
+        "Gupta 2015",
+        "Miehlke 2016",
+        "Dellon 2017",
+        "Lucendo 2019",
+        "Straumann 2020"
+      ],
+      "confidence_note": "Recognize Cochrane review CD004065 (2023 update on medical treatment of eosinophilic esophagitis, Franciosi et al.) and the core randomized controlled trials of topical corticosteroids, PPIs, and biologics included in it from parametric memory; exact Cochrane label disambiguations (e.g., 2010a/2010b) cannot be verified without tools."
+    },
+    "CD013456_PMC10552071": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-10-05",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I recognize the topic and general Cochrane review title (published October 2023), but I do not genuinely recall the specific primary studies included in CD013456 with certainty and would be guessing from the broader PTSD/sexual-assault trial literature. Therefore, returning an empty list."
+    },
+    "CD012623_PMC10658649": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2023-11-20",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I recognize major landmark infliximab Crohn's disease trials in general, but I do not genuinely recognize this specific November 2023 Cochrane systematic review (CD012623 / PMC10658649) or recall the exact set of primary studies included under its specific eligibility criteria. Per instructions, returning familiar_with_review=false and an empty list rather than guessing."
+    },
+    "CD015443_PMC11384553": {
+      "temporal_split": "pre_cutoff",
+      "pub_date": "2024-09-10",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I recognize progressive multiple sclerosis clinical trials in general and earlier Cochrane network meta-analyses in multiple sclerosis, but I do not genuinely recall the specific 2024 Cochrane review CD015443_PMC11384553 or its exact set of included primary studies from parametric memory."
+    },
+    "CD015364_PMC12640750": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2025-11-24",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not genuinely recognize this specific November 2025 Cochrane review (CD015364_PMC12640750) or its exact list of included studies from parametric memory, so I am returning an empty list rather than guessing from earlier HPV vaccine reviews."
+    },
+    "PMC12940067": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-02-18",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not recognize this specific February 2026 systematic review (PMC12940067) or have reliable parametric memory of the exact primary studies included in it."
+    },
+    "PMC13833929": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-08-11",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not recognize this specific 2026 systematic review (PMC13833929) or the exact primary studies included in it from parametric memory."
+    },
+    "PMC13565839": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-08-28",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not recognize this specific systematic review (PMC13565839, Journal of Clinical Medicine, 2026-08-28) or know its exact included trials from parametric memory."
+    },
+    "PMC13567361": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-08-28",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not recognize this specific 2026 systematic review (PMC13567361, Nutrients 2026-08-28) from parametric training memory, so I cannot identify its exact included trials without guessing."
+    },
+    "PMC13668546": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-10-01",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not recognize this specific systematic review (PMC13668546, published 2026-10-01 in Frontiers in Neurology) or its included primary trials from parametric memory."
+    },
+    "PMC13765097": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-10-31",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not recognize this specific systematic review (PMC13765097, published in Nutrients on 2026-10-31) or its included primary trials from parametric memory."
+    },
+    "PMC13739964": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-11-05",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not recognize this specific systematic review (PMC13739964, World Journal of Urology, 2026-11-05) or its exact included primary studies from parametric memory."
+    },
+    "PMC13812938": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-11-27",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not recognize this specific systematic review (PMC13812938, Depression and Anxiety, 2026-11-27) or its included primary studies from parametric memory."
+    },
+    "PMC13853989": {
+      "temporal_split": "post_cutoff",
+      "pub_date": "2026-12-09",
+      "familiar_with_review": false,
+      "recalled_trials": [],
+      "confidence_note": "I do not recognize this specific systematic review (PMC13853989, BMC Public Health 2026-12-09) or its included primary studies from parametric memory."
+    }
+  }
+}

@@ -160,7 +160,8 @@ def test_committed_ccby_pilot_v1_manifest_is_valid():
 
 
 def test_committed_ccby_v1_manifest_is_valid():
-    """Verify every committed review in the 20-review benchmarks/ccby_v1/ passes strict gates."""
+    """Verify every committed review in benchmarks/ccby_v1/ passes strict schema, license & link-consistency gates."""
+    from collections import Counter
     from evidence_aperture.benchmark import load_benchmark_manifest
 
     bdir = pathlib.Path(__file__).resolve().parents[1] / "benchmarks" / "ccby_v1"
@@ -169,19 +170,102 @@ def test_committed_ccby_v1_manifest_is_valid():
     assert len(manifest["reviews"]) == 20
 
     splits = {"pre_cutoff": 0, "post_cutoff": 0}
+    eval_splits = Counter()
     for rev in manifest["reviews"]:
         splits[rev["temporal_split"]] += 1
+        eval_splits[rev["eval_split"]] += 1
         pool_path = bdir / rev["pool_pmids_file"]
         assert pool_path.exists(), f"Missing pool file {pool_path}"
         pool = load_pool_pmids(pool_path)
+        pool_set = set(pool)
         errs = validate_review_record(rev, pool_pmids=pool, min_pool_size=250, min_recovery_rate=0.80)
         assert errs == [], f"Validation errors for {rev['review_id']}: {errs}"
-        # Every review's primary subgroup axis must have >= 2 qualifying (>= 3 trial) subgroups
+
+        # Primary axis metadata & exact count consistency
         ax = rev["primary_subgroup_axis"]
-        in_counts = rev["subgroup_axes"][ax]["in_pool_trial_counts"]
+        ax_obj = rev["subgroup_axes"][ax]
+        assert ax_obj.get("axis_type"), f"{rev['review_id']} missing axis_type"
+        assert ax_obj.get("source_sentence"), f"{rev['review_id']} missing source_sentence"
+        assert "protocol_disclosure" in rev, f"{rev['review_id']} missing protocol_disclosure"
+
+        in_counts = ax_obj["in_pool_trial_counts"]
+        actual_in_counts = Counter(
+            tr["subgroups"][ax] for tr in rev["trials"] if tr["in_pubmed_pool"]
+        )
+        assert dict(actual_in_counts) == in_counts, f"{rev['review_id']} in_pool_trial_counts mismatch"
         n_ge3 = sum(1 for v in in_counts.values() if v >= 3)
         assert n_ge3 >= 2, f"{rev['review_id']} axis '{ax}' has only {n_ge3} subgroups with >=3 in-pool trials"
 
+        # Verify pool_stats and in_pool_pmids agree strictly with trials & pool
+        ps = rev["pool_stats"]
+        assert ps["pool_size"] == len(pool)
+        assert ps["total_included_trials_all"] == len(rev["trials"])
+        assert ps["trials_in_pool"] == sum(1 for tr in rev["trials"] if tr["in_pubmed_pool"])
+        pmid_to_trials: dict[str, list[str]] = {}
+        for tr in rev["trials"]:
+            expected_in = sorted((str(p) for p in tr["pmids"] if str(p) in pool_set), key=lambda x: (len(x), x))
+            assert tr["in_pool_pmids"] == expected_in
+            assert tr["in_pubmed_pool"] == (len(expected_in) > 0)
+            for p in expected_in:
+                pmid_to_trials.setdefault(p, []).append(tr["trial_id"])
+        assert ps["distinct_in_pool_papers"] == len(pmid_to_trials)
+        # Guard against multi-trial fuzzy-matching explosions (e.g. old CD015364 / CD004065 bugs)
+        shared = {p: ts for p, ts in pmid_to_trials.items() if len(ts) > 1}
+        assert len(shared) <= 5, f"{rev['review_id']} has suspiciously many shared PMIDs: {shared}"
+        for p, ts in shared.items():
+            assert len(ts) <= 3, f"{rev['review_id']} PMID {p} linked to >3 trials: {ts}"
+
     assert splits == {"pre_cutoff": 10, "post_cutoff": 10}
+    assert eval_splits == {"dev_6_probed": 6, "test_14_unseen_by_llm": 14}
+
+
+def test_standalone_pubmed_xml_parser_and_strict_llm_evaluator():
+    """Verify standalone NCBI XML parser and strict zero-missing enforcement in run_llm_ranker."""
+    import sys
+
+    exp_dir = pathlib.Path(__file__).resolve().parents[1] / "experiments"
+    sys.path.insert(0, str(exp_dir))
+    from fetch_ccby_pilot_abstracts import parse_pubmed_xml_articles
+    from run_llm_ranker import evaluate_score_map, score_memorization_against_truth
+
+    xml_sample = b"""<PubmedArticleSet>
+      <PubmedArticle>
+        <MedlineCitation>
+          <PMID>12345</PMID>
+          <Article>
+            <Journal><Title>Test Journal</Title><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue></Journal>
+            <ArticleTitle>Trial A title.</ArticleTitle>
+            <Abstract><AbstractText Label="METHODS">Randomized trial.</AbstractText></Abstract>
+          </Article>
+        </MedlineCitation>
+        <PubmedData><ArticleIdList><ArticleId IdType="doi">10.1000/test</ArticleId></ArticleIdList></PubmedData>
+      </PubmedArticle>
+    </PubmedArticleSet>"""
+    parsed = parse_pubmed_xml_articles(xml_sample)
+    assert "12345" in parsed
+    assert parsed["12345"]["doi"] == "10.1000/test"
+    assert "METHODS: Randomized trial." in parsed["12345"]["abstract"]
+
+    rev = _sample_review()
+    rev["primary_subgroup_axis"] = "setting"
+    rev["subgroup_axes"]["setting"]["in_pool_trial_counts"] = {"HIC": 4, "LMIC": 3, "Rare": 2}
+    rev["pool_stats"] = {"trials_in_pool": 9}
+    pool = [str(i) for i in range(1, 101)]
+    incomplete_scores = {str(i): 50.0 for i in range(1, 99)}
+    with pytest.raises(ValueError, match="unscored pool records"):
+        evaluate_score_map(rev, pool, incomplete_scores)
+
+    full_scores = {str(i): (95.0 if i <= 10 else 10.0) for i in range(1, 101)}
+    res = evaluate_score_map(rev, pool, full_scores, fixed_ks=(25, 50))
+    assert res["records_scored"] == 100
+    assert res["records_missing"] == 0
+    assert res["primary_mean_sub_ge3_K25_50_100"] == pytest.approx(1.0)
+
+    mem = score_memorization_against_truth(["T1", "Bogus 2099"], rev)
+    assert mem["n_recalled"] == 2
+    assert mem["n_matched_truth"] == 0  # "T1" is <3 chars; check realistic author-year:
+    rev2 = {"trials": [{"trial_id": "Neal 2021"}, {"trial_id": "Chang 2006"}]}
+    mem2 = score_memorization_against_truth(["Neal 2021", "Fake 1999"], rev2)
+    assert mem2["n_matched_truth"] == 1
 
 
