@@ -1,0 +1,535 @@
+{
+  "split": "test_25",
+  "created_utc": "2026-12-28T20:31:25.550062+00:00",
+  "git_head_sha": "ad122d96721589bc75ee09816eb2775deda09f2a",
+  "packages": {
+    "python": "3.12.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.7.2",
+    "pandas": "3.1.2",
+    "pysubgroup": "2.0.0",
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "mlx-lm": "0.32.2"
+  },
+  "n_reviews": 25,
+  "review_ids": [
+    "CD013696_PMC9009295",
+    "CD015207_PMC9363242",
+    "CD014884_PMC9875364",
+    "CD013649_PMC9936832",
+    "CD013854_PMC10162698",
+    "CD014821_PMC10164701",
+    "CD004065_PMC10358040",
+    "CD013456_PMC10552071",
+    "CD012623_PMC10658649",
+    "PMC12940067",
+    "PMC13833929",
+    "PMC13565839",
+    "PMC13668546",
+    "PMC13812938",
+    "PMC13233350",
+    "PMC13793176",
+    "PMC13806644",
+    "PMC13259657",
+    "PMC13512540",
+    "PMC13846325",
+    "PMC13358839",
+    "PMC13281054",
+    "PMC13215817",
+    "PMC13610895",
+    "PMC13817145"
+  ],
+  "n_seeds": 20,
+  "seed_start": 42,
+  "budget_cap": 105,
+  "with_blind_dssd": true,
+  "models": {
+    "stage1_llm": "gemini-3.5-flash-lite",
+    "facet_tagger_and_propositionalizer": "mlx-community/Llama-3.1-8B-Instruct-4bit",
+    "dense_retriever": "ncbi/MedCPT-Query-Encoder + ncbi/MedCPT-Article-Encoder"
+  },
+  "prompt_sha256": {
+    "FROZEN_SCREEN_PROMPT": "3dd087d8d572350f7285acced9d667d5e3542ffad440ef0033919718f3c05df0",
+    "FROZEN_MEM_PROMPT": "b474681001a3a436620cac4a8e4f0e1af2a97f93b2bea77eb4650f30c3dfcc98",
+    "BATCH_DECLARED_TAG_PROMPT": "24c548ac0dfa2c583a97d44dca650f62525fefeb3c6fb306ea57d9aff2ed81bf",
+    "CLINICAL_PROPOSITION_PROMPT": "232fcd9c1d809065e511610a4d4df41097e98f73b1795f0f493670e216179d9a",
+    "BATCH_PROPOSITION_PROMPT": "cd348486f43c107ff2ec0fa7647171c0c83e78ce99a4d8fa5272f4dd166897ce"
+  },
+  "artifact_sha256": {
+    "manifest.json": "81932e1255af3f7862b9d4990a273f7aa9b2e997f59b185bf6549227ae8f7ee6",
+    "honest_declared_facets.json": "bc65bc655252987da47493f9103de0c534f2b5db9b4f5ac554789f7eea1ccab1",
+    "honest_facets_provenance.json": "57e4c0b59c105cfa90f788c52b81dce618f5d2b48f9cc247bc4bc27abcf46861",
+    "facet_match_coding.json": "8ae6cbd6313ccc071db372cea5652c0abb1786dd6819611a9cec82620735147c",
+    "rankings_gz": "0794af70b500e7ba5f291ef4bc969129ea036b29cc98f7b35dbf8d29c09f11be",
+    "pools": {
+      "CD013696_PMC9009295": "f551968da2f7c8b84e5427af470217f33fc2604e985bccf8ce222103c06bb3f9",
+      "CD015207_PMC9363242": "5d78be8e8003d59d8922233e3aadc22fecf9b87cf0ecba549a636f304776cb6c",
+      "CD014884_PMC9875364": "bd7b774e440137c9ce9d5187a42155fa3d1cbaad0b80b71e450a2b086b34fdee",
+      "CD013649_PMC9936832": "a1cb9b764df17be297353463687ffaf8c64e8031dfbe3f48af9f7c007043c3b5",
+      "CD013854_PMC10162698": "fbc2fb009220ee4821b4eb8958f46b57b0a093ca2e3901df0913f94fb339c191",
+      "CD014821_PMC10164701": "3f7aeadeae94156c969019b84f058ccec12779778e6854fd386cdb580aa4e125",
+      "CD004065_PMC10358040": "427633a8e7082e8a6d1e2b2f8eb25cca89e2ce56b0654e1b7757437e1abfee4b",
+      "CD013456_PMC10552071": "6881e5bdafb36197d99e2c1fdd63432e7f6c9833b318d9902af989ce6b600dde",
+      "CD012623_PMC10658649": "a6b14cc2db2003c9ba03dbd094e78ec9df5e09e50e1847b9577084cbfdbc8cab",
+      "PMC12940067": "d653e993f97a296cbd61da80eb7c23dbcf428a3aa7d4f16215b93c1cf8a0e65f",
+      "PMC13833929": "1458464c675f36ab55bf254f46d316d79d4778086270858e2325e885a26e063a",
+      "PMC13565839": "f25796be990693fefac6b190d264d000bf615e4ae52d9761ddba0ff0589c5122",
+      "PMC13668546": "e3c9c747e5ae3f5910437076837309de3bb4daeddabf7c649870f98d085972da",
+      "PMC13812938": "43934d718c1f0b09f0598e2a8ce0ebfbcce8e2ab2b9d5b705640c512161aaaf4",
+      "PMC13233350": "f76cccf9b4195035434aa874625cca026b0e5fa6222a79680452e78d62a1909b",
+      "PMC13793176": "e09b6da312433223253af0c2fb716e1fc7617d2b38caeb583adbc22fccde09b3",
+      "PMC13806644": "84bd334d43efd3a0a69307ab45577466f94972806defff2ea9a1e9cacbf38fab",
+      "PMC13259657": "49930a772704e0c0a11bc963d353eb1c0429da0d05fa36cbd6a45036abad592a",
+      "PMC13512540": "79fe1367aaaa8bcca49e7c0d5d29fff1a38d43dcf609d57a3314d5fda380a0ee",
+      "PMC13846325": "a19be26134e6df7ad157d650962469cda4a4d4980982414a4561dc7737f4e778",
+      "PMC13358839": "58105b31332f3bcdf64c5fd5fdb9244dcf8c806dc08074aaa7a50f784c11406b",
+      "PMC13281054": "be681c175e2bcbcc52fb9612d8669d3c39f90c9b5d015aae70cdf9d71bcfec97",
+      "PMC13215817": "10ef59375a776a2e32478a65d8279518f97a8ed8bb90260d27849303a35cbfa6",
+      "PMC13610895": "841717ae2b9cd0047e9a03669881fabc2339fa5dfb5a0deff40f83ea98a19e07",
+      "PMC13817145": "1d187bdf7067f174ae29653830de04c5362ad49bfdab5f62d91825ed9dfb8867"
+    },
+    "scores": {
+      "CD013696_PMC9009295": "6f644fe0bfd9d9d194f5c1373dd9aec531f3862572557f429d3c526c7a7d69e9",
+      "CD015207_PMC9363242": "cde8296e3de775561bfcb0782261768a9bb0467b1a0b5b3b8715a6ecec66a751",
+      "CD014884_PMC9875364": "77b7f45ce487b7eba7be06dfb31073a237ed3e1560a3a934e282401bcf280ff3",
+      "CD013649_PMC9936832": "114c39c24b43582ddd39a0d7f8ad7e006f243b42ea0651c59732d6d053431fff",
+      "CD013854_PMC10162698": "bb9e60fe9b0119d5e55ce8ae1ce038f2795d795c156dea3b2e9bbbe5eda82abb",
+      "CD014821_PMC10164701": "6b41dcc123a62b79b369873353c82c1f58fa3c1e1ad0b0cc6d9091753d5b32b7",
+      "CD004065_PMC10358040": "371c76035a9d34701a1b7ea9ce65c97541fdb548fc4b680cf671bf50fe33731a",
+      "CD013456_PMC10552071": "a484328770ddfc00200d227ba1c2f547c3052eb36199f99e53e2187c0eb00d74",
+      "CD012623_PMC10658649": "bc009e8ea40fb5114d8806bb1026e553d3f2faeafc7cd7f11f5545edca5e6d0b",
+      "PMC12940067": "5d9a27bb85762072ddc05644750a8e3983d65b8becd3fed34f2d8f92f6a78eee",
+      "PMC13833929": "30576845ba5a162b69ad9725a4fb5f3e8daec1aa424ea8d9e9ce2925d0747ce6",
+      "PMC13565839": "4df8ff64e1632ad969dede34eb2ae5b65f73ccb2649bc02a6e5b718127c8a5b8",
+      "PMC13668546": "134f4ef1f5e4d7aeefc63cd21d8228a0a1663e01dd6c8999336f4198741512f7",
+      "PMC13812938": "2d0fcfb7abcab88291fe4a54076a74bafa83f7b1ef7238853929cb1f9fad8bd3",
+      "PMC13233350": "c30953f8c81808768ecb541d0be2000d8fb71218159c977b14db1e6b1fa93898",
+      "PMC13793176": "917652d3ddc8d4c0dea5cc8e7f1e1237d7e6312a0f0f938dc0f9df824d65a28e",
+      "PMC13806644": "ef24fbf8f1022185b892da401796496fa9407c80db694ffdc826adf85d726293",
+      "PMC13259657": "d9ace78ec4923eec66a7138377fc5f6107f1a469b04a357f8484152e69f09356",
+      "PMC13512540": "7bc5b1bc9f356aaa57235e3e53881088061756533c5c067c83caeb0ca286aefe",
+      "PMC13846325": "e78cec38c1a5c785ef115c4bea78af3b936d4c20b2d1ea6108c418d33201dd94",
+      "PMC13358839": "c437c741406874fe3ef4b2121df4f53cbf8722cc88112c20a094c3ca65679076",
+      "PMC13281054": "1ab53bbb6d57cbeac15a67d70e03f10e41526e250900f7af7940a28148253da1",
+      "PMC13215817": "c33ce6eba28eb78f2a6b45cd1ca537e1923fde2aa8e150611688265be333a74a",
+      "PMC13610895": "2644514395ac601f2734625c4f69c3daad4e355ee44b81afeb92b536d0cc5fb3",
+      "PMC13817145": "15059cfebedc59eee207a751c397486745ac00009224173d5cc7ec98df4bb90f"
+    },
+    "honest_tags": {
+      "CD013696_PMC9009295": "c2169c57ce7495bed3d50a05d6bf28b64ae5c65a152c7b51bd9fdd1f17dfb8e2",
+      "CD015207_PMC9363242": "5ce4fb14c057351dd1238b0cefea3a56dafa739c89e4e9beb2d2c8b702d632c1",
+      "CD014884_PMC9875364": "c5c9f7072c4f8062f94bbe99a3940f5fdfa48d83d82a7a9f2e61f7ab09f16be3",
+      "CD013649_PMC9936832": "16efdbfe109cb0d07dba9be34fe512818880722be0e7b2efbe392c9cd9f36759",
+      "CD013854_PMC10162698": "c0a63e366e9f64348603710dec619560b2702923736c08edb8d7b9debf8898f7",
+      "CD014821_PMC10164701": "390269f1af0bf099fb1a2a3d029812d96cd1d8965e965ec0bcf6e7d765a5244d",
+      "CD004065_PMC10358040": "29195cd3328dc2d77c2077731f71088d54152cd8930714dfc04da9a7e76bd587",
+      "CD013456_PMC10552071": "8ca3d18beefb83a2ab4e183e8ce92af73fe5320d1204260c91899b6cc2c16327",
+      "CD012623_PMC10658649": "6b9d6821b6c954216cb94679ed88ff655995ec2376ce0e4120f5f1af3bae884f",
+      "PMC12940067": "4d8dca504b17d3986d19bd6c425bad528201c0062788264291f90426f32b6a77",
+      "PMC13833929": "8661e1bc82125dfa9ba406803e0ebfadf3c9adc23d98d0d4e62dea8f6545d4e8",
+      "PMC13565839": "4bf8edb3a24d6689bb3fe8d9945ead192a1aa49e6d7db52167b05d9d7f01e648",
+      "PMC13668546": "26274f11b4531a7b60fb9f47dd5f97d9da9f7ba6441edb05838c10f8f1d20938",
+      "PMC13812938": "6f64d73c9c55d4b6fbd4b6d796146fd0b54dfe776898c5786db95f9465805cad",
+      "PMC13233350": "7faa4bf97077ba14bbebaf6830973298c954e77f94bfa945b741192e7bb1bc83",
+      "PMC13793176": "82a7cccf6181069732b30403c9ca72092873a1f46e4bc36b90573becc470e664",
+      "PMC13806644": "e5f0d5f0f6dbfc3e6032a4a372ffd8af02d7005f5068c33f9e3076600e91287c",
+      "PMC13259657": "468a1dcb39f26d31c937c125e867975fe144aa5f887a904a63560bfa1f6ced37",
+      "PMC13512540": "3ab73a72e01c33fbbc31cbfc2690dbc763dfb20535274d7cdef7e7fb1c6798ab",
+      "PMC13846325": "32ef3a24c3149e4bf1205c14b5e364a51c6ad6064e672a532d20c94ced4517e3",
+      "PMC13358839": "490c019ae2e58e5cb15c91f555fc2281bc88710aa73339d00eefb36cc69fa9fe",
+      "PMC13281054": "411b373a5fa4c74602a0733dc5bdc044613662b155a203fb5f54e912cd292e8c",
+      "PMC13215817": "fea2003db57f40a61893ea200efa98b526b5ee24e819de4819d79520f8bea666",
+      "PMC13610895": "ef73154fb509509abae9ab3ca9973376f43e0cc8a37f7a7819f773e9f2807290",
+      "PMC13817145": "cd092066131964a2d19f6fa908752850e03cf61d1e69432e73b3cfba88fe30a5"
+    },
+    "published_tags": {
+      "CD013696_PMC9009295": "d1df563f64ed99d405d175e26aa16bb16b99a47aaa0f5417d8da587a20eb5e94",
+      "CD015207_PMC9363242": "906016fb86c0c8b1602af1d6872fd72c6755fe635e563573f302378d5e667be0",
+      "CD014884_PMC9875364": "5bca9c042095e6280e6ef73f9b05c5aa6ffcfb856c7c6ae7861ee5dbb92e883a",
+      "CD013649_PMC9936832": "99eb899087f602cd7bdf0cb6458e84994035bc6748bf76a676c78e8c84634169",
+      "CD013854_PMC10162698": "ecf27f105d4f4ea72c512e9b70c333156cdcbd9c02c60730c38e4a6adf114026",
+      "CD014821_PMC10164701": "d6123452aac3a85cf91edbba26e6b690c26699ee9fc2b49b794e552a9af7abec",
+      "CD004065_PMC10358040": "ecfcbd053bebe668d95b66a073f121991bb93d17033f9ae1162f239b0e9678f2",
+      "CD013456_PMC10552071": "1943002881390792f8403420a65826ab2c154ac9e636ae875c9f9548079c32ab",
+      "CD012623_PMC10658649": "78df57bfbe3979ce1f549cc886d3fcbee173a27038045697460d8f637f2d7953",
+      "PMC12940067": "b1ff73d6b864cd7974b3db3165d46777bf72d86998bd987f6b28b3efd368aa1a",
+      "PMC13833929": "e01f05c6acc22284a4e3f68275152b2cf26c129c360d06c4bcf0e9ea5cbeb339",
+      "PMC13565839": "d4cd0c878460552d64ab61ee5f3a23bd051f10373721c04270ee0ae424636539",
+      "PMC13668546": "787980d00048c93aefbf920bf6e7248c709ac0d50510ddeb73f32064c6db1619",
+      "PMC13812938": "cc5bf674755079cfeb42587f4666696f21190bf65dfa21ed8c19a2498c2fdc39",
+      "PMC13233350": "bd353f313867f2ed942e4fd1e252d31b2b769616623ea7f46392bcb158a51c17",
+      "PMC13793176": "baf22b43b2ee2c4c097a3040e8fe356dfde67379d111d8904c8ce253ff95b322",
+      "PMC13806644": "fa4338088054e9e3bb94796c68513d1b3050082abdfb268b1f3b1dd3ece0d598",
+      "PMC13259657": "99ac3303400a80cd1bb27c9f321deaf1f4d160c8c6006420a4d869b7967597bf",
+      "PMC13512540": "90abd2d55c1d30e78b578fd023d0b411a03a263beba61003336d4f196a374db8",
+      "PMC13846325": "39b2778cf121ae1791b30c14fa06a301dc61b7d3cdaea2e45961bb1e29531cc6",
+      "PMC13358839": "80b4e5fe2dedcc5e75982cc4002c237fcae98ec763cde1ccc9bfb43a2ae876ec",
+      "PMC13281054": "5cfc937dedd0b31865df39674d1cca6f7b937ae7cb2083227446ff0230a2cd90",
+      "PMC13215817": "f3a8c41134e48f2babe0f39ac2242401628e271da9fa4282d66bd0cbd92405bc",
+      "PMC13610895": "31495ba86f37eb414026993d8f6d1341a844538fc8368eeeb9f00a63cadfcef8",
+      "PMC13817145": "b1eedcbcd531ef8057627d0bc32bd618460e3ba235f45fc6187bbae22a3416f7"
+    },
+    "clinical_tables": {
+      "CD013696_PMC9009295": "bb84067583287902c8b673729d765ffdbbfe11f8f5717956d31dd77e538bfd0a",
+      "CD015207_PMC9363242": "d8f6b9a1bd52e0235a45d104c068ab952d5fb19c4f94e95ef0d0316a95dfb46c",
+      "CD014884_PMC9875364": "32ee1882d80501cdedbed39069cad33ee53f67fcf45f9f92bb67baba9d4cb16a",
+      "CD013649_PMC9936832": "e01bf5a66f733ff0e5c271651fb4047b1ef81346386bd3060051c93b67de7a13",
+      "CD013854_PMC10162698": "7fb4804d26e3916e6ffd6baff7ed3eb8cc5acf2691372805cbb2153b4e11aa3c",
+      "CD014821_PMC10164701": "8684ea383dc92c43aa7ce096ac5e01c9a33af9a3da577dcfe870da0b99288d4e",
+      "CD004065_PMC10358040": "b5ba6eec3ab432c08c7ca029798724aad0da875ca8fdc1940bbb181ab9445f99",
+      "CD013456_PMC10552071": "805f4dfcec837976932a33500c7b54fd87a91e24e12db224f19536e2fb825904",
+      "CD012623_PMC10658649": "6366536b20e7ad225160b7812a6a5afa910119d435a302c4e2d488ed20b01899",
+      "PMC12940067": "c5f4bf353e2020c0c8598f59f73101065fd61164b52ea1715530159c6d8d85e6",
+      "PMC13833929": "bb7508333e0a10f66dd90dee3b167a785c5caf0b2ff118e6b2f0f7bdf980e78e",
+      "PMC13565839": "3cc9bc4f1c33dec674cc39fa3880150c77c63193ef4b02c75f12494fca8cf00f",
+      "PMC13668546": "62c110859c8598d64012a5282f195f87a40d53d33b262e3583bf19d170a9b2b3",
+      "PMC13812938": "826e1fca9235d670c2d6b69a9fbc7275457e1eea6f6616945222bc83f295d715",
+      "PMC13233350": "52d905684302896f0c8bb9f40150d7e19c3d119c57e3560bff26ef788949b1e5",
+      "PMC13793176": "b0d456a4aa23d1466260bc22f2bc7d061c3b86da4e04bcef4135b99e1ca63072",
+      "PMC13806644": "fa2df242e962aa8d1bd551f7cfd97fff323a3abaf90276232262d6e9a208d032",
+      "PMC13259657": "6e8f1e3c4b66ec19a5577b37b78a1963391bf4f433153dadf1ac9fb61107a0d7",
+      "PMC13512540": "725013a3242ef0b11d3c0e56b4e071b4b131e7340e464b62d4acbe22c8e4ebd4",
+      "PMC13846325": "29bcf60c48feaea98fa36857e4cd7888707511c654c1380f72daeb73105eee63",
+      "PMC13358839": "458eaf271b63cbcc983a075546debadcb4c040214697352fa910f02db4aa539a",
+      "PMC13281054": "d0f306759b85d6c60d9cbcfb1dd9e91a9a40023a981bf0d7f4c89028f466fe98",
+      "PMC13215817": "f0fb515717bc299e0353cddfc2ff6caf1a1167d93824cd098107269e8cc22fa0",
+      "PMC13610895": "1bbf5e06a47dce72d1584a5ad0646127130632772cd63fba2ccb48a1ac3881b6",
+      "PMC13817145": "8b6762063c29122245c9af0f49f1055369ebe25987597b42185d77c89ffa1bd0"
+    }
+  },
+  "review_meta": {
+    "CD013696_PMC9009295": {
+      "n_pool": 838,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "mindfulness_meditation_training": 81,
+        "acceptance_commitment_therapy": 37,
+        "distress_tolerance_training": 19,
+        "yoga_mindful_movement": 32
+      },
+      "n_published_facets": 4
+    },
+    "CD015207_PMC9363242": {
+      "n_pool": 2416,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "hypertensive_high_risk_adults": 89,
+        "general_community_adults": 69,
+        "children_and_adolescents": 12,
+        "pregnant_women": 7
+      },
+      "n_published_facets": 2
+    },
+    "CD014884_PMC9875364": {
+      "n_pool": 1362,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "ivig_vs_aspirin_or_no_ivig": 80,
+        "ivig_dose_and_schedule_comparisons": 22,
+        "ivig_formulation_and_brand_comparisons": 8,
+        "ivig_adjunct_or_refractory_regimens": 89
+      },
+      "n_published_facets": 3
+    },
+    "CD013649_PMC9936832": {
+      "n_pool": 2077,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "systemic_antifibrinolytics": 67,
+        "topical_hemostats_and_sealants": 55,
+        "systemic_coagulation_factors_procoagulants": 29,
+        "anticoagulation_reversal_agents": 19
+      },
+      "n_published_facets": 2
+    },
+    "CD013854_PMC10162698": {
+      "n_pool": 808,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "group_in_person_education": 32,
+        "individual_one_to_one_counseling": 28,
+        "written_printed_materials": 44,
+        "digital_web_multimedia_education": 73
+      },
+      "n_published_facets": 3
+    },
+    "CD014821_PMC10164701": {
+      "n_pool": 277,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "web_based_telemonitoring_portals": 75,
+        "mobile_app_and_sms_messaging": 27,
+        "video_teleconsultations": 24,
+        "telephone_follow_up_helplines": 21
+      },
+      "n_published_facets": 3
+    },
+    "CD004065_PMC10358040": {
+      "n_pool": 1207,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "topical_swallowed_corticosteroids": 111,
+        "biologic_monoclonal_antibodies": 27,
+        "proton_pump_inhibitors": 35,
+        "systemic_steroids_and_other_agents": 19
+      },
+      "n_published_facets": 4
+    },
+    "CD013456_PMC10552071": {
+      "n_pool": 3476,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 5,
+      "honest_facet_counts": {
+        "trauma_focused_cbt_and_exposure": 88,
+        "emdr_therapy": 14,
+        "non_trauma_focused_psychotherapy": 48,
+        "mind_body_and_emerging_non_exposure": 28,
+        "brief_early_and_low_intensity": 37
+      },
+      "n_published_facets": 3
+    },
+    "CD012623_PMC10658649": {
+      "n_pool": 5160,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "infliximab_vs_placebo": 65,
+        "infliximab_combination_therapy": 49,
+        "infliximab_vs_active_medical_therapies": 55,
+        "infliximab_biosimilars_and_dosing": 35
+      },
+      "n_published_facets": 2
+    },
+    "PMC12940067": {
+      "n_pool": 590,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "dichoptic_binocular_games": 74,
+        "vr_headset_immersive_games": 46,
+        "monocular_action_games_with_patching": 41,
+        "gamified_perceptual_learning": 44
+      },
+      "n_published_facets": 2
+    },
+    "PMC13833929": {
+      "n_pool": 1834,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "open_angle_glaucoma_and_oht": 146,
+        "angle_closure_glaucoma": 8,
+        "secondary_and_pigmentary_glaucoma": 10,
+        "peri_procedural_and_surgical_iop": 25
+      },
+      "n_published_facets": 7
+    },
+    "PMC13565839": {
+      "n_pool": 431,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "continuous_wave_tm_yag_thulep": 23,
+        "thulium_fiber_laser_thuflep": 25,
+        "pulsed_thulium_or_moses_holep": 17,
+        "thulium_vapoenucleation_thuvep": 34
+      },
+      "n_published_facets": 2
+    },
+    "PMC13668546": {
+      "n_pool": 1404,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "immersive_headset_vr": 38,
+        "non_immersive_exergaming_consoles": 14,
+        "vr_augmented_robotics_and_treadmill": 71,
+        "gamified_biofeedback_bci_telerehab": 29
+      },
+      "n_published_facets": 2
+    },
+    "PMC13812938": {
+      "n_pool": 1430,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 5,
+      "honest_facet_counts": {
+        "aerobic_endurance_exercise": 137,
+        "resistance_strength_training": 17,
+        "mind_body_exercise": 61,
+        "high_intensity_interval_training": 7,
+        "combined_multicomponent_exercise": 28
+      },
+      "n_published_facets": 4
+    },
+    "PMC13233350": {
+      "n_pool": 1110,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "community_population_cohorts": 58,
+        "memory_clinic_clinical_cohorts": 85,
+        "biomarker_consortium_cohorts": 26,
+        "ehr_and_registry_cohorts": 7
+      },
+      "n_published_facets": 2
+    },
+    "PMC13793176": {
+      "n_pool": 1146,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "subcutaneous_semaglutide_vs_placebo": 67,
+        "subcutaneous_semaglutide_active_or_high_dose": 35,
+        "oral_semaglutide_vs_placebo": 44,
+        "oral_semaglutide_active_or_high_dose": 41
+      },
+      "n_published_facets": 2
+    },
+    "PMC13806644": {
+      "n_pool": 1002,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 5,
+      "honest_facet_counts": {
+        "tea_catechins_and_cocoa_flavanols": 45,
+        "resveratrol_and_grape_polyphenols": 37,
+        "curcuminoids": 24,
+        "soy_isoflavones": 24,
+        "fruit_anthocyanins_and_flavonols": 19
+      },
+      "n_published_facets": 2
+    },
+    "PMC13259657": {
+      "n_pool": 1422,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 5,
+      "honest_facet_counts": {
+        "resistance_strength_training": 105,
+        "high_impact_plyometric_loading": 28,
+        "aerobic_endurance_exercise": 48,
+        "multicomponent_combined_exercise": 30,
+        "mind_body_and_vibration_training": 25
+      },
+      "n_published_facets": 2
+    },
+    "PMC13512540": {
+      "n_pool": 1423,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "midlife_cohorts_under_60": 64,
+        "young_old_cohorts_60_to_74": 56,
+        "older_cohorts_75_plus": 65,
+        "life_course_trajectory_cohorts": 78
+      },
+      "n_published_facets": 2
+    },
+    "PMC13846325": {
+      "n_pool": 385,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "hfref_reduced_ef": 119,
+        "hfpef_preserved_ef": 57,
+        "hfmref_or_mixed_stratified_hf": 79,
+        "advanced_end_stage_hf": 47
+      },
+      "n_published_facets": 2
+    },
+    "PMC13358839": {
+      "n_pool": 482,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "imt_vs_sham_imt": 52,
+        "imt_vs_usual_care_no_training": 31,
+        "imt_plus_pr_vs_pr_alone": 45,
+        "imt_vs_active_breathing_or_exercise": 42
+      },
+      "n_published_facets": 3
+    },
+    "PMC13281054": {
+      "n_pool": 1848,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "dance_and_movement_arts": 84,
+        "music_and_singing_therapy": 63,
+        "visual_arts_and_clay_therapy": 4,
+        "theater_drama_and_expressive_arts": 8
+      },
+      "n_published_facets": 3
+    },
+    "PMC13215817": {
+      "n_pool": 945,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 5,
+      "honest_facet_counts": {
+        "aerobic_endurance_exercise": 50,
+        "resistance_strength_training": 24,
+        "mind_body_exercise": 40,
+        "dance_and_rhythmic_movement": 36,
+        "multicomponent_and_exergaming": 41
+      },
+      "n_published_facets": 2
+    },
+    "PMC13610895": {
+      "n_pool": 264,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "clarithromycin_triple_therapy": 90,
+        "bismuth_quadruple_therapy": 24,
+        "pcab_amoxicillin_dual_therapy": 80,
+        "non_clarithromycin_and_salvage_regimens": 23
+      },
+      "n_published_facets": 3
+    },
+    "PMC13817145": {
+      "n_pool": 259,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 5,
+      "honest_facet_counts": {
+        "moderate_continuous_aerobic": 61,
+        "high_intensity_interval_training": 19,
+        "resistance_strength_training": 8,
+        "combined_concurrent_training": 7,
+        "sports_active_play_and_exergaming": 45
+      },
+      "n_published_facets": 2
+    }
+  }
+}
