@@ -9,7 +9,9 @@
 - **Unified Runner Script (zero post-lock edits required):** [`experiments/run_locked_protocol.py`](../../experiments/run_locked_protocol.py)
 - **Stage-1 Strong Ranker:** `gemini-3.5-flash-lite` (Google Gemini REST API, `temperature=0.0`, `responseMimeType=application/json`, full abstracts `max_abstract_chars=0`, `batch_size=50`, zero missing records enforced)
 - **Stage-1 Pass Protocol:** **3 uniform shuffled passes** across every review (Dev-6 already uniform 3-pass; Test-25 = `33,596` records = **`685` requests/pass × 3 = `2,055` requests** over ~4–5 days on Free Tier `500 RPD`, plus `25` 1-request memorization probes). Scored strictly **one pass at a time across all 25 reviews** (`--pass-indices 0`, then `1`, then `2`) so any upstream model update hits every review equally.
-  - **Locked fallback:** If Free-Tier quota policy or upstream model version changes mid-run *before* labels are joined, fall back cleanly to **2 uniform passes** across every review (`--min-passes 2`) and log the fallback explicitly. Never mix pass counts across reviews.
+  - **Pre-flight cache guard:** `score`, `tag`, and `rank` refuse to start if even 1 pool PMID is missing from `data/ccby_v1_cache/pubmed_records.json` (verified `0` missing across all 31 pools).
+  - **Deterministic API content-refusal fallback:** If Gemini safety-filters a prompt/candidate (`promptFeedback.blockReason` or blocked `finishReason`), `score` never crashes with `KeyError` and never lets one refused record poison its 50-record batch: it steps down retries (`10 → 3 → 1`) to isolate offending record(s) one at a time, retries the isolated PMID with **title-only** (`ABSTRACT:[omitted due to API content filter]`), and if title-only is also refused assigns deterministic score **`0`**, permanently logging every fallback PMID/stage/reason into `content_blocked_fallbacks` inside `<review_id>.scores.json.gz`. Hard quota errors (`HTTP 429` daily limit / `HTTP 403`) always abort immediately without fallback.
+  - **Locked 2-pass uniform fallback:** If Free-Tier quota policy or upstream model version changes mid-run *before* labels are joined (including if Pass 3 is only partly done), first run `python experiments/run_locked_protocol.py score --split test_25 --unlock-test --n-passes 2` (makes **zero API calls**, cleanly rewriting every `.scores.json.gz` from cached Passes 0 & 1 to uniform `n_passes_completed = 2`), then run `tag --split test_25 --unlock-test --min-passes 2` and log the fallback explicitly. Never mix pass counts across reviews.
 - **Local Facet Tagger & Exploratory Clinical Propositionalizer:** `mlx-community/Llama-3.1-8B-Instruct-4bit` (`temperature=0.0`, `top_p=0.95`, offline `HF_HUB_OFFLINE=1`), run on Stage-1 top-200 records (`+60` stratified background sample for blind clinical propositionalization).
 - **Dense Multi-Query Comparator:** `ncbi/MedCPT-Query-Encoder` + `ncbi/MedCPT-Article-Encoder` (`local_files_only=True`).
 - **Random Seeds:** `20` deterministic fixed seeds (`42..61`) averaged within each review before paired across-review inference.
@@ -145,6 +147,10 @@ Executed via `run_locked_protocol.py` (`score` → `tag` → `rank` → `evaluat
 python experiments/run_locked_protocol.py score --split test_25 --unlock-test --pass-indices 0 --rpm 12 --workers 2
 python experiments/run_locked_protocol.py score --split test_25 --unlock-test --pass-indices 1 --rpm 12 --workers 2
 python experiments/run_locked_protocol.py score --split test_25 --unlock-test --pass-indices 2 --rpm 12 --workers 2
+
+# (Locked 2-pass fallback ONLY if Pass 3 cannot finish before quota/model change; makes ZERO API calls:)
+# python experiments/run_locked_protocol.py score --split test_25 --unlock-test --n-passes 2
+# HF_HUB_OFFLINE=1 python experiments/run_locked_protocol.py tag --split test_25 --unlock-test --min-passes 2 --with-blind-dssd
 
 # 2. Local MLX top-200 facet tagging + exploratory 9-col clinical propositionalization (zero labels read)
 HF_HUB_OFFLINE=1 python experiments/run_locked_protocol.py tag --split test_25 --unlock-test --min-passes 3 --with-blind-dssd

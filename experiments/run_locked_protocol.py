@@ -158,6 +158,30 @@ def _select_split_reviews(manifest: dict, split: str, unlock_test: bool) -> List
     raise ValueError(f"Unsupported split '{split}'. Expected 'dev_6_probed' or 'test_25'.")
 
 
+def _validate_records_cache(
+    bdir: pathlib.Path,
+    reviews: Sequence[dict],
+    cache: Dict[str, dict],
+    cache_path: Optional[pathlib.Path] = None,
+) -> None:
+    """Refuse to start if any pool PMID across selected reviews is missing from local PubMed cache."""
+    missing_by_rev: Dict[str, List[str]] = {}
+    total_missing = 0
+    for rev in reviews:
+        rid = rev["review_id"]
+        pool = load_pool_pmids(bdir / rev["pool_pmids_file"])
+        miss = [p for p in pool if p not in cache or not isinstance(cache[p], dict) or "title" not in cache[p]]
+        if miss:
+            missing_by_rev[rid] = miss[:5]
+            total_missing += len(miss)
+    if total_missing > 0:
+        raise RuntimeError(
+            f"BLOCKED: {total_missing} pool PMID(s) missing from local PubMed cache ({cache_path}): "
+            f"{missing_by_rev}. Re-run `python experiments/fetch_ccby_pilot_abstracts.py "
+            f"--benchmark-dir {bdir} --cache-file {cache_path}` before scoring or ranking."
+        )
+
+
 def _strip_labels_for_blind_stage(rev: dict) -> dict:
     """Return a copy of a review dict with all ground-truth trials removed."""
     return {k: v for k, v in rev.items() if k != "trials"}
@@ -260,6 +284,7 @@ def cmd_score(args: argparse.Namespace) -> None:
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
     cache = json.loads(args.records_cache.read_text(encoding="utf-8"))
+    _validate_records_cache(bdir, reviews, cache, args.records_cache)
     rate_limiter = RateLimiter(args.rpm) if args.rpm > 0 else None
     pass_indices = list(args.pass_indices) if args.pass_indices is not None else list(range(args.n_passes))
 
@@ -298,6 +323,7 @@ def cmd_score(args: argparse.Namespace) -> None:
                 flush=True,
             )
             partial_ckpt = ckpt_dir / f"{rid}_pass{p_idx}_partial.jsonl"
+            blocked_log = ckpt_dir / f"{rid}_pass{p_idx}_blocked.jsonl"
             ps = score_pool_one_pass(
                 rev,
                 pool_pmids,
@@ -311,6 +337,7 @@ def cmd_score(args: argparse.Namespace) -> None:
                 workers=args.workers,
                 rate_limiter=rate_limiter,
                 partial_ckpt=partial_ckpt,
+                blocked_log=blocked_log,
             )
             ckpt.write_text(json.dumps(ps), encoding="utf-8")
             n_done = _write_score_map_from_checkpoints(rid, pool_pmids, ckpt_dir, scores_dir, args)
@@ -328,12 +355,18 @@ def _write_score_map_from_checkpoints(
     args: argparse.Namespace,
 ) -> int:
     completed_passes: List[Dict[str, int]] = []
+    blocked_entries: List[dict] = []
     for p_idx in range(args.n_passes):
         ck = ckpt_dir / f"{rid}_pass{p_idx}.json"
         if ck.exists():
             ps = json.loads(ck.read_text(encoding="utf-8"))
             if all(p in ps for p in pool_pmids):
                 completed_passes.append({p: int(ps[p]) for p in pool_pmids})
+        bl = ckpt_dir / f"{rid}_pass{p_idx}_blocked.jsonl"
+        if bl.exists():
+            for raw_line in bl.read_text(encoding="utf-8").splitlines():
+                if raw_line.strip():
+                    blocked_entries.append(json.loads(raw_line))
     if not completed_passes:
         return 0
     avg_scores = {
@@ -355,6 +388,7 @@ def _write_score_map_from_checkpoints(
         "screen_prompt_sha256": prompt_sha256(FROZEN_SCREEN_PROMPT),
         "mem_prompt_sha256": prompt_sha256(FROZEN_MEM_PROMPT),
         "memorization_raw": mem_raw,
+        "content_blocked_fallbacks": blocked_entries,
         "passes": completed_passes,
         "scores": avg_scores,
     }
@@ -400,6 +434,7 @@ def cmd_tag(args: argparse.Namespace) -> None:
 
     pub_facets_path = _ensure_published_facets_spec(reviews, paths["published_facets_json"])
     shared_cache = json.loads(args.records_cache.read_text(encoding="utf-8"))
+    _validate_records_cache(bdir, reviews, shared_cache, args.records_cache)
 
     # Strip ground-truth trials from manifest passed into taggers
     blind_manifest = dict(manifest, reviews=[_strip_labels_for_blind_stage(r) for r in manifest["reviews"]])
@@ -595,6 +630,7 @@ def cmd_rank(args: argparse.Namespace) -> None:
     lock_manifest_path = args.lock_manifest or paths["lock_manifest"]
 
     records = json.loads(args.records_cache.read_text(encoding="utf-8"))
+    _validate_records_cache(bdir, reviews, records, args.records_cache)
     medcpt = MedCPTBiEncoder(
         hf_cache_dir=args.hf_cache_dir, embed_cache_dir=args.embed_cache_dir, local_files_only=True
     )

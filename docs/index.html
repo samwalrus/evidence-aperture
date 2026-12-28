@@ -442,7 +442,7 @@
         <div class="stat-label"><code>ccby_v1</code> (6 Dev / 14 LLM-unseen Test / <strong>11 Untouched 2026 Test</strong>, 843/843 XML links, blind <code>facet_match</code> coded) + cleaned <code>synth_realistic_v1</code>.</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num amber">37 / 37 Tests</div>
+        <div class="stat-num amber">38 / 38 Tests</div>
         <div class="stat-label">Verified: <code>rAUC</code> nesting, Early Breadth truncation invariance, 3-outcome decision rule, calibrated <code>xQuAD</code>, Round-6 controls, official <code>pysubgroup</code> 2.0, &amp; zero-Test-peeking guards.</div>
       </div>
       <div class="stat-card">
@@ -832,7 +832,7 @@
         <span class="badge emerald">Done &middot; Pre-Lock Audit &amp; Uniform 3-Pass Dev-6 Rehearsal</span>
         <h3><code>ccby_v1</code> (31 Reviews) + <code>PROTOCOL_LOCK.md</code></h3>
         <ul>
-          <li>All 31 reviews XML-verified (<code>843 / 843</code> links; <strong><code>37 / 37</code> pytest checks passing</strong>). Split: <code>6</code> Dev / <code>14</code> LLM-unseen Test (prior TF-IDF &amp; title probe) / <strong><code>11</code> strictly untouched 2026 Test</strong>.</li>
+          <li>All 31 reviews XML-verified (<code>843 / 843</code> links; <strong><code>38 / 38</code> pytest checks passing</strong>). Split: <code>6</code> Dev / <code>14</code> LLM-unseen Test (prior TF-IDF &amp; title probe) / <strong><code>11</code> strictly untouched 2026 Test</strong>.</li>
           <li>Committed verbatim CC-BY authoring inputs (<code>honest_facets_provenance.json</code>) and independent blind <code>facet_match_coding.json</code> (<code>15</code> matched / <code>10</code> orthogonal on Test-25; <code>4</code> / <code>7</code> on Test-11).</li>
           <li>Completed uniform 3-pass Dev-6 dress rehearsal (<code>dev_locked_protocol_rehearsal.json</code>, <code>28/28</code> SHA-256 hashes verified, 0/25 Test touched) with calibrated <code>xQuAD</code>, <code>id_shuffled</code>, <code>any_tag</code>, <code>correct_tags_bound</code>, and fair-start <code>active_tfidf</code>.</li>
         </ul>
@@ -1221,7 +1221,7 @@ const BENCH_VIEWS = {
     <span class="badge emerald">Expanded Benchmark (v1.2-test-expanded) &middot; 31 Strictly CC-BY-4.0 Reviews (6 Dev / 14 LLM-Unseen Test / 11 Untouched 2026 Test &middot; 43,596 Records &middot; 660/709 PubMed Trials, 660/757 All)</span>
     <h3><code>benchmarks/ccby_v1/</code>: Original 20-Review TF-IDF Diagnostic (11 Newly Added 2026 Test Reviews Kept 100% Untouched)</h3>
     <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
-      All 31 reviews pass automated validation (<code>37/37 pytest</code>) and XML cross-checking (<code>843/843</code> links verified, <code>0</code> unverified via <code>verify_ccby_against_xml.py</code>): strictly <code>CC-BY-4.0</code>, zero redistributed abstracts, exact search date windows, and typed published evidence strata (4 formal pre-specified subgroup axes with interaction/moderation tests, 5 exploratory, 10 published subgroup analyses, 1 methodological stratification, 11 treatment-arm strata; 2/31 with exact XML 2&times;2 outcome data). The <strong>11 newly added 2026 Test reviews</strong> (<code>test_2026_untouched</code>; 10,286 pool records, median N=1,002; 164/169 PubMed trials = 97.0%) have <strong>zero TF-IDF or LLM runs</strong>; the 14 <code>test_14_unseen_by_llm</code> reviews have prior TF-IDF diagnostics and appeared in the title-recognition probe. Structurally, 16/25 Test reviews have 2 strata and 10/25 have &le;12 trials, giving a <code>+6.5 pt</code> mean rebalancing ceiling at 70% trial recall (<code>+3.8 pts</code> on Test-11). The table below summarizes the 20 previously diagnosed reviews (33,250 retrieved: 29,810 w/ abstract, 3,440 w/o).
+      All 31 reviews pass automated validation (<code>38/38 pytest</code>) and XML cross-checking (<code>843/843</code> links verified, <code>0</code> unverified via <code>verify_ccby_against_xml.py</code>): strictly <code>CC-BY-4.0</code>, zero redistributed abstracts, exact search date windows, and typed published evidence strata (4 formal pre-specified subgroup axes with interaction/moderation tests, 5 exploratory, 10 published subgroup analyses, 1 methodological stratification, 11 treatment-arm strata; 2/31 with exact XML 2&times;2 outcome data). The <strong>11 newly added 2026 Test reviews</strong> (<code>test_2026_untouched</code>; 10,286 pool records, median N=1,002; 164/169 PubMed trials = 97.0%) have <strong>zero TF-IDF or LLM runs</strong>; the 14 <code>test_14_unseen_by_llm</code> reviews have prior TF-IDF diagnostics and appeared in the title-recognition probe. Structurally, 16/25 Test reviews have 2 strata and 10/25 have &le;12 trials, giving a <code>+6.5 pt</code> mean rebalancing ceiling at 70% trial recall (<code>+3.8 pts</code> on Test-11). The table below summarizes the 20 previously diagnosed reviews (33,250 retrieved: 29,810 w/ abstract, 3,440 w/o).
     </p>
     <div class="table-wrap">
       <table>

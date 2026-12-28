@@ -507,6 +507,117 @@ def test_pre_lock_provenance_facet_match_and_split_guards():
     assert "trials" not in stripped and stripped["review_id"] == manifest["reviews"][0]["review_id"]
 
 
+def test_refusal_fallback_cache_guard_and_2pass_fallback(tmp_path: pathlib.Path, monkeypatch):
+    """Verify content-refusal isolation/fallback, upfront PubMed cache guard, and zero-API 2-pass fallback."""
+    import gzip
+    import json
+    import sys
+    from types import SimpleNamespace
+
+    exp_dir = pathlib.Path(__file__).resolve().parents[1] / "experiments"
+    sys.path.insert(0, str(exp_dir))
+    import run_llm_ranker as rlr
+    import run_locked_protocol as rlp
+
+    # 1. Gemini safety/promptFeedback extraction raises ContentBlockedError (never KeyError)
+    with pytest.raises(rlr.ContentBlockedError):
+        rlr._extract_gemini_json_text({"promptFeedback": {"blockReason": "SAFETY"}})
+    with pytest.raises(rlr.ContentBlockedError):
+        rlr._extract_gemini_json_text({"candidates": [{"finishReason": "PROHIBITED_CONTENT"}]})
+    with pytest.raises(rlr.ContentBlockedError):
+        rlr._extract_gemini_json_text({"candidates": []})
+    assert rlr._extract_gemini_json_text({"candidates": [{"content": {"parts": [{"text": '{"scores":[]}'}]}}]}) == '{"scores":[]}'
+
+    # 2. Batch refusal isolates individual PMIDs -> title-only retry -> logged score 0
+    pool = [str(i) for i in range(1, 21)]
+    cache = {p: {"title": f"Trial {p} title", "abstract": f"Abstract text {p}"} for p in pool}
+    cache["7"]["abstract"] = "SENSITIVE_ABSTRACT_ONLY"
+    cache["13"]["title"] = "SENSITIVE_TITLE_AND_ABSTRACT"
+    cache["13"]["abstract"] = "SENSITIVE_TITLE_AND_ABSTRACT"
+    rev = _sample_review()
+
+    def _mock_call(prompt: str, **kwargs):
+        if "SENSITIVE_TITLE_AND_ABSTRACT" in prompt:
+            raise rlr.ContentBlockedError("blocked_both")
+        if "SENSITIVE_ABSTRACT_ONLY" in prompt:
+            raise rlr.ContentBlockedError("blocked_abstract")
+        import re
+        pmids = re.findall(r"PMID:(\d+)", prompt)
+        return {"scores": [{"pmid": pid, "score": 85 if pid == "7" else 60} for pid in pmids]}
+
+    monkeypatch.setattr(rlr, "call_llm_json", _mock_call)
+    blocked_log = tmp_path / "blocked.jsonl"
+    scores = rlr.score_pool_one_pass(
+        rev, pool, cache, provider="gemini", model="mock", base_url="",
+        batch_size=20, max_abstract_chars=0, shuffle_seed=2000, workers=1,
+        blocked_log=blocked_log,
+    )
+    assert len(scores) == 20
+    assert scores["7"] == 85  # recovered cleanly via title-only fallback
+    assert scores["13"] == 0  # title-only also blocked -> logged deterministic score 0
+    assert all(scores[p] == 60 for p in pool if p not in {"7", "13"})
+    entries = [json.loads(line) for line in blocked_log.read_text(encoding="utf-8").splitlines() if line.strip()]
+    by_pid = {e["pmid"]: e for e in entries}
+    assert by_pid["7"]["fallback_stage"] == "title_only" and by_pid["7"]["score"] == 85
+    assert by_pid["13"]["fallback_stage"] == "zero_score" and by_pid["13"]["score"] == 0
+
+    # 3. Missing-PMID cache guard refuses to start before any API call
+    bdir = tmp_path / "bench"
+    (bdir / "pools").mkdir(parents=True)
+    save_pool_pmids(bdir / "pools" / "r1.txt.gz", ["1", "2", "3"])
+    save_pool_pmids(bdir / "pools" / "r2.txt.gz", ["4", "5", "6"])
+    fake_revs = [
+        {"review_id": "R1", "eval_split": "dev_6_probed", "pool_pmids_file": "pools/r1.txt.gz", "protocol": {}, "title": "R1"},
+        {"review_id": "R2", "eval_split": "dev_6_probed", "pool_pmids_file": "pools/r2.txt.gz", "protocol": {}, "title": "R2"},
+    ]
+    partial_cache = {str(i): {"title": f"T{i}", "abstract": ""} for i in range(1, 6)}  # missing "6"
+    with pytest.raises(RuntimeError, match="missing from local PubMed cache"):
+        rlp._validate_records_cache(bdir, fake_revs, partial_cache, tmp_path / "cache.json")
+
+    # 4. 2-pass uniform fallback rewrites partial pass-3 checkpoints to exact n_passes_completed=2 with 0 API calls
+    full_cache = {str(i): {"title": f"T{i}", "abstract": ""} for i in range(1, 7)}
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps(full_cache), encoding="utf-8")
+    (bdir / "manifest.json").write_text(
+        json.dumps({"benchmark_name": "test_ccby", "reviews": fake_revs + [
+            {"review_id": f"D{i}", "eval_split": "dev_6_probed", "pool_pmids_file": "pools/r1.txt.gz", "protocol": {}, "title": f"D{i}"}
+            for i in range(4)
+        ]}),
+        encoding="utf-8",
+    )
+    ckpt_dir = tmp_path / "ckpt"
+    ckpt_dir.mkdir()
+    scores_dir = tmp_path / "scores"
+    # R1 finished passes 0, 1, AND 2; R2 finished ONLY passes 0 and 1 (partial pass 3)
+    for rid, pool_ids, n_done in [("R1", ["1", "2", "3"], 3), ("R2", ["4", "5", "6"], 2)]:
+        (ckpt_dir / f"{rid}_mem.json").write_text('{"familiar_with_review": false, "recalled_trials": []}', encoding="utf-8")
+        for p_idx in range(n_done):
+            (ckpt_dir / f"{rid}_pass{p_idx}.json").write_text(
+                json.dumps({p: 50 + 10 * p_idx for p in pool_ids}), encoding="utf-8"
+            )
+
+    def _forbid_api(*a, **kw):
+        raise AssertionError("2-pass uniform fallback must make ZERO API calls!")
+
+    monkeypatch.setattr(rlp, "call_llm_json", _forbid_api)
+    monkeypatch.setattr(rlp, "score_pool_one_pass", _forbid_api)
+    rlp.cmd_score(
+        SimpleNamespace(
+            split="dev_6_probed", unlock_test=False, benchmark_dir=bdir, records_cache=cache_path,
+            scores_dir=scores_dir, ckpt_dir=ckpt_dir, provider="gemini", model="mock",
+            n_passes=2, pass_indices=None, batch_size=50, workers=1, rpm=0.0,
+            max_abstract_chars=0, skip_mem_probe=False, review_ids=["R1", "R2"],
+        )
+    )
+    for rid in ("R1", "R2"):
+        with gzip.open(scores_dir / f"{rid}.scores.json.gz", "rt", encoding="utf-8") as fh:
+            blob = json.load(fh)
+        assert blob["n_passes_completed"] == 2
+        assert len(blob["passes"]) == 2
+        assert all(v == pytest.approx(55.0) for v in blob["scores"].values())
+
+
+
 
 
 

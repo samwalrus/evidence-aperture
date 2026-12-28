@@ -139,6 +139,34 @@ def score_memorization_against_truth(recalled_trials: Sequence[str], rev: dict) 
     }
 
 
+class ContentBlockedError(RuntimeError):
+    """Raised when the upstream LLM API refuses or safety-blocks a prompt/candidate."""
+
+
+def _extract_gemini_json_text(body: dict) -> str:
+    """Extract JSON response text from a Gemini REST response or raise ContentBlockedError."""
+    pf = body.get("promptFeedback") or {}
+    if pf.get("blockReason"):
+        raise ContentBlockedError(f"Gemini promptFeedback blockReason={pf.get('blockReason')}")
+    cands = body.get("candidates") or []
+    if not cands:
+        raise ContentBlockedError(f"Gemini returned empty candidates: {str(body)[:300]}")
+    cand0 = cands[0]
+    fin = str(cand0.get("finishReason", ""))
+    blocked_reasons = {"SAFETY", "PROHIBITED_CONTENT", "RECITATION", "BLOCKLIST", "SPII", "IMAGE_SAFETY"}
+    content = cand0.get("content") or {}
+    parts = content.get("parts") or []
+    if fin in blocked_reasons or not parts:
+        raise ContentBlockedError(f"Gemini candidate blocked (finishReason={fin or 'missing_parts'})")
+    text = next(
+        (p["text"] for p in reversed(parts) if isinstance(p, dict) and "text" in p and not p.get("thought")),
+        parts[-1].get("text", "") if isinstance(parts[-1], dict) else "",
+    )
+    if not text:
+        raise ContentBlockedError(f"Gemini candidate returned empty text (finishReason={fin})")
+    return str(text)
+
+
 class RateLimiter:
     """Thread-safe RPM pacer with shared 429 cooldown coordination."""
 
@@ -248,7 +276,12 @@ def call_llm_json(
         }
         req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
         body = _post_with_retry(req)
-        content = body["choices"][0]["message"]["content"]
+        choice0 = (body.get("choices") or [{}])[0]
+        if choice0.get("finish_reason") == "content_filter":
+            raise ContentBlockedError("OpenAI-compatible endpoint returned finish_reason=content_filter")
+        content = (choice0.get("message") or {}).get("content")
+        if not content:
+            raise ContentBlockedError("OpenAI-compatible endpoint returned empty message content")
         return json.loads(content)
 
     if provider == "gemini":
@@ -272,8 +305,7 @@ def call_llm_json(
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
         body = _post_with_retry(req)
-        parts = body["candidates"][0]["content"]["parts"]
-        text = next((p["text"] for p in reversed(parts) if "text" in p and not p.get("thought")), parts[-1]["text"])
+        text = _extract_gemini_json_text(body)
         return json.loads(text)
 
     raise ValueError(f"Unsupported provider '{provider}'. Use 'openai', 'gemini', or 'ollama'.")
@@ -395,8 +427,18 @@ def score_pool_one_pass(
     thinking_budget: Optional[int] = None,
     rate_limiter: Optional[RateLimiter] = None,
     partial_ckpt: Optional[pathlib.Path] = None,
+    blocked_log: Optional[pathlib.Path] = None,
 ) -> Dict[str, int]:
-    """Score every PMID in `pool_pmids` in shuffled batches, retrying any omitted records."""
+    """Score every PMID in `pool_pmids` in shuffled batches, retrying omitted & refused records.
+
+    Deterministic API refusal fallback (locked protocol):
+      1. If a multi-record batch triggers `ContentBlockedError`, defer it and step down batch
+         sizes (10 -> 3 -> 1) so one refused record never blocks safe records in its batch.
+      2. If a single-record call triggers `ContentBlockedError`, retry that single PMID with
+         title-only (`ABSTRACT:[omitted due to API content filter]`) and log the fallback.
+      3. If the title-only single-record call also triggers `ContentBlockedError`, assign
+         deterministic score `0` and log the PMID to `blocked_log`.
+    """
     rng = np.random.default_rng(shuffle_seed)
     shuffled = list(pool_pmids)
     rng.shuffle(shuffled)
@@ -427,14 +469,23 @@ def score_pool_one_pass(
             with partial_ckpt.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(res) + "\n")
 
-    def _score_one_chunk(chunk: List[str]) -> Dict[str, int]:
+    def _append_blocked(entry: dict) -> None:
+        if blocked_log is not None:
+            blocked_log.parent.mkdir(parents=True, exist_ok=True)
+            with blocked_log.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(entry) + "\n")
+
+    def _score_one_chunk(chunk: List[str], *, title_only: bool = False) -> Dict[str, int]:
         lines = []
         for p in chunk:
             rec = cache.get(p, {})
             t = (rec.get("title") or "").replace("\n", " ").strip()
-            a = (rec.get("abstract") or "").replace("\n", " ").strip()
-            if max_abstract_chars > 0:
-                a = a[:max_abstract_chars]
+            if title_only:
+                a = "[omitted due to API content filter]"
+            else:
+                a = (rec.get("abstract") or "").replace("\n", " ").strip()
+                if max_abstract_chars > 0:
+                    a = a[:max_abstract_chars]
             lines.append(f"PMID:{p} | TITLE:{t} | ABSTRACT:{a}")
         prompt = FROZEN_SCREEN_PROMPT.format(
             title=rev["title"],
@@ -462,6 +513,56 @@ def score_pool_one_pass(
                 out[pid] = int(max(0, min(100, round(float(row["score"])))))
         return out
 
+    def _score_chunk_safe(chunk: List[str]) -> Dict[str, int]:
+        try:
+            return _score_one_chunk(chunk, title_only=False)
+        except ContentBlockedError as exc:
+            if len(chunk) > 1:
+                print(
+                    f"    Pass seed={shuffle_seed} batch ({len(chunk)} PMIDs) content-blocked ({exc}); will isolate in smaller retry",
+                    flush=True,
+                )
+                return {}
+            # Single-record refusal fallback: title-only first, then logged score 0
+            pid = chunk[0]
+            try:
+                res_t = _score_one_chunk(chunk, title_only=True)
+                if pid in res_t:
+                    print(
+                        f"    Pass seed={shuffle_seed} PMID {pid} content-blocked on abstract; scored {res_t[pid]} via title-only fallback",
+                        flush=True,
+                    )
+                    with lock:
+                        _append_blocked(
+                            {
+                                "pmid": pid,
+                                "shuffle_seed": shuffle_seed,
+                                "fallback_stage": "title_only",
+                                "score": res_t[pid],
+                                "reason": str(exc),
+                            }
+                        )
+                    return res_t
+                # Model omitted PMID on title-only retry -> assign logged 0
+                reason2 = "title_only_omitted"
+            except ContentBlockedError as exc2:
+                reason2 = str(exc2)
+            print(
+                f"    Pass seed={shuffle_seed} PMID {pid} content-blocked on title-only too ({reason2}); assigning logged score 0",
+                flush=True,
+            )
+            with lock:
+                _append_blocked(
+                    {
+                        "pmid": pid,
+                        "shuffle_seed": shuffle_seed,
+                        "fallback_stage": "zero_score",
+                        "score": 0,
+                        "reason": f"full={exc} | title_only={reason2}",
+                    }
+                )
+            return {pid: 0}
+
     def _score_chunks(todo: List[str], cur_batch: int) -> None:
         if not todo:
             return
@@ -469,7 +570,16 @@ def score_pool_one_pass(
         done_chunks = 0
         if workers <= 1 or len(chunks) <= 1:
             for ch in chunks:
-                res = _score_one_chunk(ch)
+                try:
+                    res = _score_chunk_safe(ch)
+                except RuntimeError as exc:
+                    if "HARD QUOTA LIMIT" in str(exc) or "HTTP 403" in str(exc):
+                        raise
+                    print(f"    Pass seed={shuffle_seed} chunk error (will retry omitted): {exc}", flush=True)
+                    res = {}
+                except Exception as exc:
+                    print(f"    Pass seed={shuffle_seed} chunk error (will retry omitted): {exc}", flush=True)
+                    res = {}
                 pass_scores.update(res)
                 _append_partial(res)
                 done_chunks += 1
@@ -480,7 +590,7 @@ def score_pool_one_pass(
                     )
         else:
             with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
-                futs = {ex.submit(_score_one_chunk, ch): ch for ch in chunks}
+                futs = {ex.submit(_score_chunk_safe, ch): ch for ch in chunks}
                 for fut in concurrent.futures.as_completed(futs):
                     try:
                         res = fut.result()
@@ -504,19 +614,21 @@ def score_pool_one_pass(
 
     initial_todo = [p for p in shuffled if p not in pass_scores]
     _score_chunks(initial_todo, batch_size)
-    for retry in range(1, max_retries + 1):
+    # Deterministic step-down retry schedule guarantees single-record isolation (10 -> 3 -> 1 -> 1)
+    retry_schedule = [10, 3, 1, 1] if max_retries >= 3 else ([1] * max(1, max_retries))
+    for retry_idx, target_bs in enumerate(retry_schedule, start=1):
         missing = [p for p in shuffled if p not in pass_scores]
         if not missing:
             break
-        retry_batch = max(1, min(10, len(missing)))
-        print(f"  Pass seed={shuffle_seed} retry {retry}: {len(missing)} omitted PMIDs (batch={retry_batch})", flush=True)
-        time.sleep(0.5 * retry)
+        retry_batch = max(1, min(target_bs, len(missing)))
+        print(f"  Pass seed={shuffle_seed} retry {retry_idx}: {len(missing)} omitted PMIDs (batch={retry_batch})", flush=True)
+        time.sleep(0.25 * retry_idx)
         _score_chunks(missing, retry_batch)
 
     still_missing = [p for p in shuffled if p not in pass_scores]
     if still_missing:
         raise RuntimeError(
-            f"Pass seed={shuffle_seed} failed: {len(still_missing)} PMIDs remained unscored after {max_retries} retries: {still_missing[:10]}"
+            f"Pass seed={shuffle_seed} failed: {len(still_missing)} PMIDs remained unscored after retries: {still_missing[:10]}"
         )
     return pass_scores
 
