@@ -172,6 +172,8 @@ def validate_rendered_record(
             errs.append(f"leaked_token:{tok}")
     if re.search(r"\b(as an ai|fictional|simulated study|placeholder)\b", joined_low):
         errs.append("meta_ai_leak")
+    if re.search(r"syn0[1-4]-[a-z]+-\d+", joined_low):
+        errs.append("trial_acronym_leak")
     return errs
 
 
@@ -216,12 +218,10 @@ def build_render_prompt(seed: StudySeed, scenario_topic: str) -> str:
             "report qualitative or non-comparative findings appropriate to the design)."
         )
 
-    acronym_line = f"Trial acronym (optional to include naturally): {seed.trial_acronym}" if seed.trial_acronym else ""
-
     return (
         "You are writing one authentic PubMed bibliographic entry (title + abstract) from the clinical "
         "details below. Write natural, varied medical journal prose (never copy field labels verbatim, "
-        "never say 'ineligible', 'synthetic', 'simulated', or 'benchmark').\n\n"
+        "never include synthetic study codes or acronyms, never say 'ineligible', 'synthetic', 'simulated', or 'benchmark').\n\n"
         f"Medical field: {scenario_topic}\n"
         f"Publication year: {seed.pub_year} | Journal: {seed.journal}\n"
         f"Setting / location: {seed.clinical_setting}\n"
@@ -232,8 +232,7 @@ def build_render_prompt(seed: StudySeed, scenario_topic: str) -> str:
         f"Primary outcome: {seed.outcome_detail}\n"
         f"{result_line}\n"
         f"Clinical / safety note: {seed.safety_note}\n"
-        f"Context: {seed.funding_source.replace('_', ' ')} support; {seed.surface_distractor.replace('_', ' ')}\n"
-        f"{acronym_line}\n\n"
+        f"Context: {seed.funding_source.replace('_', ' ')} support; {seed.surface_distractor.replace('_', ' ')}\n\n"
         f"STYLE REQUIREMENT: {style_instr}\n\n"
         'Respond strictly as valid JSON with exactly two string keys: {"title": "...", "abstract": "..."}'
     )
@@ -817,7 +816,7 @@ def generate_scenario_seeds(
             funding = str(rng.choice(["public_government", "academic_university", "industry_sponsored"], p=[0.45, 0.35, 0.20]))
             # Independent surface distractor (deliberately orthogonal to true subgroup!)
             surface = str(rng.choice(_SURFACE_NOISE_TAGS))
-            acr = f"{rid[:5].replace('_', '')}-{sg['name'][:3].upper()}-{i + 1}" if rng.random() < 0.35 else None
+            acr = None
 
             seeds_list.append(
                 StudySeed(
@@ -1069,7 +1068,7 @@ def export_synthetic_benchmark(
         rid = rev["review_id"]
         sc_seeds = all_seeds[rid]
         pmids = [s.pmid for s in sc_seeds]
-        save_pool_pmids(out_dir / rev["pool_pmids_file"], pmids)
+        save_pool_pmids(out_dir / rev["pool_pmids_file"], pmids, preserve_order=True)
         errs = validate_review_record(rev, pool_pmids=pmids, min_pool_size=250, min_recovery_rate=0.99)
         if errs:
             raise ValueError(f"Synthetic review {rid} failed schema validation: {errs}")

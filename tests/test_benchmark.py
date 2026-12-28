@@ -327,19 +327,39 @@ def test_step3_dev_scores_zero_test_peeking_and_zero_abstracts():
     for method, per_rev in comp["per_review"].items():
         assert set(per_rev.keys()).issubset(dev_ids), f"Test leakage in {method}: {set(per_rev.keys()) - dev_ids}"
 
-    # Verify clinical propositionalization tables & DSSD study JSONs touch ONLY dev_6_probed
-    clin_dir = bdir / "dev_llama31_8b_clinical_tables"
-    if clin_dir.exists():
-        for fpath in sorted(clin_dir.glob("*.clinical.json.gz")):
-            with gzip.open(fpath, "rt", encoding="utf-8") as fh:
-                blob = json.load(fh)
-            assert blob["review_id"] in dev_ids, f"Test split leakage in {fpath}: {blob['review_id']}"
-            assert not (set(blob.keys()) & forbidden), f"Forbidden text key in {fpath}"
-    for sf in ("dev_dssd_tfidf_study.json", "dev_dssd_clinical_study.json", "dev_dssd_hybrid_study.json"):
-        sp = bdir / sf
-        if sp.exists():
-            sblob = json.loads(sp.read_text(encoding="utf-8"))
-            assert set(sblob["per_review"].keys()).issubset(dev_ids), f"Test leakage in {sf}"
+    # Verify clinical propositionalization tables, declared-facet tags & study JSONs touch ONLY dev_6_probed
+    for tdir_name, glob_pat in (
+        ("dev_llama31_8b_clinical_tables", "*.clinical.json.gz"),
+        ("dev_llama31_8b_honest_tags", "*.declared_tags.json.gz"),
+        ("dev_llama31_8b_ceiling_tags", "*.declared_tags.json.gz"),
+    ):
+        tdir = bdir / tdir_name
+        if tdir.exists():
+            for fpath in sorted(tdir.glob(glob_pat)):
+                with gzip.open(fpath, "rt", encoding="utf-8") as fh:
+                    blob = json.load(fh)
+                assert blob["review_id"] in dev_ids, f"Test split leakage in {fpath}: {blob['review_id']}"
+                assert not (set(blob.keys()) & forbidden), f"Forbidden text key in {fpath}"
+
+    ceil_path = bdir / "dev6_ceiling_facets.json"
+    if ceil_path.exists():
+        cblob = json.loads(ceil_path.read_text(encoding="utf-8"))
+        assert set(cblob["reviews"].keys()) == dev_ids, "dev6_ceiling_facets.json must cover strictly dev_6_probed"
+
+    honest_path = bdir / "honest_declared_facets.json"
+    if honest_path.exists():
+        hblob = json.loads(honest_path.read_text(encoding="utf-8"))
+        all_ids = {r["review_id"] for r in manifest["reviews"]}
+        assert set(hblob["reviews"].keys()) == all_ids, "honest_declared_facets.json must cover all 31 reviews"
+
+    for sp in sorted(bdir.glob("dev_*_study.json")):
+        sblob = json.loads(sp.read_text(encoding="utf-8"))
+        if "per_review" in sblob:
+            assert set(sblob["per_review"].keys()).issubset(dev_ids), f"Test leakage in {sp.name}"
+        if "arms" in sblob:
+            for arm_name, arm_blob in sblob["arms"].items():
+                if "per_review" in arm_blob:
+                    assert set(arm_blob["per_review"].keys()).issubset(dev_ids), f"Test leakage in {sp.name}:{arm_name}"
 
 
 

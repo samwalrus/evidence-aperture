@@ -141,10 +141,19 @@ def load_pool_pmids(path: pathlib.Path) -> List[str]:
     return [ln.strip() for ln in lines if ln.strip() and not ln.startswith("#")]
 
 
-def save_pool_pmids(path: pathlib.Path, pmids: Iterable[str]) -> int:
-    """Write deduplicated, sorted PMIDs to `.txt` or `.txt.gz`."""
+def save_pool_pmids(path: pathlib.Path, pmids: Iterable[str], *, preserve_order: bool = False) -> int:
+    """Write deduplicated PMIDs to `.txt` or `.txt.gz` (sorted by default, or preserving order)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    clean = sorted({str(p).strip() for p in pmids if str(p).strip()}, key=lambda s: (len(s), s))
+    if preserve_order:
+        seen: set[str] = set()
+        clean: List[str] = []
+        for p in pmids:
+            s = str(p).strip()
+            if s and s not in seen:
+                seen.add(s)
+                clean.append(s)
+    else:
+        clean = sorted({str(p).strip() for p in pmids if str(p).strip()}, key=lambda s: (len(s), s))
     payload = "\n".join(clean) + "\n"
     if path.suffix == ".gz":
         with gzip.open(path, "wt", encoding="utf-8") as f:
@@ -435,13 +444,18 @@ def evaluate_trial_utility_curves(
     """Compute exact trial-deduplicated continuous rate-weighted curve metrics on [0, k_max].
 
     Generalizes Millard, Flach, & Higgins (2014) rAUC to unknown-budget paper screening
-    evaluated on deduplicated clinical trials grouped by `axis`:
-      - `rAUC_trial`:     Uniform[0, k_max/N] integral of trial-level recall curve.
-      - `rU_aNDCG_trial`: Uniform[0, k_max/N] integral of trial-level alpha-nDCG (equal q*).
-      - `rU_temp_trial`:  Uniform[0, k_max/N] integral of trial-level Holder rU_{q*, gamma}
-                          with tempered target q*_g proportional to n_g^{0.5}.
-      - `rU_eq_trial`:    Uniform[0, k_max/N] integral of trial-level Holder rU_{q*, gamma}
-                          with equal-breadth target q*_g = 1 / m.
+    evaluated on deduplicated clinical trials grouped by `axis`.
+    Note: divides by full-pool achievable utility (coverage curve rather than budget-K
+    ideal nDCG), and reports both all-strata and qualifying (>= min_trials_primary) curves:
+      - `rAUC_trial`:          Uniform[0, k_max/N] integral of trial-level recall curve.
+      - `rU_aNDCG_trial`:      Uniform[0, k_max/N] integral of trial-level alpha-nDCG (all strata, equal q*).
+      - `rU_aNDCG_ge3_trial`:  Uniform[0, k_max/N] integral of trial-level alpha-nDCG (strata >= 3 trials).
+      - `rU_aNDCG_k25_trial`:  Uniform[0, min(25, k_max)/N] integral of all-strata alpha-nDCG (K=1..25).
+      - `rU_aNDCG_k25_100`:    Mean all-strata alpha-nDCG across steps K=25..k_max.
+      - `rU_temp_trial`:       Uniform[0, k_max/N] integral of trial-level Holder rU_{q*, gamma}
+                               with tempered target q*_g proportional to n_g^{0.5}.
+      - `rU_eq_trial`:         Uniform[0, k_max/N] integral of trial-level Holder rU_{q*, gamma}
+                               with equal-breadth target q*_g = 1 / m.
     """
     from evidence_aperture.metrics import RateDistribution
 
@@ -482,6 +496,9 @@ def evaluate_trial_utility_curves(
             "k_max": float(min(n_pool, k_max)),
             "rAUC_trial": float("nan"),
             "rU_aNDCG_trial": float("nan"),
+            "rU_aNDCG_ge3_trial": float("nan"),
+            "rU_aNDCG_k25_trial": float("nan"),
+            "rU_aNDCG_k25_100": float("nan"),
             "rU_temp_trial": float("nan"),
             "rU_eq_trial": float("nan"),
         }
@@ -504,10 +521,19 @@ def evaluate_trial_utility_curves(
     q_temp = np.sqrt(n_g)
     q_temp = q_temp / q_temp.sum()
 
-    # Alpha-nDCG trial curve (equal q*)
+    # Alpha-nDCG trial curve (all strata, equal q*)
     ideal_andcg = 1.0 - np.power(1.0 - float(alpha_ndcg), n_g)
     gain_andcg = 1.0 - np.power(1.0 - float(alpha_ndcg), cum_x)
-    andcg_curve = (gain_andcg / np.maximum(ideal_andcg, 1e-12)) @ q_eq
+    andcg_per_g = gain_andcg / np.maximum(ideal_andcg, 1e-12)
+    andcg_curve = andcg_per_g @ q_eq
+
+    # Alpha-nDCG trial curve restricted to qualifying strata (>= 3 trials)
+    ge3_mask = n_g >= 3.0
+    if np.any(ge3_mask):
+        q_ge3 = np.where(ge3_mask, 1.0 / float(ge3_mask.sum()), 0.0)
+        andcg_ge3_curve = andcg_per_g @ q_ge3
+    else:
+        andcg_ge3_curve = andcg_curve
 
     # Holder rU_{q*, gamma} trial curves (tempered & equal)
     w_temp = np.power(q_temp, 1.0 - float(gamma))
@@ -522,10 +548,22 @@ def evaluate_trial_utility_curves(
     r_max = eff_k_max / float(n_pool)
     dist = RateDistribution.uniform(r_max)
 
+    eff_k25 = min(eff_k_max, 25)
+    dist_k25 = RateDistribution.uniform(eff_k25 / float(n_pool))
+    ru_k25 = float(dist_k25.integrate_curve(andcg_curve))
+    ru_full = float(dist.integrate_curve(andcg_curve))
+    if eff_k_max > eff_k25:
+        ru_late = (ru_full * eff_k_max - ru_k25 * eff_k25) / float(eff_k_max - eff_k25)
+    else:
+        ru_late = ru_full
+
     return {
         "k_max": float(eff_k_max),
         "rAUC_trial": float(dist.integrate_curve(tpr_curve_tr)),
-        "rU_aNDCG_trial": float(dist.integrate_curve(andcg_curve)),
+        "rU_aNDCG_trial": ru_full,
+        "rU_aNDCG_ge3_trial": float(dist.integrate_curve(andcg_ge3_curve)),
+        "rU_aNDCG_k25_trial": ru_k25,
+        "rU_aNDCG_k25_100": float(ru_late),
         "rU_temp_trial": float(dist.integrate_curve(u_temp_curve)),
         "rU_eq_trial": float(dist.integrate_curve(u_eq_curve)),
     }

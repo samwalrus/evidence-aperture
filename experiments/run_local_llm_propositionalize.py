@@ -69,10 +69,10 @@ Use ONLY information explicitly stated or strongly implied by each title and abs
 
 ALLOWED COLUMNS:
 - region_income: ["hic", "lmic", "mixed", "unknown"]
-- care_setting: ["academic_tertiary", "community_primary", "rural_district", "icu_hospital", "registry_database", "outpatient_specialty", "unknown"]
-- population_group: 1-3 words snake_case (e.g. "adult_hypertension", "diabetic_neuropathy", "elderly_ckd", "pediatric", "postherpetic", "chemotherapy_cancer", "post_mi", "healthy_volunteers", "animal_preclinical", "unknown")
-- intervention_substance: specific primary active agent/therapy (1-3 words snake_case, e.g. "antihypertensive_polypill", "omega_3", "curcumin", "boswellia_serrata", "tart_cherry", "pregabalin", "hfnc", "unknown")
-- comparator_type: ["placebo", "usual_care", "active_drug", "niv", "low_flow_oxygen", "none_single_arm", "unknown"]
+- care_setting: ["academic_tertiary", "community_primary", "remote_rural", "hospital_inpatient", "registry_database", "outpatient_clinic", "unknown"]
+- population_group: 1-3 words snake_case (e.g. "type_2_diabetes", "post_surgical_adults", "community_asthma", "healthy_volunteers", "animal_preclinical", "unknown")
+- intervention_substance: specific primary active therapy/agent (1-3 words snake_case, e.g. "metformin", "atorvastatin", "cognitive_therapy", "laparoscopic_surgery", "unknown")
+- comparator_type: ["placebo", "usual_care", "active_comparator", "no_comparator", "unknown"]
 - study_design: ["rct", "cluster_or_stepped_wedge", "prospective_cohort", "retrospective_cohort", "single_arm", "protocol", "review_editorial", "preclinical", "other"]
 - sample_size_bin: ["small_lt100", "medium_100_399", "large_ge400", "unknown"]
 - reported_direction: ["benefit", "null_or_mixed", "harm_or_safety_signal", "no_results"]
@@ -82,6 +82,20 @@ RECORDS ({n_records} total):
 {records_block}
 
 Respond strictly as valid JSON: {{"rows": [{{"pmid": "<id>", "region_income": "...", "care_setting": "...", "population_group": "...", "intervention_substance": "...", "comparator_type": "...", "study_design": "...", "sample_size_bin": "...", "reported_direction": "...", "reporting_quality": "..."}}, ...]}} covering all {n_records} PMIDs."""
+
+
+BATCH_DECLARED_TAG_PROMPT = """Tag EVERY biomedical record below with the matching pre-specified evidence facet(s) from the allowed list.
+A record may match 0, 1, or more facets if clearly stated or strongly implied in its title or abstract. If none clearly match, return an empty list [].
+
+REVIEW CONTEXT: {rev_title}
+
+ALLOWED DECLARED FACETS (use exact facet IDs only):
+{facets_block}
+
+RECORDS ({n_records} total):
+{records_block}
+
+Respond strictly as valid JSON: {{"tags": [{{"pmid": "<id>", "facets": ["<facet_id>", ...]}}, ...]}} covering all {n_records} PMIDs."""
 
 
 def _mlx_chat_batch(model, tokenizer, prompts: List[str], *, max_tokens: int, temp: float = 0.0) -> List[str]:
@@ -265,7 +279,8 @@ def run_propositionalize(args, model, tok, manifest: dict, shared_cache: Optiona
     bdir = args.benchmark_dir
     out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_dir = pathlib.Path("data/local_mlx_checkpoints") / f"prop_{bdir.name}_{args.model.replace('/', '_')}"
+    prompt_hash = hashlib.sha256((BATCH_PROPOSITION_PROMPT + CLINICAL_PROPOSITION_PROMPT).encode()).hexdigest()[:12]
+    ckpt_dir = pathlib.Path("data/local_mlx_checkpoints") / f"prop_v2_{prompt_hash}_{bdir.name}_{args.model.replace('/', '_')}"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
     reviews = _select_reviews(manifest, args.review_ids)
@@ -364,6 +379,7 @@ def run_propositionalize(args, model, tok, manifest: dict, shared_cache: Optiona
                     "review_id": rid,
                     "provider": "mlx_local",
                     "model": args.model,
+                    "prompt_sha256": prompt_hash,
                     "run_date": datetime.date.today().isoformat(),
                     "n_extracted": len(rows),
                     "n_pool": len(pool),
@@ -375,12 +391,131 @@ def run_propositionalize(args, model, tok, manifest: dict, shared_cache: Optiona
         print(f"  DONE {rid}: saved {len(rows)} clinical attribute rows ({time.time() - t0:.1f}s)", flush=True)
 
 
+def run_tag_declared(args, model, tok, manifest: dict, shared_cache: Optional[dict]) -> None:
+    """Tag top-M Stage-1 plausible records against pre-specified declared facets (Dev-6 only unless unlocked)."""
+    assert args.facets_json is not None, "--facets-json required for --task tag_declared"
+    facets_spec = json.loads(args.facets_json.read_text(encoding="utf-8"))
+    by_rev = facets_spec.get("reviews", facets_spec)
+    bdir = args.benchmark_dir
+    out_dir = args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    fhash = hashlib.sha256(args.facets_json.read_bytes()).hexdigest()[:12]
+    ckpt_dir = pathlib.Path("data/local_mlx_checkpoints") / f"declared_{fhash}_{bdir.name}_{args.model.replace('/', '_')}"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+
+    reviews = _select_reviews(manifest, args.review_ids)
+    for rev in reviews:
+        rid = rev["review_id"]
+        if rid not in by_rev:
+            raise KeyError(f"Review '{rid}' missing from {args.facets_json}")
+        f_list = by_rev[rid]["facets"]  # list of {"id": ..., "description": ...}
+        valid_ids = [str(f["id"]) for f in f_list]
+        valid_set = set(valid_ids)
+        facets_block = "\n".join(f"- {f['id']}: {f['description']}" for f in f_list)
+
+        pool = load_pool_pmids(bdir / rev["pool_pmids_file"])
+        recs = _load_records(bdir, rev, shared_cache)
+
+        if args.scores_dir is not None and args.top_m_prop > 0 and len(pool) > args.top_m_prop:
+            with gzip.open(args.scores_dir / f"{rid}.scores.json.gz", "rt", encoding="utf-8") as fh:
+                sc_map = json.load(fh)["scores"]
+            ordered = sorted(pool, key=lambda p: (-float(sc_map.get(p, 0.0)), p))
+            target_pmids = ordered[: args.top_m_prop]
+        else:
+            target_pmids = list(pool)
+
+        ckpt = ckpt_dir / f"{rid}_tags.jsonl"
+        tags_map: Dict[str, List[str]] = {}
+        if ckpt.exists():
+            for line in ckpt.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    obj = json.loads(line)
+                    tags_map[str(obj["pmid"])] = list(obj["facets"])
+
+        todo = [p for p in target_pmids if p not in tags_map]
+        rpp = max(1, int(args.records_per_prompt))
+        t0 = time.time()
+        print(
+            f"\n=== [MLX Declared-Tag] {rid}: {len(todo)}/{len(target_pmids)} records, {len(valid_ids)} facets (rpp={rpp}) ===",
+            flush=True,
+        )
+        for cur_rpp in [rpp, 1]:
+            rem = [p for p in target_pmids if p not in tags_map]
+            if not rem:
+                break
+            groups = [rem[i : i + cur_rpp] for i in range(0, len(rem), cur_rpp)]
+            cur_bs = max(1, min(args.batch_size, 10))
+            for gi in range(0, len(groups), cur_bs):
+                batch_groups = groups[gi : gi + cur_bs]
+                prompts = []
+                for grp in batch_groups:
+                    lines = [
+                        f"PMID:{p} | TITLE:{(recs.get(p, {}).get('title') or '').strip()} | "
+                        f"ABSTRACT:{(recs.get(p, {}).get('abstract') or '').strip()[:1000]}"
+                        for p in grp
+                    ]
+                    prompts.append(
+                        BATCH_DECLARED_TAG_PROMPT.format(
+                            rev_title=rev["title"],
+                            facets_block=facets_block,
+                            n_records=len(grp),
+                            records_block="\n".join(lines),
+                        )
+                    )
+                outs = _mlx_chat_batch(model, tok, prompts, max_tokens=55 * cur_rpp + 40, temp=0.0)
+                with ckpt.open("a", encoding="utf-8") as fh:
+                    for grp, raw in zip(batch_groups, outs):
+                        grp_set = set(grp)
+                        obj = _parse_json_obj(raw)
+                        found_this: Dict[str, List[str]] = {}
+                        if obj and isinstance(obj.get("tags"), list):
+                            for item in obj["tags"]:
+                                if not isinstance(item, dict):
+                                    continue
+                                pid = str(item.get("pmid", "")).strip()
+                                if pid in grp_set:
+                                    fs = item.get("facets", [])
+                                    if isinstance(fs, list):
+                                        clean_f = [str(x) for x in fs if str(x) in valid_set]
+                                    else:
+                                        clean_f = []
+                                    found_this[pid] = clean_f
+                        if cur_rpp == 1 and grp[0] not in found_this:
+                            # Fallback: check for exact facet IDs mentioned in raw output
+                            found_this[grp[0]] = [fid for fid in valid_ids if fid in (raw or "")]
+                        for pid, fs in found_this.items():
+                            tags_map[pid] = fs
+                            fh.write(json.dumps({"pmid": pid, "facets": fs}) + "\n")
+                print(f"  [{rid}] rpp={cur_rpp}: {len(tags_map)}/{len(target_pmids)} tagged ({time.time() - t0:.1f}s)", flush=True)
+
+        with gzip.open(out_dir / f"{rid}.declared_tags.json.gz", "wt", encoding="utf-8") as fh:
+            json.dump(
+                {
+                    "review_id": rid,
+                    "provider": "mlx_local",
+                    "model": args.model,
+                    "facets_file": str(args.facets_json),
+                    "facets_sha256": fhash,
+                    "prompt_sha256": hashlib.sha256(BATCH_DECLARED_TAG_PROMPT.encode()).hexdigest()[:12],
+                    "run_date": datetime.date.today().isoformat(),
+                    "facets": f_list,
+                    "n_tagged": len(tags_map),
+                    "n_pool": len(pool),
+                    "tags": tags_map,
+                },
+                fh,
+            )
+        print(f"  DONE {rid}: saved {len(tags_map)} declared-facet tag rows ({time.time() - t0:.1f}s)", flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Local MLX Stage-1 screener & blind clinical propositionalizer.")
-    parser.add_argument("--task", choices=["screen", "propositionalize"], required=True)
+    parser.add_argument("--task", choices=["screen", "propositionalize", "tag_declared"], required=True)
     parser.add_argument("--benchmark-dir", type=pathlib.Path, required=True)
     parser.add_argument("--records-cache", type=pathlib.Path, default=None)
     parser.add_argument("--scores-dir", type=pathlib.Path, default=None)
+    parser.add_argument("--facets-json", type=pathlib.Path, default=None)
     parser.add_argument("--model", default="mlx-community/Llama-3.1-8B-Instruct-4bit")
     parser.add_argument("--n-passes", type=int, default=2)
     parser.add_argument("--batch-size", type=int, default=10)
@@ -404,8 +539,10 @@ def main() -> None:
 
     if args.task == "screen":
         run_screen(args, model, tok, manifest, shared_cache)
-    else:
+    elif args.task == "propositionalize":
         run_propositionalize(args, model, tok, manifest, shared_cache)
+    else:
+        run_tag_declared(args, model, tok, manifest, shared_cache)
 
 
 if __name__ == "__main__":

@@ -230,53 +230,68 @@ def _select_cover_diverse(
     pool = list(pos_cands) if pos_cands else sorted(candidates, key=lambda g: -g.quality)[: max(k * 4, 20)]
 
     selected: List[Subgroup] = []
-    cover_counts = np.zeros(n_instances, dtype=float)
-    used_indices = set()
-    used_attr_sets: List[frozenset[str]] = []
+    n_pool = len(pool)
+    M = np.vstack([g.mask for g in pool]).astype(np.float64)  # (C, N)
+    sup = M.sum(axis=1)  # (C,)
+    if relevance_weights is not None:
+        rw = np.maximum(1e-6, np.asarray(relevance_weights, dtype=np.float64))
+        W = M * rw[None, :]
+        denoms = W.sum(axis=1)
+    else:
+        W = M
+        denoms = sup
+    safe_denoms = np.where(denoms > 0.0, denoms, 1.0)
+    base_q = np.array([g.quality if g.quality > 0.0 else (g.quality - 1e-6) for g in pool], dtype=np.float64)
+    attr_sets = [g.attributes_used for g in pool]
 
-    for _ in range(min(k, len(pool))):
-        best_idx = -1
-        best_score = -1e18
-        best_omega = 0.0
+    cover_counts = np.zeros(n_instances, dtype=np.float64)
+    blocked = np.zeros(n_pool, dtype=bool)
+    used_attr_sets: set = set()
 
-        for idx, g in enumerate(pool):
-            if idx in used_indices:
-                continue
-            if any(_jaccard(g.mask, s.mask) >= max_jaccard for s in selected):
-                continue
-            omega = _cover_bonus(
-                g.mask,
-                cover_counts,
-                scheme=cover_scheme,
-                alpha=alpha,
-                relevance_weights=relevance_weights,
-            )
-            base_q = g.quality if g.quality > 0.0 else (g.quality - 1e-6)
-            score = base_q * omega if base_q > 0 else base_q / max(omega, 1e-6)
-            if distinct_attributes_bonus > 0.0 and used_attr_sets:
-                if g.attributes_used not in used_attr_sets:
-                    score *= (1.0 + distinct_attributes_bonus)
-            if score > best_score:
-                best_score = score
-                best_idx = idx
-                best_omega = omega
+    for _ in range(min(k, n_pool)):
+        if blocked.all():
+            break
+        if cover_scheme == "multiplicative":
+            w_cov = np.power(float(alpha), cover_counts)
+        elif cover_scheme == "additive":
+            w_cov = 1.0 / (1.0 + cover_counts)
+        else:
+            raise ValueError(f"Unknown cover scheme '{cover_scheme}'")
 
-        if best_idx < 0:
+        omegas = np.where(denoms > 0.0, (W @ w_cov) / safe_denoms, 0.0)
+        scores = np.where(base_q > 0.0, base_q * omegas, base_q / np.maximum(omegas, 1e-6))
+        if distinct_attributes_bonus > 0.0 and used_attr_sets:
+            bonus_mult = 1.0 + float(distinct_attributes_bonus)
+            for idx in range(n_pool):
+                if not blocked[idx] and attr_sets[idx] not in used_attr_sets:
+                    scores[idx] *= bonus_mult
+        scores[blocked] = -1e18
+
+        best_idx = int(np.argmax(scores))
+        if scores[best_idx] <= -1e17:
             break
         chosen = pool[best_idx]
+        best_score = float(scores[best_idx])
+        best_omega = float(omegas[best_idx])
         chosen_copy = Subgroup(
             conditions=chosen.conditions,
             mask=chosen.mask,
             quality=chosen.quality,
             support=chosen.support,
             mean_target=chosen.mean_target,
-            cover_score=float(best_score),
+            cover_score=best_score,
             metadata={"omega": round(best_omega, 4)},
         )
         selected.append(chosen_copy)
-        used_indices.add(best_idx)
-        used_attr_sets.append(chosen.attributes_used)
+        blocked[best_idx] = True
+        used_attr_sets.add(chosen.attributes_used)
         cover_counts[chosen.mask] += 1.0
+
+        # Block remaining candidates whose Jaccard with newly selected subgroup >= max_jaccard
+        inter = M @ M[best_idx]
+        union = sup + sup[best_idx] - inter
+        jacc = np.where(union > 0.0, inter / np.where(union > 0.0, union, 1.0), 0.0)
+        blocked |= jacc >= float(max_jaccard)
 
     return selected
 
@@ -1132,7 +1147,7 @@ def active_dssd_screen(
         y_obs = y_true[order]
         if int(y_obs.sum()) < 2 or int((1 - y_obs).sum()) < 2:
             return p0_j.copy()
-        clf = LogisticRegression(max_iter=300, class_weight="balanced")
+        clf = LogisticRegression(solver="liblinear", max_iter=200, class_weight="balanced")
         clf.fit(X_features[order], y_obs)
         p_fb = clf.predict_proba(X_features)[:, 1]
         # Smoothly ramp feedback weight eta from 0.25 at t=10 up to 0.55 as evidence accumulates
@@ -1185,10 +1200,62 @@ def active_dssd_screen(
             break
 
         if strategy == "active_greedy":
+            # Equalized per-paper update: refresh logistic regression after EVERY paper once >= 8 read
+            # so greedy has the exact same per-paper label cadence as Aperture's subgroup credit updates!
+            picks = rem_idx[np.argsort(-p_cur[rem_idx])[:1]]
+            for idx in picks:
+                seen[int(idx)] = True
+                order.append(int(idx))
+            continue
+
+        if strategy == "active_greedy_batch10":
             picks = rem_idx[np.argsort(-p_cur[rem_idx])[:step_size]]
             for idx in picks:
                 seen[int(idx)] = True
                 order.append(int(idx))
+            continue
+
+        if strategy == "active_pysubgroup_dssd_direct_ru":
+            sgs_ps = pysubgroup_dssd(
+                df_attr, p_cur, k=k_subgroups, selection="cover", max_depth=2,
+                min_support=min_support, size_exponent=0.5, alpha=0.5,
+            )
+            last_subgroups = sgs_ps
+            if not sgs_ps:
+                picks = rem_idx[np.argsort(-p_cur[rem_idx])[:step_size]]
+                for idx in picks:
+                    seen[int(idx)] = True
+                    order.append(int(idx))
+                continue
+            soft_ps = [
+                SoftSubgroup(
+                    conditions=g.conditions,
+                    membership=g.mask.astype(float),
+                    quality=g.quality,
+                    soft_support=float(g.support),
+                    plausible_mass=float(np.dot(g.mask.astype(float), p_cur)),
+                    mean_target=g.mean_target,
+                )
+                for g in sgs_ps
+            ]
+            rem_sorted = np.sort(p_cur[rem_idx])[::-1]
+            p_floor = max(0.45, float(rem_sorted[min(rem_sorted.size - 1, max(step_size * 4, 30))]))
+            p_min, p_max = float(p_cur.min()), float(p_cur.max())
+            msr = (p_floor - p_min) / max(p_max - p_min, 1e-9)
+            next_order = rank_direct_expected_ru(
+                soft_ps,
+                p_cur,
+                concavity="holder",
+                target_mode="tempered",
+                labels=y_true,
+                seed_indices=order,
+                budget_limit=len(order) + step_size,
+                min_score_ratio=msr,
+            )
+            for idx in next_order[len(order) :]:
+                if not seen[int(idx)]:
+                    seen[int(idx)] = True
+                    order.append(int(idx))
             continue
 
         # Discover subgroups on current feedback-refined relevance p_cur
@@ -1454,15 +1521,18 @@ def discover_soft_aperture_subgroups(
     if tot_p_mass <= 1e-9:
         return []
 
+    p_idx = np.where(p_mask)[0]
+    pw_p = p_weights[p_idx]
+
     def _soft_quality(m_vec: np.ndarray) -> Tuple[float, float, float, float]:
-        s_full = float(m_vec.sum())
-        if s_full < 1.5:
-            return -1e9, s_full, 0.0, 0.0
-        p_mass = float(np.dot(m_vec, p_weights))
+        p_mass = float(np.dot(m_vec[p_idx], pw_p))
         if p_mass < min_plaus_mass:
-            return -1e9, s_full, p_mass, 0.0
+            return -1e9, 0.0, p_mass, 0.0
         frac_p = p_mass / tot_p_mass
         if frac_p > max_plaus_frac:
+            return -1e9, 0.0, p_mass, 0.0
+        s_full = float(m_vec.sum())
+        if s_full < 1.5:
             return -1e9, s_full, p_mass, 0.0
         mean_g = float(np.dot(m_vec, p_hat) / s_full)
         lift = mean_g - mean_full
@@ -1471,46 +1541,54 @@ def discover_soft_aperture_subgroups(
         q = lift * float(frac_p ** size_exponent) * float(max(0.0, 1.0 - frac_p))
         return float(q), s_full, p_mass, mean_g
 
-    def _cos_p(m1: np.ndarray, m2: np.ndarray) -> float:
-        v1 = m1[p_mask]
-        v2 = m2[p_mask]
-        denom = float(np.linalg.norm(v1) * np.linalg.norm(v2))
-        return float(np.dot(v1, v2) / denom) if denom > 1e-12 else 0.0
-
     def _select_soft_set(cands: List[SoftSubgroup], target_k: int, cos_limit: float) -> List[SoftSubgroup]:
         if not cands:
             return []
-        selected: List[SoftSubgroup] = []
-        cover_counts = np.zeros(n, dtype=float)
-        attr_counts: Dict[str, int] = {}
-        remaining = list(cands)
+        n_cands = len(cands)
+        M_p = np.vstack([c.membership[p_idx] for c in cands]).astype(np.float64)  # (C, M_plaus)
+        W_p = M_p * pw_p[None, :]
+        denoms = W_p.sum(axis=1)
+        safe_denoms = np.where(denoms > 1e-12, denoms, 1.0)
+        norms = np.linalg.norm(M_p, axis=1)
+        M_p_unit = M_p / np.where(norms > 1e-12, norms, 1.0)[:, None]
+        qualities = np.array([c.quality for c in cands], dtype=np.float64)
+        cand_attrs = [c.attributes_used for c in cands]
 
-        while remaining and len(selected) < target_k:
-            best_i = -1
-            best_score = -1e18
-            best_bf = 1.0
-            for idx, cand in enumerate(remaining):
-                if any(_cos_p(cand.membership, s.membership) >= cos_limit for s in selected):
-                    continue
-                mp = cand.membership * p_weights
-                denom = float(mp.sum())
-                if denom <= 1e-12:
-                    continue
-                nov = float(np.dot(mp, np.power(float(alpha_cover), cover_counts)) / denom)
-                bf = active_lens.bias_factor(cand.attributes_used, attr_counts)
-                sc = cand.quality * nov * bf
-                if sc > best_score:
-                    best_score = sc
-                    best_i = idx
-                    best_bf = bf
-            if best_i < 0:
+        selected: List[SoftSubgroup] = []
+        cover_counts_p = np.zeros(p_idx.size, dtype=np.float64)
+        attr_counts: Dict[str, int] = {}
+        blocked = denoms <= 1e-12
+
+        for _ in range(min(target_k, n_cands)):
+            if blocked.all():
                 break
-            chosen = remaining.pop(best_i)
-            chosen.bias_factor = best_bf
+            alpha_vec = np.power(float(alpha_cover), cover_counts_p)
+            novs = (W_p @ alpha_vec) / safe_denoms
+            bf_cache: Dict[Tuple[str, ...], float] = {}
+            bfs = np.ones(n_cands, dtype=np.float64)
+            for idx in np.where(~blocked)[0]:
+                au = cand_attrs[idx]
+                bf_val = bf_cache.get(au)
+                if bf_val is None:
+                    bf_val = float(active_lens.bias_factor(au, attr_counts))
+                    bf_cache[au] = bf_val
+                bfs[idx] = bf_val
+
+            scores = qualities * novs * bfs
+            scores[blocked] = -1e18
+            best_i = int(np.argmax(scores))
+            if scores[best_i] <= -1e17:
+                break
+            chosen = cands[best_i]
+            chosen.bias_factor = float(bfs[best_i])
             selected.append(chosen)
-            cover_counts += chosen.membership
+            blocked[best_i] = True
+            cover_counts_p += M_p[best_i]
             for a in chosen.attributes_used:
                 attr_counts[a] = attr_counts.get(a, 0) + 1
+            if norms[best_i] > 1e-12:
+                cos_sims = M_p_unit @ M_p_unit[best_i]
+                blocked |= (norms > 1e-12) & (cos_sims >= float(cos_limit))
         return selected
 
     # Depth 1 candidates
@@ -1708,6 +1786,7 @@ def active_evidence_aperture_screen(
     lens: Optional[SoftBiasLens] = None,
     concavity: str = "alpha_ndcg",
     target_mode: str = "equal",
+    ranking_mode: str = "direct_ru",
     k_subgroups: int = 6,
     refresh_every: int = 10,
     plausible_top_m: int = 120,
@@ -1745,7 +1824,7 @@ def active_evidence_aperture_screen(
         y_obs = y_true[order]
         if int(y_obs.sum()) < 2 or int((1 - y_obs).sum()) < 2:
             return p0_j.copy()
-        clf = LogisticRegression(max_iter=300, class_weight="balanced")
+        clf = LogisticRegression(solver="liblinear", max_iter=200, class_weight="balanced")
         clf.fit(X_features[order], y_obs)
         p_fb = clf.predict_proba(X_features)[:, 1]
         eta = min(0.55, 0.20 + 0.35 * (len(order) / 60.0))
@@ -1790,21 +1869,230 @@ def active_evidence_aperture_screen(
         p_min, p_max = float(p_cur.min()), float(p_cur.max())
         msr = (p_floor - p_min) / max(p_max - p_min, 1e-9)
 
-        next_order = rank_direct_expected_ru(
-            sgs,
-            p_cur,
-            concavity=concavity,
-            target_mode=target_mode,
-            labels=y_true,
-            seed_indices=order,
-            budget_limit=len(order) + step_size,
-            min_score_ratio=msr,
-        )
+        if ranking_mode == "round_robin":
+            hard_sgs = [
+                Subgroup(
+                    conditions=g.conditions,
+                    mask=(g.membership >= 0.5),
+                    quality=g.quality,
+                    support=int((g.membership >= 0.5).sum()),
+                    mean_target=g.mean_target,
+                )
+                for g in sgs
+                if int((g.membership >= 0.5).sum()) >= 1
+            ]
+            next_order = interleave_subgroups(
+                hard_sgs,
+                p_cur,
+                mode="yield_throttled",
+                labels=y_true,
+                seed_indices=order,
+                budget_limit=len(order) + step_size,
+                min_score_ratio=msr,
+            )
+        else:
+            next_order = rank_direct_expected_ru(
+                sgs,
+                p_cur,
+                concavity=concavity,
+                target_mode=target_mode,
+                labels=y_true,
+                seed_indices=order,
+                budget_limit=len(order) + step_size,
+                min_score_ratio=msr,
+            )
         for idx in next_order[len(order) :]:
             if not seen[int(idx)]:
                 seen[int(idx)] = True
                 order.append(int(idx))
 
     return order, last_subgroups
+
+
+# ---------------------------------------------------------------------------
+# Zero-Feedback Declared-Facet Interleaving & Baselines (Confirmatory Step-4 Arm)
+# ---------------------------------------------------------------------------
+
+
+def declared_turn_taking(
+    facet_masks: np.ndarray,
+    stage1_scores: np.ndarray,
+    *,
+    include_general_turn: bool = True,
+    min_score_ratio: float = 0.0,
+    budget_limit: Optional[int] = None,
+    seed: int = 42,
+) -> List[int]:
+    """Zero-feedback plain turn-taking over declared facets (with optional general Stage-1 turn).
+
+    Args:
+        facet_masks: shape (F, N) binary/continuous relevance membership for F declared facets.
+        stage1_scores: shape (N,) frozen Stage-1 relevance scores.
+        include_general_turn: if True, adds one general Stage-1 turn per round so untagged
+            relevant papers still enter smoothly (per Round-5 peer-review comparator).
+    """
+    scores = np.asarray(stage1_scores, dtype=float)
+    n = scores.size
+    rng = np.random.default_rng(seed)
+    scores_j = scores + rng.uniform(0.0, 1e-6, size=n)
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p_norm = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+    limit = n if budget_limit is None else min(n, int(budget_limit))
+
+    M = np.asarray(facet_masks, dtype=float)
+    if M.ndim != 2 or M.shape[0] == 0:
+        return [int(i) for i in np.argsort(-scores_j)][:limit]
+    f_cnt = M.shape[0]
+
+    # Build ordered queues: one per active facet (+ optional general queue)
+    queues: List[List[int]] = []
+    for f in range(f_cnt):
+        idx = np.where(M[f] >= 0.5)[0]
+        if idx.size > 0:
+            queues.append([int(i) for i in idx[np.argsort(-scores_j[idx])]])
+    general_q = [int(i) for i in np.argsort(-scores_j)]
+    if include_general_turn:
+        queues.append(general_q)
+
+    if not queues:
+        return general_q[:limit]
+
+    ptrs = [0] * len(queues)
+    gen_ptr = 0
+    seen = np.zeros(n, dtype=bool)
+    order: List[int] = []
+    q_idx = 0
+    stalled = 0
+
+    while len(order) < limit:
+        q = queues[q_idx]
+        picked = None
+        while ptrs[q_idx] < len(q):
+            cand = q[ptrs[q_idx]]
+            ptrs[q_idx] += 1
+            if seen[cand]:
+                continue
+            if min_score_ratio > 0.0 and p_norm[cand] < min_score_ratio:
+                # Reached below plausibility floor in this queue -> treat as exhausted for floor phase
+                ptrs[q_idx] = len(q)
+                break
+            picked = cand
+            break
+
+        if picked is not None:
+            seen[picked] = True
+            order.append(picked)
+            stalled = 0
+        else:
+            stalled += 1
+            if stalled >= len(queues):
+                # All queues exhausted above floor -> drain remaining pool by Stage-1 score
+                while gen_ptr < n and len(order) < limit:
+                    cand = general_q[gen_ptr]
+                    gen_ptr += 1
+                    if not seen[cand]:
+                        seen[cand] = True
+                        order.append(cand)
+                break
+        q_idx = (q_idx + 1) % len(queues)
+
+    return order
+
+
+def declared_xquad(
+    facet_masks: np.ndarray,
+    stage1_scores: np.ndarray,
+    *,
+    lam: float = 0.5,
+    budget_limit: Optional[int] = None,
+    seed: int = 42,
+) -> List[int]:
+    """Zero-feedback xQuAD diversification (Santos et al., WWW 2010) over declared facets."""
+    scores = np.asarray(stage1_scores, dtype=float)
+    n = scores.size
+    rng = np.random.default_rng(seed)
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p_norm = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+    p_norm = np.clip(p_norm + rng.uniform(0.0, 1e-6, size=n), 0.0, 1.0 + 1e-6)
+    limit = n if budget_limit is None else min(n, int(budget_limit))
+
+    M = np.asarray(facet_masks, dtype=float)
+    if M.ndim != 2 or M.shape[0] == 0:
+        return [int(i) for i in np.argsort(-p_norm)][:limit]
+    f_cnt = M.shape[0]
+    w_f = np.full(f_cnt, 1.0 / f_cnt, dtype=float)
+    # P(d | f) approximated by p_norm(d) * 1[d in f]
+    uncovered = np.ones(f_cnt, dtype=float)
+    seen = np.zeros(n, dtype=bool)
+    order: List[int] = []
+
+    while len(order) < limit:
+        rem = np.where(~seen)[0]
+        if rem.size == 0:
+            break
+        # xQuAD score: (1 - lam) * P(d) + lam * sum_f w_f * P(d|f) * prod_{s in S}(1 - P(s|f))
+        div = (M[:, rem].T @ (w_f * uncovered)) * p_norm[rem]
+        sc = (1.0 - float(lam)) * p_norm[rem] + float(lam) * div
+        pick = int(rem[int(np.argmax(sc))])
+        seen[pick] = True
+        order.append(pick)
+        # Update uncovered probability: multiply by (1 - P(pick | f))
+        uncovered *= np.clip(1.0 - M[:, pick] * min(1.0, float(p_norm[pick])), 0.0, 1.0)
+
+    return order
+
+
+def declared_aperture_direct_ru(
+    facet_masks: np.ndarray,
+    stage1_scores: np.ndarray,
+    *,
+    concavity: str = "alpha_ndcg",
+    target_mode: str = "equal",
+    alpha_ndcg: float = 0.5,
+    holder_gamma: float = 0.5,
+    min_score_ratio: float = 0.0,
+    base_floor: float = 0.08,
+    budget_limit: Optional[int] = None,
+    seed: int = 42,
+) -> List[int]:
+    """Zero-feedback Declared Evidence Aperture: direct expected-rU ranking over declared facets."""
+    scores = np.asarray(stage1_scores, dtype=float)
+    n = scores.size
+    rng = np.random.default_rng(seed)
+    scores_j = scores + rng.uniform(0.0, 1e-6, size=n)
+    M = np.asarray(facet_masks, dtype=float)
+    if M.ndim != 2 or M.shape[0] == 0:
+        return [int(i) for i in np.argsort(-scores_j)][: (budget_limit or n)]
+
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p_norm = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(n, 0.5)
+    sgs: List[SoftSubgroup] = []
+    for f in range(M.shape[0]):
+        mf = np.clip(M[f], 0.0, 1.0)
+        if float(mf.sum()) < 1e-6:
+            continue
+        sgs.append(
+            SoftSubgroup(
+                conditions=(Condition("declared_facet", str(f)),),
+                membership=mf,
+                quality=1.0,
+                soft_support=float(mf.sum()),
+                plausible_mass=float(np.dot(mf, p_norm)),
+                mean_target=float(np.dot(mf, p_norm) / max(1e-9, float(mf.sum()))),
+            )
+        )
+    return rank_direct_expected_ru(
+        sgs,
+        scores_j,
+        concavity=concavity,
+        target_mode=target_mode,
+        alpha_ndcg=alpha_ndcg,
+        holder_gamma=holder_gamma,
+        labels=None,
+        min_score_ratio=min_score_ratio,
+        base_floor=base_floor,
+        budget_limit=budget_limit,
+    )
+
 
 

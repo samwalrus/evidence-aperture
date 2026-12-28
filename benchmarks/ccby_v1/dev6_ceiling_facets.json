@@ -1,0 +1,185 @@
+{
+  "scope": "dev_6_probed_only_ceiling_upper_bound",
+  "reviews": {
+    "CD015443_PMC11384553": {
+      "axis": "drug_class",
+      "facets": [
+        {
+          "id": "anti_cd20",
+          "label": "anti cd20",
+          "description": "Studies belonging to the drug class stratum: anti cd20.",
+          "query": "anti cd20"
+        },
+        {
+          "id": "cytotoxic_immunosuppressant",
+          "label": "cytotoxic immunosuppressant",
+          "description": "Studies belonging to the drug class stratum: cytotoxic immunosuppressant.",
+          "query": "cytotoxic immunosuppressant"
+        },
+        {
+          "id": "glatiramer_acetate",
+          "label": "glatiramer acetate",
+          "description": "Studies belonging to the drug class stratum: glatiramer acetate.",
+          "query": "glatiramer acetate"
+        },
+        {
+          "id": "interferon_beta",
+          "label": "interferon beta",
+          "description": "Studies belonging to the drug class stratum: interferon beta.",
+          "query": "interferon beta"
+        },
+        {
+          "id": "ivig",
+          "label": "ivig",
+          "description": "Studies belonging to the drug class stratum: ivig.",
+          "query": "ivig"
+        },
+        {
+          "id": "other_immunomodulator",
+          "label": "other immunomodulator",
+          "description": "Studies belonging to the drug class stratum: other immunomodulator.",
+          "query": "other immunomodulator"
+        },
+        {
+          "id": "s1p_modulator",
+          "label": "s1p modulator",
+          "description": "Studies belonging to the drug class stratum: s1p modulator.",
+          "query": "s1p modulator"
+        }
+      ]
+    },
+    "CD015364_PMC12640750": {
+      "axis": "vaccine_arm",
+      "facets": [
+        {
+          "id": "2v_cervarix",
+          "label": "2v cervarix",
+          "description": "Studies belonging to the vaccine arm stratum: 2v cervarix.",
+          "query": "2v cervarix"
+        },
+        {
+          "id": "2v_vs_4v",
+          "label": "2v vs 4v",
+          "description": "Studies belonging to the vaccine arm stratum: 2v vs 4v.",
+          "query": "2v vs 4v"
+        },
+        {
+          "id": "2v_vs_9v",
+          "label": "2v vs 9v",
+          "description": "Studies belonging to the vaccine arm stratum: 2v vs 9v.",
+          "query": "2v vs 9v"
+        },
+        {
+          "id": "4v_gardasil",
+          "label": "4v gardasil",
+          "description": "Studies belonging to the vaccine arm stratum: 4v gardasil.",
+          "query": "4v gardasil"
+        },
+        {
+          "id": "4v_vs_9v",
+          "label": "4v vs 9v",
+          "description": "Studies belonging to the vaccine arm stratum: 4v vs 9v.",
+          "query": "4v vs 9v"
+        },
+        {
+          "id": "9v_gardasil9",
+          "label": "9v gardasil9",
+          "description": "Studies belonging to the vaccine arm stratum: 9v gardasil9.",
+          "query": "9v gardasil9"
+        },
+        {
+          "id": "cecolin_2v",
+          "label": "cecolin 2v",
+          "description": "Studies belonging to the vaccine arm stratum: cecolin 2v.",
+          "query": "cecolin 2v"
+        }
+      ]
+    },
+    "PMC13567361": {
+      "axis": "age_group",
+      "facets": [
+        {
+          "id": "preschool_lt_6yr",
+          "label": "preschool lt 6yr",
+          "description": "Studies belonging to the age group stratum: preschool lt 6yr.",
+          "query": "preschool lt 6yr"
+        },
+        {
+          "id": "school_age_ge_6yr",
+          "label": "school age ge 6yr",
+          "description": "Studies belonging to the age group stratum: school age ge 6yr.",
+          "query": "school age ge 6yr"
+        }
+      ]
+    },
+    "PMC13765097": {
+      "axis": "bioactive_compound",
+      "facets": [
+        {
+          "id": "curcumin",
+          "label": "curcumin",
+          "description": "Studies belonging to the bioactive compound stratum: curcumin.",
+          "query": "curcumin"
+        },
+        {
+          "id": "green_tea",
+          "label": "green tea",
+          "description": "Studies belonging to the bioactive compound stratum: green tea.",
+          "query": "green tea"
+        },
+        {
+          "id": "omega_3",
+          "label": "omega 3",
+          "description": "Studies belonging to the bioactive compound stratum: omega 3.",
+          "query": "omega 3"
+        },
+        {
+          "id": "resveratrol",
+          "label": "resveratrol",
+          "description": "Studies belonging to the bioactive compound stratum: resveratrol.",
+          "query": "resveratrol"
+        }
+      ]
+    },
+    "PMC13739964": {
+      "axis": "study_design",
+      "facets": [
+        {
+          "id": "RCT",
+          "label": "RCT",
+          "description": "Studies belonging to the study design stratum: RCT.",
+          "query": "RCT"
+        },
+        {
+          "id": "prospective_cohort",
+          "label": "prospective cohort",
+          "description": "Studies belonging to the study design stratum: prospective cohort.",
+          "query": "prospective cohort"
+        },
+        {
+          "id": "retrospective_cohort",
+          "label": "retrospective cohort",
+          "description": "Studies belonging to the study design stratum: retrospective cohort.",
+          "query": "retrospective cohort"
+        }
+      ]
+    },
+    "PMC13853989": {
+      "axis": "country",
+      "facets": [
+        {
+          "id": "Bangladesh",
+          "label": "Bangladesh",
+          "description": "Studies belonging to the country stratum: Bangladesh.",
+          "query": "Bangladesh"
+        },
+        {
+          "id": "India",
+          "label": "India",
+          "description": "Studies belonging to the country stratum: India.",
+          "query": "India"
+        }
+      ]
+    }
+  }
+}

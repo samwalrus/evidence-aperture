@@ -1,0 +1,942 @@
+{
+  "authoring_protocol": "Strictly blind to manifest.json, results, and scored strata; authored solely from title + Background/Objective excerpt by zero-context subagent.",
+  "blind_subagent_conversation_id": "849703d9-c931-49ba-a76c-cba68e32f84f",
+  "authored_date": "2026-12-27",
+  "reviews": {
+    "CD013696_PMC9009295": {
+      "axis_rationale": "The background explicitly distinguishes four mindfulness-based therapeutic modalities for smoking cessation, making intervention modality the primary clinical diversity axis.",
+      "facets": [
+        {
+          "id": "mindfulness_meditation_training",
+          "label": "Mindfulness Meditation Training",
+          "description": "Studies evaluating core mindfulness meditation or urge-surfing programs (such as Mindfulness Training for Smokers, MBSR, or MBCT) delivered in person or digitally for smoking cessation.",
+          "query": "mindfulness meditation training smoking cessation trial"
+        },
+        {
+          "id": "acceptance_commitment_therapy",
+          "label": "Acceptance and Commitment Therapy (ACT)",
+          "description": "Studies evaluating Acceptance and Commitment Therapy protocols delivered face-to-face, by telephone, or via web and mobile applications to support quitting smoking.",
+          "query": "acceptance commitment therapy ACT smoking cessation"
+        },
+        {
+          "id": "distress_tolerance_training",
+          "label": "Distress Tolerance Training",
+          "description": "Studies evaluating distress tolerance or experiential-avoidance behavioral interventions aimed at helping smokers withstand nicotine withdrawal and negative affect.",
+          "query": "distress tolerance behavioral intervention smoking cessation"
+        },
+        {
+          "id": "yoga_mindful_movement",
+          "label": "Yoga and Mindful Movement",
+          "description": "Studies evaluating yoga or mindful movement practices as standalone or adjunctive interventions for smoking cessation and craving management.",
+          "query": "yoga mindful movement smoking cessation intervention"
+        }
+      ]
+    },
+    "CD015207_PMC9363242": {
+      "axis_rationale": "The title and background explicitly target cardiovascular outcomes across distinct life-stage and baseline blood-pressure populations (hypertensive adults, general adult communities, children, and pregnant women).",
+      "facets": [
+        {
+          "id": "hypertensive_high_risk_adults",
+          "label": "Adults with Hypertension or High CV Risk",
+          "description": "Studies of low-sodium salt substitutes specifically enrolling adults with diagnosed hypertension, elevated blood pressure, or prior cardiovascular disease or stroke.",
+          "query": "low sodium salt substitute hypertension cardiovascular adults"
+        },
+        {
+          "id": "general_community_adults",
+          "label": "General or Community Adult Populations",
+          "description": "Studies evaluating low-sodium salt substitutes in general community, household, or predominantly normotensive adult populations for primary cardiovascular prevention.",
+          "query": "potassium salt substitute blood pressure general adults"
+        },
+        {
+          "id": "children_and_adolescents",
+          "label": "Children and Adolescents",
+          "description": "Studies assessing low-sodium salt substitutes in pediatric cohorts, school meal programs, or family interventions reporting child blood pressure or safety outcomes.",
+          "query": "low sodium salt substitute blood pressure children"
+        },
+        {
+          "id": "pregnant_women",
+          "label": "Pregnant Women",
+          "description": "Studies investigating low-sodium salt substitutes during pregnancy for gestational hypertension, pre-eclampsia prevention, or maternal and fetal safety.",
+          "query": "low sodium salt substitute blood pressure pregnancy"
+        }
+      ]
+    },
+    "CD014884_PMC9875364": {
+      "axis_rationale": "The background highlights institutional variation in IVIG dosing regimens and therapeutic strategies for acute Kawasaki disease, making IVIG regimen and comparison type the primary axis.",
+      "facets": [
+        {
+          "id": "ivig_vs_aspirin_or_no_ivig",
+          "label": "IVIG vs Aspirin Alone or No IVIG",
+          "description": "Trials comparing intravenous immunoglobulin (with or without aspirin) against aspirin monotherapy, placebo, or supportive care without IVIG in Kawasaki disease.",
+          "query": "intravenous immunoglobulin versus aspirin Kawasaki disease"
+        },
+        {
+          "id": "ivig_dose_and_schedule_comparisons",
+          "label": "IVIG Dose and Infusion Schedule Comparisons",
+          "description": "Trials directly comparing different total IVIG doses (such as 2 g/kg versus lower doses) or single-infusion versus multi-day divided schedules.",
+          "query": "intravenous immunoglobulin dose infusion regimen Kawasaki disease"
+        },
+        {
+          "id": "ivig_formulation_and_brand_comparisons",
+          "label": "IVIG Preparation and Brand Comparisons",
+          "description": "Trials comparing distinct commercial IVIG brands, formulations, or chemical preparations (such as intact versus sulfonated or pepsin-treated IVIG) in acute Kawasaki disease.",
+          "query": "intravenous immunoglobulin preparations brands comparison Kawasaki disease"
+        },
+        {
+          "id": "ivig_adjunct_or_refractory_regimens",
+          "label": "IVIG Adjuncts, Alternatives, or Refractory Regimens",
+          "description": "Trials evaluating IVIG combined with or compared against non-aspirin immunomodulators (such as corticosteroids or biologics) or retreatment regimens for IVIG-resistant Kawasaki disease.",
+          "query": "intravenous immunoglobulin corticosteroids adjunct resistant Kawasaki disease"
+        }
+      ]
+    },
+    "CD013649_PMC9936832": {
+      "axis_rationale": "As a network meta-analysis of systemic and local bleeding-control agents in major vascular surgery, pharmacological mechanism and administration route is the primary diversity axis.",
+      "facets": [
+        {
+          "id": "systemic_antifibrinolytics",
+          "label": "Systemic Antifibrinolytic Drugs",
+          "description": "Trials evaluating intravenous antifibrinolytic agents such as tranexamic acid, epsilon-aminocaproic acid, or aprotinin to reduce operative bleeding and transfusion in vascular surgery.",
+          "query": "tranexamic acid aprotinin antifibrinolytic vascular surgery bleeding"
+        },
+        {
+          "id": "topical_hemostats_and_sealants",
+          "label": "Topical Haemostatic Agents and Sealants",
+          "description": "Trials evaluating locally applied surgical haemostats, fibrin sealants, topical thrombin matrices, oxidized cellulose, collagen sponges, or synthetic vascular sealants at anastomoses.",
+          "query": "fibrin sealant topical hemostatic vascular surgery anastomosis"
+        },
+        {
+          "id": "systemic_coagulation_factors_procoagulants",
+          "label": "Systemic Procoagulants and Factor Concentrates",
+          "description": "Trials evaluating systemic procoagulant drugs or clotting factor concentrates (such as fibrinogen concentrate, prothrombin complex concentrate, recombinant factor VIIa, or desmopressin) in major vascular procedures.",
+          "query": "fibrinogen concentrate factor VIIa desmopressin vascular surgery"
+        },
+        {
+          "id": "anticoagulation_reversal_agents",
+          "label": "Anticoagulation Reversal Agents",
+          "description": "Trials evaluating perioperative heparin-reversal or antithrombotic-reversal agents (such as protamine sulfate dosing or alternatives) intended to control intraoperative vascular bleeding.",
+          "query": "protamine heparin reversal hemostasis major vascular surgery"
+        }
+      ]
+    },
+    "CD013854_PMC10162698": {
+      "axis_rationale": "The objective explicitly aims to identify the different types of educational interventions and how they are delivered in IBD, making educational delivery format the natural primary axis.",
+      "facets": [
+        {
+          "id": "group_in_person_education",
+          "label": "Group In-Person Education Programs",
+          "description": "Studies evaluating structured face-to-face group classes, patient workshops, or multidisciplinary educational seminars for people with IBD.",
+          "query": "group patient education program inflammatory bowel disease"
+        },
+        {
+          "id": "individual_one_to_one_counseling",
+          "label": "Individual One-to-One Counseling",
+          "description": "Studies evaluating individualized face-to-face clinician- or nurse-led educational sessions and tailored self-management coaching in IBD.",
+          "query": "individual patient education counseling inflammatory bowel disease"
+        },
+        {
+          "id": "written_printed_materials",
+          "label": "Written and Printed Educational Materials",
+          "description": "Studies evaluating structured patient booklets, pamphlets, guidebooks, or written self-management action plans for Crohn's disease or ulcerative colitis.",
+          "query": "written educational booklet guidebook inflammatory bowel disease"
+        },
+        {
+          "id": "digital_web_multimedia_education",
+          "label": "Digital, Web, and Multimedia Education",
+          "description": "Studies evaluating internet portals, e-learning modules, mobile applications, or educational videos delivering structured IBD patient education.",
+          "query": "web digital mobile education inflammatory bowel disease"
+        }
+      ]
+    },
+    "CD014821_PMC10164701": {
+      "axis_rationale": "Both the background and objective focus on identifying the distinct communication technologies deployed for remote IBD healthcare, making telehealth technology modality the primary axis.",
+      "facets": [
+        {
+          "id": "web_based_telemonitoring_portals",
+          "label": "Web-Based Telemonitoring Portals",
+          "description": "Studies evaluating internet portals or web-based home telemanagement platforms for remote symptom monitoring, disease activity scoring, and clinician feedback in IBD.",
+          "query": "web based telemonitoring portal inflammatory bowel disease"
+        },
+        {
+          "id": "mobile_app_and_sms_messaging",
+          "label": "Mobile Apps and Text Messaging",
+          "description": "Studies evaluating smartphone applications, SMS text messaging, or instant messenger platforms for remote IBD monitoring, education, and flare triage.",
+          "query": "mobile app text message telehealth inflammatory bowel"
+        },
+        {
+          "id": "video_teleconsultations",
+          "label": "Video Teleconsultations",
+          "description": "Studies evaluating synchronous video clinic visits or telemedicine video consultations replacing or supplementing routine in-person IBD outpatient care.",
+          "query": "video consultation telemedicine outpatient inflammatory bowel disease"
+        },
+        {
+          "id": "telephone_follow_up_helplines",
+          "label": "Telephone Consultations and Helplines",
+          "description": "Studies evaluating structured telephone follow-up clinics, nurse-led phone reviews, or remote telephone advice lines for ongoing IBD management.",
+          "query": "telephone follow up nurse clinic inflammatory bowel"
+        }
+      ]
+    },
+    "CD004065_PMC10358040": {
+      "axis_rationale": "Evaluating medical treatment of eosinophilic esophagitis requires separating the major pharmacological drug classes with distinct mechanisms and clinical roles.",
+      "facets": [
+        {
+          "id": "topical_swallowed_corticosteroids",
+          "label": "Topical Swallowed Corticosteroids",
+          "description": "Trials evaluating swallowed topical corticosteroids such as budesonide slurry, budesonide orodispersible tablets, fluticasone propionate, or mometasone in eosinophilic esophagitis.",
+          "query": "budesonide fluticasone topical corticosteroid eosinophilic esophagitis"
+        },
+        {
+          "id": "biologic_monoclonal_antibodies",
+          "label": "Biologic Monoclonal Antibodies",
+          "description": "Trials evaluating targeted biologic therapies such as dupilumab, mepolizumab, reslizumab, benralizumab, cendakimab, or anti-IgE and anti-Siglec-8 antibodies for eosinophilic esophagitis.",
+          "query": "dupilumab mepolizumab biologic antibody eosinophilic esophagitis"
+        },
+        {
+          "id": "proton_pump_inhibitors",
+          "label": "Proton Pump Inhibitors (PPIs)",
+          "description": "Trials evaluating proton pump inhibitors (such as omeprazole, esomeprazole, lansoprazole, or rabeprazole) as medical therapy or active comparators in eosinophilic esophagitis.",
+          "query": "proton pump inhibitor omeprazole esomeprazole eosinophilic esophagitis"
+        },
+        {
+          "id": "systemic_steroids_and_other_agents",
+          "label": "Systemic Steroids, Immunomodulators, and Anti-Allergy Drugs",
+          "description": "Trials evaluating systemic corticosteroids (such as prednisone), leukotriene receptor antagonists, mast-cell stabilizers, small-molecule CRTH2/S1P modulators, or immunosuppressants in eosinophilic esophagitis.",
+          "query": "prednisone montelukast cromolyn immunomodulator eosinophilic esophagitis"
+        }
+      ]
+    },
+    "CD013456_PMC10552071": {
+      "axis_rationale": "The background explicitly contrasts trauma-focused CBT/exposure, EMDR, low-intensity programs, and emerging non-exposure interventions, making psychosocial therapy modality the primary axis.",
+      "facets": [
+        {
+          "id": "trauma_focused_cbt_and_exposure",
+          "label": "Trauma-Focused CBT and Exposure Therapies",
+          "description": "Studies evaluating trauma-focused cognitive-behavioral therapies including Prolonged Exposure, Cognitive Processing Therapy, or Stress Inoculation Training for adult sexual assault survivors.",
+          "query": "prolonged exposure cognitive processing therapy sexual assault"
+        },
+        {
+          "id": "emdr_therapy",
+          "label": "Eye Movement Desensitisation and Reprocessing (EMDR)",
+          "description": "Studies evaluating EMDR or bilateral-stimulation trauma reprocessing interventions for adult survivors of rape or sexual assault.",
+          "query": "EMDR eye movement desensitisation sexual assault PTSD"
+        },
+        {
+          "id": "non_trauma_focused_psychotherapy",
+          "label": "Non-Trauma-Focused and Supportive Psychotherapies",
+          "description": "Studies evaluating supportive counseling, psychodynamic, interpersonal, present-centered, or group empowerment therapies that do not require direct trauma exposure.",
+          "query": "supportive counseling psychodynamic group therapy sexual assault"
+        },
+        {
+          "id": "mind_body_and_emerging_non_exposure",
+          "label": "Mind-Body and Emerging Non-Exposure Approaches",
+          "description": "Studies evaluating somatic, mindfulness, trauma-sensitive yoga, Reconsolidation of Traumatic Memories, Lifespan Integration, or experiential non-exposure therapies for survivors.",
+          "query": "trauma sensitive yoga mindfulness non exposure assault"
+        },
+        {
+          "id": "brief_early_and_low_intensity",
+          "label": "Brief, Early Crisis, and Low-Intensity Interventions",
+          "description": "Studies evaluating acute post-assault crisis or video psychoeducation programs, guided self-help, or digital low-intensity psychosocial interventions for adult survivors.",
+          "query": "brief early crisis video intervention sexual assault"
+        }
+      ]
+    },
+    "CD012623_PMC10658649": {
+      "axis_rationale": "The objective specifically frames infliximab induction around monotherapy versus combination regimens and placebo versus active comparators, making regimen-comparator structure the primary axis.",
+      "facets": [
+        {
+          "id": "infliximab_vs_placebo",
+          "label": "Infliximab Monotherapy vs Placebo",
+          "description": "Trials comparing intravenous infliximab induction regimens against placebo in patients with active luminal or fistulizing Crohn's disease.",
+          "query": "infliximab versus placebo induction remission Crohn disease"
+        },
+        {
+          "id": "infliximab_combination_therapy",
+          "label": "Infliximab Combination vs Monotherapy",
+          "description": "Trials evaluating infliximab combined with an immunomodulator (such as azathioprine, 6-mercaptopurine, or methotrexate) versus infliximab alone or immunomodulator monotherapy.",
+          "query": "infliximab azathioprine methotrexate combination therapy Crohn disease"
+        },
+        {
+          "id": "infliximab_vs_active_medical_therapies",
+          "label": "Infliximab vs Other Active Medical Therapies",
+          "description": "Trials directly comparing infliximab induction against corticosteroids, conventional immunosuppressants, or alternative biologic agents in Crohn's disease.",
+          "query": "infliximab versus corticosteroids biologics induction Crohn disease"
+        },
+        {
+          "id": "infliximab_biosimilars_and_dosing",
+          "label": "Infliximab Biosimilars, Formulations, or Dosing",
+          "description": "Trials comparing infliximab biosimilars against reference infliximab, subcutaneous versus intravenous formulations, or alternative induction dosing schedules in Crohn's disease.",
+          "query": "infliximab biosimilar subcutaneous induction dosing Crohn disease"
+        }
+      ]
+    },
+    "CD015443_PMC11384553": {
+      "axis_rationale": "The objective lists more than twenty immunomodulators and immunosuppressants for network meta-analysis in progressive MS, making pharmacological drug class the natural primary axis.",
+      "facets": [
+        {
+          "id": "injectable_platform_immunomodulators",
+          "label": "Interferons and Glatiramer Acetate",
+          "description": "Trials evaluating injectable first-line immunomodulators including interferon beta-1a, interferon beta-1b, glatiramer acetate, or intravenous immunoglobulins in progressive multiple sclerosis.",
+          "query": "interferon beta glatiramer acetate progressive multiple sclerosis"
+        },
+        {
+          "id": "monoclonal_antibody_therapies",
+          "label": "Monoclonal Antibody Therapies",
+          "description": "Trials evaluating targeted monoclonal antibodies including anti-CD20 agents (ocrelizumab, rituximab, ofatumumab), natalizumab, alemtuzumab, or daclizumab in progressive multiple sclerosis.",
+          "query": "ocrelizumab rituximab natalizumab alemtuzumab progressive multiple sclerosis"
+        },
+        {
+          "id": "s1p_modulators_and_oral_dmts",
+          "label": "S1P Modulators and Modern Oral DMTs",
+          "description": "Trials evaluating sphingosine-1-phosphate modulators (siponimod, fingolimod), fumarates (dimethyl or diroximel fumarate), cladribine, leflunomide/teriflunomide, or laquinimod in progressive multiple sclerosis.",
+          "query": "siponimod fingolimod cladribine fumarate progressive multiple sclerosis"
+        },
+        {
+          "id": "broad_spectrum_immunosuppressants",
+          "label": "Conventional Broad-Spectrum Immunosuppressants",
+          "description": "Trials evaluating cytotoxic or conventional broad-spectrum immunosuppressants including mitoxantrone, cyclophosphamide, methotrexate, azathioprine, mycophenolate mofetil, or fludarabine in progressive multiple sclerosis.",
+          "query": "mitoxantrone cyclophosphamide methotrexate azathioprine progressive multiple sclerosis"
+        },
+        {
+          "id": "repurposed_and_other_immunomodulators",
+          "label": "Repurposed and Other Immunomodulators",
+          "description": "Trials evaluating repurposed anti-inflammatory or adjunctive immunomodulatory agents such as minocycline, corticosteroids, or other non-classical candidates in progressive multiple sclerosis.",
+          "query": "minocycline corticosteroids immunomodulator trial progressive multiple sclerosis"
+        }
+      ]
+    },
+    "CD015364_PMC12640750": {
+      "axis_rationale": "In a network meta-analysis of HPV vaccines across females and males, vaccine valency and formulation defines the core network nodes and spectrum of HPV-related disease prevention.",
+      "facets": [
+        {
+          "id": "monovalent_hpv_vaccines",
+          "label": "Monovalent HPV Vaccines (1vHPV)",
+          "description": "Randomized trials evaluating single-genotype monovalent HPV-16 or HPV-18 L1 virus-like particle vaccines against placebo or control vaccines.",
+          "query": "monovalent HPV16 HPV18 vaccine randomized trial efficacy"
+        },
+        {
+          "id": "bivalent_hpv_vaccines",
+          "label": "Bivalent HPV Vaccines (2vHPV)",
+          "description": "Randomized trials evaluating bivalent HPV-16/18 vaccines (such as Cervarix or Cecolin) against placebo, non-HPV control vaccines, or alternative dose schedules.",
+          "query": "bivalent Cervarix HPV16 HPV18 vaccine randomized trial"
+        },
+        {
+          "id": "quadrivalent_hpv_vaccines",
+          "label": "Quadrivalent HPV Vaccines (4vHPV)",
+          "description": "Randomized trials evaluating quadrivalent HPV-6/11/16/18 vaccines (such as Gardasil) in females or males against control vaccines or in head-to-head comparisons with bivalent vaccines.",
+          "query": "quadrivalent Gardasil HPV vaccine randomized controlled trial"
+        },
+        {
+          "id": "nonavalent_hpv_vaccines",
+          "label": "Nonavalent HPV Vaccines (9vHPV)",
+          "description": "Randomized trials evaluating 9-valent HPV vaccines (such as Gardasil 9) targeting nine HPV types against quadrivalent vaccine, placebo, or reduced-dose schedules.",
+          "query": "nonavalent 9-valent Gardasil HPV vaccine randomized trial"
+        }
+      ]
+    },
+    "PMC12940067": {
+      "axis_rationale": "Video game-based visual rehabilitation for childhood amblyopia spans distinct visual-neuroscience mechanisms and delivery platforms, making game therapy paradigm the primary clinical axis.",
+      "facets": [
+        {
+          "id": "dichoptic_binocular_games",
+          "label": "Dichoptic Binocular Video Games",
+          "description": "Studies evaluating contrast-balanced dichoptic tablet or computer games (such as Falling Blocks or Dig Rush with anaglyph or shutter glasses) designed to reduce interocular suppression in childhood amblyopia.",
+          "query": "dichoptic binocular video game amblyopia children"
+        },
+        {
+          "id": "vr_headset_immersive_games",
+          "label": "Virtual Reality Headset Games",
+          "description": "Studies evaluating head-mounted display virtual reality or augmented reality stereoscopic games for amblyopia visual rehabilitation in children.",
+          "query": "virtual reality headset game amblyopia visual rehabilitation"
+        },
+        {
+          "id": "monocular_action_games_with_patching",
+          "label": "Monocular Action Games with Patching",
+          "description": "Studies combining traditional eye patching with playing commercial action or non-dichoptic video games to stimulate the amblyopic eye.",
+          "query": "action video game patching occlusion amblyopia children"
+        },
+        {
+          "id": "gamified_perceptual_learning",
+          "label": "Gamified Perceptual Learning Software",
+          "description": "Studies using gamified visual perceptual learning tasks (such as Gabor contrast-sensitivity, crowding, or vernier acuity training programs) for children with amblyopia.",
+          "query": "perceptual learning video game amblyopia children"
+        }
+      ]
+    },
+    "PMC13833929": {
+      "axis_rationale": "Assessing pilocarpine's effectiveness and safety in modern glaucoma care depends primarily on the glaucoma subtype and clinical management context, where miotic mechanisms and risks differ substantially.",
+      "facets": [
+        {
+          "id": "open_angle_glaucoma_and_oht",
+          "label": "Open-Angle Glaucoma and Ocular Hypertension",
+          "description": "Studies evaluating topical pilocarpine (monotherapy or adjunctive) for chronic intraocular pressure reduction in primary open-angle glaucoma or ocular hypertension.",
+          "query": "pilocarpine open angle glaucoma ocular hypertension IOP"
+        },
+        {
+          "id": "angle_closure_glaucoma",
+          "label": "Angle-Closure Glaucoma and Narrow Angles",
+          "description": "Studies evaluating pilocarpine in primary angle-closure suspects, acute angle-closure crisis, or chronic primary angle-closure glaucoma to relieve pupillary block and open the angle.",
+          "query": "pilocarpine angle closure glaucoma narrow angle treatment"
+        },
+        {
+          "id": "secondary_and_pigmentary_glaucoma",
+          "label": "Secondary and Pigmentary Glaucoma",
+          "description": "Studies evaluating pilocarpine in secondary glaucomas such as pigment dispersion syndrome, pigmentary glaucoma, pseudoexfoliation, or steroid-induced ocular hypertension.",
+          "query": "pilocarpine pigmentary pseudoexfoliation secondary glaucoma intraocular pressure"
+        },
+        {
+          "id": "peri_procedural_and_surgical_iop",
+          "label": "Peri-Procedural and Post-Surgical IOP Control",
+          "description": "Studies evaluating pilocarpine before or after laser or surgical procedures (such as laser peripheral iridotomy, trabeculoplasty, MIGS, or cataract surgery) to prevent IOP spikes or aid angle access.",
+          "query": "pilocarpine laser iridotomy surgical glaucoma IOP spike"
+        }
+      ]
+    },
+    "PMC13565839": {
+      "axis_rationale": "With BPH population, RCT design, and ThuLEP-versus-HoLEP comparison fixed by the title, laser energy source and enucleation technique variant is the primary clinical heterogeneity axis.",
+      "facets": [
+        {
+          "id": "continuous_wave_tm_yag_thulep",
+          "label": "Continuous-Wave Tm:YAG ThuLEP vs HoLEP",
+          "description": "RCTs comparing conventional continuous-wave solid-state thulium:YAG laser enucleation (ThuLEP) against standard holmium laser enucleation (HoLEP) for BPH.",
+          "query": "continuous wave thulium YAG ThuLEP versus HoLEP"
+        },
+        {
+          "id": "thulium_fiber_laser_thuflep",
+          "label": "Thulium Fiber Laser (ThuFLEP) vs HoLEP",
+          "description": "RCTs comparing thulium fiber laser enucleation of the prostate (ThuFLEP or TFL) against HoLEP for benign prostatic hyperplasia.",
+          "query": "thulium fiber laser ThuFLEP versus HoLEP BPH"
+        },
+        {
+          "id": "pulsed_thulium_or_moses_holep",
+          "label": "Pulsed Thulium or Pulse-Modulated HoLEP",
+          "description": "RCTs evaluating pulsed solid-state thulium:YAG enucleation (p-ThuLEP) or pulse-modulated Moses-technology HoLEP variants in comparative BPH enucleation trials.",
+          "query": "pulsed thulium laser Moses HoLEP enucleation BPH"
+        },
+        {
+          "id": "thulium_vapoenucleation_thuvep",
+          "label": "Thulium Vapoenucleation (ThuVEP) vs HoLEP",
+          "description": "RCTs comparing thulium laser vapoenucleation (ThuVEP) or hybrid vaporesection-enucleation techniques against HoLEP for symptomatic BPH.",
+          "query": "thulium vapoenucleation ThuVEP versus HoLEP prostate BPH"
+        }
+      ]
+    },
+    "PMC13567361": {
+      "axis_rationale": "Because ASD omega-3 RCTs vary substantially in EPA/DHA ratio and co-administered nutrients, omega-3 fatty acid formulation is the most clinically informative primary axis.",
+      "facets": [
+        {
+          "id": "combined_epa_dha_fish_oil",
+          "label": "Combined EPA and DHA Fish Oil",
+          "description": "RCTs evaluating standard combined eicosapentaenoic acid (EPA) and docosahexaenoic acid (DHA) marine fish oil supplements versus placebo in individuals with ASD.",
+          "query": "omega-3 EPA DHA fish oil autism randomized"
+        },
+        {
+          "id": "dha_predominant_supplementation",
+          "label": "DHA-Predominant or Pure DHA Supplements",
+          "description": "RCTs evaluating pure DHA or DHA-enriched marine or algal formulations targeting neurodevelopment and core ASD symptoms.",
+          "query": "docosahexaenoic acid DHA supplementation autism spectrum randomized"
+        },
+        {
+          "id": "epa_predominant_supplementation",
+          "label": "High-EPA Formulations",
+          "description": "RCTs evaluating EPA-predominant or ethyl-EPA supplements targeting irritability, hyperactivity, or inflammatory pathways in ASD.",
+          "query": "eicosapentaenoic acid EPA supplement autism randomized trial"
+        },
+        {
+          "id": "omega3_with_omega6_or_micronutrients",
+          "label": "Omega-3 Combined with Omega-6 or Micronutrients",
+          "description": "RCTs evaluating omega-3 fatty acids co-supplemented with omega-6/omega-9 fatty acids (such as GLA/borage oil) or vitamin D and other micronutrients in ASD.",
+          "query": "omega-3 omega-6 vitamin D combination autism randomized"
+        }
+      ]
+    },
+    "PMC13668546": {
+      "axis_rationale": "The title and background span both virtual reality and gamified digital rehabilitation for spinal cord injury, making rehabilitation hardware and delivery modality the primary axis.",
+      "facets": [
+        {
+          "id": "immersive_headset_vr",
+          "label": "Immersive Head-Mounted VR",
+          "description": "Studies using immersive head-mounted display virtual reality or CAVE systems for motor, balance, or gait rehabilitation in individuals with spinal cord injury.",
+          "query": "immersive virtual reality headset spinal cord injury"
+        },
+        {
+          "id": "non_immersive_exergaming_consoles",
+          "label": "Non-Immersive Commercial Exergaming",
+          "description": "Studies using screen-based motion-capture gaming consoles (such as Nintendo Wii, Xbox Kinect, or PlayStation Move) for sitting balance, upper-limb, or functional training in SCI.",
+          "query": "exergaming Wii Kinect virtual reality spinal cord"
+        },
+        {
+          "id": "vr_augmented_robotics_and_treadmill",
+          "label": "VR-Augmented Robotics and Treadmill Training",
+          "description": "Studies integrating virtual reality feedback with robotic exoskeletons, Lokomat or body-weight-supported treadmill training, or upper-limb robotic rehabilitation in SCI.",
+          "query": "virtual reality robotic Lokomat treadmill spinal cord"
+        },
+        {
+          "id": "gamified_biofeedback_bci_telerehab",
+          "label": "Gamified Biofeedback, BCI, and Telerehabilitation",
+          "description": "Studies evaluating gamified desktop or tablet apps, EMG/FES biofeedback games, brain-computer interface games, or home-based gamified telerehabilitation in SCI.",
+          "query": "gamified digital biofeedback telerehabilitation spinal cord injury"
+        }
+      ]
+    },
+    "PMC13765097": {
+      "axis_rationale": "The objective explicitly defines four distinct oral bioactive compounds evaluated for HOMA-IR and CRP in overweight or obese adults, making bioactive compound class the direct primary axis.",
+      "facets": [
+        {
+          "id": "curcumin",
+          "label": "Curcumin Supplementation",
+          "description": "RCTs evaluating oral curcumin, turmeric extract, or bioavailability-enhanced curcuminoids on HOMA-IR or CRP in adults with overweight or obesity.",
+          "query": "curcumin supplementation HOMA-IR CRP overweight obese randomized"
+        },
+        {
+          "id": "green_tea_extract",
+          "label": "Green Tea Extract (EGCG)",
+          "description": "RCTs evaluating oral green tea extract, catechins, or epigallocatechin gallate (EGCG) on insulin resistance or systemic inflammation in overweight or obese adults.",
+          "query": "green tea extract EGCG HOMA-IR CRP obesity"
+        },
+        {
+          "id": "resveratrol",
+          "label": "Resveratrol Supplementation",
+          "description": "RCTs evaluating oral resveratrol or trans-resveratrol supplementation on HOMA-IR or CRP in adults with overweight or obesity.",
+          "query": "resveratrol supplementation insulin resistance CRP obesity randomized"
+        },
+        {
+          "id": "omega_3_fatty_acids",
+          "label": "Omega-3 Fatty Acids",
+          "description": "RCTs evaluating oral omega-3 polyunsaturated fatty acids (fish oil, EPA, DHA, or marine/plant omega-3) on HOMA-IR or CRP in overweight or obese adults.",
+          "query": "omega-3 fatty acids HOMA-IR CRP obesity randomized"
+        }
+      ]
+    },
+    "PMC13739964": {
+      "axis_rationale": "The objective explicitly asks whether suction ureteral access sheath tip design alters RIRS outcomes, making suction UAS tip and control architecture the primary axis.",
+      "facets": [
+        {
+          "id": "flexible_navigable_suction_uas",
+          "label": "Flexible and Navigable Suction UAS (FANS)",
+          "description": "Studies comparing flexible and navigable tip-bendable suction ureteral access sheaths (FANS) against traditional ureteral access sheaths during retrograde intrarenal surgery.",
+          "query": "flexible navigable suction ureteral access sheath RIRS"
+        },
+        {
+          "id": "fixed_tip_vacuum_suction_uas",
+          "label": "Fixed-Tip Vacuum-Assisted Suction UAS",
+          "description": "Studies comparing conventional rigid or fixed-tip vacuum-assisted suction ureteral access sheaths (without a deflectable distal tip) against traditional sheaths in RIRS.",
+          "query": "vacuum assisted fixed tip suction sheath RIRS"
+        },
+        {
+          "id": "pressure_controlled_intelligent_suction_uas",
+          "label": "Intelligent Pressure-Controlled Suction UAS",
+          "description": "Studies comparing intrarenal pressure-monitored or automated feedback-regulated intelligent suction ureteral access sheath platforms against traditional sheaths in RIRS.",
+          "query": "intelligent pressure controlled suction ureteral access sheath"
+        }
+      ]
+    },
+    "PMC13812938": {
+      "axis_rationale": "The background identifies exercise modality as a key source of heterogeneity in mental health effects for depression and anxiety, making exercise modality the primary diversity axis.",
+      "facets": [
+        {
+          "id": "aerobic_endurance_exercise",
+          "label": "Aerobic and Endurance Exercise",
+          "description": "Studies evaluating continuous aerobic exercise modalities such as walking, jogging, running, cycling, or swimming for depressive or anxiety symptoms.",
+          "query": "aerobic exercise running cycling depression anxiety trial"
+        },
+        {
+          "id": "resistance_strength_training",
+          "label": "Resistance and Strength Training",
+          "description": "Studies evaluating progressive resistance training, weightlifting, or bodyweight strength programs in patients with depression or anxiety.",
+          "query": "resistance strength training depression anxiety randomized trial"
+        },
+        {
+          "id": "mind_body_exercise",
+          "label": "Mind-Body Exercise (Yoga, Tai Chi, Qigong)",
+          "description": "Studies evaluating mind-body movement interventions including yoga, tai chi, qigong, or Pilates for depression and anxiety.",
+          "query": "yoga tai chi qigong depression anxiety trial"
+        },
+        {
+          "id": "high_intensity_interval_training",
+          "label": "High-Intensity Interval Training (HIIT)",
+          "description": "Studies evaluating high-intensity interval training or sprint interval exercise protocols for mental health outcomes in depression or anxiety.",
+          "query": "high intensity interval training HIIT depression anxiety"
+        },
+        {
+          "id": "combined_multicomponent_exercise",
+          "label": "Combined or Multicomponent Exercise",
+          "description": "Studies evaluating mixed exercise programs combining aerobic, resistance, dance, or recreational group sport components for depression and anxiety.",
+          "query": "combined aerobic resistance multicomponent exercise depression anxiety"
+        }
+      ]
+    },
+    "PMC13853989": {
+      "axis_rationale": "The background highlights differences in how India and Bangladesh combine WASH infrastructure with behaviour change, making WASH intervention component the primary epidemiological axis.",
+      "facets": [
+        {
+          "id": "water_quality_and_supply",
+          "label": "Water Quality and Safe Supply",
+          "description": "Studies evaluating point-of-use water treatment (chlorination, filtration, solar disinfection, safe storage) or improved drinking-water supply for childhood diarrhoea in India or Bangladesh.",
+          "query": "water treatment filtration childhood diarrhoea India Bangladesh"
+        },
+        {
+          "id": "sanitation_infrastructure_and_clts",
+          "label": "Sanitation Infrastructure and Campaigns",
+          "description": "Studies evaluating latrine construction, improved sanitation facilities, community-led total sanitation, or national sanitation campaigns for childhood diarrhoea in India or Bangladesh.",
+          "query": "sanitation latrine intervention childhood diarrhoea India Bangladesh"
+        },
+        {
+          "id": "handwashing_and_hygiene_promotion",
+          "label": "Handwashing and Hygiene Behaviour Change",
+          "description": "Studies evaluating soap provision, handwashing stations, and hygiene behaviour-change interventions targeting childhood diarrhoea in India or Bangladesh.",
+          "query": "handwashing soap hygiene childhood diarrhoea India Bangladesh"
+        },
+        {
+          "id": "combined_integrated_wash_packages",
+          "label": "Integrated Multi-Component WASH Packages",
+          "description": "Studies evaluating bundled interventions combining multiple WASH pillars (water, sanitation, and hygiene infrastructure plus behaviour change) in India or Bangladesh.",
+          "query": "integrated combined WASH childhood diarrhoea India Bangladesh"
+        }
+      ]
+    },
+    "PMC13233350": {
+      "axis_rationale": "In longitudinal studies of depression predicting MCI-to-dementia conversion, cohort recruitment setting strongly governs referral bias and baseline conversion rates, making study setting the primary axis.",
+      "facets": [
+        {
+          "id": "community_population_cohorts",
+          "label": "Population and Community-Based Cohorts",
+          "description": "Longitudinal studies recruiting community-dwelling older adults with MCI via population sampling to evaluate depression and incident AD or all-cause dementia.",
+          "query": "depression mild cognitive impairment dementia community cohort"
+        },
+        {
+          "id": "memory_clinic_clinical_cohorts",
+          "label": "Memory Clinic and Specialist Cohorts",
+          "description": "Longitudinal clinical cohort studies following help-seeking MCI patients recruited from hospital memory clinics or specialist neurology and psychiatry outpatient services.",
+          "query": "depression mild cognitive impairment conversion memory clinic"
+        },
+        {
+          "id": "biomarker_consortium_cohorts",
+          "label": "Biomarker and Neuroimaging Consortia",
+          "description": "Longitudinal studies drawn from multi-center dementia biomarker registries (such as ADNI, AIBL, or BioFINDER) analyzing depression in MCI progression.",
+          "query": "depression mild cognitive impairment ADNI Alzheimer progression"
+        },
+        {
+          "id": "ehr_and_registry_cohorts",
+          "label": "Healthcare Registry and EHR Cohorts",
+          "description": "Longitudinal retrospective or linked administrative-database and electronic health record cohorts tracking coded MCI conversion to dementia by depression status.",
+          "query": "depression mild cognitive impairment dementia registry database"
+        }
+      ]
+    },
+    "PMC13793176": {
+      "axis_rationale": "The objective evaluates formulation- and dose-dependent GI adverse event gradients in a network meta-analysis of subcutaneous and oral semaglutide, making formulation by comparator/dose-trial structure the primary axis.",
+      "facets": [
+        {
+          "id": "subcutaneous_semaglutide_vs_placebo",
+          "label": "Subcutaneous Semaglutide vs Placebo",
+          "description": "Trials comparing once-weekly subcutaneous semaglutide (across T2DM maintenance doses) against placebo on background therapy and reporting gastrointestinal adverse events.",
+          "query": "subcutaneous semaglutide placebo gastrointestinal adverse events diabetes"
+        },
+        {
+          "id": "subcutaneous_semaglutide_active_or_high_dose",
+          "label": "Subcutaneous Semaglutide Active-Comparator or High-Dose Trials",
+          "description": "Trials comparing once-weekly subcutaneous semaglutide against active antidiabetic comparators or comparing high-dose (2.0 mg) versus standard-dose (1.0 mg) subcutaneous semaglutide in T2DM.",
+          "query": "subcutaneous semaglutide active comparator SUSTAIN diabetes trial"
+        },
+        {
+          "id": "oral_semaglutide_vs_placebo",
+          "label": "Oral Semaglutide vs Placebo",
+          "description": "Trials comparing once-daily oral semaglutide (such as 3 mg, 7 mg, or 14 mg) against placebo in adults with T2DM and reporting gastrointestinal tolerability.",
+          "query": "oral semaglutide placebo gastrointestinal adverse events diabetes"
+        },
+        {
+          "id": "oral_semaglutide_active_or_high_dose",
+          "label": "Oral Semaglutide Active-Comparator or High-Dose Trials",
+          "description": "Trials comparing oral semaglutide against active antidiabetic agents (including injectable GLP-1 RAs, SGLT2i, or DPP-4i) or comparing high-dose oral formulations (25-50 mg) versus 14 mg in T2DM.",
+          "query": "oral semaglutide active comparator PIONEER diabetes trial"
+        }
+      ]
+    },
+    "PMC13806644": {
+      "axis_rationale": "With older adult population and exercise-alone comparator fixed by the title, polyphenol compound class is the primary intervention diversity dimension.",
+      "facets": [
+        {
+          "id": "tea_catechins_and_cocoa_flavanols",
+          "label": "Tea Catechins and Cocoa Flavanols",
+          "description": "Trials combining exercise training with green tea extract, catechins (EGCG), or cocoa flavanols versus exercise alone in older adults.",
+          "query": "tea catechin cocoa flavanol exercise older adults"
+        },
+        {
+          "id": "resveratrol_and_grape_polyphenols",
+          "label": "Resveratrol and Grape Polyphenols",
+          "description": "Trials combining exercise training with resveratrol or grape-derived stilbene polyphenol supplementation versus exercise alone in older adults.",
+          "query": "resveratrol grape polyphenol exercise training older adults"
+        },
+        {
+          "id": "curcuminoids",
+          "label": "Curcumin and Curcuminoids",
+          "description": "Trials combining exercise training with oral curcumin or turmeric polyphenol supplementation versus exercise alone in older adults.",
+          "query": "curcumin turmeric supplementation exercise training older adults"
+        },
+        {
+          "id": "soy_isoflavones",
+          "label": "Soy Isoflavones and Phytoestrogens",
+          "description": "Trials combining exercise training with soy isoflavone supplementation versus exercise alone on body composition, physical function, or inflammation in older adults.",
+          "query": "soy isoflavones supplementation exercise training older adults"
+        },
+        {
+          "id": "fruit_anthocyanins_and_flavonols",
+          "label": "Berry Anthocyanins, Quercetin, and Fruit Polyphenols",
+          "description": "Trials combining exercise training with berry, tart-cherry, pomegranate anthocyanins, quercetin, olive polyphenols, or multi-polyphenol blends versus exercise alone in older adults.",
+          "query": "berry anthocyanin quercetin polyphenol exercise older adults"
+        }
+      ]
+    },
+    "PMC13259657": {
+      "axis_rationale": "Site-specific bone mineral density responses in middle-aged and older men depend primarily on osteogenic mechanical loading mode, making exercise loading modality the primary axis.",
+      "facets": [
+        {
+          "id": "resistance_strength_training",
+          "label": "Resistance and Strength Training",
+          "description": "Trials evaluating progressive resistance training, weightlifting, or high-intensity strength exercise on skeletal BMD in middle-aged and older men.",
+          "query": "resistance strength training bone mineral density men"
+        },
+        {
+          "id": "high_impact_plyometric_loading",
+          "label": "High-Impact and Jumping Exercise",
+          "description": "Trials evaluating targeted osteogenic impact loading such as hopping, jumping, or plyometric training programs on hip or lumbar BMD in men.",
+          "query": "impact jumping exercise bone mineral density men"
+        },
+        {
+          "id": "aerobic_endurance_exercise",
+          "label": "Aerobic and Endurance Exercise",
+          "description": "Trials evaluating aerobic modalities such as brisk walking, jogging, running, or cycling on BMD in middle-aged and older men.",
+          "query": "aerobic walking cycling bone mineral density men"
+        },
+        {
+          "id": "multicomponent_combined_exercise",
+          "label": "Multicomponent Combined Exercise",
+          "description": "Trials evaluating combined exercise prescriptions integrating resistance training with impact loading, aerobic conditioning, or balance training on BMD in men.",
+          "query": "multicomponent combined exercise bone mineral density men"
+        },
+        {
+          "id": "mind_body_and_vibration_training",
+          "label": "Mind-Body Exercise and Whole-Body Vibration",
+          "description": "Trials evaluating tai chi, qigong, yoga, or whole-body vibration exercise interventions on BMD in middle-aged and older men.",
+          "query": "tai chi vibration bone mineral density men"
+        }
+      ]
+    },
+    "PMC13512540": {
+      "axis_rationale": "The title specifies an age-stratified meta-analysis and the objective contrasts midlife versus older-age physical activity for frailty prevention, making baseline age and life-course timing the primary axis.",
+      "facets": [
+        {
+          "id": "midlife_cohorts_under_60",
+          "label": "Midlife Baseline Cohorts (<60 Years)",
+          "description": "Longitudinal studies measuring habitual physical activity in early adulthood or midlife (baseline age under 60 years) to predict later-life incident frailty.",
+          "query": "midlife physical activity longitudinal risk future frailty"
+        },
+        {
+          "id": "young_old_cohorts_60_to_74",
+          "label": "Young-Old Baseline Cohorts (60-74 Years)",
+          "description": "Longitudinal studies assessing baseline physical activity in early older adulthood (predominantly ages 60 to 74 years) and subsequent risk of frailty.",
+          "query": "physical activity young old adults incident frailty"
+        },
+        {
+          "id": "older_cohorts_75_plus",
+          "label": "Older and Oldest-Old Cohorts (>=75 Years)",
+          "description": "Longitudinal studies evaluating baseline physical activity or sedentary patterns in older and oldest-old adults (aged 75 years and above) for incident frailty.",
+          "query": "physical activity elderly aged 75 longitudinal frailty"
+        },
+        {
+          "id": "life_course_trajectory_cohorts",
+          "label": "Multi-Stage Life-Course PA Trajectories",
+          "description": "Longitudinal studies spanning broad adult age ranges or tracking repeated physical activity trajectories over decades (e.g., persistently active versus declining) in relation to future frailty.",
+          "query": "physical activity life course trajectories incident frailty"
+        }
+      ]
+    },
+    "PMC13846325": {
+      "axis_rationale": "The title and objective directly investigate phenotype-specific effects of catheter ablation versus medical therapy across heart failure populations in AF, making HF phenotype the primary axis.",
+      "facets": [
+        {
+          "id": "hfref_reduced_ef",
+          "label": "HFrEF (Reduced Ejection Fraction)",
+          "description": "Randomized trials and comparative studies evaluating catheter ablation versus medical therapy specifically in AF patients with reduced left ventricular ejection fraction (LVEF <=40%).",
+          "query": "catheter ablation medical therapy atrial fibrillation HFrEF"
+        },
+        {
+          "id": "hfpef_preserved_ef",
+          "label": "HFpEF (Preserved Ejection Fraction)",
+          "description": "Randomized trials and comparative studies evaluating catheter ablation versus medical therapy specifically in AF patients with preserved ejection fraction (LVEF >=50%).",
+          "query": "catheter ablation medical therapy atrial fibrillation HFpEF"
+        },
+        {
+          "id": "hfmref_or_mixed_stratified_hf",
+          "label": "HFmrEF or Mixed Stratified HF Cohorts",
+          "description": "Studies enrolling AF patients with mildly reduced ejection fraction (LVEF 41-49%) or combined HF populations reporting outcomes stratified across LVEF phenotypes.",
+          "query": "catheter ablation atrial fibrillation HFmrEF preserved reduced"
+        },
+        {
+          "id": "advanced_end_stage_hf",
+          "label": "Advanced or End-Stage Heart Failure",
+          "description": "Studies evaluating catheter ablation versus medical therapy in AF patients with advanced NYHA class III-IV or end-stage heart failure, including transplant-referred cohorts.",
+          "query": "catheter ablation end stage advanced heart failure"
+        }
+      ]
+    },
+    "PMC13358839": {
+      "axis_rationale": "The objective explicitly prioritizes exploring the moderating role of comparator type on inspiratory muscle training efficacy in COPD, making control and adjunctive regimen structure the primary axis.",
+      "facets": [
+        {
+          "id": "imt_vs_sham_imt",
+          "label": "IMT vs Sham (Low-Load) IMT",
+          "description": "Trials comparing therapeutic threshold or resistive inspiratory muscle training against sham or minimal-load placebo inspiratory training in patients with COPD.",
+          "query": "inspiratory muscle training versus sham control COPD"
+        },
+        {
+          "id": "imt_vs_usual_care_no_training",
+          "label": "IMT vs Usual Care or No Training",
+          "description": "Trials comparing standalone inspiratory muscle training against usual medical care, patient education, or no exercise control in stable or post-AECOPD patients.",
+          "query": "inspiratory muscle training usual care control COPD"
+        },
+        {
+          "id": "imt_plus_pr_vs_pr_alone",
+          "label": "IMT + Pulmonary Rehabilitation vs PR Alone",
+          "description": "Trials evaluating inspiratory muscle training added to general exercise or comprehensive pulmonary rehabilitation compared against pulmonary rehabilitation alone in COPD.",
+          "query": "inspiratory muscle training plus pulmonary rehabilitation COPD"
+        },
+        {
+          "id": "imt_vs_active_breathing_or_exercise",
+          "label": "IMT vs Active Breathing or Exercise Comparators",
+          "description": "Trials directly comparing inspiratory muscle training against other active interventions such as expiratory muscle training, breathing retraining, or limb exercise in COPD.",
+          "query": "inspiratory muscle training versus active breathing COPD"
+        }
+      ]
+    },
+    "PMC13281054": {
+      "axis_rationale": "Art-based interventions for non-motor symptoms in Parkinson's disease encompass distinct creative therapy media, making artistic modality the primary clinical diversity axis.",
+      "facets": [
+        {
+          "id": "dance_and_movement_arts",
+          "label": "Dance and Creative Movement Therapies",
+          "description": "Studies evaluating structured dance programs (such as tango, ballroom, ballet, or Dance for PD) on mood, cognition, apathy, or quality of life in Parkinson's disease.",
+          "query": "dance therapy tango non-motor symptoms Parkinson disease"
+        },
+        {
+          "id": "music_and_singing_therapy",
+          "label": "Music Therapy and Therapeutic Singing",
+          "description": "Studies evaluating active or receptive music therapy, group choir singing, or rhythmic musical interventions for non-motor outcomes in Parkinson's disease.",
+          "query": "music therapy singing non-motor symptoms Parkinson disease"
+        },
+        {
+          "id": "visual_arts_and_clay_therapy",
+          "label": "Visual Arts, Painting, and Clay Therapy",
+          "description": "Studies evaluating visual art-making interventions such as drawing, painting, clay sculpting, or gallery-based art therapy for non-motor symptoms in Parkinson's disease.",
+          "query": "visual art therapy painting clay Parkinson disease"
+        },
+        {
+          "id": "theater_drama_and_expressive_arts",
+          "label": "Theater, Drama, and Expressive Arts",
+          "description": "Studies evaluating theatrical performance, improvisational drama, expressive writing, or multimodal creative arts interventions on non-motor outcomes in Parkinson's disease.",
+          "query": "theater drama expressive arts therapy Parkinson disease"
+        }
+      ]
+    },
+    "PMC13215817": {
+      "axis_rationale": "The background notes that optimal exercise prescription parameters for alleviating depression in Parkinson's disease remain unclear, making exercise modality the primary axis.",
+      "facets": [
+        {
+          "id": "aerobic_endurance_exercise",
+          "label": "Aerobic and Endurance Exercise",
+          "description": "RCTs evaluating aerobic modalities such as treadmill walking, stationary cycling, Nordic walking, or aquatic aerobic training on depressive symptoms in Parkinson's disease.",
+          "query": "aerobic exercise cycling walking depression Parkinson disease"
+        },
+        {
+          "id": "resistance_strength_training",
+          "label": "Resistance and Strength Training",
+          "description": "RCTs evaluating progressive resistance or strength training programs assessing depressive symptoms in individuals with Parkinson's disease.",
+          "query": "resistance strength training depression Parkinson disease randomized"
+        },
+        {
+          "id": "mind_body_exercise",
+          "label": "Mind-Body Exercise (Yoga, Tai Chi, Qigong)",
+          "description": "RCTs evaluating mind-body movement therapies including yoga, tai chi, qigong, or Baduanjin for alleviating depression in Parkinson's disease.",
+          "query": "yoga tai chi qigong depression Parkinson disease"
+        },
+        {
+          "id": "dance_and_rhythmic_movement",
+          "label": "Dance and Rhythmic Movement",
+          "description": "RCTs evaluating structured dance interventions (such as tango, ballroom, or aerobic dance) on depressive symptoms in Parkinson's disease.",
+          "query": "dance exercise intervention depression Parkinson disease randomized"
+        },
+        {
+          "id": "multicomponent_and_exergaming",
+          "label": "Multicomponent, Balance, and Exergaming Exercise",
+          "description": "RCTs evaluating combined multimodal exercise programs, balance/boxing training, or virtual-reality exergaming on depression in Parkinson's disease.",
+          "query": "multicomponent combined exergaming exercise depression Parkinson disease"
+        }
+      ]
+    },
+    "PMC13610895": {
+      "axis_rationale": "The comparative eradication advantage of P-CABs over PPIs in clarithromycin-resistant H. pylori varies fundamentally by antibiotic backbone, making eradication regimen architecture the primary axis.",
+      "facets": [
+        {
+          "id": "clarithromycin_triple_therapy",
+          "label": "Clarithromycin-Based Triple Therapy",
+          "description": "Studies comparing P-CAB plus amoxicillin and clarithromycin triple therapy against PPI-based clarithromycin triple therapy in clarithromycin-resistant H. pylori infection.",
+          "query": "vonoprazan P-CAB triple therapy clarithromycin resistant Helicobacter"
+        },
+        {
+          "id": "bismuth_quadruple_therapy",
+          "label": "Bismuth-Containing Quadruple Therapy",
+          "description": "Studies comparing P-CAB-based bismuth quadruple regimens against PPI-based bismuth quadruple regimens for eradicating clarithromycin-resistant H. pylori.",
+          "query": "vonoprazan P-CAB bismuth quadruple clarithromycin resistant Helicobacter"
+        },
+        {
+          "id": "pcab_amoxicillin_dual_therapy",
+          "label": "P-CAB Amoxicillin Dual Therapy",
+          "description": "Studies comparing P-CAB plus amoxicillin dual therapy against PPI-based triple or quadruple eradication regimens in clarithromycin-resistant H. pylori.",
+          "query": "vonoprazan amoxicillin dual therapy clarithromycin resistant Helicobacter"
+        },
+        {
+          "id": "non_clarithromycin_and_salvage_regimens",
+          "label": "Non-Clarithromycin or Susceptibility-Guided Regimens",
+          "description": "Studies comparing P-CAB versus PPI combined with metronidazole, sitafloxacin, levofloxacin, or tailored salvage regimens in patients with clarithromycin-resistant H. pylori.",
+          "query": "vonoprazan metronidazole sitafloxacin salvage clarithromycin resistant Helicobacter"
+        }
+      ]
+    },
+    "PMC13817145": {
+      "axis_rationale": "The objective explicitly aims to describe and compare heart rate variability changes across exercise prescription categories in youth with overweight or obesity, making exercise prescription category the primary axis.",
+      "facets": [
+        {
+          "id": "moderate_continuous_aerobic",
+          "label": "Moderate-Intensity Continuous Aerobic Training",
+          "description": "Studies evaluating steady-state or moderate-intensity continuous aerobic exercise (such as walking, jogging, cycling, or swimming) on HRV in children and adolescents with overweight or obesity.",
+          "query": "moderate continuous aerobic exercise HRV obese youth"
+        },
+        {
+          "id": "high_intensity_interval_training",
+          "label": "High-Intensity Interval Training (HIIT)",
+          "description": "Studies evaluating high-intensity interval training or sprint interval protocols on cardiac autonomic HRV in youth with overweight or obesity.",
+          "query": "high intensity interval training HRV obese adolescents"
+        },
+        {
+          "id": "resistance_strength_training",
+          "label": "Resistance and Strength Training",
+          "description": "Studies evaluating standalone resistance or muscular strength training programs on HRV in children and adolescents with overweight or obesity.",
+          "query": "resistance training heart rate variability obese youth"
+        },
+        {
+          "id": "combined_concurrent_training",
+          "label": "Combined Aerobic and Resistance Training",
+          "description": "Studies evaluating concurrent exercise prescriptions combining aerobic conditioning with resistance training on HRV in overweight or obese youth.",
+          "query": "combined aerobic resistance exercise HRV obese youth"
+        },
+        {
+          "id": "sports_active_play_and_exergaming",
+          "label": "Sports, Active Play, and Exergaming",
+          "description": "Studies evaluating team sports, recreational active play, dance, mind-body exercise, or active video exergaming on HRV in children and adolescents with overweight or obesity.",
+          "query": "sports active play exergaming HRV obese children"
+        }
+      ]
+    }
+  }
+}

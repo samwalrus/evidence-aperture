@@ -47,10 +47,10 @@ Use ONLY information explicitly stated or strongly implied by the abstract. Keep
 
 ALLOWED SCHEMAS:
 - region_income: one of ["hic", "lmic", "mixed", "unknown"]
-- care_setting: one of ["academic_tertiary", "community_primary", "rural_district", "icu_hospital", "registry_database", "outpatient_specialty", "unknown"]
-- population_group: concise clinical subgroup (1-3 words snake_case, e.g. "adult_hypertension", "diabetic_neuropathy", "elderly_ckd", "pediatric", "postherpetic", "chemotherapy_cancer", "post_mi", "healthy_volunteers", "animal_preclinical", "unknown")
-- intervention_substance: specific primary active agent/therapy (1-3 words snake_case, e.g. "antihypertensive_polypill", "omega_3", "curcumin", "boswellia_serrata", "tart_cherry", "pregabalin", "hfnc", "unknown")
-- comparator_type: one of ["placebo", "usual_care", "active_drug", "niv", "low_flow_oxygen", "none_single_arm", "unknown"]
+- care_setting: one of ["academic_tertiary", "community_primary", "remote_rural", "hospital_inpatient", "registry_database", "outpatient_clinic", "unknown"]
+- population_group: concise clinical population (1-3 words snake_case, e.g. "type_2_diabetes", "post_surgical_adults", "community_asthma", "healthy_volunteers", "animal_preclinical", "unknown")
+- intervention_substance: specific primary active therapy/agent (1-3 words snake_case, e.g. "metformin", "atorvastatin", "cognitive_therapy", "laparoscopic_surgery", "unknown")
+- comparator_type: one of ["placebo", "usual_care", "active_comparator", "no_comparator", "unknown"]
 - study_design: one of ["rct", "cluster_or_stepped_wedge", "prospective_cohort", "retrospective_cohort", "single_arm", "protocol", "review_editorial", "preclinical", "other"]
 - sample_size_bin: one of ["small_lt100", "medium_100_399", "large_ge400", "unknown"]
 - reported_direction: one of ["benefit", "null_or_mixed", "harm_or_safety_signal", "no_results"]
@@ -196,12 +196,12 @@ def canonicalize_clinical_table(
             (r"mix|global|multi", "mixed"),
         ],
         "care_setting": [
-            (r"rural|village|district|remote|dispensar", "rural_district"),
+            (r"rural|village|district|remote|dispensar", "remote_rural"),
             (r"academic|tertiary|university", "academic_tertiary"),
             (r"community|primary|general_practice|family", "community_primary"),
-            (r"icu|intensive|critical|hospital|ward|emergency", "icu_hospital"),
+            (r"icu|intensive|critical|hospital|inpatient|ward|emergency", "hospital_inpatient"),
             (r"registr|database|ehr|administrative", "registry_database"),
-            (r"outpatient|clinic|specialty|center", "outpatient_specialty"),
+            (r"outpatient|clinic|specialty|center", "outpatient_clinic"),
         ],
         "study_design": [
             (r"stepped_wedge|cluster", "cluster_or_stepped_wedge"),
@@ -226,11 +226,9 @@ def canonicalize_clinical_table(
         ],
         "comparator_type": [
             (r"placebo|sham|inert", "placebo"),
-            (r"niv|nippv|non_invasive|bipap|cpap", "niv"),
-            (r"low_flow|venturi|standard_oxygen|conventional_oxygen|nasal_prong", "low_flow_oxygen"),
-            (r"usual|standard_care|separate_pill|monotherapy", "usual_care"),
-            (r"none|single_arm|uncontrolled", "none_single_arm"),
-            (r"active|nsaid|celecoxib|ibuprofen|duloxetine|amitriptyline|head_to_head|dose", "active_drug"),
+            (r"usual|standard_care|standard_treatment|routine_care", "usual_care"),
+            (r"no_comp|none|single_arm|uncontrolled", "no_comparator"),
+            (r"active|head_to_head|comparator", "active_comparator"),
         ],
     }
 
@@ -320,14 +318,14 @@ _VALUE_EXPANSIONS: Dict[str, str] = {
     "hfnc": "high flow nasal cannula oxygen therapy",
     "low_flow_oxygen": "conventional low flow nasal oxygen or Venturi mask",
     "usual_care": "usual standard clinical care",
-    "none_single_arm": "no comparator single arm study",
-    "active_drug": "active drug comparator head to head trial",
+    "no_comparator": "no comparator single arm study",
+    "active_comparator": "active drug or intervention comparator head to head trial",
     "academic_tertiary": "academic university tertiary hospital medical center",
     "community_primary": "community primary care clinic general practice",
-    "rural_district": "rural village district remote clinic dispensary",
-    "icu_hospital": "intensive care unit critical care hospital ward",
+    "remote_rural": "rural village district remote clinic dispensary",
+    "hospital_inpatient": "hospital inpatient ward intensive care unit",
     "registry_database": "administrative database or clinical registry",
-    "outpatient_specialty": "outpatient specialty clinic",
+    "outpatient_clinic": "outpatient specialty clinic",
     "small_lt100": "small trial fewer than 100 participants",
     "medium_100_399": "moderate trial 100 to 399 participants",
     "large_ge400": "large multicenter trial more than 400 participants",

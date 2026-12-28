@@ -221,13 +221,23 @@ def test_propositionalizers_and_embedding_cluster_baseline():
     ]
     df_clin = canonicalize_clinical_table(raw_llm_rows, min_level_count=1)
     assert df_clin.loc[0, "region_income"] == "lmic"
-    assert df_clin.loc[0, "care_setting"] == "rural_district"
+    assert df_clin.loc[0, "care_setting"] == "remote_rural"
     assert df_clin.loc[0, "study_design"] == "cluster_or_stepped_wedge"
     assert df_clin.loc[0, "reported_direction"] == "null_or_mixed"
     assert df_clin.loc[1, "region_income"] == "hic"
     assert df_clin.loc[1, "care_setting"] == "academic_tertiary"
     assert df_clin.loc[1, "study_design"] == "rct"
     assert df_clin.loc[1, "reported_direction"] == "benefit"
+
+    # Anti-leakage guard: clinical extraction prompt must NEVER name planted synthetic or Dev-6 strata
+    from evidence_aperture.propositionalize import CLINICAL_PROPOSITION_PROMPT
+    prompt_low = CLINICAL_PROPOSITION_PROMPT.lower()
+    for forbidden in (
+        "curcumin", "omega_3", "boswellia", "tart_cherry", "polypill",
+        "elderly_ckd", "postherpetic", "pregabalin", "hfnc", "low_flow_oxygen",
+        "siponimod", "cervarix", "gardasil", "resveratrol", "rural_district",
+    ):
+        assert forbidden not in prompt_low, f"Prompt leaks benchmark term: {forbidden}"
 
     # Embedding cluster baseline runs cleanly
     rng = np.random.default_rng(0)
@@ -392,6 +402,31 @@ def test_soft_wordification_soft_bias_lens_and_direct_ru_evidence_aperture():
     )
     assert len(ord_act) == 20 and len(set(ord_act)) == 20
     assert len(act_sgs) >= 2
+
+    # 5. Zero-feedback Declared-Facet baselines & Aperture run cleanly and surface all 3 declared facets early
+    from evidence_aperture.dssd import (
+        declared_aperture_direct_ru,
+        declared_turn_taking,
+        declared_xquad,
+    )
+
+    f_masks = np.zeros((3, len(recs)), dtype=float)
+    f_masks[0, 0:12] = 1.0
+    f_masks[1, 12:20] = 1.0
+    f_masks[2, 20:26] = 1.0
+    for fn in (
+        lambda: declared_turn_taking(f_masks, scores, include_general_turn=True, budget_limit=15),
+        lambda: declared_xquad(f_masks, scores, lam=0.5, budget_limit=15),
+        lambda: declared_aperture_direct_ru(f_masks, scores, concavity="holder", budget_limit=15),
+        lambda: declared_aperture_direct_ru(f_masks, scores, concavity="alpha_ndcg", budget_limit=15),
+    ):
+        ord_f = fn()
+        assert len(ord_f) == 15 and len(set(ord_f)) == 15
+        top9 = set(ord_f[:9])
+        assert len(top9 & set(range(0, 12))) >= 1
+        assert len(top9 & set(range(12, 20))) >= 1
+        assert len(top9 & set(range(20, 26))) >= 1
+
 
 
 
