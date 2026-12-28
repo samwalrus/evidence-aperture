@@ -33,6 +33,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 from scipy.stats import t as student_t
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
 
 from evidence_aperture.benchmark import (
     evaluate_benchmark_order,
@@ -41,9 +42,12 @@ from evidence_aperture.benchmark import (
     load_pool_pmids,
 )
 from evidence_aperture.dssd import (
+    Condition,
+    SoftSubgroup,
     declared_aperture_direct_ru,
     declared_turn_taking,
     declared_xquad,
+    rank_direct_expected_ru,
 )
 from evidence_aperture.propositionalize import MedCPTBiEncoder
 
@@ -178,6 +182,109 @@ def _per_facet_sim_turn_taking(
     return order
 
 
+def _click_yield_aperture(
+    facet_masks: np.ndarray,
+    scores: np.ndarray,
+    labels: np.ndarray,
+    *,
+    min_score_ratio: float,
+    budget_limit: int,
+    seed: int,
+) -> List[int]:
+    """Interactive strong-LLM declared Aperture: frozen Stage-1 scores + clicks for hit credit & yield throttling."""
+    rng = np.random.default_rng(seed)
+    sc_j = scores + rng.uniform(0.0, 1e-6, size=len(scores))
+    s_min, s_max = float(scores.min()), float(scores.max())
+    p_norm = (scores - s_min) / (s_max - s_min) if s_max > s_min else np.full(len(scores), 0.5)
+    sgs: List[SoftSubgroup] = []
+    for f in range(facet_masks.shape[0]):
+        mf = np.clip(facet_masks[f], 0.0, 1.0)
+        if float(mf.sum()) < 1e-6:
+            continue
+        sgs.append(
+            SoftSubgroup(
+                conditions=(Condition("declared", str(f)),),
+                membership=mf,
+                quality=1.0,
+                soft_support=float(mf.sum()),
+                plausible_mass=float(np.dot(mf, p_norm)),
+                mean_target=float(np.dot(mf, p_norm) / max(1e-9, float(mf.sum()))),
+            )
+        )
+    if not sgs:
+        return [int(i) for i in np.argsort(-sc_j)][:budget_limit]
+    return rank_direct_expected_ru(
+        sgs,
+        sc_j,
+        concavity="holder",
+        target_mode="equal",
+        labels=labels,
+        min_score_ratio=min_score_ratio,
+        base_floor=0.08,
+        budget_limit=budget_limit,
+    )
+
+
+def _asreview_tfidf_active(
+    X_doc,
+    s_init: np.ndarray,
+    labels: np.ndarray,
+    M_lex: np.ndarray,
+    *,
+    use_aperture: bool,
+    budget_limit: int,
+    seed: int,
+) -> List[int]:
+    """ASReview-style interactive active screening from title TF-IDF (zero LLM), updated every paper."""
+    n = len(labels)
+    rng = np.random.default_rng(seed)
+    p0 = (s_init - float(s_init.min())) / max(float(s_init.max() - s_init.min()), 1e-9)
+    p0_j = p0 + rng.uniform(0.0, 1e-6, size=n)
+    seen = np.zeros(n, dtype=bool)
+    order: List[int] = []
+    sgs: List[SoftSubgroup] = []
+    if use_aperture:
+        for f in range(M_lex.shape[0]):
+            mf = np.clip(M_lex[f], 0.0, 1.0)
+            if float(mf.sum()) >= 1.0:
+                sgs.append(SoftSubgroup((Condition("lex", str(f)),), mf, 1.0, float(mf.sum()), float(mf.sum()), 0.5))
+
+    limit = min(n, int(budget_limit))
+    while len(order) < limit:
+        if len(order) >= 8 and int(labels[order].sum()) >= 2 and int((1 - labels[order]).sum()) >= 2:
+            clf = LogisticRegression(solver="liblinear", max_iter=200, class_weight="balanced")
+            clf.fit(X_doc[order], labels[order])
+            p_fb = clf.predict_proba(X_doc)[:, 1]
+            eta = min(0.85, 0.35 + 0.50 * (len(order) / 40.0))
+            p_cur = (1.0 - eta) * p0 + eta * p_fb + rng.uniform(0.0, 1e-6, size=n)
+        else:
+            p_cur = p0_j
+        rem = np.where(~seen)[0]
+        if rem.size == 0:
+            break
+        if not use_aperture or not sgs:
+            pick = int(rem[int(np.argmax(p_cur[rem]))])
+        else:
+            rem_s = np.sort(p_cur[rem])[::-1]
+            p_fl = max(0.35, float(rem_s[min(rem_s.size - 1, 50)]))
+            msr = (p_fl - float(p_cur.min())) / max(float(p_cur.max() - p_cur.min()), 1e-9)
+            nxt = rank_direct_expected_ru(
+                sgs,
+                p_cur,
+                concavity="holder",
+                target_mode="equal",
+                labels=labels,
+                seed_indices=order,
+                budget_limit=len(order) + 1,
+                min_score_ratio=msr,
+                base_floor=0.08,
+            )
+            pick = int(nxt[-1])
+        seen[pick] = True
+        order.append(pick)
+    return order
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run zero-feedback Declared-Facet Dev-6 study across 20 seeds.")
     parser.add_argument("--benchmark-dir", type=pathlib.Path, required=True)
@@ -253,6 +360,10 @@ def main() -> None:
         def _rec(name: str, order: List[int]) -> None:
             seed_evals.setdefault(name, []).append(_eval_order(rev, pool, order))
 
+        # Labels for interactive click-yield & ASReview active-learning comparisons
+        pos_set = {str(p) for tr in rev["trials"] if tr["in_pubmed_pool"] for p in tr["in_pool_pmids"]}
+        y_true = np.array([1 if p in pos_set else 0 for p in pool], dtype=int)
+
         tagged_idx = np.where(tagged_mask)[0]
         bcap = min(n, 105)
         for sd in range(42, 42 + args.n_seeds):
@@ -267,6 +378,7 @@ def main() -> None:
             _rec("declared_per_facet_medcpt_rr", _pad_order(_per_facet_sim_turn_taking(medcpt_sims, s1, alpha_base=0.65, budget_limit=bcap, seed=sd), s1_j))
             _rec("declared_aperture_holder", _pad_order(declared_aperture_direct_ru(M_honest, s1, concavity="holder", target_mode="equal", min_score_ratio=plaus_ratio, budget_limit=bcap, seed=sd), s1_j))
             _rec("declared_aperture_andcg", _pad_order(declared_aperture_direct_ru(M_honest, s1, concavity="alpha_ndcg", target_mode="equal", min_score_ratio=plaus_ratio, budget_limit=bcap, seed=sd), s1_j))
+            _rec("click_yield_aperture_honest", _pad_order(_click_yield_aperture(M_honest, s1, y_true, min_score_ratio=plaus_ratio, budget_limit=bcap, seed=sd), s1_j))
 
             # Shuffled facet control (shuffle tags strictly among tagged top-200 papers!)
             M_shuf = M_honest.copy()
@@ -276,6 +388,7 @@ def main() -> None:
 
             if M_ceil is not None:
                 _rec("declared_aperture_ceiling", _pad_order(declared_aperture_direct_ru(M_ceil, s1, concavity="holder", target_mode="equal", min_score_ratio=plaus_ratio, budget_limit=bcap, seed=sd), s1_j))
+                _rec("click_yield_aperture_ceiling", _pad_order(_click_yield_aperture(M_ceil, s1, y_true, min_score_ratio=plaus_ratio, budget_limit=bcap, seed=sd), s1_j))
                 _rec("declared_turn_taking_ceiling", _pad_order(declared_turn_taking(M_ceil, s1, include_general_turn=True, min_score_ratio=plaus_ratio, budget_limit=bcap, seed=sd), s1_j))
                 _rec("declared_xquad_ceiling", _pad_order(declared_xquad(M_ceil, s1, lam=0.5, budget_limit=bcap, seed=sd), s1_j))
 
@@ -284,6 +397,9 @@ def main() -> None:
             _rec("tfidf_per_facet_rr", _pad_order(_per_facet_sim_turn_taking(tfidf_facet_sims, s_tfidf, alpha_base=0.50, budget_limit=bcap, seed=sd), tf_j))
             _rec("tfidf_lex_turn_taking_plus_gen", _pad_order(declared_turn_taking(M_honest_lex, s_tfidf, include_general_turn=True, min_score_ratio=0.0, budget_limit=bcap, seed=sd), tf_j))
             _rec("tfidf_lex_aperture_holder", _pad_order(declared_aperture_direct_ru(M_honest_lex, s_tfidf, concavity="holder", target_mode="equal", min_score_ratio=0.0, budget_limit=bcap, seed=sd), tf_j))
+            # Interactive ASReview-style active TF-IDF cells (same per-paper human clicks, zero LLM!)
+            _rec("asreview_tfidf_greedy", _pad_order(_asreview_tfidf_active(doc_mat, s_tfidf, y_true, M_honest_lex, use_aperture=False, budget_limit=bcap, seed=sd), tf_j))
+            _rec("asreview_tfidf_aperture", _pad_order(_asreview_tfidf_active(doc_mat, s_tfidf, y_true, M_honest_lex, use_aperture=True, budget_limit=bcap, seed=sd), tf_j))
 
         per_review[rid] = {
             "review_id": rid,
@@ -308,7 +424,11 @@ def main() -> None:
         ru_t = float(np.mean([per_review[r]["methods"][m]["rU_temp_100"] for r in rids]))
         k25_w = float(np.mean([per_review[r]["methods"][m]["budgets"]["K=25"]["worst_ge3_val"] for r in rids]))
         sm25 = float(np.sum([per_review[r]["methods"][m]["budgets"]["K=25"]["small_missed"] for r in rids]))
-        ref_m = "tfidf_alone" if m.startswith("tfidf_") else "stage1_alone"
+        ref_m = (
+            "asreview_tfidf_greedy"
+            if m.startswith("asreview_")
+            else ("tfidf_alone" if m.startswith("tfidf_") else "stage1_alone")
+        )
         dm, dlo, dhi = _paired_ci([per_review[r]["methods"][m]["avgK_sub_ge3"] - per_review[r]["methods"][ref_m]["avgK_sub_ge3"] for r in rids])
         macro[m] = {
             "avgK_sub_ge3": round(avg_s, 4),

@@ -38,12 +38,13 @@ In practice, the scarce budget in a rapid review is **human reviewer time** spen
   3. **Post-screening secondary reporting:** `utility_curve` could be extended to study weights ($x_g(S_r) = \sum_{d \in S_r \cap \mathcal{R}} w_d m_g(d)$), and a safer use after screening is reporting **"share of information found" per subgroup** alongside plain **trial-level recall**.
 
 ### Cross-domain scope
-The same fixed-budget evidence-selection structure recurs across domains:
-* **Medicine & public health:** rapid reviews under tight deadlines (e.g., 1–2 week pandemic policy decisions; Tricco et al., 2020; Glasziou et al., 2020) where a pooled average alone can hide a missed patient population, rare adverse-event signal, or subgroup effect reversal.
-* **E-commerce & streaming:** Amazon shopping slates (Teo et al., 2016; Ding et al., 2019), Netflix homepage calibration (Gomez-Uribe & Hunt, 2015; Steck, 2018), YouTube DPPs (Wilhelm et al., 2018), and comprehensive product review selection (Tsaparas et al., 2011).
-* **Legal e-discovery & investigative journalism:** proportionality budgets / Early Case Assessment (Grossman & Cormack, 2013, 2015) and deadline-driven leak sensemaking (*Overview*; Brehmer et al., 2014).
+The same **unknown-budget** evidence-selection structure recurs across domains — spanning both **interactive screening** (where humans label records one by one) and **static one-shot selection** (where no relevance clicks are available before synthesis):
+* **Medicine & public health (interactive rapid reviews):** urgent clinical/pandemic decisions (Tricco et al., 2020; Glasziou et al., 2020) under tools like ASReview, Covidence, or Rayyan where a pooled average alone can hide a missed patient population, rare adverse-event signal, or subgroup effect reversal.
+* **AI Deep Research & RAG context-window packing (static, variable-length token budgets):** when an LLM deep-research or RAG pipeline can only fit ~20 full-text papers — or an **unknown number of papers** into a fixed token/context budget because PDFs vary widely in length (and attention degrades as context grows) — static anytime interleaving ensures that wherever the token budget cuts off, the model's context holds a diverse, representative slice of the evidence rather than 20 copies of the dominant cluster (cf. Xiao et al., 2026 *CESS*; Jung et al., 2026 *SciConBench*).
+* **E-commerce & streaming (static slates):** Amazon shopping slates (Teo et al., 2016; Ding et al., 2019), Netflix homepage calibration (Gomez-Uribe & Hunt, 2015; Steck, 2018), YouTube DPPs (Wilhelm et al., 2018), and comprehensive product review selection (Tsaparas et al., 2011).
+* **Legal e-discovery & investigative journalism:** proportionality budgets / Early Case Assessment (Grossman & Cormack, 2013, 2015) and deadline-driven leak sensemaking or upfront briefing packets (*Overview*; Brehmer et al., 2014).
 
-*(Conceptually cross-domain; our empirical benchmarks target medical systematic/rapid reviews first.)*
+*(Conceptually cross-domain — motivating why we benchmark both static zero-click selection and interactive ASReview-style active screening — with empirical validation targeting medical systematic reviews first.)*
 
 ### Where harm actually lives (important nuance)
 Meta-epidemiological studies show that **pooled averages alone are not where the strongest harm lives**:
@@ -67,7 +68,7 @@ Rapid reviews in 2025–2026 operate across two practices, and any new method mu
    * **Strengths:** Fast semantic orientation and strong structured text extraction with human verification.
    * **Recent 2026 benchmarks:** In **SciConBench** (Jung et al., 2026), the best deep research agent reached factual F1 = 0.337 under clean-room synthesis. In **CESS** (Xiao et al., 2026), adaptive evidence selection skewed conclusions over fixed pools—plain sequential IPW was worse than the uncorrected average (0.188 vs 0.174), while CESS's stabilized, model-assisted correction cut error by 9.2% against the raw average (0.158).
 
-**Positioning:** Use LLMs (or classifiers) to **extract declared clinical facets** and score relevance over a **locked, reproducible pool**—while `evidence-aperture` governs **bounded anytime interleaving, residual recall lower bounds, and relevance-conditioned bias auditing**.
+**Positioning:** Use LLMs (or classifiers) to **score relevance and tag declared clinical facets** over a **locked, reproducible pool**—while `evidence-aperture` governs **anytime interleaving** (either **static zero-click**, fitting AI Deep Research / RAG token-budget context packing and upfront shortlists, or **interactive active learning**, fitting ASReview-style human screening), **residual recall lower bounds**, and **relevance-conditioned bias auditing**.
 
 ---
 
@@ -296,18 +297,31 @@ An audit of all 38 CLEF TAR 2019 Intervention Cochrane reviews found **`0 / 38` 
 | `declared_turn_taking_facets_only` (honest facets) | 70.8% | `-1.0 [-6.2, +4.1]` | 68.0% | 0.8399 | 0.8387 | 38.4% | 0.75 |
 | `declared_xquad` (honest facets, $w=0.5$) | 71.6% | `-0.2 [-0.9, +0.5]` | 70.7% | 0.8347 | 0.8366 | 34.5% | 1.35 |
 | `declared_per_facet_medcpt_rr` (MedCPT per-facet + RR) | 70.4% | `-1.4 [-4.4, +1.6]` | 68.6% | 0.8221 | 0.8194 | 37.7% | 2.45 |
-| **`declared_aperture_holder`** (honest facets, confirmatory) | 71.6% | `-0.2 [-4.1, +3.7]` | 69.6% | **0.8433** | **0.8423** | **39.1%** | **0.75** |
-| `declared_aperture_andcg` (honest facets) | 71.6% | `-0.2 [-4.5, +4.0]` | 69.3% | 0.8404 | 0.8419 | 38.9% | 0.75 |
-| `declared_aperture_shuffled` (negative control) | 64.7% | `-7.1 [-12.1, -2.2]` | 63.8% | 0.8140 | 0.8120 | 28.8% | 1.40 |
-| `declared_aperture_ceiling` *(published strata names)* | **72.1%** | `+0.3 [-2.3, +2.9]` | 70.3% | **0.8508** | **0.8569** | **39.1%** | **0.00** |
-| `declared_turn_taking_ceiling` *(published strata names)* | 71.5% | `-0.3 [-3.3, +2.8]` | 69.6% | 0.8430 | 0.8517 | 35.4% | 0.15 |
-| `declared_xquad_ceiling` *(published strata names)* | 71.1% | `-0.7 [-1.8, +0.4]` | 70.7% | 0.8283 | 0.8369 | 35.4% | 0.35 |
-| `tfidf_alone` *(weak ranker: title TF-IDF, zero LLM)* | 19.4% | ref | 19.2% | 0.3639 | 0.3673 | 0.0% | 5.00 |
-| `tfidf_per_facet_rr` *(title + honest facet TF-IDF)* | 25.4% | `+6.0 [-2.3, +14.3]` | 24.9% | 0.3960 | 0.4028 | 0.0% | 5.00 |
-| `tfidf_lex_turn_taking_plus_gen` *(lexical facets)* | 26.2% | `+6.9 [-7.3, +21.0]` | 26.0% | 0.4388 | 0.4441 | 4.2% | 5.00 |
-| **`tfidf_lex_aperture_holder`** *(lexical facets)* | **27.2%** | `+7.8 [-10.5, +26.2]` | **28.3%** | **0.4666** | **0.4760** | **5.2%** | 5.00 |
+| `declared_aperture_holder` *(static, honest facets — confirmatory)* | 71.6% | `-0.2 [-4.1, +3.7]` | 69.6% | **0.8433** | **0.8423** | **39.1%** | **0.75** |
+| `declared_aperture_andcg` *(static, honest facets)* | 71.6% | `-0.2 [-4.5, +4.0]` | 69.3% | 0.8404 | 0.8419 | 38.9% | 0.75 |
+| `click_yield_aperture_honest` *(interactive: frozen LLM + click throttle)* | **72.2%** | `+0.4 [-4.2, +5.0]` | 69.0% | 0.8248 | 0.8182 | 34.8% | 1.65 |
+| `declared_aperture_shuffled` *(negative control)* | 64.7% | `-7.1 [-12.1, -2.2]` | 63.8% | 0.8140 | 0.8120 | 28.8% | 1.40 |
+| `declared_aperture_ceiling` *(static, published strata names)* | **72.1%** | `+0.3 [-2.3, +2.9]` | 70.3% | **0.8508** | **0.8569** | **39.1%** | **0.00** |
+| `click_yield_aperture_ceiling` *(interactive, published strata names)* | 69.3% | `-2.5 [-9.9, +4.9]` | 69.9% | 0.7950 | 0.8101 | 34.4% | 0.05 |
+| `declared_turn_taking_ceiling` *(static, published strata names)* | 71.5% | `-0.3 [-3.3, +2.8]` | 69.6% | 0.8430 | 0.8517 | 35.4% | 0.15 |
+| `declared_xquad_ceiling` *(static, published strata names)* | 71.1% | `-0.7 [-1.8, +0.4]` | 70.7% | 0.8283 | 0.8369 | 35.4% | 0.35 |
+| `tfidf_alone` *(static weak ranker: title TF-IDF, zero LLM)* | 19.4% | ref | 19.2% | 0.3639 | 0.3673 | 0.0% | 5.00 |
+| `tfidf_per_facet_rr` *(static: title + honest facet TF-IDF)* | 25.4% | `+6.0 [-2.3, +14.3]` | 24.9% | 0.3960 | 0.4028 | 0.0% | 5.00 |
+| `tfidf_lex_turn_taking_plus_gen` *(static lexical facets)* | 26.2% | `+6.9 [-7.3, +21.0]` | 26.0% | 0.4388 | 0.4441 | 4.2% | 5.00 |
+| **`tfidf_lex_aperture_holder`** *(static lexical facets)* | **27.2%** | `+7.8 [-10.5, +26.2]` | **28.3%** | **0.4666** | **0.4760** | **5.2%** | 5.00 |
+| `asreview_tfidf_greedy` *(interactive ASReview: TF-IDF + per-paper LR)* | 31.5% | ref | 31.4% | 0.3995 | 0.4020 | **3.3%** | 5.00 |
+| **`asreview_tfidf_aperture`** *(interactive ASReview + Aperture)* | **32.0%** | `+0.5 [-7.0, +7.9]` | **31.9%** | **0.4301** | **0.4336** | 0.0% | 5.00 |
 
-  *Per-review honest-facet mechanism:* Where blind title-derived facets align with the evaluation axis (`CD015443`, `PMC13765097`), `declared_aperture_holder` improves over `stage1_alone` by **`+2.9` to `+3.3 pts`** (`CD015443` `K=25 Worst`: `3.8% → 20.9%`), beating both plain turn-taking and `xQuAD`. On `PMC13739964`, where a blind reader declares device subtypes rather than the benchmark's methodological axis (study design), diversifying on device subtype costs `-7.1 pts` (`-5.8 pts` for turn-taking). On rare-evidence discovery, honest Aperture cuts missed 1–2 trial strata at `K=25` nearly in half (`1.35 → 0.75`; ceiling: **`0.00`** across all 120 review×seed runs) and lifts `rU_aNDCG` (`0.8370 → 0.8423` honest / `0.8569` ceiling).
+  **Empirical Regime Map — When Aperture Helps, Does Nothing, or Hurts (Dev-6 Synthesis):**
+  * **Helps:**
+    1. **Weak or fast Stage-1 rankers (static & interactive ASReview):** Static Aperture lifts title TF-IDF from `19.4% → 27.2%` (`+7.8 pts`, `rU_aNDCG +0.109`); in interactive ASReview-style active screening (same human clicks per paper, zero LLM), adding Aperture on top of active learning lifts `asreview_tfidf_greedy` from `31.5% → 32.0%` (`+0.5 pts` `AvgK Sub`, `+0.5 pts` overall trial recall, `+0.032` `rU_aNDCG`).
+    2. **Tight budgets (`K ≤ 25`) & rare 1–2 trial strata:** Static Declared Aperture cuts missed 1–2 trial strata at `K=25` from `1.35` (`stage1_alone` / `xQuAD`) to **`0.75`** (honest) and **`0.00`** (ceiling across all 120 review×seed runs), while lifting `rU_aNDCG` (`0.837 → 0.842 / 0.857`) and `K=25 Worst` (`36.1% → 39.1%`).
+    3. **Trial-dense reviews with aligned declared facets:** On `CD015443` and `PMC13765097`, honest Aperture gains **`+2.9` to `+3.3 pts`** over `stage1_alone` (`CD015443` `K=25 Worst`: `3.8% → 20.9%`), beating both plain turn-taking and `xQuAD`.
+  * **Does Nothing:**
+    1. **Small or well-separated reviews saturated by a strong LLM:** `PMC13567361` (`100.0%`) and `PMC13853989` (`95.8%`) leave no room to improve on `AvgK Sub`, and macro Dev-6 `AvgK Sub` on strong Stage-1 stays flat (`71.6%` honest / `72.1%` ceiling vs `71.8%` `stage1_alone`).
+  * **Hurts:**
+    1. **Low-precision / orthogonal facets under a sharp Stage-1 top band:** On `PMC13739964` (`3` RCTs, `5` prospective, `19` retrospective), `stage1_alone`'s top-25 sits in a tight `91.7–96.7` score band (`44%` precision, finding `2–3/3` RCTs). Blind title facets target device subtypes, including a `14%`-precision facet (`pressure_controlled`: `2/14` relevant, zero RCTs), pulling Stage-1 scores down to `81.7` and bumping 2 of 3 RCTs past `K=25` (`-7.1 pts`). *(Notably, blind DSSD `ea_soft_holder_0fb` actually beat `stage1_alone` on `PMC13739964` — `75.2%` vs `73.8%`, `aNDCG 0.8655` — by discovering `prospective_cohort` blind, yet still trailed `active_greedy` `77.7%` because DSSD also invented a false-positive `no_comparator` rule and missed the tiny 3-trial `RCT` group under size-weighted quality.)*
+    2. **Noisy online updates over a strong multi-pass LLM:** Retraining TF-IDF logistic regression on 20–50 human clicks degrades strong LLM scores late (`active_greedy`: `69.1%`, `active_ea_soft_holder`: `69.7%` vs `71.8%`), and aggressive per-facet click-yield throttling (`click_yield_aperture_honest`) doubles missed rare 1–2 trial strata (`0.75 → 1.65`) because 2–3 early misses on a real rare stratum look identical to a dead facet — making **static (zero-click) diminishing returns safer for rare strata when Stage 1 is strong**.
 
   **B. Exploratory Blind DSSD & 2×2 Discovery-vs-Ranking Ablation (20 Seeds, Scrubbed Prompt, `llm_clinical` Track):**
   Every active method uses the exact same per-paper feedback cadence (`active_greedy` updated after every paper once `t >= 8`; `active_greedy_batch10` shown for reference).
