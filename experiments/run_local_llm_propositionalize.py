@@ -6,12 +6,14 @@ model family distinct from the `Qwen2.5` synthetic generator (default:
 
 Two modes:
   1. `screen`: Zero-shot protocol relevance scoring (0-100, shuffled multi-pass) over
-     every paper in a benchmark (`synth_realistic_v1` or `ccby_v1` Dev-6 ONLY).
+     every paper in a benchmark (`synth_realistic_v1` or `ccby_v1`).
   2. `propositionalize`: Blind domain-general 9-column clinical attribute extraction
      (`CLINICAL_PROPOSITION_PROMPT`) on Stage-1 plausible candidates + stratified background
      sample, saving `<review_id>.clinical.json.gz` for tabular SD / DSSD algorithms.
+  3. `tag_declared`: Multi-label declared-facet tagging on Stage-1 top-M records.
 
-Strictly refuses any `ccby_v1` review outside `eval_split == "dev_6_probed"`.
+Strictly refuses any `ccby_v1` review outside `eval_split == "dev_6_probed"` unless
+`--allow-test-split` is passed explicitly.
 """
 
 from __future__ import annotations
@@ -135,11 +137,42 @@ def _parse_json_obj(raw: str) -> Optional[dict]:
     return None
 
 
-def _select_reviews(manifest: dict, review_ids: Optional[List[str]]) -> List[dict]:
-    revs = manifest["reviews"]
-    # Hard anti-peeking guard on ccby_v1
-    if "ccby" in manifest.get("benchmark_name", "").lower() or any(r.get("eval_split") == "dev_6_probed" for r in revs):
-        revs = [r for r in revs if r.get("eval_split") == "dev_6_probed"]
+def _select_reviews(
+    manifest: dict,
+    review_ids: Optional[List[str]],
+    *,
+    split: str = "dev_6_probed",
+    allow_test_split: bool = False,
+) -> List[dict]:
+    revs = list(manifest["reviews"])
+    is_ccby = "ccby" in manifest.get("benchmark_name", "").lower() or any(
+        r.get("eval_split") == "dev_6_probed" for r in revs
+    )
+    if is_ccby:
+        if split == "dev_6_probed":
+            allowed_splits = {"dev_6_probed"}
+        elif split == "test_25":
+            if not allow_test_split:
+                raise PermissionError(
+                    "Refusing to access ccby_v1 Test split (split='test_25') without --allow-test-split."
+                )
+            allowed_splits = {"test_14_unseen_by_llm", "test_2026_untouched"}
+        elif split == "all":
+            if not allow_test_split:
+                raise PermissionError(
+                    "Refusing to access ccby_v1 Test split (split='all') without --allow-test-split."
+                )
+            allowed_splits = {"dev_6_probed", "test_14_unseen_by_llm", "test_2026_untouched"}
+        else:
+            raise ValueError(f"Unsupported split '{split}'. Use 'dev_6_probed', 'test_25', or 'all'.")
+        if review_ids and not allow_test_split:
+            by_id = {r["review_id"]: r for r in revs}
+            for rid in review_ids:
+                if rid in by_id and by_id[rid].get("eval_split") != "dev_6_probed":
+                    raise PermissionError(
+                        f"Refusing to access non-Dev review '{rid}' ({by_id[rid].get('eval_split')}) without --allow-test-split."
+                    )
+        revs = [r for r in revs if r.get("eval_split") in allowed_splits]
     if review_ids:
         keep = set(review_ids)
         revs = [r for r in revs if r["review_id"] in keep]
@@ -161,7 +194,12 @@ def run_screen(args, model, tok, manifest: dict, shared_cache: Optional[dict]) -
     ckpt_dir = pathlib.Path("data/local_mlx_checkpoints") / f"screen_{bdir.name}_{args.model.replace('/', '_')}"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
-    reviews = _select_reviews(manifest, args.review_ids)
+    reviews = _select_reviews(
+        manifest,
+        args.review_ids,
+        split=getattr(args, "split", "dev_6_probed"),
+        allow_test_split=bool(getattr(args, "allow_test_split", False)),
+    )
     summary = {}
     for rev in reviews:
         rid = rev["review_id"]
@@ -283,7 +321,12 @@ def run_propositionalize(args, model, tok, manifest: dict, shared_cache: Optiona
     ckpt_dir = pathlib.Path("data/local_mlx_checkpoints") / f"prop_v2_{prompt_hash}_{bdir.name}_{args.model.replace('/', '_')}"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
-    reviews = _select_reviews(manifest, args.review_ids)
+    reviews = _select_reviews(
+        manifest,
+        args.review_ids,
+        split=getattr(args, "split", "dev_6_probed"),
+        allow_test_split=bool(getattr(args, "allow_test_split", False)),
+    )
     for rev in reviews:
         rid = rev["review_id"]
         pool = load_pool_pmids(bdir / rev["pool_pmids_file"])
@@ -373,6 +416,7 @@ def run_propositionalize(args, model, tok, manifest: dict, shared_cache: Optiona
                                         fh.write(json.dumps({"pmid": pid, "attrs": attrs}) + "\n")
                     print(f"  [{rid}] rpp={cur_rpp}: {len(rows)}/{len(target_pmids)} extracted ({time.time() - t0:.1f}s)", flush=True)
 
+        out_rows = {p: rows[p] for p in target_pmids if p in rows}
         with gzip.open(out_dir / f"{rid}.clinical.json.gz", "wt", encoding="utf-8") as fh:
             json.dump(
                 {
@@ -381,14 +425,14 @@ def run_propositionalize(args, model, tok, manifest: dict, shared_cache: Optiona
                     "model": args.model,
                     "prompt_sha256": prompt_hash,
                     "run_date": datetime.date.today().isoformat(),
-                    "n_extracted": len(rows),
+                    "n_extracted": len(out_rows),
                     "n_pool": len(pool),
                     "columns": list(CLINICAL_COLUMNS),
-                    "rows": rows,
+                    "rows": out_rows,
                 },
                 fh,
             )
-        print(f"  DONE {rid}: saved {len(rows)} clinical attribute rows ({time.time() - t0:.1f}s)", flush=True)
+        print(f"  DONE {rid}: saved {len(out_rows)} clinical attribute rows ({time.time() - t0:.1f}s)", flush=True)
 
 
 def run_tag_declared(args, model, tok, manifest: dict, shared_cache: Optional[dict]) -> None:
@@ -404,7 +448,12 @@ def run_tag_declared(args, model, tok, manifest: dict, shared_cache: Optional[di
     ckpt_dir = pathlib.Path("data/local_mlx_checkpoints") / f"declared_{fhash}_{bdir.name}_{args.model.replace('/', '_')}"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
-    reviews = _select_reviews(manifest, args.review_ids)
+    reviews = _select_reviews(
+        manifest,
+        args.review_ids,
+        split=getattr(args, "split", "dev_6_probed"),
+        allow_test_split=bool(getattr(args, "allow_test_split", False)),
+    )
     for rev in reviews:
         rid = rev["review_id"]
         if rid not in by_rev:
@@ -489,6 +538,7 @@ def run_tag_declared(args, model, tok, manifest: dict, shared_cache: Optional[di
                             fh.write(json.dumps({"pmid": pid, "facets": fs}) + "\n")
                 print(f"  [{rid}] rpp={cur_rpp}: {len(tags_map)}/{len(target_pmids)} tagged ({time.time() - t0:.1f}s)", flush=True)
 
+        out_tags = {p: tags_map[p] for p in target_pmids if p in tags_map}
         with gzip.open(out_dir / f"{rid}.declared_tags.json.gz", "wt", encoding="utf-8") as fh:
             json.dump(
                 {
@@ -500,13 +550,13 @@ def run_tag_declared(args, model, tok, manifest: dict, shared_cache: Optional[di
                     "prompt_sha256": hashlib.sha256(BATCH_DECLARED_TAG_PROMPT.encode()).hexdigest()[:12],
                     "run_date": datetime.date.today().isoformat(),
                     "facets": f_list,
-                    "n_tagged": len(tags_map),
+                    "n_tagged": len(out_tags),
                     "n_pool": len(pool),
-                    "tags": tags_map,
+                    "tags": out_tags,
                 },
                 fh,
             )
-        print(f"  DONE {rid}: saved {len(tags_map)} declared-facet tag rows ({time.time() - t0:.1f}s)", flush=True)
+        print(f"  DONE {rid}: saved {len(out_tags)} declared-facet tag rows ({time.time() - t0:.1f}s)", flush=True)
 
 
 def main() -> None:
@@ -523,6 +573,17 @@ def main() -> None:
     parser.add_argument("--top-m-prop", type=int, default=200, help="Top plausible records to extract (0 = entire pool).")
     parser.add_argument("--bg-sample", type=int, default=60, help="Stratified background sample for enrichment baseline.")
     parser.add_argument("--review-ids", nargs="*", default=None)
+    parser.add_argument(
+        "--split",
+        choices=["dev_6_probed", "test_25", "all"],
+        default="dev_6_probed",
+        help="ccby_v1 evaluation split to process (default: dev_6_probed).",
+    )
+    parser.add_argument(
+        "--allow-test-split",
+        action="store_true",
+        help="Explicit unlock required to touch any review outside dev_6_probed.",
+    )
     parser.add_argument("--out-dir", type=pathlib.Path, required=True)
     parser.add_argument("--summary-json", type=pathlib.Path, default=None)
     args = parser.parse_args()

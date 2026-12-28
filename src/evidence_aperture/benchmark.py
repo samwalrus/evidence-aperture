@@ -487,9 +487,9 @@ def evaluate_trial_utility_curves(
             group_to_col[g_str] = len(groups)
             groups.append(g_str)
         ranks = [pmid_to_rank[p] for p in tr_pmids if p in pmid_to_rank]
-        if not ranks:
-            continue
-        trial_entries.append((min(ranks), group_to_col[g_str]))
+        # Always include every non-seed in-pool trial in n_g (even if absent from a truncated order prefix)
+        first_rank = min(ranks) if ranks else (n_pool + 1)
+        trial_entries.append((first_rank, group_to_col[g_str]))
 
     if not trial_entries or not groups:
         return {
@@ -508,7 +508,8 @@ def evaluate_trial_utility_curves(
     deltas = np.zeros((n_pool + 1, m_groups), dtype=float)
     n_g = np.zeros(m_groups, dtype=float)
     for first_rank, col in trial_entries:
-        deltas[first_rank, col] += 1.0
+        if 1 <= first_rank <= n_pool:
+            deltas[first_rank, col] += 1.0
         n_g[col] += 1.0
 
     cum_x = np.cumsum(deltas, axis=0)  # shape (N+1, m_groups)
@@ -566,6 +567,132 @@ def evaluate_trial_utility_curves(
         "rU_aNDCG_k25_100": float(ru_late),
         "rU_temp_trial": float(dist.integrate_curve(u_temp_curve)),
         "rU_eq_trial": float(dist.integrate_curve(u_eq_curve)),
+    }
+
+
+def evaluate_early_breadth(
+    review: Dict[str, Any],
+    pool_pmids: Sequence[str],
+    order: Sequence[int],
+    seed_pmids: Sequence[str] = (),
+    *,
+    axis: str,
+    ks: Sequence[int] = (5, 10, 15, 20),
+) -> Dict[str, Any]:
+    """Compute Early Breadth: share of ALL published in-pool strata with >= 1 trial found.
+
+    Averaged across tight cutoffs `ks` (default K = 5, 10, 15, 20), directly measuring
+    whether a tight rapid-review cutoff or ~20-paper AI Deep Research context window sees
+    at least one trial from every distinct clinical stratum (including 1-2 trial rare strata).
+    """
+    n_pool = len(pool_pmids)
+    if n_pool == 0:
+        raise ValueError("pool_pmids cannot be empty.")
+
+    order_arr = np.asarray(order, dtype=int)
+    pmid_to_rank = {str(pool_pmids[int(idx)]): pos + 1 for pos, idx in enumerate(order_arr.tolist())}
+    seed_pmid_set = {str(p) for p in seed_pmids}
+    pool_set = {str(p) for p in pool_pmids}
+
+    strata_first_rank: Dict[str, int] = {}
+    for tr in review["trials"]:
+        tr_pmids = [str(p) for p in tr.get("pmids", []) if str(p) in pool_set]
+        if not tr_pmids or any(p in seed_pmid_set for p in tr_pmids):
+            continue
+        g = tr.get("subgroups", {}).get(axis)
+        if g is None:
+            continue
+        g_str = str(g)
+        if g_str not in strata_first_rank:
+            strata_first_rank[g_str] = n_pool + 1
+        ranks = [pmid_to_rank[p] for p in tr_pmids if p in pmid_to_rank]
+        if ranks:
+            r_min = min(ranks)
+            if r_min < strata_first_rank[g_str]:
+                strata_first_rank[g_str] = r_min
+
+    n_strata = len(strata_first_rank)
+    by_k: Dict[int, float] = {}
+    if n_strata == 0:
+        for k in ks:
+            by_k[int(k)] = float("nan")
+        return {"early_breadth_mean": float("nan"), "by_k": by_k, "n_strata": 0}
+
+    for k in ks:
+        eff_k = min(n_pool, int(k))
+        hit_cnt = sum(1 for r_min in strata_first_rank.values() if r_min <= eff_k)
+        by_k[int(k)] = float(hit_cnt / n_strata)
+
+    return {
+        "early_breadth_mean": float(np.mean(list(by_k.values()))),
+        "by_k": by_k,
+        "n_strata": int(n_strata),
+    }
+
+
+def evaluate_protocol_decision(
+    primary_diffs: Sequence[float],
+    trial_recall_diffs: Sequence[float],
+    *,
+    vs_tt_gen_primary: Optional[Sequence[float]] = None,
+    vs_tt_facets_primary: Optional[Sequence[float]] = None,
+    vs_tt_gen_eb: Optional[Sequence[float]] = None,
+    vs_tt_facets_eb: Optional[Sequence[float]] = None,
+    go_min_gain: float = 0.05,
+    recall_safeguard_floor: float = -0.05,
+) -> Dict[str, Any]:
+    """Evaluate the locked 3-outcome Go/No-Go rule and Turn-Taking recommendation clause.
+
+    Three-outcome Primary rule (paired 95% t-CI across reviews, Aperture minus Stage-1):
+      - `go`:                CI_lo > 0, mean >= +0.05 (+5 pts), and trial-recall CI_lo > -0.05.
+      - `no_worthwhile_gain`: CI_hi < +0.05 (rules out a 5-point gain).
+      - `inconclusive`:      anything else.
+
+    Turn-Taking clause: recommend Aperture over plain turn-taking ONLY if Aperture beats
+    BOTH `turn_taking_plus_gen` and `turn_taking_facets_only` with 95% CI_lo > 0 on either
+    Primary (`AvgK Sub`) or Lead Secondary (`Early Breadth`); otherwise recommend turn-taking.
+    """
+    from scipy.stats import t as student_t
+
+    def _ci(arr_in: Sequence[float]) -> Tuple[float, float, float]:
+        arr = np.asarray(arr_in, dtype=float)
+        mean = float(arr.mean()) if arr.size else float("nan")
+        if arr.size < 2:
+            return mean, mean, mean
+        se = float(arr.std(ddof=1)) / np.sqrt(arr.size)
+        tc = float(student_t.ppf(0.975, df=arr.size - 1))
+        return mean, mean - tc * se, mean + tc * se
+
+    p_m, p_lo, p_hi = _ci(primary_diffs)
+    t_m, t_lo, t_hi = _ci(trial_recall_diffs)
+
+    if p_lo > 0.0 and p_m >= float(go_min_gain) and t_lo > float(recall_safeguard_floor):
+        outcome = "go"
+    elif p_hi < float(go_min_gain):
+        outcome = "no_worthwhile_gain"
+    else:
+        outcome = "inconclusive"
+
+    beats_tt_primary = False
+    if vs_tt_gen_primary is not None and vs_tt_facets_primary is not None:
+        _, g_lo, _ = _ci(vs_tt_gen_primary)
+        _, f_lo, _ = _ci(vs_tt_facets_primary)
+        beats_tt_primary = bool(g_lo > 0.0 and f_lo > 0.0)
+
+    beats_tt_eb = False
+    if vs_tt_gen_eb is not None and vs_tt_facets_eb is not None:
+        _, g_lo, _ = _ci(vs_tt_gen_eb)
+        _, f_lo, _ = _ci(vs_tt_facets_eb)
+        beats_tt_eb = bool(g_lo > 0.0 and f_lo > 0.0)
+
+    recommend_over_turn_taking = bool(beats_tt_primary or beats_tt_eb)
+    return {
+        "outcome": outcome,
+        "primary_ci": [round(p_m, 4), round(p_lo, 4), round(p_hi, 4)],
+        "trial_recall_ci": [round(t_m, 4), round(t_lo, 4), round(t_hi, 4)],
+        "beats_both_turn_taking_primary": beats_tt_primary,
+        "beats_both_turn_taking_early_breadth": beats_tt_eb,
+        "recommend_aperture_over_turn_taking": recommend_over_turn_taking,
     }
 
 

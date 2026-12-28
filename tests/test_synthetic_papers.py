@@ -142,11 +142,15 @@ def test_committed_synth_realistic_v1_corpus_integrity():
             recs = json.load(fh)
         assert set(recs.keys()) == set(pool)
         total_recs += len(recs)
-        # Anti-position-leak check: relevant papers must be mixed throughout the pool, NOT rows 0..39
+        # Anti-position-leak & anti-ID-leak checks: relevant papers must be mixed throughout BOTH pool order AND numeric ID order
         pos_pmids = {p for tr in rev["trials"] for p in tr["in_pool_pmids"]}
         pos_idx = [i for i, p in enumerate(pool) if p in pos_pmids]
         assert max(pos_idx) > 250, f"{rev['review_id']} relevant records clustered at top of pool!"
         assert 120.0 <= float(np.mean(pos_idx)) <= 280.0, f"{rev['review_id']} skewed position mean {np.mean(pos_idx)}"
+        sorted_ids = sorted(pool, key=int)
+        id_ranks = [sorted_ids.index(p) for p in pos_pmids]
+        assert max(id_ranks) > 250, f"{rev['review_id']} relevant records hold the lowest numeric IDs!"
+        assert 120.0 <= float(np.mean(id_ranks)) <= 280.0, f"{rev['review_id']} skewed numeric ID mean {np.mean(id_ranks)}"
 
         import re as _re
         for pmid, rec in recs.items():

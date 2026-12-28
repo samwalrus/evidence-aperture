@@ -428,5 +428,72 @@ def test_soft_wordification_soft_bias_lens_and_direct_ru_evidence_aperture():
         assert len(top9 & set(range(20, 26))) >= 1
 
 
+def test_fixed_declared_xquad_and_round6_controls():
+    """Verify calibrated declared_xquad diversifies at high LLM scores and Round-6 negative/bound controls work."""
+    from evidence_aperture.dssd import (
+        build_any_tag_mask,
+        build_correct_tags_mask,
+        declared_xquad,
+        shuffle_facet_identity_within_bands,
+    )
+
+    # 30 papers on 0-100 LLM scale: 15 Facet-0 at score 95, 10 Facet-1 at score 94, 5 Facet-2 at score 93, 20 untagged at 20
+    n = 50
+    scores = np.array([95.0] * 15 + [94.0] * 10 + [93.0] * 5 + [20.0] * 20, dtype=float)
+    M = np.zeros((3, n), dtype=float)
+    M[0, 0:15] = 1.0
+    M[1, 15:25] = 1.0
+    M[2, 25:30] = 1.0
+
+    # Plain Stage-1 top-6 takes only Facet 0; calibrated declared_xquad (coverage_decay=0.5) must surface all 3 facets!
+    ord_xq = declared_xquad(M, scores, lam=0.5, coverage_decay=0.5, budget_limit=12, seed=42)
+    top6 = set(ord_xq[:6])
+    assert len(top6 & set(range(0, 15))) >= 1
+    assert len(top6 & set(range(15, 25))) >= 1
+    assert len(top6 & set(range(25, 30))) >= 1
+    # Must strictly differ from pure Stage-1 top-12 (which is 0..11)
+    assert set(ord_xq[:12]) != set(range(12))
+
+    # shuffle_facet_identity_within_bands keeps EXACT same tagged papers & score bands, swapping only facet identity
+    scores_bands = np.array([96.0] * 10 + [96.0] * 10 + [82.0] * 5 + [82.0] * 5 + [20.0] * 20, dtype=float)
+    M_b = np.zeros((2, n), dtype=float)
+    M_b[0, 0:10] = 1.0
+    M_b[1, 10:20] = 1.0
+    M_b[0, 20:25] = 1.0
+    M_b[1, 25:30] = 1.0
+    M_shuf = shuffle_facet_identity_within_bands(M_b, scores_bands, band_width=5.0, seed=42)
+    assert np.array_equal(M_shuf.sum(axis=0) > 0, M_b.sum(axis=0) > 0)
+    assert np.array_equal(M_shuf[:, 0:20].sum(axis=1), M_b[:, 0:20].sum(axis=1))
+    assert np.array_equal(M_shuf[:, 20:30].sum(axis=1), M_b[:, 20:30].sum(axis=1))
+    assert not np.array_equal(M_shuf, M_b)
+
+    # build_any_tag_mask collapses all facets into a single (1, N) binary union mask
+    M_any = build_any_tag_mask(M_b)
+    assert M_any.shape == (1, n)
+    assert int(M_any.sum()) == 30
+
+    # build_correct_tags_mask replaces relevant-paper tags with exact ground-truth strata while keeping irrelevant LLM tags
+    pool = [str(i) for i in range(6)]
+    rev = {
+        "primary_subgroup_axis": "arm",
+        "trials": [
+            {"trial_id": "T1", "in_pubmed_pool": True, "in_pool_pmids": ["0"], "subgroups": {"arm": "A"}},
+            {"trial_id": "T2", "in_pubmed_pool": True, "in_pool_pmids": ["1"], "subgroups": {"arm": "B"}},
+        ],
+    }
+    M_llm = np.array(
+        [
+            [0.0, 1.0, 1.0, 0.0, 0.0, 0.0],  # wrong on relevant PMID "0" & "1", tagged on irrel "2"
+            [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        ],
+        dtype=float,
+    )
+    M_corr = build_correct_tags_mask(rev, pool, M_llm, ["A", "B"])
+    assert list(M_corr[:, 0]) == [1.0, 0.0]  # fixed to truth A
+    assert list(M_corr[:, 1]) == [0.0, 1.0]  # fixed to truth B
+    assert np.array_equal(M_corr[:, 2:], M_llm[:, 2:])  # irrelevant LLM tags preserved verbatim
+
+
+
 
 

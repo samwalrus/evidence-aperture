@@ -1,0 +1,196 @@
+{
+  "description": "Verbatim CC-BY-4.0 authoring inputs (review titles and Background/Objective excerpts extracted from the 31 strictly CC-BY-4.0 source JATS XMLs; zero primary-study abstracts, zero manifest.json strata/trials/results) and exact authoring prompt used to generate honest_declared_facets.json.",
+  "license": "CC-BY-4.0 (derived strictly from CC-BY-4.0 systematic review source XMLs)",
+  "authoring_model": "Antigravity research subagent (zero-context fresh conversation 849703d9-c931-49ba-a76c-cba68e32f84f, Gemini model family)",
+  "authoring_date": "2026-12-27",
+  "authoring_prompt": "Given ONLY the review title, journal, and Background/Objective excerpt (no included trials, no results, no manifest strata), propose 3 to 5 mutually interpretable, clinically meaningful screening facets that a systematic reviewer would pre-specify before screening to ensure broad evidence coverage across interventions, populations, or clinical contexts. Return id, label, and short biomedical query phrase per facet.",
+  "n_reviews": 31,
+  "excerpts": [
+    {
+      "review_id": "CD013696_PMC9009295",
+      "title": "Mindfulness for smoking cessation",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundMindfulness\u2010based smoking cessation interventions may aid smoking cessation by teaching individuals to pay attention to, and work mindfully with, negative affective states, cravings, and other symptoms of nicotine withdrawal. Types of mindfulness\u2010based interventions include mindfulness training, which involves training in meditation; acceptance and commitment therapy (ACT); distress tolerance training; and yoga. ObjectivesTo assess the efficacy of mindfulness\u2010based interventions for smoking cessation among people who smoke, and whether these interventions have an effect on mental health outcomes."
+    },
+    {
+      "review_id": "CD015207_PMC9363242",
+      "title": "Replacing salt with low\u2010sodium salt substitutes (LSSS) for cardiovascular health in adults, children and pregnant women",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundElevated blood pressure, or hypertension, is the leading cause of preventable deaths globally. Diets high in sodium (predominantly sodium chloride) and low in potassium contribute to elevated blood pressure. The WHO recommends decreasing mean population sodium intake through effective and safe strategies to reduce hypertension and its associated disease burden. Incorporating low\u2010sodium salt substitutes (LSSS) into population strategies has increasingly been recognised as a possible sodium reduction strategy, particularly in populations where a substantial proportion of overall sodium intake comes from discretionary salt. The LSSS contain lower concentrations of sodium through its displacement with potassium predominantly, or other minerals. Potassium\u2010containing LSSS can potential"
+    },
+    {
+      "review_id": "CD014884_PMC9875364",
+      "title": "Intravenous immunoglobulin for the treatment of Kawasaki disease",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundKawasaki disease (KD) is an acute systemic vasculitis (inflammation of the blood vessels) that mainly affects children. Symptoms include fever, chapped lips, strawberry tongue, red eyes (bulbar conjunctival injection), rash, redness, swollen hands and feet or skin peeling; and enlarged cervical lymph nodes. High fevers and systemic inflammation characterise the acute phase. Inflammation of the coronary arteries causes the most serious complication of the disease, coronary artery abnormalities (CAAs). The primary treatment is intravenous immunoglobulin (IVIG) and acetylsalicylic acid (ASA/aspirin), with doses and regimens differing between institutions. It is important to know which regimens are the safest and most effective in preventing complications. ObjectivesTo evaluate the e"
+    },
+    {
+      "review_id": "CD013649_PMC9936832",
+      "title": "Drugs to reduce bleeding and transfusion in major open vascular or endovascular surgery: a systematic review and network meta\u2010analysis",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundVascular surgery may be followed by internal bleeding due to inadequate surgical haemostasis, abnormal clotting, or surgical complications. Bleeding ranges from minor, with no transfusion requirement, to massive, requiring multiple blood product transfusions. There are a number of drugs, given systemically or applied locally, which may reduce the need for blood transfusion. ObjectivesTo assess the effectiveness and safety of anti\u2010fibrinolytic and haemostatic drugs and agents in reducing bleeding and the need for blood transfusion in people undergoing major vascular surgery or vascular procedures with a risk of moderate or severe (> 500 mL) blood loss."
+    },
+    {
+      "review_id": "CD013854_PMC10162698",
+      "title": "Patient education interventions for the management of inflammatory bowel disease",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundInflammatory bowel disease (IBD) is a life\u2010long condition for which currently there is no cure. Patient educational interventions deliver structured information to their recipients. Evidence suggests patient education can have positive effects in other chronic diseases. ObjectivesTo identify the different types of educational interventions, how they are delivered, and to determine their effectiveness and safety in people with IBD."
+    },
+    {
+      "review_id": "CD014821_PMC10164701",
+      "title": "Remote care through telehealth for people with inflammatory bowel disease",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundPeople with inflammatory bowel disease (IBD) require intensive follow\u2010up with frequent consultations after diagnosis. IBD telehealth management includes consulting by phone, instant messenger, video, text message, or web\u2010based services. Telehealth can be beneficial for people with IBD, but may have its own set of challenges. It is important to systematically review the evidence on the types of remote or telehealth approaches that can be deployed in IBD. This is particularly relevant following the coronavirus disease 2019 (COVID\u201019) pandemic, which led to increased self\u2010 and remote\u2010management. ObjectivesTo identify the communication technologies used to achieve remote healthcare for people with inflammatory bowel disease and to assess their effectiveness."
+    },
+    {
+      "review_id": "CD004065_PMC10358040",
+      "title": "Medical treatment of eosinophilic esophagitis",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundEosinophilic esophagitis (EoE) is a chronic antigen\u2010mediated eosinophilic inflammatory disease isolated to the esophagus. As a clinicopathologic disorder, a diagnosis of EoE requires a constellation of clinical symptoms of esophageal dysfunction and histologic findings (at least 15 eosinophils/high\u2010powered microscope field (eos/hpf)). Current guidelines no longer require the failure of response to proton pump inhibitor medications to establish a diagnosis of EoE, but continue to suggest the exclusion of other etiologies of esophageal eosinophilia.The treatment goals for EoE are improvement in clinical symptoms, resolution of esophageal eosinophilia and other histologic abnormalities, endoscopic improvement, improved quality of life, improved esophageal function, minimized adverse"
+    },
+    {
+      "review_id": "CD013456_PMC10552071",
+      "title": "Psychosocial interventions for survivors of rape and sexual assault experienced during adulthood",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundExposure to rape, sexual assault and sexual abuse has lifelong impacts for mental health and well\u2010being. Prolonged Exposure (PE), Cognitive Processing Therapy (CPT) and Eye Movement Desensitisation and Reprocessing (EMDR) are among the most common interventions offered to survivors to alleviate post\u2010traumatic stress disorder (PTSD) and other psychological impacts. Beyond such trauma\u2010focused cognitive and behavioural approaches, there is a range of low\u2010intensity interventions along with new and emerging non\u2010exposure based approaches (trauma\u2010sensitive yoga, Reconsolidation of Traumatic Memories and Lifespan Integration). This review presents a timely assessment of international evidence on any type of psychosocial intervention offered to individuals who experienced rape, sexual ass"
+    },
+    {
+      "review_id": "CD012623_PMC10658649",
+      "title": "Infliximab for medical induction of remission in Crohn's disease",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundInfliximab is a monoclonal antibody that binds and neutralises tumour necrosis factor\u2010alpha (TNF\u2010\u03b1), which is present in high levels in the blood serum, mucosa and stool of people with Crohn's disease. ObjectivesTo evaluate the benefits and harms of infliximab alone or in combination with another agent for induction of remission in Crohn's disease compared to placebo or active medical therapies."
+    },
+    {
+      "review_id": "CD015443_PMC11384553",
+      "title": "Immunomodulators and immunosuppressants for progressive multiple sclerosis: a network meta-analysis",
+      "journal": "Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundIn recent years a broader range of immunomodulatory and immunosuppressive treatment options have emerged for people with progressive forms of multiple sclerosis (PMS). While consensus supports these options as reducing relapses, their relative benefit and safety profiles remain unclear due to a lack of direct comparison trials. ObjectivesTo compare through network meta\u2010analysis the efficacy and safety of alemtuzumab, azathioprine, cladribine, cyclophosphamide, daclizumab, dimethylfumarate, diroximel fumarate, fingolimod, fludarabine, glatiramer acetate, immunoglobulins, interferon beta 1\u2010a and beta 1\u2010b, interferon beta\u20101b (Betaferon), interferon beta\u20101a (Avonex, Rebif), laquinimod, leflunomide, methotrexate, minocycline, mitoxantrone, mycophenolate mofetil, natalizumab, ocrelizum"
+    },
+    {
+      "review_id": "CD015364_PMC12640750",
+      "title": "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV-related diseases: a network meta-analysis",
+      "journal": "Cochrane Database of Systematic Reviews",
+      "objective_only": "BackgroundCervical cancer is the fourth most common cause of cancer\u2010related death amongst females worldwide. Persistent infection with high\u2010risk human papillomavirus (HPV) is the key factor in cervical cancer development. HPV vaccines aim to prevent cancer by generating antibodies against HPV infection. ObjectivesTo evaluate the safety and efficacy of HPV vaccines, in females and males, to prevent cervical cancer and other HPV\u2010related diseases, in standard (pairwise) and network meta\u2010analysis (NMA) of randomised controlled trials."
+    },
+    {
+      "review_id": "PMC12940067",
+      "title": "Video Game-Based Interventions for Visual Rehabilitation in Childhood Amblyopia: A Systematic Review and Meta-Analysis",
+      "journal": "Children",
+      "objective_only": ""
+    },
+    {
+      "review_id": "PMC13833929",
+      "title": "Can pilocarpine effectively and safely manage glaucoma in the modern era? A systematic review and meta-analysis",
+      "journal": "Naunyn-Schmiedeberg's Archives of Pharmacology",
+      "objective_only": ""
+    },
+    {
+      "review_id": "PMC13565839",
+      "title": "Comparative Effectiveness and Safety of Thulium Laser Enucleation and Holmium Laser Enucleation for BPH: Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "journal": "Journal of Clinical Medicine",
+      "objective_only": ""
+    },
+    {
+      "review_id": "PMC13567361",
+      "title": "Does Omega-3 Help After All in Autism Spectrum Disorder? An Update Systematic Review and Meta-Analysis of Randomized Trials",
+      "journal": "Nutrients",
+      "objective_only": ""
+    },
+    {
+      "review_id": "PMC13668546",
+      "title": "Effects of virtual reality and gamified digital rehabilitation on functional recovery in individuals with Spinal Cord Injury: a systematic review and Bayesian multilevel meta-analysis",
+      "journal": "Frontiers in Neurology",
+      "objective_only": "BackgroundVirtual reality (VR) and gamified digital rehabilitation can increase task-specific practice and feedback for individuals with Spinal Cord Injury (SCI); however, their incremental effects on functional recovery remain uncertain."
+    },
+    {
+      "review_id": "PMC13765097",
+      "title": "Effects of Bioactive Compound Supplementation on Insulin Resistance and Systemic Inflammation in Overweight and Obese Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "journal": "Nutrients",
+      "objective_only": "Background/objectives: Obesity is characterized by chronic low-grade inflammation and insulin resistance. This systematic review and meta-analysis evaluated oral supplementation with curcumin, green tea extract, resveratrol and omega-3 fatty acids on homeostatic model assessment of insulin resistance (HOMA-IR) and C-reactive protein (CRP) in adults with overweight or obesity"
+    },
+    {
+      "review_id": "PMC13739964",
+      "title": "Suction versus traditional ureteral access sheaths in retrograde intrarenal surgery: an updated systematic review and meta-analysis of stone-free rates and complications",
+      "journal": "World Journal of Urology",
+      "objective_only": "PurposeSuction ureteral access sheaths (S-UAS), fixed-tip or flexible and navigable (FANS), are proposed to improve stone clearance and reduce infections in retrograde intrarenal surgery (RIRS); we updated our 2025 meta-analysis and asked whether tip design changes the effect."
+    },
+    {
+      "review_id": "PMC13812938",
+      "title": "The Comprehensive Impact of Exercise Intervention on the Mental Health of Patients With Depression and Anxiety: A Systematic Review and Meta\u2010Analysis",
+      "journal": "Depression and Anxiety",
+      "objective_only": "BackgroundDepression and anxiety are common mental health conditions that impose substantial personal and socioeconomic burdens. Exercise has been proposed as a nonpharmacological intervention for improving depressive and anxiety symptoms, but the interpretation of existing evidence may be affected by differences in exercise modality, comparator type, and study quality."
+    },
+    {
+      "review_id": "PMC13853989",
+      "title": "Comparative effectiveness of WASH interventions for reducing childhood diarrhoea in India and Bangladesh: a systematic review and meta-analysis of country-specific evidence",
+      "journal": "BMC Public Health",
+      "objective_only": "BackgroundInadequate water, sanitation and hygiene (WASH) services remain a leading cause of childhood morbidity and mortality in low- and middle-income countries, contributing to approximately 1.6 million deaths annually. India and Bangladesh together carry a large share of the WASH-related diarrhoeal burden, and both ran national WASH programmes over the same decade. Evidence from the two countries has been synthesised within wider low- and middle-income country reviews, but not side by side, and the two national programmes differ in how far they combine infrastructure provision with behaviour change. We therefore pooled the evidence for each country separately and compared the two pooled estimates indirectly."
+    },
+    {
+      "review_id": "PMC13233350",
+      "title": "Depression as a prognostic factor for conversion from mild cognitive impairment to all-cause dementia and Alzheimer's disease: a systematic review and meta-analysis of longitudinal studies",
+      "journal": "Frontiers in Public Health",
+      "objective_only": "BackgroundMild cognitive impairment (MCI) is a transitional stage between normal aging and dementia, with annual conversion rates to Alzheimer's disease (AD) or all-cause dementia estimated at 10%\u221215%. The role of depression as a prognostic factor for dementia progression remains unclear. This systematic review and meta-analysis aimed to clarify the association between depression and risk of conversion from MCI to AD and all-cause dementia."
+    },
+    {
+      "review_id": "PMC13793176",
+      "title": "Dose-formulation risk gradients of gastrointestinal adverse events with subcutaneous and oral semaglutide in type 2 diabetes: a systematic review and dose-response network meta-analysis",
+      "journal": "Frontiers in Endocrinology",
+      "objective_only": "ObjectiveTo quantify formulation- and dose-dependent risk gradients of gastrointestinal adverse events (GI AEs) with subcutaneous and oral semaglutide in adults with type 2 diabetes mellitus (T2DM) and assess follow-up duration as a potential moderator, to inform hypothesis-generating clinical considerations."
+    },
+    {
+      "review_id": "PMC13806644",
+      "title": "Effects of Polyphenol Supplementation Combined with Exercise Training Beyond Exercise Alone on Body Composition, Physical Performance, and Inflammatory Biomarkers in Older Adults: A Systematic Review and Meta-Analysis",
+      "journal": "Nutrients",
+      "objective_only": "Background: Maintaining functional ability and physical independence is a key goal of healthy ageing, yet age-related declines in muscle function and body composition remain common among older adults. Exercise training is an established strategy to counteract these declines"
+    },
+    {
+      "review_id": "PMC13259657",
+      "title": "The effects of exercise interventions on bone mineral density in middle-aged and older men: a systematic review and meta-analysis",
+      "journal": "Frontiers in Physiology",
+      "objective_only": "IntroductionExercise interventions are increasingly used as a non-pharmacological strategy to promote skeletal health. Nevertheless, their site-specific effects on bone mineral density (BMD) in middle-aged and older men remain unclear and inconsistent. This study aimed to systematically assess the impacts of exercise interventions on BMD across multiple skeletal sites in this population."
+    },
+    {
+      "review_id": "PMC13512540",
+      "title": "Long-Term Physical Activity Patterns and Risk of Future Frailty: A Systematic Review and Age-Stratified Meta-Analysis",
+      "journal": "Geriatrics",
+      "objective_only": "Background/Objectives: Physical activity (PA) interventions have the potential to delay or reverse frailty in older people, and previous meta-analyses have shown that PA reduces frailty risk. However, introduction and maintenance of PA during midlife might be more impactful as a public health intervention to reduce frailty at the population level"
+    },
+    {
+      "review_id": "PMC13846325",
+      "title": "Differential impact of catheter ablation across heart failure phenotypes in atrial fibrillation: a grade assessed systematic review and meta-analysis",
+      "journal": "BMC Cardiovascular Disorders",
+      "objective_only": "IntroductionAtrial fibrillation (AF) is highly prevalent in heart failure (HF) and is linked to increased mortality and hospitalization in both preserved (HFpEF) and reduced ejection fraction (HFrEF). Catheter ablation (CA) has emerged as an effective rhythm-control strategy beyond medical therapy (MT), but phenotype-specific differences remain unclear. We compared the efficacy and safety of CA versus MT in AF with HFpEF or HFrEF."
+    },
+    {
+      "review_id": "PMC13358839",
+      "title": "Effects of inspiratory muscle training on inspiratory muscle strength and exercise tolerance in patients with COPD: a meta-analysis and systematic review",
+      "journal": "Frontiers in Medicine",
+      "objective_only": "ObjectiveTo systematically evaluate the effects of inspiratory muscle training (IMT) on inspiratory muscle strength, exercise tolerance, and dyspnea in patients with COPD, including both stable and post-AECOPD rehabilitation-phase participants, and to explore the moderating role of comparator type on treatment efficacy."
+    },
+    {
+      "review_id": "PMC13281054",
+      "title": "Art-based interventions and non-motor outcomes in Parkinson's disease: a systematic review and meta-analysis",
+      "journal": "Frontiers in Psychology",
+      "objective_only": "ObjectiveThis meta-analysis aimed to evaluate the effects of art-based interventions on non-motor symptoms among individuals with Parkinson's disease."
+    },
+    {
+      "review_id": "PMC13215817",
+      "title": "Exercise as a potent antidepressant intervention in Parkinson's disease: a systematic review and meta-analysis of randomised controlled trials",
+      "journal": "Frontiers in Psychology",
+      "objective_only": "BackgroundAmong the non-motor symptoms of Parkinson\u2019s disease, depression ranks as one of the most common and debilitating, affecting roughly 40% of patients and substantially diminishing quality of life. Pharmacological treatments are often limited by side effects and variable efficacy, highlighting the need for effective non-pharmacological interventions. Although exercise has been proposed as a promising strategy, the optimal exercise prescription parameters for alleviating depressive symptoms in this population remain unclear."
+    },
+    {
+      "review_id": "PMC13610895",
+      "title": "Efficacy of Potassium-Competitive Acid Blockers Versus Proton Pump Inhibitors in Eradication Regimens for Clarithromycin-Resistant Helicobacter pylori: A Systematic Review and Meta-Analysis",
+      "journal": "Pathogens",
+      "objective_only": "Background: Clarithromycin resistance represents the primary obstacle to the success of conventional proton pump inhibitor (PPI)-based triple therapy for Helicobacter pylori (H. pylori) eradication"
+    },
+    {
+      "review_id": "PMC13817145",
+      "title": "Heart rate variability changes following exercise interventions in children and adolescents with overweight or obesity: a systematic review and meta-analysis",
+      "journal": "Frontiers in Public Health",
+      "objective_only": "ObjectiveTo describe within-arm pre\u2013post changes in heart rate variability (HRV) across exercise prescription categories among children and adolescents with overweight or obesity, while distinguishing descriptive subgroup patterns from tested differences between exercise prescriptions."
+    }
+  ]
+}

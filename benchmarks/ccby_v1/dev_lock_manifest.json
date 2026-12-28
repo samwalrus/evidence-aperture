@@ -1,0 +1,168 @@
+{
+  "split": "dev_6_probed",
+  "created_utc": "2026-12-28T11:30:51.009487+00:00",
+  "git_head_sha": "862d505ffa08b4f39f79c864b8118a174cc74391",
+  "packages": {
+    "python": "3.12.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.7.2",
+    "pandas": "3.1.2",
+    "pysubgroup": "2.0.0",
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "mlx-lm": "0.32.2"
+  },
+  "n_reviews": 6,
+  "review_ids": [
+    "CD015443_PMC11384553",
+    "CD015364_PMC12640750",
+    "PMC13567361",
+    "PMC13765097",
+    "PMC13739964",
+    "PMC13853989"
+  ],
+  "n_seeds": 20,
+  "seed_start": 42,
+  "budget_cap": 105,
+  "with_blind_dssd": true,
+  "models": {
+    "stage1_llm": "gemini-3.5-flash-lite",
+    "facet_tagger_and_propositionalizer": "mlx-community/Llama-3.1-8B-Instruct-4bit",
+    "dense_retriever": "ncbi/MedCPT-Query-Encoder + ncbi/MedCPT-Article-Encoder"
+  },
+  "prompt_sha256": {
+    "FROZEN_SCREEN_PROMPT": "3dd087d8d572350f7285acced9d667d5e3542ffad440ef0033919718f3c05df0",
+    "FROZEN_MEM_PROMPT": "b474681001a3a436620cac4a8e4f0e1af2a97f93b2bea77eb4650f30c3dfcc98",
+    "BATCH_DECLARED_TAG_PROMPT": "24c548ac0dfa2c583a97d44dca650f62525fefeb3c6fb306ea57d9aff2ed81bf",
+    "CLINICAL_PROPOSITION_PROMPT": "232fcd9c1d809065e511610a4d4df41097e98f73b1795f0f493670e216179d9a",
+    "BATCH_PROPOSITION_PROMPT": "cd348486f43c107ff2ec0fa7647171c0c83e78ce99a4d8fa5272f4dd166897ce"
+  },
+  "artifact_sha256": {
+    "manifest.json": "81932e1255af3f7862b9d4990a273f7aa9b2e997f59b185bf6549227ae8f7ee6",
+    "honest_declared_facets.json": "bc65bc655252987da47493f9103de0c534f2b5db9b4f5ac554789f7eea1ccab1",
+    "honest_facets_provenance.json": "57e4c0b59c105cfa90f788c52b81dce618f5d2b48f9cc247bc4bc27abcf46861",
+    "facet_match_coding.json": "8ae6cbd6313ccc071db372cea5652c0abb1786dd6819611a9cec82620735147c",
+    "rankings_gz": "1b7fbe20d965d782488d65979ad177aab7898a972e317bea52c3200fe4252389",
+    "pools": {
+      "CD015443_PMC11384553": "8db50a5a61182beb1b0c9e864ed854e98adb78191f2a08247e87c3ad75206365",
+      "CD015364_PMC12640750": "5a38ff3382823b2565ccdecb066295a0a9c468401dbc640166e9ad36554476dd",
+      "PMC13567361": "8b665033be5d0509dc3e7fd87a5d6e79599217af5c2e914c0b90ea1c280b4f91",
+      "PMC13765097": "ea2166f8e707d1177a8881de5ca39602025c7c93ddac8ecd935b0cd50c675fb9",
+      "PMC13739964": "61ecc36a4d82c90a49ea851d00dbe937514276ca1cb8f8dcd0f1b4bb1021871a",
+      "PMC13853989": "272a39ddab0adb21f1086ba553538197b68038d9633b84c233688f0f2e4bc514"
+    },
+    "scores": {
+      "CD015443_PMC11384553": "254c2454a0e0e5d929d69a14e7e0d3115f24c9eeee278640338b02dd915fa8a0",
+      "CD015364_PMC12640750": "b8e7209c0b2a1f922595b945d128e9554ee5d7b00d7085b38678fca4e353edca",
+      "PMC13567361": "c56ba51d0ee195027349a56de9781f05b946b21b9ca23480dbc66dc81f8712d7",
+      "PMC13765097": "f3a7169cb02d7e47efe8c02cc10c179d69e01212a0018532d777d73c17fb5685",
+      "PMC13739964": "b073dcb41ff9ccdaaa73e8f03df36be6ad89c1e26d0029f604b44062d3f6c93f",
+      "PMC13853989": "dbcadfb335903016b7f2cdee7c2ce49eaff85b4aab0bd4f3c4476fe541c27dd9"
+    },
+    "honest_tags": {
+      "CD015443_PMC11384553": "954513c3cb957d54a6441eeadc4668748dc0161aac081b6f439cd899c888c8c1",
+      "CD015364_PMC12640750": "6ec017128156bba81e4df815859ad73d1a1f625c9f3167f78515449aa36474f0",
+      "PMC13567361": "419a900222438926a1f19280a995173084ffd4f4558f649ceab2a92bff1d259e",
+      "PMC13765097": "d588556b8be4776f4ccd1760a12acd8c20fbb698ecc0cedd1f71ca2512668f75",
+      "PMC13739964": "68db741961d745fc650fbe3acacf6d60b22edf9c7f2727820950e845c236619e",
+      "PMC13853989": "3c5cf60e1df75eee48bacbfcbcc524ab71eb7e47b6da6350dd903a61305b28db"
+    },
+    "published_tags": {
+      "CD015443_PMC11384553": "ab279678218e4a93d7e8bf41be95e4606fa92b81ccd4c528bd22bae23c91a7d0",
+      "CD015364_PMC12640750": "b6ced277682611e0e09d927cb5ed361ea612e20da5aeb9ead39a6a558ad5d5e2",
+      "PMC13567361": "7872d1f569d21aa1884db63ba83726e85c8c61d8d12977a2a987c18f01c772f4",
+      "PMC13765097": "697ed6eaf2fdcc19b27fef1f3e5fc2f226381ee3b8a883941b6b5d47d2c76373",
+      "PMC13739964": "e0319f04ff1b32fdf973b09639f4cc50a32ca573c011a3239bbc934806ee54b4",
+      "PMC13853989": "f73fb584f283dca1f3a41143cf8ef90235e6c99f174e3d5c3be2a219285e2826"
+    },
+    "clinical_tables": {
+      "CD015443_PMC11384553": "3725af90aa79aaae29e3db4ceeba04c537a04845f7d30f48228c9be92dab36e0",
+      "CD015364_PMC12640750": "27630d15832b5912e9636af279be76fc2e891d4e317830c7746bc963ba2a529c",
+      "PMC13567361": "d22bb7e51eef98353b47e03427714f0ee8ab6aa6b196a75b9bfa7818305feb11",
+      "PMC13765097": "f80b4702aab8886f4ff1aa6fbfb16e20a5ece6ea8704d977ac8cf3f122c4e694",
+      "PMC13739964": "39543b0b9027fe36b5928618ac825cb700debdf837cf00251ec7501e97207ec7",
+      "PMC13853989": "564e1252a6b2f88ebadf7e19b5448059a6efa1213ff1598a1592b806299cace4"
+    }
+  },
+  "review_meta": {
+    "CD015443_PMC11384553": {
+      "n_pool": 3046,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 5,
+      "honest_facet_counts": {
+        "injectable_platform_immunomodulators": 70,
+        "monoclonal_antibody_therapies": 28,
+        "s1p_modulators_and_oral_dmts": 34,
+        "broad_spectrum_immunosuppressants": 45,
+        "repurposed_and_other_immunomodulators": 17
+      },
+      "n_published_facets": 7
+    },
+    "CD015364_PMC12640750": {
+      "n_pool": 3560,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "monovalent_hpv_vaccines": 16,
+        "bivalent_hpv_vaccines": 88,
+        "quadrivalent_hpv_vaccines": 80,
+        "nonavalent_hpv_vaccines": 34
+      },
+      "n_published_facets": 7
+    },
+    "PMC13567361": {
+      "n_pool": 341,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "combined_epa_dha_fish_oil": 52,
+        "dha_predominant_supplementation": 51,
+        "epa_predominant_supplementation": 21,
+        "omega3_with_omega6_or_micronutrients": 82
+      },
+      "n_published_facets": 2
+    },
+    "PMC13765097": {
+      "n_pool": 454,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "curcumin": 32,
+        "green_tea_extract": 28,
+        "resveratrol": 24,
+        "omega_3_fatty_acids": 95
+      },
+      "n_published_facets": 4
+    },
+    "PMC13739964": {
+      "n_pool": 286,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 3,
+      "honest_facet_counts": {
+        "flexible_navigable_suction_uas": 113,
+        "fixed_tip_vacuum_suction_uas": 41,
+        "pressure_controlled_intelligent_suction_uas": 26
+      },
+      "n_published_facets": 3
+    },
+    "PMC13853989": {
+      "n_pool": 2313,
+      "stage1_model": "gemini-3.5-flash-lite",
+      "n_passes_completed": 3,
+      "n_honest_facets": 4,
+      "honest_facet_counts": {
+        "water_quality_and_supply": 73,
+        "sanitation_infrastructure_and_clts": 87,
+        "handwashing_and_hygiene_promotion": 99,
+        "combined_integrated_wash_packages": 31
+      },
+      "n_published_facets": 2
+    }
+  }
+}

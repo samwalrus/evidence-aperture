@@ -1,0 +1,170 @@
+{
+  "benchmark": "ccby_v1",
+  "coded_date": "2026-12-28",
+  "coder": "Independent zero-context research subagent (gemini-4-neon-xhigh, conversation 921c0489-7f2b-4036-93d4-b5961cf3f3ed)",
+  "blindness": "Coded strictly from review primary axis names/descriptions/strata labels versus honest_declared_facets.json labels BEFORE any Test-split scoring, tagging, or ranking. Zero ranker scores, zero abstracts, and zero evaluation results were shown; honest_declared_facets.json was NOT edited.",
+  "summary": {
+    "all_31": {"match": 18, "orthogonal": 13, "exact": 9, "partial_same_axis": 9},
+    "dev_6_probed": {"match": 3, "orthogonal": 3},
+    "test_25": {"match": 15, "orthogonal": 10},
+    "test_14_unseen_by_llm": {"match": 11, "orthogonal": 3},
+    "test_2026_untouched": {"match": 4, "orthogonal": 7}
+  },
+  "reviews": {
+    "CD013696_PMC9009295": {
+      "facet_match": true,
+      "match_strength": "exact",
+      "rationale": "The declared facets match all four scored intervention modalities (mindfulness training, ACT, distress tolerance, and yoga) one-to-one."
+    },
+    "CD015207_PMC9363242": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by clinical population and demographic risk groups whereas the scored axis stratifies by geographic region (Asia vs Europe/Americas)."
+    },
+    "CD014884_PMC9875364": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by IVIG dosing, formulation, and comparator regimens whereas the scored axis stratifies by geographic region."
+    },
+    "CD013649_PMC9936832": {
+      "facet_match": true,
+      "match_strength": "partial_same_axis",
+      "rationale": "The declared facets target the same haemostatic pharmacological route/class axis by distinguishing topical sealants/haemostats from systemic agents, while subdividing systemic drugs into mechanistic subclasses."
+    },
+    "CD013854_PMC10162698": {
+      "facet_match": true,
+      "match_strength": "exact",
+      "rationale": "The declared facets directly target educational delivery mode, covering digital/web, printed materials, and in-person delivery split into group versus individual counseling."
+    },
+    "CD014821_PMC10164701": {
+      "facet_match": true,
+      "match_strength": "exact",
+      "rationale": "The declared facets target the exact telehealth modality axis, matching web-based portals, mobile apps, and telephone one-to-one while adding video teleconsultations."
+    },
+    "CD004065_PMC10358040": {
+      "facet_match": true,
+      "match_strength": "partial_same_axis",
+      "rationale": "The declared facets target the same therapeutic intervention class axis (corticosteroids, biologics, PPIs, and other pharmacologic agents) though they subdivide steroids and omit the dietary/immunotherapy stratum."
+    },
+    "CD013456_PMC10552071": {
+      "facet_match": true,
+      "match_strength": "partial_same_axis",
+      "rationale": "The declared facets target the same psychological intervention category dimension (CBT/exposure, EMDR, non-trauma-focused, mind-body, and brief/low-intensity) with finer sub-partitioning than the scored CBT vs behavioural vs other/low-intensity grouping."
+    },
+    "CD012623_PMC10658649": {
+      "facet_match": true,
+      "match_strength": "exact",
+      "rationale": "The declared facets directly target comparator design by separating placebo-controlled infliximab trials from combination, active-comparator, and biosimilar/dosing comparisons."
+    },
+    "CD015443_PMC11384553": {
+      "facet_match": true,
+      "match_strength": "partial_same_axis",
+      "rationale": "The declared facets target the same pharmacological MS drug-class axis while grouping several individual scored NMA classes into broader mechanistic categories."
+    },
+    "CD015364_PMC12640750": {
+      "facet_match": true,
+      "match_strength": "partial_same_axis",
+      "rationale": "The declared facets target the same HPV vaccine product/valency axis (1v, 2v, 4v, 9v) without separating individual brands or head-to-head comparison nodes."
+    },
+    "PMC12940067": {
+      "facet_match": true,
+      "match_strength": "partial_same_axis",
+      "rationale": "The declared facets target the digital/VR intervention modality axis by explicitly isolating immersive VR headset games alongside non-immersive game and perceptual-learning modalities."
+    },
+    "PMC13833929": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by glaucoma clinical subtype and surgical indication whereas the scored axis stratifies by comparator drug or treatment class."
+    },
+    "PMC13565839": {
+      "facet_match": true,
+      "match_strength": "exact",
+      "rationale": "The declared facets directly target thulium laser technology subtypes versus HoLEP, explicitly matching ThuLEP and ThuFLEP alongside pulsed and vapoenucleation variants."
+    },
+    "PMC13567361": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by omega-3 supplement composition and EPA/DHA ratio whereas the scored axis stratifies by participant developmental age group."
+    },
+    "PMC13668546": {
+      "facet_match": true,
+      "match_strength": "partial_same_axis",
+      "rationale": "The declared facets target the same VR and gamified digital rehabilitation modality axis, subdividing both VR and gamified digital interventions by hardware and delivery format."
+    },
+    "PMC13765097": {
+      "facet_match": true,
+      "match_strength": "exact",
+      "rationale": "The declared facets match all four scored bioactive intervention compounds (curcumin, green tea, resveratrol, and omega-3 fatty acids) one-to-one."
+    },
+    "PMC13739964": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by suction ureteral access sheath device subtypes whereas the scored axis stratifies by study design (RCT vs prospective vs retrospective cohort)."
+    },
+    "PMC13812938": {
+      "facet_match": true,
+      "match_strength": "exact",
+      "rationale": "The declared facets directly target exercise modality, matching aerobic, mind-body, resistance, and combined/multicomponent training while also distinguishing HIIT."
+    },
+    "PMC13853989": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by WASH intervention component types whereas the scored axis stratifies by country (India vs Bangladesh)."
+    },
+    "PMC13233350": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by cohort recruitment setting and data source whereas the scored axis stratifies by dementia progression outcome (Alzheimer disease vs all-cause dementia)."
+    },
+    "PMC13793176": {
+      "facet_match": true,
+      "match_strength": "partial_same_axis",
+      "rationale": "The declared facets explicitly partition along semaglutide administration route (subcutaneous vs oral) while crossing route with comparator/dose structure."
+    },
+    "PMC13806644": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by polyphenol compound class whereas the scored axis stratifies by intervention duration (<12 weeks vs >=12 weeks)."
+    },
+    "PMC13259657": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by exercise modality whereas the scored axis stratifies by baseline participant age group (<65 vs >=65 years)."
+    },
+    "PMC13512540": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by cohort baseline age and life-course stage whereas the scored axis stratifies by cohort follow-up duration (<16 vs >=16 years)."
+    },
+    "PMC13846325": {
+      "facet_match": true,
+      "match_strength": "exact",
+      "rationale": "The declared facets directly target heart failure phenotype, explicitly matching HFrEF and HFpEF while adding HFmrEF/mixed and advanced/end-stage HF strata."
+    },
+    "PMC13358839": {
+      "facet_match": true,
+      "match_strength": "exact",
+      "rationale": "The declared facets directly target comparator condition, matching sham IMT, usual care, and IMT+PR vs PR background-matched add-on one-to-one while adding active exercise comparators."
+    },
+    "PMC13281054": {
+      "facet_match": true,
+      "match_strength": "partial_same_axis",
+      "rationale": "The declared facets target the same art-based intervention modality axis (dance, music, theater, visual arts), though they split music from theater and include visual arts instead of mind-body MBI."
+    },
+    "PMC13215817": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by exercise modality whereas the scored axis stratifies by intervention duration (<=8 weeks vs >8 weeks)."
+    },
+    "PMC13610895": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by antibiotic eradication regimen backbone (triple, bismuth quadruple, dual, salvage) whereas the scored axis stratifies by the specific P-CAB drug agent (vonoprazan, tegoprazan, keverprazan)."
+    },
+    "PMC13817145": {
+      "facet_match": false,
+      "match_strength": "orthogonal",
+      "rationale": "The declared facets stratify by exercise modality and intensity type whereas the scored axis stratifies by weekly exercise frequency (2-3 vs >=4 sessions/week)."
+    }
+  }
+}

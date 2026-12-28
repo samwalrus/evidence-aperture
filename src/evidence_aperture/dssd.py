@@ -2004,10 +2004,17 @@ def declared_xquad(
     stage1_scores: np.ndarray,
     *,
     lam: float = 0.5,
+    coverage_decay: float = 0.5,
     budget_limit: Optional[int] = None,
     seed: int = 42,
 ) -> List[int]:
-    """Zero-feedback xQuAD diversification (Santos et al., WWW 2010) over declared facets."""
+    """Zero-feedback xQuAD diversification (Santos et al., WWW 2010) over declared facets.
+
+    Uses a calibrated coverage decay `coverage_decay` (default 0.5, matching standard
+    alpha-nDCG/xQuAD saturation) and row-normalized facet membership so high LLM scores
+    (~0.95) do not instantaneously exhaust a facet after a single pick. Setting
+    `coverage_decay=1.0` reproduces uncalibrated raw-probability decay.
+    """
     scores = np.asarray(stage1_scores, dtype=float)
     n = scores.size
     rng = np.random.default_rng(seed)
@@ -2020,8 +2027,9 @@ def declared_xquad(
     if M.ndim != 2 or M.shape[0] == 0:
         return [int(i) for i in np.argsort(-p_norm)][:limit]
     f_cnt = M.shape[0]
-    w_f = np.full(f_cnt, 1.0 / f_cnt, dtype=float)
-    # P(d | f) approximated by p_norm(d) * 1[d in f]
+    # Row-normalize per-document membership so diversity term lies cleanly in [0, p_norm]
+    col_sums = M.sum(axis=0)
+    M_tilde = M / np.maximum(1.0, col_sums)[None, :]
     uncovered = np.ones(f_cnt, dtype=float)
     seen = np.zeros(n, dtype=bool)
     order: List[int] = []
@@ -2030,16 +2038,85 @@ def declared_xquad(
         rem = np.where(~seen)[0]
         if rem.size == 0:
             break
-        # xQuAD score: (1 - lam) * P(d) + lam * sum_f w_f * P(d|f) * prod_{s in S}(1 - P(s|f))
-        div = (M[:, rem].T @ (w_f * uncovered)) * p_norm[rem]
+        # Calibrated xQuAD: (1 - lam) * P(d) + lam * P(d) * sum_f m_tilde(d, f) * prod_{s in S}(1 - c * P(s|f))
+        div = (M_tilde[:, rem].T @ uncovered) * p_norm[rem]
         sc = (1.0 - float(lam)) * p_norm[rem] + float(lam) * div
         pick = int(rem[int(np.argmax(sc))])
         seen[pick] = True
         order.append(pick)
-        # Update uncovered probability: multiply by (1 - P(pick | f))
-        uncovered *= np.clip(1.0 - M[:, pick] * min(1.0, float(p_norm[pick])), 0.0, 1.0)
+        uncovered *= np.clip(1.0 - float(coverage_decay) * M[:, pick] * min(1.0, float(p_norm[pick])), 0.0, 1.0)
 
     return order
+
+
+def shuffle_facet_identity_within_bands(
+    facet_masks: np.ndarray,
+    stage1_scores: np.ndarray,
+    *,
+    band_width: float = 5.0,
+    seed: int = 42,
+) -> np.ndarray:
+    """Negative control: preserve the EXACT set of tagged papers & score bands, swap ONLY facet identity.
+
+    Within each `band_width`-point Stage-1 score band (e.g., [90, 95), [95, 100]), randomly
+    permutes the facet-membership column vectors strictly among papers that have at least one tag.
+    Separates true facet-identity gains from a mere "prefer tagged papers" effect.
+    """
+    M = np.asarray(facet_masks, dtype=float)
+    out = M.copy()
+    if M.ndim != 2 or M.shape[0] <= 1:
+        return out
+    scores = np.asarray(stage1_scores, dtype=float)
+    rng = np.random.default_rng(seed)
+    tagged_cols = np.where(M.sum(axis=0) > 0.0)[0]
+    if tagged_cols.size <= 1:
+        return out
+    eff_bw = float(band_width) if float(scores.max()) > 1.5 else float(band_width) / 100.0
+    bands = np.floor(scores[tagged_cols] / max(eff_bw, 1e-6)).astype(int)
+    for b in np.unique(bands):
+        cols_b = tagged_cols[bands == b]
+        if cols_b.size > 1:
+            perm = rng.permutation(cols_b)
+            out[:, cols_b] = M[:, perm]
+    return out
+
+
+def build_any_tag_mask(facet_masks: np.ndarray) -> np.ndarray:
+    """Negative control: collapse all declared facets into a single binary 'has any tag' facet (1, N)."""
+    M = np.asarray(facet_masks, dtype=float)
+    if M.ndim != 2 or M.shape[1] == 0:
+        return np.zeros((1, 0), dtype=float)
+    return (M.sum(axis=0, keepdims=True) > 0.0).astype(float)
+
+
+def build_correct_tags_mask(
+    review: Dict[str, object],
+    pool_pmids: Sequence[str],
+    llm_published_masks: np.ndarray,
+    published_facet_ids: Sequence[str],
+) -> np.ndarray:
+    """True upper-bound tag matrix: exact ground-truth strata on relevant papers, LLM tags on irrelevant papers."""
+    M = np.asarray(llm_published_masks, dtype=float).copy()
+    axis = str(review["primary_subgroup_axis"])
+    fid_to_row = {str(fid): i for i, fid in enumerate(published_facet_ids)}
+    pmid_to_col = {str(p): i for i, p in enumerate(pool_pmids)}
+    rel_cols: Dict[int, set[int]] = {}
+    for tr in review["trials"]:  # type: ignore[index]
+        if not tr.get("in_pubmed_pool"):
+            continue
+        g = str(tr["subgroups"][axis])
+        if g not in fid_to_row:
+            continue
+        row = fid_to_row[g]
+        for p in tr.get("in_pool_pmids", []):
+            col = pmid_to_col.get(str(p))
+            if col is not None:
+                rel_cols.setdefault(col, set()).add(row)
+    for col, rows in rel_cols.items():
+        M[:, col] = 0.0
+        for row in rows:
+            M[row, col] = 1.0
+    return M
 
 
 def declared_aperture_direct_ru(

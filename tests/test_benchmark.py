@@ -352,14 +352,160 @@ def test_step3_dev_scores_zero_test_peeking_and_zero_abstracts():
         all_ids = {r["review_id"] for r in manifest["reviews"]}
         assert set(hblob["reviews"].keys()) == all_ids, "honest_declared_facets.json must cover all 31 reviews"
 
-    for sp in sorted(bdir.glob("dev_*_study.json")):
+    for sp in sorted(bdir.glob("dev_*_study.json")) + [
+        bdir / "dev_locked_protocol_rehearsal.json",
+        bdir / "dev_lock_manifest.json",
+    ]:
+        if not sp.exists():
+            continue
         sblob = json.loads(sp.read_text(encoding="utf-8"))
         if "per_review" in sblob:
             assert set(sblob["per_review"].keys()).issubset(dev_ids), f"Test leakage in {sp.name}"
+        if "review_ids" in sblob:
+            assert set(sblob["review_ids"]).issubset(dev_ids), f"Test leakage in {sp.name}"
         if "arms" in sblob:
             for arm_name, arm_blob in sblob["arms"].items():
                 if "per_review" in arm_blob:
                     assert set(arm_blob["per_review"].keys()).issubset(dev_ids), f"Test leakage in {sp.name}:{arm_name}"
+
+    dev_rk = bdir / "dev_locked_rankings.json.gz"
+    if dev_rk.exists():
+        with gzip.open(dev_rk, "rt", encoding="utf-8") as fh:
+            rk_blob = json.load(fh)
+        assert set(rk_blob["rankings"].keys()) == dev_ids, "dev_locked_rankings.json.gz must cover strictly dev_6_probed"
+
+
+def test_evaluate_early_breadth_and_protocol_decision_outcomes():
+    """Verify Early Breadth (K=5,10,15,20), 3-outcome Go/No-Go rule, and Turn-Taking recommendation clause."""
+    from evidence_aperture.benchmark import evaluate_early_breadth, evaluate_protocol_decision
+
+    rev = _sample_review()
+    pool = [str(i) for i in range(1, 101)]  # PMIDs "1".."5" = HIC, "6".."8" = LMIC, "9".."10" = Rare
+
+    # Monoculture order: puts HIC (idx 0..4) first, then negatives (10..29), then LMIC/Rare later
+    order_mono = [0, 1, 2, 3, 4] + list(range(10, 30)) + [5, 6, 7, 8, 9] + list(range(30, 100))
+    eb_mono = evaluate_early_breadth(rev, pool, order_mono, axis="setting", ks=(5, 10, 15, 20))
+    assert eb_mono["n_strata"] == 3
+    assert eb_mono["early_breadth_mean"] == pytest.approx(1.0 / 3.0)
+    assert all(eb_mono["by_k"][k] == pytest.approx(1.0 / 3.0) for k in (5, 10, 15, 20))
+
+    # Interleaved order: touches HIC (idx 0), LMIC (idx 5), AND 2-trial Rare (idx 8) in top 5!
+    order_div = [0, 5, 8] + [i for i in range(100) if i not in {0, 5, 8}]
+    eb_div = evaluate_early_breadth(rev, pool, order_div, axis="setting", ks=(5, 10, 15, 20))
+    assert eb_div["n_strata"] == 3
+    assert eb_div["early_breadth_mean"] == pytest.approx(1.0)
+
+    # Truncated prefix invariance: passing order[:25] must match full order[:100] identically,
+    # and a prefix with ZERO relevant hits must return 0.0 (never NaN or dropped strata!).
+    from evidence_aperture.benchmark import evaluate_trial_utility_curves
+
+    eb_mono_trunc = evaluate_early_breadth(rev, pool, order_mono[:25], axis="setting", ks=(5, 10, 15, 20))
+    assert eb_mono_trunc["n_strata"] == 3
+    assert eb_mono_trunc["early_breadth_mean"] == pytest.approx(eb_mono["early_breadth_mean"])
+    c_full = evaluate_trial_utility_curves(rev, pool, order_mono, axis="setting", k_max=20)
+    c_trunc = evaluate_trial_utility_curves(rev, pool, order_mono[:25], axis="setting", k_max=20)
+    for key in ("rAUC_trial", "rU_aNDCG_trial", "rU_aNDCG_ge3_trial", "rU_temp_trial"):
+        assert c_trunc[key] == pytest.approx(c_full[key])
+
+    order_zero_hits = list(range(20, 45))  # strictly irrelevant PMIDs 21..45
+    eb_zero = evaluate_early_breadth(rev, pool, order_zero_hits, axis="setting", ks=(5, 10, 15, 20))
+    assert eb_zero["n_strata"] == 3
+    assert eb_zero["early_breadth_mean"] == pytest.approx(0.0)
+    c_zero = evaluate_trial_utility_curves(rev, pool, order_zero_hits, axis="setting", k_max=20)
+    assert c_zero["rAUC_trial"] == pytest.approx(0.0)
+    assert c_zero["rU_aNDCG_trial"] == pytest.approx(0.0)
+
+    # 1. Go outcome: mean >= +0.05, CI_lo > 0, recall CI_lo > -0.05
+    d_go = evaluate_protocol_decision(
+        primary_diffs=[0.06, 0.08, 0.07, 0.09, 0.06, 0.07],
+        trial_recall_diffs=[0.00, -0.01, 0.01, -0.01, 0.00, 0.01],
+        vs_tt_gen_primary=[0.03, 0.04, 0.02, 0.03, 0.02, 0.04],
+        vs_tt_facets_primary=[0.02, 0.03, 0.01, 0.02, 0.02, 0.03],
+    )
+    assert d_go["outcome"] == "go"
+    assert d_go["beats_both_turn_taking_primary"] is True
+    assert d_go["recommend_aperture_over_turn_taking"] is True
+
+    # 2. Safeguard violation blocks Go (falls into inconclusive when CI_hi >= 0.05)
+    d_unsafe = evaluate_protocol_decision(
+        primary_diffs=[0.06, 0.08, 0.07, 0.09, 0.06, 0.07],
+        trial_recall_diffs=[-0.07, -0.08, -0.06, -0.09, -0.07, -0.08],
+    )
+    assert d_unsafe["outcome"] == "inconclusive"
+
+    # 3. No worthwhile gain: CI_hi < +0.05
+    d_nogo = evaluate_protocol_decision(
+        primary_diffs=[0.00, 0.01, -0.01, 0.01, 0.00, 0.01],
+        trial_recall_diffs=[0.00] * 6,
+    )
+    assert d_nogo["outcome"] == "no_worthwhile_gain"
+
+    # 4. Inconclusive: CI spans both 0 and +0.05, and turn-taking beats only 1 of 2 variants -> recommend simpler!
+    d_inc = evaluate_protocol_decision(
+        primary_diffs=[-0.04, 0.09, 0.01, 0.08, -0.02, 0.06],
+        trial_recall_diffs=[0.00] * 6,
+        vs_tt_gen_eb=[0.04, 0.05, 0.03, 0.04, 0.03, 0.05],
+        vs_tt_facets_eb=[-0.02, 0.03, -0.01, 0.02, -0.01, 0.01],
+    )
+    assert d_inc["outcome"] == "inconclusive"
+    assert d_inc["beats_both_turn_taking_early_breadth"] is False
+    assert d_inc["recommend_aperture_over_turn_taking"] is False
+
+
+def test_pre_lock_provenance_facet_match_and_split_guards():
+    """Verify honest_facets_provenance.json, blind facet_match_coding.json, and MLX split guards."""
+    import json
+    import sys
+
+    from evidence_aperture.benchmark import load_benchmark_manifest
+
+    bdir = pathlib.Path(__file__).resolve().parents[1] / "benchmarks" / "ccby_v1"
+    manifest = load_benchmark_manifest(bdir / "manifest.json")
+    all_ids = {r["review_id"] for r in manifest["reviews"]}
+    by_split = {r["review_id"]: r["eval_split"] for r in manifest["reviews"]}
+
+    # Provenance covers all 31 reviews with CC-BY excerpts and zero primary-study abstracts
+    prov = json.loads((bdir / "honest_facets_provenance.json").read_text(encoding="utf-8"))
+    assert prov.get("authoring_prompt") and prov.get("authoring_model")
+    excerpts = prov["excerpts"]
+    assert {item["review_id"] for item in excerpts} == all_ids
+    for item in excerpts:
+        assert item.get("title") and "objective_only" in item
+        assert "abstract" not in item and "primary_studies" not in item
+    assert sum(1 for item in excerpts if item.get("objective_only")) >= 20
+
+    # Blind facet-match coding covers all 31 reviews and agrees with split counts
+    fmc = json.loads((bdir / "facet_match_coding.json").read_text(encoding="utf-8"))
+    assert set(fmc["reviews"].keys()) == all_ids
+    dev_m = sum(1 for r, v in fmc["reviews"].items() if by_split[r] == "dev_6_probed" and v["facet_match"])
+    test25_m = sum(1 for r, v in fmc["reviews"].items() if by_split[r] != "dev_6_probed" and v["facet_match"])
+    test11_m = sum(1 for r, v in fmc["reviews"].items() if by_split[r] == "test_2026_untouched" and v["facet_match"])
+    assert dev_m == 3 and test25_m == 15 and test11_m == 4
+    for v in fmc["reviews"].values():
+        assert isinstance(v["facet_match"], bool)
+        assert v["match_strength"] in {"exact", "partial_same_axis", "orthogonal"}
+
+    # Split guard in run_local_llm_propositionalize & run_locked_protocol strictly blocks Test unless unlocked
+    exp_dir = pathlib.Path(__file__).resolve().parents[1] / "experiments"
+    sys.path.insert(0, str(exp_dir))
+    from run_local_llm_propositionalize import _select_reviews
+    import run_locked_protocol as rlp
+
+    assert len(_select_reviews(manifest, None, split="dev_6_probed", allow_test_split=False)) == 6
+    with pytest.raises(PermissionError):
+        _select_reviews(manifest, None, split="test_25", allow_test_split=False)
+    with pytest.raises(PermissionError):
+        _select_reviews(manifest, ["CD013696_PMC9009295"], split="dev_6_probed", allow_test_split=False)
+    assert len(_select_reviews(manifest, None, split="test_25", allow_test_split=True)) == 25
+
+    assert len(rlp._select_split_reviews(manifest, "dev_6_probed", unlock_test=False)) == 6
+    with pytest.raises(PermissionError):
+        rlp._select_split_reviews(manifest, "test_25", unlock_test=False)
+    assert len(rlp._select_split_reviews(manifest, "test_25", unlock_test=True)) == 25
+    # Verify label-stripping helper removes ground-truth trials completely
+    stripped = rlp._strip_labels_for_blind_stage(manifest["reviews"][0])
+    assert "trials" not in stripped and stripped["review_id"] == manifest["reviews"][0]["review_id"]
+
 
 
 
