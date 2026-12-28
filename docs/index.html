@@ -446,8 +446,8 @@
         <div class="stat-label">Verified: <code>rAUC</code> nesting, Early Breadth truncation invariance, 3-outcome decision rule, calibrated <code>xQuAD</code>, Round-6 controls, official <code>pysubgroup</code> 2.0, &amp; zero-Test-peeking guards.</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num teal">Pre-Test Lock Ready</div>
-        <div class="stat-label">Uniform 3-pass Dev-6 rehearsal (28 SHA-256 hashes): Primary level (<code>71.0%</code> vs <code>70.7%</code>), while <strong>Early Breadth</strong> rises <code>73.1% &rarr; 78.5%</code> (<code>+5.3 [+0.9,+9.7]</code>); 25 Test reviews sealed.</div>
+        <div class="stat-num rose">Test-25: No Gain</div>
+        <div class="stat-label">OSF <a href="https://doi.org/10.17605/OSF.IO/9FDWR" target="_blank" rel="noopener">10.17605/OSF.IO/9FDWR</a>: Primary <code>&minus;0.4 [&minus;2.3,+1.6]</code> (8B tagger 60% acc), while exact tags reach <code>+5.1 [+3.4,+6.7]</code> &amp; weak/active TF-IDF gain <code>+5.1 / +3.0</code>.</div>
       </div>
     </div>
   </div>
@@ -805,8 +805,9 @@
 
     <div class="card">
       <div class="tabs" id="benchTabs">
-        <button class="tab active" data-bench="declared">Declared Facets (20-Seed Dev-6)</button>
-        <button class="tab" data-bench="dssd">Blind DSSD vs. pysubgroup 2.0 (20 Seeds)</button>
+        <button class="tab active" data-bench="test25">Test-25 Verdict (Pre-Registered, N=25)</button>
+        <button class="tab" data-bench="declared">Dev-6 Dress Rehearsal (20 Seeds)</button>
+        <button class="tab" data-bench="dssd">Blind DSSD vs. pysubgroup 2.0 (Dev &amp; Synth)</button>
         <button class="tab" data-bench="ccby20">31-Review CC-BY v1.2 (20-Rev Diag)</button>
         <button class="tab" data-bench="llm">Step 3: Dev-6 Multi-Ranker Check</button>
         <button class="tab" data-bench="clef5">5-Review CLEF Kill Test</button>
@@ -819,42 +820,42 @@
   </div>
 </section>
 
-<!-- Section 6: Go/No-Go Plan -->
+<!-- Section 6: Pre-Registered Test-25 Outcome -->
 <section id="status">
   <div class="container">
-    <h2>6. Pre-Registered Single-Shot Test-25 Protocol Lock (Rehearsed on Dev-6)</h2>
+    <h2>6. Pre-Registered Single-Shot Test-25 Outcome (OSF 10.17605/OSF.IO/9FDWR)</h2>
     <p class="sec-lead">
-      Algorithm code, prompts, honest facets, blind <code>facet_match</code> codings, and decision rules are <strong>frozen</strong> in <code>benchmarks/ccby_v1/PROTOCOL_LOCK.md</code> and rehearsed end-to-end via <code>experiments/run_locked_protocol.py</code> (zero post-lock code edits required). Primary Go metric: <strong>trial-level mean stratum recall (&ge;3 trials) over <code>K = 25, 50, 100</code></strong> (3-outcome CI rule); lead secondary hypothesis: <strong>Early Breadth (<code>K = 5, 10, 15, 20</code>)</strong> against both <code>stage1_alone</code> and <code>facet_identity_shuffled</code>.
+      Locked at GitHub tag <code>v1.3-pre-test-lock</code> (<code>ad122d9</code>) and timestamped on OSF (<a href="https://doi.org/10.17605/OSF.IO/9FDWR" target="_blank" rel="noopener"><code>10.17605/OSF.IO/9FDWR</code></a>) prior to scoring any Test review. All 102 zero-label Test-25 score, tag, and ranking files were committed at <code>6506502</code> (<code>104/104</code> SHA-256 lock hashes verified) before the single-shot label join.
     </p>
 
     <div class="grid-3">
       <div class="phase-card done">
-        <span class="badge emerald">Done &middot; Pre-Lock Audit &amp; Uniform 3-Pass Dev-6 Rehearsal</span>
-        <h3><code>ccby_v1</code> (31 Reviews) + <code>PROTOCOL_LOCK.md</code></h3>
+        <span class="badge rose">Confirmatory Verdict &middot; NO_WORTHWHILE_GAIN</span>
+        <h3>Strong LLM + 8B Tagger: <code>&minus;0.4 [&minus;2.3, +1.6]</code></h3>
         <ul>
-          <li>All 31 reviews XML-verified (<code>843 / 843</code> links; <strong><code>38 / 38</code> pytest checks passing</strong>). Split: <code>6</code> Dev / <code>14</code> LLM-unseen Test (prior TF-IDF &amp; title probe) / <strong><code>11</code> strictly untouched 2026 Test</strong>.</li>
-          <li>Committed verbatim CC-BY authoring inputs (<code>honest_facets_provenance.json</code>) and independent blind <code>facet_match_coding.json</code> (<code>15</code> matched / <code>10</code> orthogonal on Test-25; <code>4</code> / <code>7</code> on Test-11).</li>
-          <li>Completed uniform 3-pass Dev-6 dress rehearsal (<code>dev_locked_protocol_rehearsal.json</code>, <code>28/28</code> SHA-256 hashes verified, 0/25 Test touched) with calibrated <code>xQuAD</code>, <code>id_shuffled</code>, <code>any_tag</code>, <code>correct_tags_bound</code>, and fair-start <code>active_tfidf</code>.</li>
+          <li><strong>Primary (<code>AvgK Sub &ge;3</code>):</strong> <code>declared_aperture_holder</code> (<code>76.3%</code>) vs uniform 3-pass <code>stage1_alone</code> (<code>76.7%</code>), ruling out a +5 pt gain (Safeguard Trial Rec <code>&minus;1.2 [&minus;3.3,+0.9]</code>; untouched 11: <code>&minus;0.6 [&minus;4.1,+2.9]</code>).</li>
+          <li><strong>Turn-Taking Clause (<code>False</code>):</strong> plain <code>turn_taking_plus_gen</code> (<code>77.3%</code>) and calibrated <code>xQuAD</code> (<code>77.3%</code>) are simpler and keep zero recall loss.</li>
+          <li><strong>Early Breadth (<code>K=5..20</code>):</strong> <code>+3.0 [&minus;3.0, +9.0]</code> vs Stage-1 (<code>15/25</code> up, CI crosses 0), while beating <code>id_shuffled</code> by <code>+5.5 [+1.1, +9.9]</code>.</li>
         </ul>
       </div>
 
       <div class="phase-card next">
-        <span class="badge amber">Next &middot; Git Tag, OSF Timestamp, &amp; Single-Shot Test-25</span>
-        <h3>Pass-by-Pass Uniform Scoring &rarr; Hash Lock &rarr; Single Join</h3>
+        <span class="badge teal">Mechanistic Bottleneck &middot; &minus;6.8 pt Tagger Tax</span>
+        <h3>Exact Tags Reach <code>+5.1 [+3.4, +6.7]</code></h3>
         <ul>
-          <li><strong>Uniform Stage-1 inputs:</strong> <code>gemini-3.5-flash-lite</code> using Title + PICOS criteria (disclosed: names primary-axis strata in 17/25 Test reviews, shared identically by every strong-ranker method), scored <strong>one pass at a time</strong> across all 25 Test reviews (<code>685</code> reqs/pass &times; 3 = <code>2,055</code> reqs over ~4&ndash;5 days on Free Tier; locked 2-pass uniform fallback if quota/model shifts).</li>
-          <li><strong>Zero-label freeze:</strong> tag top-200 locally with <code>Llama-3.1-8B</code>, build all 20-seed static rankings, commit <code>test25_locked_rankings.json.gz</code> + SHA-256 lock manifest <em>before</em> joining labels once.</li>
-          <li><strong>Exploratory blind DSSD included:</strong> <code>active_ea_soft_holder</code>, <code>active_pysubgroup_dssd</code>, and <code>active_greedy</code> run on local MLX 9-col tables with zero say in Go/No-Go.</li>
+          <li>Local <code>Llama-3.1-8B</code> exact accuracy on relevant papers averaged only <strong><code>60.1%</code></strong> (min <code>23.1%</code>), dragging even <code>published_llm_tagged</code> down to <code>74.9%</code> (<code>&minus;1.8</code>).</li>
+          <li>With exact relevant tags (<code>correct_tags_bound</code>), Aperture hits <strong><code>81.7%</code></strong> (<code>+5.1 [+3.4,+6.7]</code> Primary, <code>+3.8</code> Trial Rec, <code>89.5%</code> / <code>+11.2 [+5.9,+16.5]</code> Early Breadth), beating turn-taking (<code>79.5%</code>) by <code>+2.2 pts</code>.</li>
+          <li><strong>Lesson:</strong> interleaving math works once tagging is reliable; noisy 8B tags erase the gain on top of a strong LLM.</li>
         </ul>
       </div>
 
       <div class="phase-card planned">
-        <span class="badge indigo">Locked Decision Rules</span>
-        <h3>3-Outcome Rule + Turn-Taking &amp; Early Breadth Clauses</h3>
+        <span class="badge indigo">Where It Wins &amp; What Won Practically</span>
+        <h3>Weak/Active TF-IDF Win; Blind DSSD Loses</h3>
         <ul>
-          <li><strong>Primary 3-Outcome Rule (<code>declared_aperture_holder &minus; stage1_alone</code>):</strong> <strong><code>GO</code></strong> if CI<sub>lo</sub> &gt; 0, mean &ge; +5 pts, and trial recall CI<sub>lo</sub> &gt; &minus;5 pts; <strong><code>NO_WORTHWHILE_GAIN</code></strong> if CI<sub>hi</sub> &lt; +5 pts; otherwise <strong><code>INCONCLUSIVE</code></strong>.</li>
-          <li><strong>Turn-Taking Clause:</strong> Recommend Aperture over plain turn-taking <em>only</em> if CI<sub>lo</sub> &gt; 0 against <strong>both</strong> <code>turn_taking_plus_gen</code> and <code>turn_taking_facets_only</code> on Primary or Early Breadth; else recommend turn-taking.</li>
-          <li><strong>Early Breadth &amp; Moderators:</strong> Attribute Early Breadth (<code>K=5..20</code>) to facets only if Aperture beats both <code>stage1_alone</code> and <code>id_shuffled</code> (CI<sub>lo</sub> &gt; 0). Populate pre-registered moderators (<code>facet_match</code>, <code>rebal&ge;8pts</code>, <code>pre_specified</code>, <code>test_2026_untouched</code>) and demote <code>SmMiss25</code> to descriptive count only.</li>
+          <li><strong>Weak TF-IDF 2&times;2:</strong> Aperture significantly lifts static TF-IDF (<code>18.4% &rarr; 23.5%</code>, <strong><code>+5.1 [+1.8, +8.4]</code></strong>) and fair-start interactive <code>active_tfidf</code> (<code>53.7% &rarr; 56.7%</code>, <strong><code>+3.0 [+0.8, +5.2]</code></strong>).</li>
+          <li><strong>Exploratory Blind DSSD ruled out:</strong> <code>active_ea_soft_holder</code> (<code>73.8%</code>, <code>&minus;2.9 [&minus;5.5,&minus;0.3]</code>) and <code>ea_soft_holder_0fb</code> (<code>71.2%</code>, <code>&minus;5.5</code>) cleanly lose.</li>
+          <li><strong>Practical winner:</strong> simple hybrid <strong><code>active_greedy</code></strong> (3-pass LLM + per-paper logistic regression) reached <strong><code>80.2%</code></strong> (<strong><code>+3.5 [+1.4, +5.6]</code></strong> above Stage-1 alone).</li>
         </ul>
       </div>
     </div>
@@ -1127,6 +1128,51 @@ updateRuLab();
 
 // ==================== 3. Honest Benchmarks Tabs ====================
 const BENCH_VIEWS = {
+  test25: `
+    <span class="badge rose">Pre-Registered Single-Shot Test-25 Results &middot; OSF 10.17605/OSF.IO/9FDWR &middot; 104/104 SHA-256 Hashes Verified</span>
+    <h3>25 Held-Out Reviews (Uniform 3-Pass LLM, 20 Seeds, <code>test25_locked_protocol_results.json</code>) &mdash; Verdict: <code>NO_WORTHWHILE_GAIN</code></h3>
+    <p style="font-size:0.91rem; color:var(--muted); margin:0 0 14px;">
+      Executed strictly under tag <code>v1.3-pre-test-lock</code> (<code>ad122d9</code>) with zero post-lock edits and pre-evaluation rankings hash-committed at <code>6506502</code> (<code>sha256=0794af70b500e7ba</code>). <strong>Headline finding:</strong> honest declared Aperture with local <code>Llama-3.1-8B</code> tags (<code>60.1%</code> exact relevant-paper accuracy) does not beat uniform 3-pass <code>stage1_alone</code> (<code>&minus;0.4 [&minus;2.3, +1.6]</code>), whereas accurate tags (<code>correct_tags_bound</code>) reach <strong><code>+5.1 [+3.4, +6.7]</code></strong> Primary and <strong><code>+11.2 [+5.9, +16.5]</code></strong> Early Breadth; Aperture also significantly improves static TF-IDF (<strong><code>+5.1 [+1.8, +8.4]</code></strong>) and fair-start interactive <code>active_tfidf</code> (<strong><code>+3.0 [+0.8, +5.2]</code></strong>), while simple hybrid <code>active_greedy</code> (LLM + per-paper LR) is the strongest practical method (<code>80.2%</code>, <strong><code>+3.5 [+1.4, +5.6]</code></strong>).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method (Test-25, Uniform 3-Pass, <em>N</em> = 25, 20 Seeds)</th>
+            <th class="num">AvgK Sub (&ge;3)</th>
+            <th class="num">&Delta; Sub vs Ref [95% CI]</th>
+            <th class="num">AvgK Trial</th>
+            <th class="num">Early Breadth (K=5..20)</th>
+            <th class="num">&Delta; EB vs Ref [95% CI]</th>
+            <th class="num">rU_aNDCG (&ge;3)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><code>stage1_alone</code></strong> (<code>gemini-3.5-flash-lite</code>, uniform 3p)</td><td class="num">76.7%</td><td class="num">ref</td><td class="num">77.0%</td><td class="num">78.3%</td><td class="num">ref</td><td class="num">0.8648</td></tr>
+          <tr><td><strong><code>declared_aperture_holder</code></strong> (honest &mdash; confirmatory)</td><td class="num">76.3%</td><td class="num">&minus;0.4 [&minus;2.3, +1.6]</td><td class="num">75.8%</td><td class="num"><strong>81.2%</strong></td><td class="num">+3.0 [&minus;3.0, +9.0]</td><td class="num">0.8677</td></tr>
+          <tr class="hi-row"><td><strong><code>declared_turn_taking_plus_gen</code></strong> (honest, simpler rival)</td><td class="num"><strong>77.3%</strong></td><td class="num">+0.6 [&minus;0.9, +2.0]</td><td class="num">77.3%</td><td class="num">79.4%</td><td class="num">+1.1 [&minus;3.0, +5.3]</td><td class="num"><strong>0.8705</strong></td></tr>
+          <tr class="hi-row"><td><strong><code>declared_xquad</code></strong> (honest, calibrated c=0.5, &lambda;=0.5)</td><td class="num"><strong>77.3%</strong></td><td class="num">+0.6 [&minus;0.6, +1.8]</td><td class="num"><strong>77.4%</strong></td><td class="num">80.5%</td><td class="num">+2.3 [&minus;3.4, +8.0]</td><td class="num">0.8686</td></tr>
+          <tr><td><code>declared_turn_taking_facets_only</code> (honest, rival 2)</td><td class="num">76.5%</td><td class="num">&minus;0.2 [&minus;1.8, +1.4]</td><td class="num">76.2%</td><td class="num">79.7%</td><td class="num">+1.4 [&minus;3.6, +6.4]</td><td class="num">0.8660</td></tr>
+          <tr><td><code>declared_per_facet_medcpt_rr</code> (MedCPT per-facet + RR)</td><td class="num">74.8%</td><td class="num">&minus;1.9 [&minus;3.9, +0.1]</td><td class="num">74.5%</td><td class="num">73.9%</td><td class="num">&minus;4.3 [&minus;10.7, +2.1]</td><td class="num">0.8393</td></tr>
+          <tr class="warn-row"><td><code>declared_aperture_id_shuffled</code> (control: 5-pt bands)</td><td class="num">74.3%</td><td class="num">&minus;2.4 [&minus;3.9, &minus;0.9]</td><td class="num">74.2%</td><td class="num">75.8%</td><td class="num">&minus;2.5 [&minus;6.0, +1.0]</td><td class="num">0.8535</td></tr>
+          <tr><td><code>declared_aperture_any_tag</code> (control: single tag)</td><td class="num">76.5%</td><td class="num">&minus;0.2 [&minus;1.3, +0.8]</td><td class="num">76.4%</td><td class="num">76.4%</td><td class="num">&minus;1.9 [&minus;5.4, +1.6]</td><td class="num">0.8640</td></tr>
+          <tr><td><code>declared_aperture_published_llm_tagged</code> (8B tags)</td><td class="num">74.9%</td><td class="num">&minus;1.8 [&minus;4.5, +0.9]</td><td class="num">74.9%</td><td class="num">82.3%</td><td class="num">+4.1 [&minus;1.6, +9.7]</td><td class="num">0.8681</td></tr>
+          <tr class="hi-row"><td><strong><code>declared_aperture_correct_tags_bound</code></strong> (true bound)</td><td class="num"><strong>81.7%</strong></td><td class="num"><strong>+5.1 [+3.4, +6.7]</strong></td><td class="num"><strong>80.8%</strong></td><td class="num"><strong>89.5%</strong></td><td class="num"><strong>+11.2 [+5.9, +16.5]</strong></td><td class="num"><strong>0.8996</strong></td></tr>
+          <tr><td><code>declared_turn_taking_correct_tags_bound</code> (true bound)</td><td class="num">79.5%</td><td class="num">+2.8 [+1.3, +4.2]</td><td class="num">79.1%</td><td class="num">88.7%</td><td class="num">+10.5 [+5.3, +15.6]</td><td class="num">0.8877</td></tr>
+          <tr><td><code>tfidf_alone</code> (static weak 2&times;2: title TF-IDF)</td><td class="num">18.4%</td><td class="num">ref</td><td class="num">18.3%</td><td class="num">16.7%</td><td class="num">ref</td><td class="num">0.3177</td></tr>
+          <tr class="hi-row"><td><strong><code>tfidf_lex_aperture_holder</code></strong> (static lexical)</td><td class="num"><strong>23.5%</strong></td><td class="num"><strong>+5.1 [+1.8, +8.4]</strong></td><td class="num"><strong>23.8%</strong></td><td class="num"><strong>20.3%</strong></td><td class="num"><strong>+3.7 [+0.5, +6.8]</strong></td><td class="num"><strong>0.4009</strong></td></tr>
+          <tr><td><code>active_tfidf_greedy</code> (secondary: 20 starts, 1+5 seeds)</td><td class="num">53.7%</td><td class="num">ref</td><td class="num">53.8%</td><td class="num">46.0%</td><td class="num">ref</td><td class="num">0.6710</td></tr>
+          <tr class="hi-row"><td><strong><code>active_tfidf_aperture</code></strong> (secondary interactive)</td><td class="num"><strong>56.7%</strong></td><td class="num"><strong>+3.0 [+0.8, +5.2]</strong></td><td class="num"><strong>56.4%</strong></td><td class="num"><strong>50.4%</strong></td><td class="num">+4.5 [&minus;0.1, +9.0]</td><td class="num"><strong>0.7043</strong></td></tr>
+          <tr class="hi-row"><td><strong><code>active_greedy</code></strong> (exploratory hybrid: LLM + per-paper LR)</td><td class="num"><strong>80.2%</strong></td><td class="num"><strong>+3.5 [+1.4, +5.6]</strong></td><td class="num"><strong>80.0%</strong></td><td class="num">78.3%</td><td class="num">+0.1 [&minus;1.1, +1.2]</td><td class="num"><strong>0.8772</strong></td></tr>
+          <tr class="warn-row"><td><code>active_ea_soft_holder</code> (exploratory blind DSSD)</td><td class="num">73.8%</td><td class="num">&minus;2.9 [&minus;5.5, &minus;0.3]</td><td class="num">74.2%</td><td class="num">75.8%</td><td class="num">&minus;2.4 [&minus;9.2, +4.4]</td><td class="num">0.8493</td></tr>
+          <tr class="warn-row"><td><code>ea_soft_holder_0fb</code> (exploratory blind 0-fb DSSD)</td><td class="num">71.2%</td><td class="num">&minus;5.5 [&minus;7.7, &minus;3.3]</td><td class="num">71.9%</td><td class="num">77.2%</td><td class="num">&minus;1.1 [&minus;7.4, +5.2]</td><td class="num">0.8468</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout teal" style="margin-top:12px;">
+      <strong>Subset &amp; Memorization Summary:</strong> Verdict is <code>NO_WORTHWHILE_GAIN</code> on <code>test_2026_untouched</code> (<em>n</em>=11: <code>&minus;0.6 [&minus;4.1,+2.9]</code>), <code>mem_unfamiliar</code> (<em>n</em>=16: <code>&minus;0.5 [&minus;3.6,+2.5]</code>), <code>facet_match_true</code> (<em>n</em>=15: <code>&minus;0.9 [&minus;3.9,+2.1]</code>; Early Breadth vs <code>id_shuffled</code> <code>+5.9 [+0.1,+11.8]</code>), <code>facet_match_false</code> (<em>n</em>=10: <code>+0.5 [&minus;2.0,+2.9]</code>), and <code>rebal&ge;8pts</code> (<em>n</em>=8: <code>&minus;1.5 [&minus;6.3,+3.4]</code>); <code>pre_specified</code> (<em>n</em>=5: <code>+1.8 [&minus;2.7,+6.3]</code>) is inconclusive. Gemini reported familiarity on <code>9/9</code> pre-cutoff Cochrane reviews (<code>17/220</code> trials matched; Stage-1 <code>87.1%</code>) vs <code>0/16</code> post-cutoff reviews (Stage-1 <code>70.8%</code>).
+    </div>
+  `,
   declared: `
     <span class="badge teal">Pre-Lock Uniform 3-Pass Dev-6 Dress Rehearsal &middot; 20 Seeds &middot; 28 SHA-256 Hashes Verified &middot; 0 / 25 Test Touched</span>
     <h3>Unified Locked Protocol Runner Output (<code>dev_locked_protocol_rehearsal.json</code>)</h3>
@@ -1427,7 +1473,7 @@ document.querySelectorAll("#benchTabs .tab").forEach(btn => {
     renderBench(btn.dataset.bench);
   });
 });
-renderBench("declared");
+renderBench("test25");
 </script>
 </body>
 </html>
