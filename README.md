@@ -1,6 +1,6 @@
 # Evidence Aperture
 
-### **[Interactive Companion & Visual Explainer → samwalrus.github.io/evidence-aperture](https://samwalrus.github.io/evidence-aperture/)**
+### **[Interactive Companion → samwalrus.github.io/evidence-aperture](https://samwalrus.github.io/evidence-aperture/)** · **[Draft Manuscript PDF (*Research Synthesis Methods*) → paper/rsm_manuscript.pdf](https://samwalrus.github.io/evidence-aperture/paper/evidence-aperture-rsm-draft.pdf)** · **[LaTeX Source](paper/rsm_manuscript.tex)**
 
 > **Status: Pre-Registered Test-25 Complete — Clean `NO_WORTHWHILE_GAIN` on Confirmatory Strong-LLM Arm (OSF [`10.17605/OSF.IO/9FDWR`](https://doi.org/10.17605/OSF.IO/9FDWR) · Pre-Lock Tag `v1.3-pre-test-lock` [`ad122d9`] · Pre-Eval Hash Lock [`6506502`] · `38/38` Tests Passing).**
 > Across all **25 held-out `CC-BY-4.0` clinical systematic reviews** (`100,788` uniform 3-pass `gemini-3.5-flash-lite` scorings, `0` missing, `0` refusals, `104/104` SHA-256 lock hashes verified before joining labels once in [`test25_locked_protocol_results.json`](benchmarks/ccby_v1/test25_locked_protocol_results.json)):
