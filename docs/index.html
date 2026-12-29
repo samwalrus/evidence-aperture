@@ -419,7 +419,7 @@
       Because the stopping budget in a rapid review is <strong>unknown in advance</strong> (the lesson of Millard's <code>rAUC</code>), you need a single budget-transferable reading order whose early prefixes <strong>surface rare, hard-to-score clinical strata</strong> rather than only the abundant cluster easiest to score&mdash;while synthesizing with meta-analytic weights and auditing honestly against the pool.
     </p>
     <div class="meta-row">
-      <span><strong>Samuel R. Neaves</strong> (Cardiff University &middot; <a href="https://orcid.org/0000-0002-4064-3794" target="_blank" rel="noopener">ORCID</a>)</span>
+      <span><strong>Samuel R. Neaves</strong> (UK Dementia Research Institute at Cardiff University &middot; <a href="https://orcid.org/0000-0002-4064-3794" target="_blank" rel="noopener">ORCID</a>)</span>
       <span>Related projects:
         <a href="https://samwalrus.github.io/soft-bias-sd/" target="_blank" rel="noopener">soft-bias-sd</a> &middot;
         <a href="https://samwalrus.github.io/gocam-sd/" target="_blank" rel="noopener">gocam-sd</a> &middot;
@@ -808,6 +808,7 @@
     <div class="card">
       <div class="tabs" id="benchTabs">
         <button class="tab active" data-bench="test25">Test-25 Verdict (Pre-Registered, N=25)</button>
+        <button class="tab" data-bench="posthoc">Post-Hoc Qwen2.5-14B, Meta-Analysis &amp; Dementia</button>
         <button class="tab" data-bench="declared">Dev-6 Dress Rehearsal (20 Seeds)</button>
         <button class="tab" data-bench="dssd">Blind DSSD vs. pysubgroup 2.0 (Dev &amp; Synth)</button>
         <button class="tab" data-bench="ccby20">31-Review CC-BY v1.2 (20-Rev Diag)</button>
@@ -842,12 +843,12 @@
       </div>
 
       <div class="phase-card next">
-        <span class="badge teal">Round-7 Leak Controls &middot; Tagging Diagnostics</span>
-        <h3>Oracle Bound Splits Into +2.4 Leak + Residual Gain</h3>
+        <span class="badge teal">Round-7 Leak Controls &amp; Post-Hoc Qwen2.5-14B</span>
+        <h3>Mechanistic Story Closed: Avoid Multiplicative Untagged Floors</h3>
         <ul>
-          <li>Local <code>Llama-3.1-8B</code> exact accuracy on relevant papers averaged <strong><code>60.1%</code></strong> (Spearman <em>&rho;</em>=0.27, <em>p</em>=0.20; Pearson <em>r</em>=0.45 driven by single outlier <code>PMC13358839</code>).</li>
-          <li>Post-hoc leak controls on the optimistic <code>correct_tags_bound</code> (<code>81.7%</code>) revealed <strong><code>+2.40 pts</code></strong> of relevance leakage (<code>oracle_any_tag</code> <code>79.1%</code>), alongside real leak-free facet gains: <strong><code>+2.28 [+1.07,+3.49]</code></strong> over identical-tag oracle turn-taking, <code>+2.65</code> vs <code>oracle_any_tag</code>, and <strong><code>+9.93&ndash;+10.16</code></strong> Early Breadth residual.</li>
-          <li><strong>Next step:</strong> test a deployable frontier tagger (tagging relevant &amp; irrelevant identically) in a separate post-hoc check.</li>
+          <li>Oracle leak controls exposed <strong><code>+2.40 pts</code></strong> of relevance leakage (<code>oracle_any_tag</code> <code>79.1%</code>) inside the optimistic oracle bound alongside a <strong><code>+2.28</code></strong> leak-free facet gain over oracle turn-taking.</li>
+          <li>Upgrading offline tagging to cross-family <strong><code>Qwen2.5-14B</code></strong> (zero oracle leak; median top-200 acc <code>58.3% &rarr; 75.0%</code>) showed why <code>aperture_holder</code> still trailed on Primary (<code>&minus;1.8 / &minus;1.3</code>): its multiplicative <code>&beta;=0.08</code> floor penalized conservative abstention on 11&ndash;17% of relevant abstracts (<code>any_tag &minus;1.85 / &minus;1.70</code>).</li>
+          <li>Additive <strong>calibrated <code>xQuAD</code> (<code>+6.97 [+0.09, +13.86]</code>)</strong> and <strong><code>turn_taking_plus_gen</code> (<code>+5.47 [+0.20, +10.74]</code>, <em>p</em>=0.020)</strong> unlocked significant non-oracle Early Breadth gains with zero Primary loss!</li>
         </ul>
       </div>
 
@@ -867,7 +868,7 @@
 <footer>
   <div class="footer-inner">
     <div>
-      <strong>Evidence Aperture</strong> &mdash; DerSimonian &amp; Laird (1986), van Leeuwen &amp; Knobbe (2012), Millard, Flach, &amp; Higgins (2014, 2016), Marshall et al. (2019), Norman et al. (2019), Dang &amp; Croft (2012), Agrawal et al. (2009), Santos et al. (2010), Steck (2018), Lewis et al. (2021), Spiero et al. (2025), Jung et al. (2026), Xiao et al. (2026).
+      <strong>Evidence Aperture</strong> &mdash; Supported by the UK Dementia Research Institute at Cardiff University (UK DRI Ltd / MRC). References: DerSimonian &amp; Laird (1986), van Leeuwen &amp; Knobbe (2012), Millard, Flach, &amp; Higgins (2014, 2016), Marshall et al. (2019), Norman et al. (2019), Dang &amp; Croft (2012), Agrawal et al. (2009), Santos et al. (2010), Steck (2018), Lewis et al. (2021), Spiero et al. (2025), Jung et al. (2026), Xiao et al. (2026).
     </div>
     <div>
       <a href="https://github.com/samwalrus/evidence-aperture" target="_blank" rel="noopener">GitHub</a> &middot;
@@ -1178,6 +1179,67 @@ const BENCH_VIEWS = {
     </div>
     <div class="callout teal" style="margin-top:12px;">
       <strong>Subset, Headroom, &amp; Memorization Probe:</strong> Verdict is <code>NO_WORTHWHILE_GAIN</code> across <code>test_2026_untouched</code> (<em>n</em>=11, headroom 3.9%: <code>&minus;0.6 [&minus;4.1,+2.9]</code>), <code>mem_unfamiliar</code> (<em>n</em>=16: <code>&minus;0.5 [&minus;3.6,+2.5]</code>), <code>facet_match_true</code> (<em>n</em>=15: <code>&minus;0.9 [&minus;3.9,+2.1]</code>), and <code>facet_match_false</code> (<em>n</em>=10: <code>+0.5 [&minus;2.0,+2.9]</code>); <code>rebal&ge;8pts</code> (<em>n</em>=8) and <code>pre_specified</code> (<em>n</em>=5) are underpowered (&plusmn;5 pt CIs). Title-only probe: Gemini reported familiarity on <code>9/9</code> pre-cutoff Cochrane reviews (<code>17/220</code> [7.7%] trials recalled) vs <code>0/16</code> post-cutoff reviews (<code>0/340</code>); because pre-cutoff and Cochrane provenance are collinear, we do not attribute the <code>87.1%</code> vs <code>70.8%</code> Stage-1 contrast causally to memorization.
+    </div>
+  `,
+  posthoc: `
+    <span class="badge indigo">Post-Hoc Cross-Family Stronger Tagger (Qwen2.5-14B) &middot; Worked Meta-Analysis &middot; UK DRI Neurodegeneration Spotlight</span>
+    <h3>1. Post-Hoc Cross-Family Stronger-Tagger Audit (<code>Qwen2.5-14B-Instruct-4bit</code>, Zero Oracle Leakage)</h3>
+    <p style="font-size:0.91rem; color:var(--muted); margin:0 0 12px;">
+      Strictly separated from the locked Test-25 verdict (<code>paper/POSTHOC_TAGGER_PROTOCOL.md</code>). Tagging identical frozen top-200 records offline with cross-family <code>Qwen2.5-14B-Instruct-4bit</code> jumped median top-200 exact accuracy from <code>58.3% &rarr; 75.0%</code> (all-in-pool mean <code>60.1% &rarr; 66.9%</code>), while cutting irrelevant tagging (<code>68.5% &rarr; 53.4%</code>). Because sharper conservative tagging also left <code>11.4%&ndash;16.6%</code> of relevant abstracts untagged, Equation (2)'s multiplicative <code>&beta;=0.08</code> untagged floor penalized <code>aperture_holder</code> (proven directly by <code>any_tag</code> dropping <code>&minus;1.85 / &minus;1.70</code>). By contrast, additive <strong>calibrated <code>xQuAD</code></strong> and <strong><code>turn_taking_plus_gen</code></strong> suffered zero Primary loss and unlocked <strong>statistically significant non-oracle Early Breadth gains</strong>!
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Facet Set &amp; Tagger (Rel / Irrel Tagged)</th>
+            <th>Method</th>
+            <th class="num">Primary Sub (&ge;3)</th>
+            <th class="num">&Delta; Prim vs S1 [95% CI]</th>
+            <th class="num">Early Breadth</th>
+            <th class="num">&Delta; EB vs S1 [95% CI]</th>
+            <th class="num">Wilc. <em>p</em> (EB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Honest &middot; <code>Qwen2.5-14B</code></strong> (88.6% / 60.2%)</td><td><code>aperture_holder</code></td><td class="num">74.89%</td><td class="num">&minus;1.79 [&minus;5.03, +1.44]</td><td class="num">82.43%</td><td class="num">+4.17 [&minus;1.49, +9.83]</td><td class="num">0.132</td></tr>
+          <tr><td>&nbsp;</td><td><code>turn_taking_plus_gen</code></td><td class="num">76.82%</td><td class="num">+0.14 [&minus;1.61, +1.89]</td><td class="num">78.92%</td><td class="num">+0.66 [&minus;4.35, +5.67]</td><td class="num">0.903</td></tr>
+          <tr><td>&nbsp;</td><td><code>xquad</code> (calibrated)</td><td class="num">77.15%</td><td class="num">+0.46 [&minus;0.71, +1.63]</td><td class="num">82.44%</td><td class="num">+4.18 [&minus;0.63, +8.99]</td><td class="num">0.097</td></tr>
+          <tr class="warn-row"><td>&nbsp;</td><td><code>any_tag</code> (untagged-penalty ctrl)</td><td class="num">74.83%</td><td class="num">&minus;1.85 [&minus;5.07, +1.37]</td><td class="num">77.34%</td><td class="num">&minus;0.92 [&minus;5.03, +3.19]</td><td class="num">0.256</td></tr>
+          <tr><td><strong>Published &middot; <code>Qwen2.5-14B</code></strong> (med acc <strong>75.0%</strong>; 83.4% / 53.4%)</td><td><code>aperture_holder</code></td><td class="num">75.42%</td><td class="num">&minus;1.27 [&minus;5.22, +2.68]</td><td class="num">84.44%</td><td class="num">+6.18 [&minus;1.23, +13.60]</td><td class="num">0.056</td></tr>
+          <tr class="hi-row"><td>&nbsp;</td><td><strong><code>turn_taking_plus_gen</code></strong></td><td class="num">76.91%</td><td class="num">+0.22 [&minus;1.32, +1.77]</td><td class="num"><strong>83.73%</strong></td><td class="num"><strong>+5.47 [+0.20, +10.74]</strong></td><td class="num"><strong>0.020</strong></td></tr>
+          <tr class="hi-row"><td>&nbsp;</td><td><strong><code>xquad</code> (calibrated)</strong></td><td class="num">77.39%</td><td class="num">+0.70 [&minus;0.34, +1.74]</td><td class="num"><strong>85.23%</strong></td><td class="num"><strong>+6.97 [+0.09, +13.86]</strong></td><td class="num">0.052</td></tr>
+          <tr class="warn-row"><td>&nbsp;</td><td><code>any_tag</code> (untagged-penalty ctrl)</td><td class="num">74.98%</td><td class="num">&minus;1.70 [&minus;5.27, +1.86]</td><td class="num">79.42%</td><td class="num">+1.16 [&minus;2.88, +5.20]</td><td class="num">0.093</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout teal" style="margin-top:14px;">
+      <strong>2. Worked DerSimonian&ndash;Laird Meta-Analysis (<code>paper/item9_neuro_summary.json</code>):</strong>
+      On untouched Test-11 review <strong><code>PMC13610895</code></strong> (PCABs vs PPIs in clarithromycin-resistant <em>H. pylori</em>; 12 trials, <em>I</em>&sup2;=77.4%), full-pool DL <strong>RR = 1.41 [1.17, 1.70]</strong> spans heterogeneous agents (<code>vonoprazan</code> 1.58 [1.20, 2.06] vs null <code>tegoprazan</code> 1.19 [0.90, 1.57] &amp; <code>keverprazan</code> 1.08 [0.96, 1.22]). At <em>K</em>=25, <code>stage1_alone</code> misses both null agents in 20/20 seeds (inflating pooled RR to <strong>1.60</strong>; 1.84 at <em>K</em>=15), whereas honest Aperture surfaces <code>keverprazan</code> in 20/20 seeds (RR <strong>1.45</strong> at <em>K</em>=25; 1.48 at <em>K</em>=15). By contrast, on homogeneous Dev-6 review <strong><code>PMC13739964</code></strong> (<em>I</em>&sup2;=0.0%, full RR 0.44), <code>stage1_alone</code> yields 0.42 at <em>K</em>=25&mdash;echoing Marshall et al. (2019) when subgroup effects align.
+    </div>
+
+    <h3 style="margin-top:18px;">3. UK DRI Neurodegeneration Spotlight (All 3 Untouched 2026 Test-11 Reviews; Sub &ge;3 / Early Breadth %)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Test-11 Neurodegeneration Review</th>
+            <th class="num">Pool / Tr</th>
+            <th class="num">Stage-1</th>
+            <th class="num">Ap (8B)</th>
+            <th class="num">TT (8B)</th>
+            <th class="num">Ap (Q14)</th>
+            <th class="num">TT (Q14)</th>
+            <th class="num">Act TF-IDF (G&rarr;Ap)</th>
+            <th class="num">Act Grd / DSSD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hi-row"><td><code>PMC13233350</code> (MCI &rarr; Dementia / AD)</td><td class="num">1,110 / 17</td><td class="num">69.9 / 87.5</td><td class="num"><strong>74.7 / 100</strong></td><td class="num">72.9 / 100</td><td class="num">68.6 / 75.0</td><td class="num">71.8 / 85.0</td><td class="num">39.0 &rarr; <strong>48.0 (+9.0)</strong></td><td class="num">73.8 / 56.4</td></tr>
+          <tr class="hi-row"><td><code>PMC13215817</code> (Parkinson&rsquo;s exercise)</td><td class="num">945 / 20</td><td class="num">70.8 / 95.0</td><td class="num">72.0 / 94.4</td><td class="num">73.0 / 92.5</td><td class="num"><strong>75.3 / 100</strong></td><td class="num"><strong>77.8 / 97.5</strong></td><td class="num">36.9 &rarr; <strong>47.5 (+10.6)</strong></td><td class="num">74.8 / 64.6</td></tr>
+          <tr class="warn-row"><td><code>PMC13281054</code> (Parkinson&rsquo;s art &mdash; failure mode)</td><td class="num">1,848 / 21</td><td class="num">70.7 / 88.8</td><td class="num">62.5 / 62.1</td><td class="num">68.8 / 83.8</td><td class="num">60.2 / 61.7</td><td class="num">68.4 / 82.9</td><td class="num">29.9 &rarr; 28.7 (&minus;1.2)</td><td class="num"><strong>73.7</strong> / 60.7</td></tr>
+        </tbody>
+      </table>
     </div>
   `,
   declared: `

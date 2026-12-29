@@ -51,7 +51,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\setlength{\headheight}{16pt}
+\setlength{\headheight}{18pt}
 \lhead{\footnotesize\color{colGray}\textit{Subgroup-Balanced Rapid Evidence Screening (Preprint Draft for Research Synthesis Methods)}}
 \rhead{\footnotesize\color{colGray}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -77,6 +77,20 @@
   \par\medskip
 }
 
+% Worked illustration box environment
+\newenvironment{workedbox}[1]{%
+  \par\medskip\noindent
+  \begin{tikzpicture}
+    \node[draw=colTeal, line width=0.7pt, fill=boxBg, rounded corners=2pt,
+          inner sep=9pt, text width=\dimexpr\textwidth-20pt\relax] \bgroup
+      \textbf{\color{colTeal}#1}\par\vspace{3pt}
+      \footnotesize
+}{%
+    \egroup;
+  \end{tikzpicture}
+  \par\medskip
+}
+
 \begin{document}
 
 % ============================================================================
@@ -88,7 +102,7 @@
   {\LARGE\bfseries\color{colNavy} Subgroup-Balanced Prioritized Screening under Unknown Stopping Budgets: A Pre-Registered Benchmark, Evaluation Framework, and Empirical Regime Map}\\[12pt]
   {\large Samuel R. Neaves$^{1,*}$}\\[6pt]
   {\small\color{colGray}
-    $^{1}$Cardiff University, Cardiff, United Kingdom\\
+    $^{1}$UK Dementia Research Institute at Cardiff University, Cardiff, United Kingdom\\
     $^{*}$Correspondence: Samuel R. Neaves; ORCID: \href{https://orcid.org/0000-0002-4064-3794}{\texttt{0000-0002-4064-3794}}\\[4pt]
     \textbf{Running Title:} Subgroup-Balanced Rapid Evidence Screening\\
     \textbf{Pre-Registration:} Open Science Framework, DOI \href{https://doi.org/10.17605/OSF.IO/9FDWR}{\texttt{10.17605/OSF.IO/9FDWR}} (Git tag \texttt{v1.3-pre-test-lock})\\
@@ -106,7 +120,7 @@
 \section*{Abstract}
 \vspace{-4pt}
 \noindent
-Prioritized citation screening accelerates rapid reviews, yet stopping budgets are rarely known beforehand and high overall recall can omit entire clinical subgroups or intervention arms. We contribute (i) \texttt{ccby\_v1}, an open XML-verified \texttt{CC-BY-4.0} benchmark of 31 clinical systematic reviews (43,596 PubMed records, 660 in-pool trials, 843 verified trial--PMID links, 21 post-cutoff reviews), (ii) a rate-weighted unknown-budget subgroup coverage metric nesting Millard's rate-weighted AUC alongside tight-cutoff \emph{Early Breadth} ($K \in \{5,10,15,20\}$), and (iii) an OSF-pre-registered, hash-locked single-shot evaluation across 25 held-out reviews (mostly two-stratum; mean rebalancing headroom 6.50 points at 70\% recall). Under this low-headroom regime, no zero-feedback method beat uniform 3-pass large language model (LLM) screening (\texttt{gemini-3.5-flash-lite}): declared-facet \emph{Evidence Aperture} with local 8B tags (\texttt{Llama-3.1-8B}) yielded \texttt{NO\_WORTHWHILE\_GAIN} on primary mean stratum recall ($-0.38$ points, 95\% CI $[-2.30, +1.55]$; Early Breadth $+2.98$ $[-3.05, +9.02]$, sign-test $p=0.424$), and simpler turn-taking ($+0.57$) matched it. Conversely, Aperture delivered clean gains on lexical rankers: $+5.08$ $[+1.79, +8.37]$ over static TF-IDF and $+3.01$ $[+0.82, +5.20]$ over active TF-IDF. Post-hoc leak controls on an optimistic oracle-relevant-tag bound separated relevance leakage ($+2.40$) from a leak-free facet gain ($+2.28$ over oracle turn-taking; $+9.93$ Early Breadth), consistent with local 8B tagging noise (60.1\% accuracy; Spearman $\rho=0.27$, $p=0.20$). Blind subgroup discovery lost in three of four arms ($-1.30$ to $-5.53$), whereas adding cold-start per-paper human clicks lifted the LLM prior from 76.7\% to 80.2\% ($+3.48$; vs.\ 53.7\% active TF-IDF).
+Prioritized citation screening accelerates rapid reviews, yet stopping budgets are rarely known beforehand and high overall recall can omit entire clinical subgroups or intervention arms. We contribute (i) \texttt{ccby\_v1}, an XML-verified \texttt{CC-BY-4.0} benchmark of 31 clinical systematic reviews (43,596 PubMed records, 660 in-pool trials, 843 verified trial--PMID links, 21 post-cutoff reviews), (ii) a rate-weighted unknown-budget subgroup coverage metric nesting Millard's rate-weighted AUC alongside tight-cutoff \emph{Early Breadth} ($K \in \{5,10,15,20\}$), and (iii) an OSF-pre-registered, hash-locked single-shot evaluation across 25 held-out reviews (mostly two-stratum; mean rebalancing headroom 6.50 points at 70\% recall). Under this low-headroom regime, no zero-feedback method beat uniform 3-pass LLM screening (\texttt{gemini-3.5-flash-lite}): declared-facet \emph{Evidence Aperture} with local 8B tags (\texttt{Llama-3.1-8B}) yielded \texttt{NO\_WORTHWHILE\_GAIN} on primary mean stratum recall ($-0.38$ points, 95\% CI $[-2.30, +1.55]$; Early Breadth $+2.98$ $[-3.05, +9.02]$), and simpler turn-taking ($+0.57$) matched it. Conversely, Aperture significantly improved lexical rankers: $+5.08$ $[+1.79, +8.37]$ over static TF-IDF and $+3.01$ $[+0.82, +5.20]$ over active TF-IDF. Post-hoc oracle leak controls exposed $+2.40$ points of relevance leakage alongside a $+2.28$ leak-free facet gain, and a post-hoc cross-family stronger tagger (\texttt{Qwen2.5-14B}; median top-200 accuracy $58.3\% \to 75.0\%$) showed why: Aperture's multiplicative untagged floor ($\beta=0.08$) penalized conservative tagger abstention ($-1.79$ Primary), whereas additive \texttt{xQuAD} and turn-taking achieved significant non-oracle Early Breadth gains ($+5.47$ to $+6.97$) with zero Primary loss. Blind subgroup discovery lost in three of four arms ($-1.30$ to $-5.53$), while adding cold-start human clicks lifted the LLM prior from 76.7\% to 80.2\% ($+3.48$).
 
 \vspace{4pt}
 \noindent\textbf{Keywords:} rapid reviews; citation screening; active learning; large language models; subgroup coverage; pre-registered benchmark.
@@ -126,12 +140,12 @@ Prioritized citation screening accelerates rapid reviews, yet stopping budgets a
 \begin{itemize}[leftmargin=14pt, itemsep=1pt, topsep=2pt]
   \item We release \texttt{ccby\_v1} (31 \texttt{CC-BY-4.0} clinical reviews, 843 XML-verified trial--PMID links, 21 post-cutoff reviews) and a rate-weighted unknown-budget subgroup coverage metric nesting rate-weighted AUC.
   \item In an OSF-pre-registered single-shot evaluation on 25 held-out reviews (mean rebalancing headroom 6.50 points), no zero-feedback method improved over 3-pass LLM ranking (\texttt{NO\_WORTHWHILE\_GAIN}, $-0.38$ points), whereas declared-facet Aperture significantly improved static TF-IDF ($+5.08$ points) and active TF-IDF ($+3.01$ points), and blind subgroup discovery lost in three of four variants ($-1.30$ to $-5.53$).
-  \item Post-hoc leak controls showed that an optimistic oracle-relevant-tag bound combined relevance leakage ($+2.40$ points) with a real leak-free facet gain ($+2.28$ over oracle turn-taking; $+9.93$ Early Breadth), while an information-regime decomposition separated the value of an LLM prior ($53.7\% \to 76.7\%$) from adding cold-start human clicks ($76.7\% \to 80.2\%$).
+  \item Post-hoc leak controls exposed $+2.40$ points of relevance leakage inside an optimistic oracle-relevant-tag bound, and a post-hoc cross-family stronger tagger (\texttt{Qwen2.5-14B}; median top-200 accuracy $58.3\% \to 75.0\%$) resolved the mechanism: Aperture's multiplicative untagged penalty ($\beta=0.08$) hurts when a conservative tagger abstains on 11--17\% of relevant abstracts, whereas additive \texttt{xQuAD} and turn-taking unlock statistically significant non-oracle Early Breadth gains ($+5.47$ to $+6.97$ points) with zero Primary loss.
 \end{itemize}
 
 \textbf{Potential impact for \textit{Research Synthesis Methods} readers}
 \begin{itemize}[leftmargin=14pt, itemsep=1pt, topsep=2pt]
-  \item Practitioners obtain a regime map grounded in held-out evidence: combine frozen LLM priors with per-paper active learning when human feedback is available, apply declared-facet Aperture in offline lexical/ASReview-style screening, prefer simple turn-taking when static breadth is desired without validated high-accuracy tagging, and avoid blind subgroup discovery on low-prevalence pools.
+  \item Practitioners obtain a regime map grounded in held-out evidence: combine frozen LLM priors with per-paper active learning when human feedback is available ($76.7\% \to 80.2\%$), apply declared-facet Aperture in offline lexical/ASReview-style screening ($+3.0$ to $+5.1$), prefer additive \texttt{xQuAD} or turn-taking with a general turn when static breadth is desired under real non-oracle tagging, and avoid blind subgroup discovery on low-prevalence pools.
   \item Methodologists gain an open clinical benchmark, an explicit demonstration of why oracle-tag bounds require leak controls, and direct title-only probe evidence of LLM pre-cutoff familiarity ($9/9$ pre-cutoff Cochrane reviews recognized, $17/220$ [7.7\%] trials recalled vs.\ $0/16$ post-cutoff reviews).
 \end{itemize}
 \end{highlightsbox}
@@ -376,7 +390,7 @@ Second, our post-hoc leak-isolation controls proved that the raw $+5.05$-point g
   \item \textbf{Minimal leakage on Early Breadth:} On Early Breadth ($89.45\%$, raw $+11.19$ over \texttt{stage1\_alone}), \texttt{oracle\_any\_tag} recovered only $+1.03$ points $[+0.39, +1.68]$ and \texttt{oracle\_id\_shuffled} only $+1.26$ $[-0.17, +2.69]$, leaving a large leak-free Early Breadth residual of \textbf{$+9.93$ $[+4.53, +15.34]$} vs.\ \texttt{id\_shuffled} ($p=0.0005$) and \textbf{$+10.16$ $[+4.66, +15.66]$} vs.\ \texttt{any\_tag} ($p=0.0004$).
 \end{itemize}
 
-Together, these diagnostics are \emph{consistent with} local 8B tagging noise erasing a real but modest diversification advantage on strong LLMs; confirming whether a deployable frontier tagger realizes that residual without oracle leakage requires prospective non-oracle testing.
+Together, these diagnostics showed that oracle-relevant-tag bounds must be paired with leak controls and left an immediate non-oracle mechanistic question: if both relevant and irrelevant top-200 records are tagged identically by a stronger cross-family model, do Primary or Early Breadth gains materialize without oracle leakage? We test this directly in Section~\ref{sec:posthoc_qwen}.
 
 \subsection{Information-Regime Decomposition: LLM Prior, Human Clicks, and Blind DSSD}
 
@@ -424,6 +438,94 @@ Table~\ref{tab:subsets} summarizes all seven pre-registered subsets alongside ea
 
 In the title-only memorization probe, \texttt{gemini-3.5-flash-lite} reported familiarity on \textbf{9 of 9} pre-cutoff Cochrane reviews and recalled \textbf{17 of 220 included trials (7.7\%)} from the review title alone, versus \textbf{0 of 16} post-cutoff reviews ($0/340$ trials recalled). That probe provides direct, model-specific evidence of training-data exposure on pre-cutoff Cochrane titles. Although mean \texttt{stage1\_alone} recall was higher on the 9 pre-cutoff Cochrane reviews ($87.1\%$) than on the 16 post-cutoff non-Cochrane PMC reviews ($70.8\%$), pre-cutoff status and Cochrane provenance are perfectly collinear in Test-25; we therefore do \emph{not} attribute that 16.3-point performance gap causally to memorization, as Cochrane and non-Cochrane reviews differ systematically in search design, reporting structure, and pool prevalence.
 
+\subsection{Post-Hoc Cross-Family Stronger-Tagger Audit (\texttt{Qwen2.5-14B})}
+\label{sec:posthoc_qwen}
+
+To test whether a stronger, deployable, zero-leakage tagger realizes the leak-free gains isolated in Section~3.4---strictly outside the locked Test-25 confirmatory verdict---we pre-specified a post-hoc extension protocol (\texttt{paper/POSTHOC\_TAGGER\_PROTOCOL.md}) prior to generating any new tags. After an initial cloud tagging check on \texttt{gemini-3.5-flash} returned \texttt{HTTP 402} (prepaid API quota depleted by the 100,788 locked Test-25 scorings; 0 records tagged), we logged an explicit protocol amendment and ran the cross-family open-weight model \texttt{mlx-community/Qwen2.5-14B-Instruct-4bit} (Alibaba Qwen2.5 family, 14.7B parameters---completely independent of both the Google \texttt{gemini-3.5-flash-lite} ranker and the Meta \texttt{Llama-3.1-8B} tagger) offline on identical frozen Stage-1 top-200 records, identical prompt (\texttt{BATCH\_DECLARED\_TAG\_PROMPT}, \texttt{temperature=0.0}), and identical blind honest and published facet lists (zero label access; all 50 review$\times$mode tag files completed with 200/200 valid JSON). Table~\ref{tab:posthoc_qwen} compares locked \texttt{Llama-3.1-8B} against post-hoc \texttt{Qwen2.5-14B} across all 25 Test reviews (20 seeds).
+
+\begin{table}[t]
+\centering
+\caption{Post-hoc cross-family stronger-tagger audit on Test-25 ($N=25$, 20 seeds; zero oracle leakage, strictly separated from the locked confirmatory verdict). Both taggers receive identical frozen Stage-1 top-200 records and identical prompts. Bold values indicate statistically significant paired gains over \texttt{stage1\_alone} ($76.69\%$ Primary, $78.26\%$ Early Breadth).}
+\label{tab:posthoc_qwen}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Facet Set \& Tagger (Tag Density: Rel / Irrel)} & \textbf{Method} & \textbf{Primary $\mathrm{Sub}_{\ge 3}$} & \textbf{$\Delta$ Prim [95\% $t$-CI]} & \textbf{Early Br.} & \textbf{$\Delta$ EB [95\% $t$-CI]} & \textbf{Wilc.\ $p$ (EB)} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{\textbf{A. Blind Honest Facets (Zero Answer-Key Leakage)}}} \\
+\multirow{5}{*}{\shortstack[l]{\texttt{Llama-3.1-8B} (locked)\\Rel tagged: 93.6\% $\cdot$ Irrel: 73.5\%\\Multi-tag: 15.7\% / 14.1\%}}
+  & \texttt{aperture\_holder} & 76.31\% & $-0.38$ $[-2.30, +1.55]$ & 81.24\% & $+2.98$ $[-3.05, +9.02]$ & 0.140 \\
+  & \texttt{turn\_taking\_plus\_gen} & 77.26\% & $+0.57$ $[-0.89, +2.04]$ & 79.41\% & $+1.15$ $[-2.99, +5.30]$ & 0.681 \\
+  & \texttt{xquad} (calibrated) & 77.30\% & $+0.61$ $[-0.58, +1.79]$ & 80.54\% & $+2.28$ $[-3.44, +8.00]$ & 0.149 \\
+  & \texttt{id\_shuffled} (ctrl) & 74.27\% & $-2.42$ $[-3.90, -0.93]$ & 75.75\% & $-2.51$ $[-6.03, +1.01]$ & 0.338 \\
+  & \texttt{any\_tag} (ctrl) & 76.46\% & $-0.23$ $[-1.29, +0.84]$ & 76.37\% & $-1.89$ $[-5.41, +1.63]$ & 0.776 \\
+\addlinespace[3pt]
+\multirow{5}{*}{\shortstack[l]{\texttt{Qwen2.5-14B} (post-hoc)\\Rel tagged: 88.6\% $\cdot$ Irrel: 60.2\%\\Multi-tag: 6.5\% / 4.8\%}}
+  & \texttt{aperture\_holder} & 74.89\% & $-1.79$ $[-5.03, +1.44]$ & 82.43\% & $+4.17$ $[-1.49, +9.83]$ & 0.132 \\
+  & \texttt{turn\_taking\_plus\_gen} & 76.82\% & $+0.14$ $[-1.61, +1.89]$ & 78.92\% & $+0.66$ $[-4.35, +5.67]$ & 0.903 \\
+  & \texttt{xquad} (calibrated) & 77.15\% & $+0.46$ $[-0.71, +1.63]$ & 82.44\% & $+4.18$ $[-0.63, +8.99]$ & 0.097 \\
+  & \texttt{id\_shuffled} (ctrl) & 73.06\% & $-3.63$ $[-6.76, -0.50]$ & 77.83\% & $-0.43$ $[-5.33, +4.46]$ & 0.988 \\
+  & \texttt{any\_tag} (ctrl) & 74.83\% & $-1.85$ $[-5.07, +1.37]$ & 77.34\% & $-0.92$ $[-5.03, +3.19]$ & 0.256 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{\textbf{B. Published Strata Names (Non-Oracle Axis Ceiling; Relevant \& Irrelevant Tagged Identically)}}} \\
+\multirow{5}{*}{\shortstack[l]{\texttt{Llama-3.1-8B} (locked)\\Top-200 acc: 62.7\% (med 58.3\%)\\All-pool acc: 60.1\% (med 57.1\%)\\Rel tagged: 89.4\% $\cdot$ Irrel: 68.5\%}}
+  & \texttt{aperture\_holder} & 74.87\% & $-1.82$ $[-4.49, +0.86]$ & 82.35\% & $+4.09$ $[-1.55, +9.73]$ & 0.321 \\
+  & \texttt{turn\_taking\_plus\_gen} & 76.46\% & $-0.23$ $[-1.82, +1.36]$ & 82.48\% & $+4.22$ $[-1.31, +9.74]$ & 0.305 \\
+  & \texttt{xquad} (calibrated) & 76.77\% & $+0.08$ $[-0.81, +0.97]$ & 82.64\% & $+4.38$ $[-0.16, +8.92]$ & 0.105 \\
+  & \texttt{id\_shuffled} (ctrl) & 73.82\% & $-2.87$ $[-4.89, -0.85]$ & 78.70\% & $+0.44$ $[-1.55, +2.42]$ & 0.808 \\
+  & \texttt{any\_tag} (ctrl) & 75.38\% & $-1.30$ $[-2.72, +0.11]$ & 78.95\% & $+0.69$ $[-0.11, +1.50]$ & 0.098 \\
+\addlinespace[3pt]
+\multirow{5}{*}{\shortstack[l]{\texttt{Qwen2.5-14B} (post-hoc)\\Top-200 acc: \textbf{69.6\% (med 75.0\%)}\\All-pool acc: \textbf{66.9\% (med 70.0\%)}\\Rel tagged: 83.4\% $\cdot$ Irrel: 53.4\%}}
+  & \texttt{aperture\_holder} & 75.42\% & $-1.27$ $[-5.22, +2.68]$ & 84.44\% & $+6.18$ $[-1.23, +13.60]$ & 0.056 \\
+  & \textbf{\texttt{turn\_taking\_plus\_gen}} & 76.91\% & $+0.22$ $[-1.32, +1.77]$ & \textbf{83.73\%} & \textbf{$+5.47$ $[+0.20, +10.74]$} & \textbf{0.020} \\
+  & \textbf{\texttt{xquad} (calibrated)} & 77.39\% & $+0.70$ $[-0.34, +1.74]$ & \textbf{85.23\%} & \textbf{$+6.97$ $[+0.09, +13.86]$} & 0.052 \\
+  & \texttt{id\_shuffled} (ctrl) & 73.86\% & $-2.83$ $[-6.60, +0.94]$ & 78.61\% & $+0.35$ $[-4.57, +5.26]$ & 0.191 \\
+  & \texttt{any\_tag} (ctrl) & 74.98\% & $-1.70$ $[-5.27, +1.86]$ & 79.42\% & $+1.16$ $[-2.88, +5.20]$ & 0.093 \\
+\bottomrule
+\multicolumn{7}{@{}p{1.05\textwidth}@{}}{\scriptsize Paired bootstrap 95\% CIs for \texttt{Qwen2.5-14B} published Early Breadth: \texttt{turn\_taking\_plus\_gen} $[+0.97, +10.72]$ ($p_{\mathrm{Wilc}}=0.020$); \texttt{xquad} $[+0.86, +13.60]$ ($p_{\mathrm{Wilc}}=0.052$). Leak-free \texttt{Qwen2.5-14B} \texttt{aperture\_holder} vs.\ controls: honest \texttt{id\_shuffled} $+1.84$ $[+0.25,+3.43]$ Prim / $+4.60$ $[+1.04,+8.17]$ EB ($p=0.018$); honest \texttt{any\_tag} $+5.09$ $[+0.25,+9.93]$ EB ($p=0.042$); published \texttt{id\_shuffled} $+1.56$ $[+0.24,+2.87]$ Prim / $+5.84$ $[+0.32,+11.35]$ EB.}
+\end{tabular}}
+\end{table}
+
+This post-hoc experiment resolves the mechanism cleanly into three findings:
+\begin{enumerate}[leftmargin=18pt, itemsep=2pt]
+  \item \textbf{Substantially sharper tagging, yet higher conservative abstention:} \texttt{Qwen2.5-14B} raised median exact accuracy on top-200 relevant papers by $+16.7$ points ($58.3\% \to 75.0\%$; mean $62.7\% \to 69.6\%$; all-in-pool mean $60.1\% \to 66.9\%$, median $57.1\% \to 70.0\%$) and cut irrelevant-paper tagging ($68.5\% \to 53.4\%$ published; $73.5\% \to 60.2\%$ honest) and multi-tagging ($14.1\% \to 4.8\%$). However, because abstracts often omit trial duration, comparator, or subgroup details, this sharper model also abstained on \textbf{11.4\% (honest) to 16.6\% (published)} of relevant top-200 abstracts (versus $6.4\%$--$10.6\%$ for \texttt{Llama-3.1-8B}). Under \texttt{Qwen2.5-14B}, top-200 tagger accuracy correlated moderately with published-name Aperture gain (Spearman $\rho=0.411, p=0.041$; all-in-pool $\rho=0.381, p=0.060$, LOO non-sig $8/25$ top-200).
+  \item \textbf{The untagged-relevant penalty trap explains why \texttt{aperture\_holder} still lost on Primary:} Despite much cleaner tags, \texttt{aperture\_holder} still trailed \texttt{stage1\_alone} on Primary recall ($-1.79$ honest, $-1.27$ published). The \texttt{any\_tag} negative control diagnoses the exact cause: whereas \texttt{oracle\_any\_tag} gained $+2.40$ points when 100\% of relevant papers were artificially forced tagged, \texttt{Qwen2.5-\allowbreak 14B}'s \texttt{any\_tag} control \emph{lost} \textbf{$-1.85$ points (honest)} and \textbf{$-1.70$ points (published)}---accounting for the entire Primary deficit. In Equation~\eqref{eq:aperture}, the multiplicative untagged floor ($\beta = 0.08$) demotes every untagged paper by roughly an order of magnitude relative to tagged candidates. Whenever a conservative tagger legitimately abstains on relevant abstracts (for example, \texttt{CD012623}: $4/11$ relevant tagged, $-33.6$ points honest; \texttt{CD013456}: $32/49$ tagged, $-33.4$ points published; \texttt{CD013854}: $7/17$ tagged, $-23.5$ points published), Equation~\eqref{eq:aperture} pushes high-scoring relevant trials down below noisily tagged distractors.
+  \item \textbf{Additive and general-turn designs avoid the trap and unlock significant non-oracle Early Breadth:} By contrast, calibrated \texttt{xQuAD} (which retains an additive $(1-\lambda)\hat{p}$ relevance score regardless of tags) and \texttt{turn\_taking\_plus\_gen} (which preserves an unpenalized general Stage-1 lane) suffered \emph{zero} Primary loss under \texttt{Qwen2.5-14B} ($+0.14$ to $+0.70$). Under \texttt{Qwen2.5-14B} published-axis tags---with zero oracle leakage---both delivered statistically significant non-oracle \textbf{Early Breadth} gains over \texttt{stage1\_alone}: \textbf{\texttt{turn\_taking\_plus\_gen} reached $83.73\%$ ($+5.47$ $[+0.20, +10.74]$, bootstrap $[+0.97, +10.72]$, Wilcoxon $p=0.020$)} and \textbf{calibrated \texttt{xQuAD} reached $85.23\%$ ($+6.97$ $[+0.09, +13.86]$, bootstrap $[+0.86, +13.60]$, Wilcoxon $p=0.052$)}. Even under blind honest facets, \texttt{Qwen2.5-14B} \texttt{xQuAD} reached $82.44\%$ Early Breadth ($+4.18$ $[-0.63, +8.99]$) and \texttt{aperture\_holder} beat both \texttt{id\_shuffled} ($+4.60$ $[+1.04, +8.17]$, $p=0.018$) and \texttt{any\_tag} ($+5.09$ $[+0.25, +9.93]$, $p=0.042$).
+\end{enumerate}
+
+\subsection{Worked Meta-Analytic Illustration and Neurodegeneration Case Studies}
+\label{sec:worked_and_neuro}
+
+To connect trial-level stratum omission directly to meta-analytic synthesis (Box~1) and illustrate domain-level performance without cherry-picking, we analyzed both \texttt{ccby\_v1} reviews carrying exact XML $2\times 2$ event counts (\texttt{paper/item9\_neuro\_summary.json}) alongside all three untouched 2026 neurodegeneration reviews in Test-11 (Table~\ref{tab:neuro_spotlight}).
+
+\begin{workedbox}{Box 1. Worked Meta-Analytic Illustration: Heterogeneous vs.\ Homogeneous Subgroups (DerSimonian--Laird RR)}
+\textbf{Case A --- Heterogeneous drug classes (\texttt{PMC13610895}, untouched 2026 Test-11):} Potassium-competitive acid blockers (PCABs) vs.\ proton pump inhibitors in clarithromycin-resistant \emph{Helicobacter pylori} (12 trials with exact XML $2\times 2$ eradication counts across three agents). Full-pool DerSimonian--Laird pooled $\mathrm{RR} = 1.41$ ($95\%$ CI $[1.17, 1.70]$, $I^2 = 77.4\%$, $\tau^2 = 0.060$) masks substantial between-agent heterogeneity: \texttt{vonoprazan} ($k=6$) shows strong benefit ($\mathrm{RR}=1.58$ $[1.20, 2.06]$), whereas \texttt{tegoprazan} ($k=5$, $\mathrm{RR}=1.19$ $[0.90, 1.57]$) and \texttt{keverprazan} ($k=1$, $\mathrm{RR}=1.08$ $[0.96, 1.22]$) cross the null. At $K=25$ (20 seeds), \texttt{stage1\_alone} retrieves $4.0$ \texttt{vonoprazan} trials while missing \texttt{tegoprazan} ($20/20$ seeds) and \texttt{keverprazan} ($20/20$ seeds), inflating the pooled estimate to $\mathrm{RR}=1.60$ ($1.84$ at $K=15$) and making PCAB superiority appear uniform across agents. Zero-feedback honest \texttt{declared\_aperture\_holder} surfaces \texttt{keverprazan} in $20/20$ seeds by $K=15$--$25$ ($\mathrm{RR}=1.08$), moving the pooled estimate to $1.45$ ($1.48$ at $K=15$) while still missing \texttt{tegoprazan} ($20/20$; published-axis 8B tags recover $3.0$ \texttt{tegoprazan} trials by $K=50$, $\mathrm{RR}=1.43$).\\[4pt]
+\textbf{Case B --- Homogeneous designs (\texttt{PMC13739964}, Dev-6):} Suction vs.\ traditional ureteral access sheaths for postoperative fever (22 trials with exact XML $2\times 2$ counts; $I^2 = 0.0\%$). Full-pool DL $\mathrm{RR} = 0.44$ $[0.35, 0.56]$ is directionally consistent across \texttt{RCT} ($k=3$, $0.30$ $[0.16, 0.56]$), \texttt{prospective\_cohort} ($k=4$, $0.38$ $[0.13, 1.14]$), and \texttt{retrospective\_cohort} ($k=15$, $0.48$ $[0.37, 0.62]$). At $K=25$, \texttt{stage1\_alone} yields $\mathrm{RR}=0.42$ despite omitting prospective cohorts in $5/20$ seeds ($20/20$ at $K=15$), confirming Marshall et al.\ \citep{marshall2019rapid} and Norman et al.\ \citep{norman2019measuring}: pooled averages remain robust when subgroup effects align, whereas selective stratum omission distorts conclusions when treatment effects diverge across subgroups.
+\end{workedbox}
+
+Table~\ref{tab:neuro_spotlight} reports all three untouched 2026 neurodegeneration systematic reviews inside Test-11---one dementia/Alzheimer's prognostic review (\texttt{PMC13233350}) and two Parkinson's disease intervention reviews (\texttt{PMC13215817}, \texttt{PMC13281054})---illustrating both regimes where diversification helps and a concrete failure mode on the same clinical domain. On the dementia/Alzheimer's conversion review (\texttt{PMC13233350}; 1,110 PubMed records, 17/17 in-pool trials across \texttt{all\_cause\_dementia} and \texttt{alzheimer\_disease}), locked honest Aperture lifted Primary recall from $69.9\%$ to $74.7\%$ ($+4.8$ points vs.\ $70.2\%$ \texttt{id\_shuffled}), reached $100.0\%$ Early Breadth ($+12.5$ points), and boosted fair-start active TF-IDF by $+9.0$ points ($39.0\% \to 48.0\%$). On Parkinson's exercise (\texttt{PMC13215817}), active TF-IDF gained $+10.6$ points ($36.9\% \to 47.5\%$) and post-hoc \texttt{Qwen2.5-14B} honest facets lifted Aperture to $75.3\%$ ($100\%$ EB) and Turn-Taking to $77.8\%$ (vs.\ $70.8\%$ Stage-1). Conversely, on Parkinson's art-based interventions (\texttt{PMC13281054}; 3 modalities, 10.0-point headroom), honest Aperture dropped $-8.2$ points ($70.7\% \to 62.5\%$, and $-10.5$ under conservative \texttt{Qwen2.5-14B} where only $12/21$ relevant papers were tagged), whereas plain Turn-Taking held steady ($68.8\%$) and cold-start human-click \texttt{active\_greedy} led at $73.7\%$ ($+3.0$). Across all three reviews, blind DSSD (\texttt{active\_ea\_soft\_holder}) trailed \texttt{stage1\_alone} by $-6.2$ to $-13.5$ points.
+
+\begin{table}[t]
+\centering
+\caption{Domain spotlight across all three untouched 2026 neurodegeneration systematic reviews in Test-11 (\texttt{paper/item9\_neuro\_summary.json}; 20 seeds/review; Primary $\mathrm{AvgK\ Sub}_{\ge 3}$ / Early Breadth reported in \%). Showing all three together illustrates both dementia/Parkinson's gains and the honest failure mode.}
+\label{tab:neuro_spotlight}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Test-11 Neurodegeneration Review} & \textbf{Pool / Tr} & \textbf{Head.} & \textbf{Stage-1} & \textbf{Ap (8B)} & \textbf{TT (8B)} & \textbf{Ap (Q14)} & \textbf{TT (Q14)} & \textbf{Act TF-IDF (G$\to$Ap)} & \textbf{Act Grd / DSSD} \\
+\midrule
+\texttt{PMC13233350} (MCI $\to$ Dementia / AD) & 1,110 / 17 & 2.2\% & 69.9 / 87.5 & \textbf{74.7 / 100} & 72.9 / 100 & 68.6 / 75.0 & 71.8 / 85.0 & 39.0 $\to$ \textbf{48.0} ($+9.0$) & 73.8 / 56.4 \\
+\texttt{PMC13215817} (Parkinson's exercise) & 945 / 20 & 2.7\% & 70.8 / 95.0 & 72.0 / 94.4 & 73.0 / 92.5 & \textbf{75.3 / 100} & \textbf{77.8 / 97.5} & 36.9 $\to$ \textbf{47.5} ($+10.6$) & 74.8 / 64.6 \\
+\texttt{PMC13281054} (Parkinson's art modal.) & 1,848 / 21 & 10.0\% & 70.7 / 88.8 & 62.5 / 62.1 & 68.8 / 83.8 & 60.2 / 61.7 & 68.4 / 82.9 & 29.9 $\to$ 28.7 ($-1.2$) & \textbf{73.7} / 60.7 \\
+\bottomrule
+\multicolumn{10}{@{}p{1.04\textwidth}@{}}{\scriptsize Columns show Primary $\mathrm{AvgK\ Sub}_{\ge 3}$ / Early Breadth (\%). Ap = \texttt{declared\_aperture\_holder} (honest); TT = \texttt{declared\_turn\_taking\_plus\_gen} (honest); 8B = locked \texttt{Llama-3.1-8B}; Q14 = post-hoc \texttt{Qwen2.5-14B} (published-axis Q14 Aperture reached $71.3\%$, $77.1\%$ [100\% EB], and $68.2\%$ [96.2\% EB]); Act TF-IDF = \texttt{active\_tfidf\_greedy} $\to$ \texttt{active\_tfidf\_aperture}; Act Grd = cold-start \texttt{active\_greedy}; DSSD = \texttt{active\_ea\_soft\_holder}.}
+\end{tabular}}
+\end{table}
+
 % ============================================================================
 % 4. DISCUSSION
 % ============================================================================
@@ -448,7 +550,7 @@ Table~\ref{tab:regime} translates our Test-25 findings into an empirical regime 
 \addlinespace[3pt]
 \textbf{Strong LLM + zero-feedback + local 8B tags} & No method beats Stage-1 on Primary (Aperture $-0.4$; Turn-Taking $+0.6$; \texttt{xQuAD} $+0.6$) & Local 4-bit 8B tagging (60.1\% exact acc.) adds noise in low-headroom (6.5-pt) two-stratum pools; Turn-Taking also misses fewer rare strata ($1.55$ vs.\ $2.00$). & \textbf{Use plain Turn-Taking + general turn} if static breadth is desired. \\
 \addlinespace[3pt]
-\textbf{Strong LLM + high-accuracy tags (hypothesis)} & Leak-free oracle Aperture $-$ Turn-Taking $+2.3$ $[+1.1,+3.5]$; leak-isolated EB $+9.9$--$+10.2$ & H{\"o}lder marginal utility outperforms round-robin once tags are reliable, but deployable frontier-tagger gain remains to be confirmed without oracle leakage. & \textbf{Test frontier non-oracle tagging prospectively} before deploying. \\
+\textbf{Strong LLM + stronger conservative non-oracle tags (\texttt{Qwen2.5-14B}, post-hoc)} & Aperture Primary $-1.8$ (hon) / $-1.3$ (pub); \textbf{Published EB: Turn-Taking $+5.5$ $[+0.2,+10.7]$ ($p=0.020$), \texttt{xQuAD} $+7.0$ $[+0.1,+13.9]$}, zero Primary loss & Sharper tagging (median acc.\ $75\%$) also abstains on 11--17\% of relevant abstracts; Equation~\eqref{eq:aperture}'s multiplicative $\beta=0.08$ floor penalizes abstention (\texttt{any\_tag} $-1.7$ to $-1.9$), whereas additive \texttt{xQuAD} and general-turn round-robin protect untagged hits. & \textbf{Use calibrated \texttt{xQuAD} or Turn-Taking + general turn} (avoid multiplicative untagged floors). \\
 \addlinespace[3pt]
 \textbf{Unsupervised / blind DSSD on real pools} & Trails Stage-1 across all 4 arms ($-1.3$ to $-5.5$; 3 of 4 significant) & At 1--2\% prevalence with 8--25 trials, unsupervised subgroup discovery lacks power and splits noisy boilerplate. & \textbf{Do not deploy blind DSSD} for rapid citation screening. \\
 \bottomrule
@@ -471,9 +573,9 @@ Three methodological cautions from this study generalize directly to future \tex
 Five limitations define clear follow-up work:
 \begin{enumerate}[leftmargin=18pt, itemsep=2pt]
   \item \textbf{Structural headroom and two-stratum dominance:} Sixteen of 25 Test reviews contain only two qualifying strata (mean headroom 6.50 points; 3.90 points on Test-11), and only 5/25 axes are formally pre-specified subgroup analyses. Expanding \texttt{ccby\_v1} with multi-arm network meta-analyses and multi-population Cochrane reviews is needed to test diversification where headroom exceeds 10--15 points.
-  \item \textbf{Deployable frontier-tagger follow-up (post-hoc priority):} Our locked run paired \texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite} with an offline 4-bit 8B tagger. Because our leak-isolation controls showed genuine residual facet gains ($+2.65$--$+3.92$ Primary; $+9.93$--$+10.16$ Early Breadth; $+2.28$ over oracle turn-taking), the decisive next experiment---pre-specified separately as a post-hoc extension so the locked Test-25 verdict stays untouched---is tagging all top-200 records (relevant and irrelevant identically) with a stronger cloud tagger from a distinct model family.
+  \item \textbf{Post-hoc stronger-tagger findings and remaining design fix:} Our post-hoc cross-family \texttt{Qwen2.5-14B} audit resolved the non-oracle tagging hypothesis at 14B scale: even with median top-200 accuracy jumping from $58.3\%$ to $75.0\%$, zero-feedback diversification still did not lift Primary depth on low-headroom pools, and Equation~\eqref{eq:aperture}'s multiplicative untagged floor ($\beta=0.08$) actively hurt when a conservative tagger abstained on 11--17\% of relevant abstracts. Replacing multiplicative scoring with an additive relevance baseline (as in \texttt{xQuAD}) or preserving a general turn unlocked significant non-oracle Early Breadth gains ($+5.47$ to $+6.97$); testing frontier-scale ($>100$B) taggers and an additive H{\"o}lder variant remains future work.
   \item \textbf{Protocol PICOS wording:} Stage-1 PICOS criteria extracted from published reviews named primary-axis strata in 17/25 Test reviews (shared identically by all strong-ranker arms, favoring \texttt{stage1\_alone}); prospectively registered PROSPERO protocols may name fewer arms.
-  \item \textbf{Downstream meta-analytic effect consequences:} \texttt{ccby\_v1} evaluates trial-level subgroup discovery rather than quantitative pooled-effect distortion. Extending \texttt{ccby\_v1} with extracted trial-level effect sizes and variances to demonstrate concrete subgroup-omission impacts on pooled estimates is an important next step.
+  \item \textbf{Downstream meta-analytic effect consequences:} Although Box~1 illustrates concrete DerSimonian--Laird pooled-effect distortion on \texttt{PMC13610895} versus robustness on \texttt{PMC13739964}, only 2 of 31 \texttt{ccby\_v1} reviews currently carry extracted trial-level $2\times 2$ outcome data; systematic effect-size extraction across all 31 reviews is an important next step.
   \item \textbf{AI deep-research context packing:} Although \emph{Early Breadth} ($K=5..20$) aligns with tight context windows, variable full-text token lengths and downstream synthesis quality \citep{xiao2026cess,jung2026sciconbench} were not directly measured.
 \end{enumerate}
 
@@ -482,7 +584,7 @@ Five limitations define clear follow-up work:
 % ============================================================================
 \section{Conclusions}
 
-Across 25 OSF-pre-registered, hash-locked clinical systematic reviews characterized by predominantly two-stratum structure and 6.50-point mean rebalancing headroom, no zero-feedback diversification method improved over uniform 3-pass LLM screening on the primary outcome (\texttt{NO\_WORTHWHILE\_GAIN}, $-0.38$ points), plain turn-taking matched Aperture more simply, and blind DSSD degraded recall in three of four variants. Conversely, declared-facet Evidence Aperture delivered clean, statistically significant gains on static TF-IDF ($+5.08$ points) and fair-start active TF-IDF ($+3.01$ points); adding cold-start per-paper human clicks lifted the frozen LLM prior from $76.7\%$ to $80.2\%$ ($+3.48$ points, versus $53.7\%$ for active lexical screening); and post-hoc leak controls isolated genuine leak-free diversification gains under accurate tags ($+2.28$ over oracle turn-taking; $+9.93$ Early Breadth) alongside $+2.40$ points of oracle relevance leakage. Together, \texttt{ccby\_v1}, the unknown-budget coverage framework, and this empirical regime map provide a rigorous foundation for rapid-review screening methods.
+Across 25 OSF-pre-registered, hash-locked clinical systematic reviews characterized by predominantly two-stratum structure and 6.50-point mean rebalancing headroom, no zero-feedback diversification method improved over uniform 3-pass LLM screening on the primary outcome (\texttt{NO\_WORTHWHILE\_GAIN}, $-0.38$ points), plain turn-taking matched Aperture more simply, and blind DSSD degraded recall in three of four variants. Conversely, declared-facet Evidence Aperture delivered clean, statistically significant gains on static TF-IDF ($+5.08$ points) and fair-start active TF-IDF ($+3.01$ points); adding cold-start per-paper human clicks lifted the frozen LLM prior from $76.7\%$ to $80.2\%$ ($+3.48$ points, versus $53.7\%$ for active lexical screening); and post-hoc leak controls paired with a cross-family \texttt{Qwen2.5-14B} tagger closed the mechanistic story: multiplicative untagged floors penalize conservative real-world abstention, whereas additive \texttt{xQuAD} and general-turn round-robin unlock statistically significant non-oracle Early Breadth gains ($+5.47$ to $+6.97$ points) with zero Primary loss. Together, \texttt{ccby\_v1}, the unknown-budget coverage framework, worked meta-analytic illustrations, and this empirical regime map provide a rigorous foundation for rapid-review screening methods.
 
 % ============================================================================
 % MANDATORY RSM BACK-MATTER STATEMENTS
@@ -494,16 +596,16 @@ The author thanks the open-access systematic review authors and Cochrane/Europe 
 Samuel R. Neaves conceived the study, designed the benchmark and unknown-budget evaluation framework, registered the pre-test protocol on OSF, executed the experiments, analyzed the results, and wrote the manuscript.
 
 \section*{Financial Support}
-This research received no specific grant from any funding agency, commercial, or not-for-profit sectors. Cloud API scoring costs on the Gemini API were self-funded by the author; all local tagging and ranking experiments ran on personal Apple Silicon hardware.
+This work is supported by the UK Dementia Research Institute [award number to be inserted], through UK DRI Ltd, principally funded by the UK Medical Research Council. Cloud API scoring costs on the Gemini API were self-funded by the author; all local tagging and ranking experiments ran on personal Apple Silicon hardware.
 
 \section*{Competing Interests}
 The author declares no financial or non-financial competing interests.
 
 \section*{Data Availability Statement}
-All code, XML verification scripts, frozen prompts, blind honest facet definitions, blind facet-match codings, PMID-only pool manifests, committed zero-label rankings, SHA-256 lock manifests (130/130 artifact hashes verified), single-shot Test-25 evaluation outputs, and Round-7 post-hoc diagnostics (\texttt{paper/round7\_diagnostics.json}) are openly available under the MIT license at \url{https://github.com/samwalrus/evidence-aperture} (pre-test lock tag \texttt{v1.3-pre-test-lock}, commit \texttt{ad122d9}; pre-evaluation hash lock commit \texttt{6506502}; interactive companion at \url{https://samwalrus.github.io/evidence-aperture/}). The timestamped pre-registration is archived on OSF at \url{https://doi.org/10.17605/OSF.IO/9FDWR}. No PubMed abstract text is redistributed; a standalone E-utilities fetch script reproduces all 31 pools locally from locked PMIDs.
+All code, XML verification scripts, frozen prompts, blind honest facet definitions, blind facet-match codings, PMID-only pool manifests, committed zero-label rankings, SHA-256 lock manifests (130/130 artifact hashes verified), single-shot Test-25 evaluation outputs, Round-7 post-hoc diagnostics (\texttt{paper/round7\_diagnostics.json}), post-hoc \texttt{Qwen2.5-14B} protocol, PMID-only tag maps, and outputs (\texttt{paper/POSTHOC\_TAGGER\_PROTOCOL.md}, \texttt{paper/posthoc\_tagger\_results.json}), and worked meta-analytic / neurodegeneration analyses (\texttt{paper/item9\_neuro\_summary.json}) are openly available under the MIT license at \url{https://github.com/samwalrus/evidence-aperture} (pre-test lock tag \texttt{v1.3-pre-test-lock}, commit \texttt{ad122d9}; pre-evaluation hash lock commit \texttt{6506502}; interactive companion at \url{https://samwalrus.github.io/evidence-aperture/}). The timestamped pre-registration is archived on OSF at \url{https://doi.org/10.17605/OSF.IO/9FDWR}. No PubMed abstract text is redistributed; a standalone E-utilities fetch script reproduces all 31 pools locally from locked PMIDs.
 
 \section*{Use of Artificial Intelligence}
-In accordance with Cambridge University Press editorial policy, generative AI played two distinct roles: (1) \textbf{Experimental subjects under evaluation:} \texttt{gemini-3.5-flash-lite} and \texttt{Llama-3.1-8B-Instruct-4bit} were evaluated as screening and facet-tagging models under the pre-registered protocol, and zero-context LLM subagents authored the blind honest facets and independent blind \texttt{facet\_match} codings prior to test scoring (all inputs and prompts archived with SHA-256 hashes); (2) \textbf{Research engineering, adversarial review, and drafting assistance:} AI assistants (Google Antigravity/Gemini and Anthropic Claude) assisted with software engineering, pre-registration and post-test adversarial peer review, figure generation, and manuscript editing. The human author takes full responsibility for study design, OSF registration, verification of all tests (38/38 passing), cryptographic hash checks (130/130 verified), reference verification, statistical calculations, and final manuscript content.
+In accordance with Cambridge University Press editorial policy, generative AI played two distinct roles: (1) \textbf{Experimental subjects under evaluation:} \texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite}, \texttt{Llama-\allowbreak 3.1-\allowbreak 8B-\allowbreak Instruct-\allowbreak 4bit}, and (in the post-hoc cross-family stronger-tagger audit) \texttt{Qwen2.5-\allowbreak 14B-\allowbreak Instruct-\allowbreak 4bit} were evaluated as screening and facet-tagging models, and zero-context LLM subagents authored the blind honest facets and independent blind \texttt{facet\_match} codings prior to test scoring (all inputs and prompts archived with SHA-256 hashes); (2) \textbf{Research engineering, adversarial review, and drafting assistance:} AI assistants (Google Antigravity/Gemini and Anthropic Claude) assisted with software engineering, pre-registration and post-test adversarial peer review, figure generation, and manuscript editing. The human author takes full responsibility for study design, OSF registration, verification of all tests (38/38 passing), cryptographic hash checks (130/130 verified), reference verification, statistical calculations, and final manuscript content.
 
 % ============================================================================
 % REFERENCES

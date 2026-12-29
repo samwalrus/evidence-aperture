@@ -1,0 +1,995 @@
+{
+  "item9_meta_analysis": {
+    "PMC13610895": {
+      "title": "Efficacy of Potassium-Competitive Acid Blockers Versus Proton Pump Inhibitors in Eradication Regimens for Clarithromycin-Resistant Helicobacter pylori: A Systematic Review and Meta-Analysis",
+      "eval_split": "test_2026_untouched",
+      "axis": "pcab_agent",
+      "n_trials_with_outcome": 12,
+      "n_trials_in_pool": 20,
+      "full_pooled_dl": {
+        "k": 12,
+        "log_rr": 0.3444,
+        "se": 0.0954,
+        "rr": 1.41,
+        "ci": [
+          1.17,
+          1.7
+        ],
+        "tau2": 0.06,
+        "i2": 77.4
+      },
+      "full_strata_dl": {
+        "keverprazan": {
+          "k": 1,
+          "log_rr": 0.0806,
+          "se": 0.0612,
+          "rr": 1.08,
+          "ci": [
+            0.96,
+            1.22
+          ],
+          "tau2": 0.0,
+          "i2": 0.0
+        },
+        "tegoprazan": {
+          "k": 5,
+          "log_rr": 0.1753,
+          "se": 0.1418,
+          "rr": 1.19,
+          "ci": [
+            0.9,
+            1.57
+          ],
+          "tau2": 0.024,
+          "i2": 16.4
+        },
+        "vonoprazan": {
+          "k": 6,
+          "log_rr": 0.4545,
+          "se": 0.1376,
+          "rr": 1.58,
+          "ci": [
+            1.2,
+            2.06
+          ],
+          "tau2": 0.084,
+          "i2": 78.1
+        }
+      },
+      "cutoffs": {
+        "K=15": {
+          "stage1_alone": {
+            "pooled_rr_mean": 1.84,
+            "pooled_rr_geom": 1.83,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 3.2,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.84
+              }
+            }
+          },
+          "declared_aperture_holder": {
+            "pooled_rr_mean": 1.48,
+            "pooled_rr_geom": 1.48,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 2.11
+              }
+            }
+          },
+          "declared_turn_taking_plus_gen": {
+            "pooled_rr_mean": 1.96,
+            "pooled_rr_geom": 1.96,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 2.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.96
+              }
+            }
+          },
+          "declared_xquad": {
+            "pooled_rr_mean": 1.89,
+            "pooled_rr_geom": 1.86,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 0.3,
+                "zero_hit_seeds": 13,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 2.11
+              }
+            }
+          },
+          "declared_aperture_published_llm_tagged": {
+            "pooled_rr_mean": 1.48,
+            "pooled_rr_geom": 1.48,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 2.11
+              }
+            }
+          }
+        },
+        "K=25": {
+          "stage1_alone": {
+            "pooled_rr_mean": 1.6,
+            "pooled_rr_geom": 1.6,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 4.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.6
+              }
+            }
+          },
+          "declared_aperture_holder": {
+            "pooled_rr_mean": 1.45,
+            "pooled_rr_geom": 1.45,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 4.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.6
+              }
+            }
+          },
+          "declared_turn_taking_plus_gen": {
+            "pooled_rr_mean": 1.52,
+            "pooled_rr_geom": 1.51,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 3.5,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.74
+              }
+            }
+          },
+          "declared_xquad": {
+            "pooled_rr_mean": 1.55,
+            "pooled_rr_geom": 1.54,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 0.3,
+                "zero_hit_seeds": 13,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 4.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.6
+              }
+            }
+          },
+          "declared_aperture_published_llm_tagged": {
+            "pooled_rr_mean": 1.45,
+            "pooled_rr_geom": 1.45,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 4.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.6
+              }
+            }
+          }
+        },
+        "K=50": {
+          "stage1_alone": {
+            "pooled_rr_mean": 1.41,
+            "pooled_rr_geom": 1.41,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 4.5,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.54
+              }
+            }
+          },
+          "declared_aperture_holder": {
+            "pooled_rr_mean": 1.45,
+            "pooled_rr_geom": 1.45,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 4.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.6
+              }
+            }
+          },
+          "declared_turn_taking_plus_gen": {
+            "pooled_rr_mean": 1.41,
+            "pooled_rr_geom": 1.41,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 4.5,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.54
+              }
+            }
+          },
+          "declared_xquad": {
+            "pooled_rr_mean": 1.41,
+            "pooled_rr_geom": 1.41,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "vonoprazan": {
+                "k_mean": 4.5,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.53
+              }
+            }
+          },
+          "declared_aperture_published_llm_tagged": {
+            "pooled_rr_mean": 1.43,
+            "pooled_rr_geom": 1.43,
+            "strata": {
+              "keverprazan": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.08
+              },
+              "tegoprazan": {
+                "k_mean": 3.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.32
+              },
+              "vonoprazan": {
+                "k_mean": 4.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 1.6
+              }
+            }
+          }
+        }
+      }
+    },
+    "PMC13739964": {
+      "title": "Suction versus traditional ureteral access sheaths in retrograde intrarenal surgery: an updated systematic review and meta-analysis of stone-free rates and complications",
+      "eval_split": "dev_6_probed",
+      "axis": "study_design",
+      "n_trials_with_outcome": 22,
+      "n_trials_in_pool": 27,
+      "full_pooled_dl": {
+        "k": 22,
+        "log_rr": -0.8116,
+        "se": 0.1192,
+        "rr": 0.44,
+        "ci": [
+          0.35,
+          0.56
+        ],
+        "tau2": 0.0,
+        "i2": 0.0
+      },
+      "full_strata_dl": {
+        "RCT": {
+          "k": 3,
+          "log_rr": -1.2067,
+          "se": 0.3169,
+          "rr": 0.3,
+          "ci": [
+            0.16,
+            0.56
+          ],
+          "tau2": 0.0,
+          "i2": 0.0
+        },
+        "prospective_cohort": {
+          "k": 4,
+          "log_rr": -0.97,
+          "se": 0.5613,
+          "rr": 0.38,
+          "ci": [
+            0.13,
+            1.14
+          ],
+          "tau2": 0.0,
+          "i2": 0.0
+        },
+        "retrospective_cohort": {
+          "k": 15,
+          "log_rr": -0.734,
+          "se": 0.1322,
+          "rr": 0.48,
+          "ci": [
+            0.37,
+            0.62
+          ],
+          "tau2": 0.0,
+          "i2": 0.0
+        }
+      },
+      "cutoffs": {
+        "K=15": {
+          "stage1_alone": {
+            "pooled_rr_mean": 0.42,
+            "pooled_rr_geom": 0.42,
+            "strata": {
+              "RCT": {
+                "k_mean": 1.2,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.24
+              },
+              "prospective_cohort": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "retrospective_cohort": {
+                "k_mean": 3.6,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.46
+              }
+            }
+          },
+          "declared_aperture_holder": {
+            "pooled_rr_mean": 0.4,
+            "pooled_rr_geom": 0.4,
+            "strata": {
+              "RCT": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.22
+              },
+              "prospective_cohort": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "retrospective_cohort": {
+                "k_mean": 4.5,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.41
+              }
+            }
+          },
+          "declared_turn_taking_plus_gen": {
+            "pooled_rr_mean": 0.4,
+            "pooled_rr_geom": 0.39,
+            "strata": {
+              "RCT": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.22
+              },
+              "prospective_cohort": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "retrospective_cohort": {
+                "k_mean": 4.6,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.41
+              }
+            }
+          },
+          "declared_xquad": {
+            "pooled_rr_mean": 0.39,
+            "pooled_rr_geom": 0.39,
+            "strata": {
+              "RCT": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.22
+              },
+              "prospective_cohort": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "retrospective_cohort": {
+                "k_mean": 4.8,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.41
+              }
+            }
+          },
+          "declared_aperture_published_llm_tagged": {
+            "pooled_rr_mean": 0.43,
+            "pooled_rr_geom": 0.43,
+            "strata": {
+              "RCT": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.22
+              },
+              "prospective_cohort": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "retrospective_cohort": {
+                "k_mean": 3.5,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.46
+              }
+            }
+          }
+        },
+        "K=25": {
+          "stage1_alone": {
+            "pooled_rr_mean": 0.42,
+            "pooled_rr_geom": 0.42,
+            "strata": {
+              "RCT": {
+                "k_mean": 2.4,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.3
+              },
+              "prospective_cohort": {
+                "k_mean": 0.8,
+                "zero_hit_seeds": 5,
+                "rr_mean_when_found": 3.0
+              },
+              "retrospective_cohort": {
+                "k_mean": 6.2,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.45
+              }
+            }
+          },
+          "declared_aperture_holder": {
+            "pooled_rr_mean": 0.39,
+            "pooled_rr_geom": 0.38,
+            "strata": {
+              "RCT": {
+                "k_mean": 1.1,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.23
+              },
+              "prospective_cohort": {
+                "k_mean": 1.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.26
+              },
+              "retrospective_cohort": {
+                "k_mean": 6.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.4
+              }
+            }
+          },
+          "declared_turn_taking_plus_gen": {
+            "pooled_rr_mean": 0.38,
+            "pooled_rr_geom": 0.38,
+            "strata": {
+              "RCT": {
+                "k_mean": 1.7,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.28
+              },
+              "prospective_cohort": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "retrospective_cohort": {
+                "k_mean": 5.8,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.4
+              }
+            }
+          },
+          "declared_xquad": {
+            "pooled_rr_mean": 0.38,
+            "pooled_rr_geom": 0.38,
+            "strata": {
+              "RCT": {
+                "k_mean": 2.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.3
+              },
+              "prospective_cohort": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "retrospective_cohort": {
+                "k_mean": 6.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.4
+              }
+            }
+          },
+          "declared_aperture_published_llm_tagged": {
+            "pooled_rr_mean": 0.38,
+            "pooled_rr_geom": 0.38,
+            "strata": {
+              "RCT": {
+                "k_mean": 1.8,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.28
+              },
+              "prospective_cohort": {
+                "k_mean": 0.0,
+                "zero_hit_seeds": 20,
+                "rr_mean_when_found": null
+              },
+              "retrospective_cohort": {
+                "k_mean": 5.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.41
+              }
+            }
+          }
+        },
+        "K=50": {
+          "stage1_alone": {
+            "pooled_rr_mean": 0.45,
+            "pooled_rr_geom": 0.45,
+            "strata": {
+              "RCT": {
+                "k_mean": 3.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.3
+              },
+              "prospective_cohort": {
+                "k_mean": 2.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.66
+              },
+              "retrospective_cohort": {
+                "k_mean": 13.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.48
+              }
+            }
+          },
+          "declared_aperture_holder": {
+            "pooled_rr_mean": 0.44,
+            "pooled_rr_geom": 0.44,
+            "strata": {
+              "RCT": {
+                "k_mean": 3.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.3
+              },
+              "prospective_cohort": {
+                "k_mean": 2.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.66
+              },
+              "retrospective_cohort": {
+                "k_mean": 10.2,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.48
+              }
+            }
+          },
+          "declared_turn_taking_plus_gen": {
+            "pooled_rr_mean": 0.45,
+            "pooled_rr_geom": 0.45,
+            "strata": {
+              "RCT": {
+                "k_mean": 3.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.3
+              },
+              "prospective_cohort": {
+                "k_mean": 2.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.66
+              },
+              "retrospective_cohort": {
+                "k_mean": 11.1,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.48
+              }
+            }
+          },
+          "declared_xquad": {
+            "pooled_rr_mean": 0.45,
+            "pooled_rr_geom": 0.45,
+            "strata": {
+              "RCT": {
+                "k_mean": 3.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.3
+              },
+              "prospective_cohort": {
+                "k_mean": 2.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.66
+              },
+              "retrospective_cohort": {
+                "k_mean": 13.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.48
+              }
+            }
+          },
+          "declared_aperture_published_llm_tagged": {
+            "pooled_rr_mean": 0.45,
+            "pooled_rr_geom": 0.45,
+            "strata": {
+              "RCT": {
+                "k_mean": 3.0,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.3
+              },
+              "prospective_cohort": {
+                "k_mean": 2.8,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.46
+              },
+              "retrospective_cohort": {
+                "k_mean": 11.9,
+                "zero_hit_seeds": 0,
+                "rr_mean_when_found": 0.49
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ukdri_neurodegeneration_test11": {
+    "PMC13233350": {
+      "title": "Depression as a prognostic factor for conversion from mild cognitive impairment to all-cause dementia and Alzheimer's disease: a systematic review and meta-analysis of longitudinal studies",
+      "eval_split": "test_2026_untouched",
+      "pool_size": 1110,
+      "trials_in_pool": 17,
+      "axis": "progression_outcome",
+      "strata_counts": {
+        "all_cause_dementia": 9,
+        "alzheimer_disease": 8
+      },
+      "facet_match": false,
+      "headroom_70_pct": 2.2,
+      "llama8b_pub_acc_pct": 58.8,
+      "methods": {
+        "stage1_alone": {
+          "sub": 69.9,
+          "tr": 68.6,
+          "eb": 87.5
+        },
+        "declared_aperture_holder": {
+          "sub": 74.7,
+          "tr": 73.7,
+          "eb": 100.0
+        },
+        "declared_turn_taking_plus_gen": {
+          "sub": 72.9,
+          "tr": 71.9,
+          "eb": 100.0
+        },
+        "declared_xquad": {
+          "sub": 73.6,
+          "tr": 72.5,
+          "eb": 100.0
+        },
+        "declared_aperture_id_shuffled": {
+          "sub": 70.2,
+          "tr": 69.1,
+          "eb": 85.0
+        },
+        "declared_aperture_published_llm_tagged": {
+          "sub": 75.5,
+          "tr": 74.5,
+          "eb": 75.0
+        },
+        "tfidf_alone": {
+          "sub": 46.5,
+          "tr": 45.1,
+          "eb": 75.0
+        },
+        "tfidf_lex_aperture_holder": {
+          "sub": 50.2,
+          "tr": 49.0,
+          "eb": 75.0
+        },
+        "active_tfidf_greedy": {
+          "sub": 39.0,
+          "tr": 38.4,
+          "eb": 32.5
+        },
+        "active_tfidf_aperture": {
+          "sub": 48.0,
+          "tr": 46.9,
+          "eb": 39.4
+        },
+        "active_greedy": {
+          "sub": 73.8,
+          "tr": 72.5,
+          "eb": 87.5
+        },
+        "active_ea_soft_holder": {
+          "sub": 56.4,
+          "tr": 55.1,
+          "eb": 53.8
+        }
+      }
+    },
+    "PMC13215817": {
+      "title": "Exercise as a potent antidepressant intervention in Parkinson's disease: a systematic review and meta-analysis of randomised controlled trials",
+      "eval_split": "test_2026_untouched",
+      "pool_size": 945,
+      "trials_in_pool": 20,
+      "axis": "intervention_duration",
+      "strata_counts": {
+        "long_gt_8wk": 11,
+        "short_le_8wk": 9
+      },
+      "facet_match": false,
+      "headroom_70_pct": 2.7,
+      "llama8b_pub_acc_pct": 50.0,
+      "methods": {
+        "stage1_alone": {
+          "sub": 70.8,
+          "tr": 70.0,
+          "eb": 95.0
+        },
+        "declared_aperture_holder": {
+          "sub": 72.0,
+          "tr": 71.0,
+          "eb": 94.4
+        },
+        "declared_turn_taking_plus_gen": {
+          "sub": 73.0,
+          "tr": 72.2,
+          "eb": 92.5
+        },
+        "declared_xquad": {
+          "sub": 74.4,
+          "tr": 73.3,
+          "eb": 94.4
+        },
+        "declared_aperture_id_shuffled": {
+          "sub": 71.5,
+          "tr": 71.0,
+          "eb": 93.1
+        },
+        "declared_aperture_published_llm_tagged": {
+          "sub": 66.7,
+          "tr": 65.1,
+          "eb": 90.6
+        },
+        "tfidf_alone": {
+          "sub": 0.0,
+          "tr": 0.0,
+          "eb": 0.0
+        },
+        "tfidf_lex_aperture_holder": {
+          "sub": 4.5,
+          "tr": 5.0,
+          "eb": 0.0
+        },
+        "active_tfidf_greedy": {
+          "sub": 36.9,
+          "tr": 36.8,
+          "eb": 45.6
+        },
+        "active_tfidf_aperture": {
+          "sub": 47.5,
+          "tr": 46.9,
+          "eb": 58.8
+        },
+        "active_greedy": {
+          "sub": 74.8,
+          "tr": 74.0,
+          "eb": 95.0
+        },
+        "active_ea_soft_holder": {
+          "sub": 64.6,
+          "tr": 63.5,
+          "eb": 92.5
+        }
+      }
+    },
+    "PMC13281054": {
+      "title": "Art-based interventions and non-motor outcomes in Parkinson's disease: a systematic review and meta-analysis",
+      "eval_split": "test_2026_untouched",
+      "pool_size": 1848,
+      "trials_in_pool": 21,
+      "axis": "art_modality",
+      "strata_counts": {
+        "dance": 10,
+        "mind_body_mbi": 7,
+        "music_or_theater": 4
+      },
+      "facet_match": true,
+      "headroom_70_pct": 10.0,
+      "llama8b_pub_acc_pct": 81.0,
+      "methods": {
+        "stage1_alone": {
+          "sub": 70.7,
+          "tr": 67.7,
+          "eb": 88.8
+        },
+        "declared_aperture_holder": {
+          "sub": 62.5,
+          "tr": 58.5,
+          "eb": 62.1
+        },
+        "declared_turn_taking_plus_gen": {
+          "sub": 68.8,
+          "tr": 65.4,
+          "eb": 83.8
+        },
+        "declared_xquad": {
+          "sub": 68.2,
+          "tr": 64.8,
+          "eb": 79.6
+        },
+        "declared_aperture_id_shuffled": {
+          "sub": 65.3,
+          "tr": 62.6,
+          "eb": 64.2
+        },
+        "declared_aperture_published_llm_tagged": {
+          "sub": 67.0,
+          "tr": 63.6,
+          "eb": 96.2
+        },
+        "tfidf_alone": {
+          "sub": 0.0,
+          "tr": 0.0,
+          "eb": 0.0
+        },
+        "tfidf_lex_aperture_holder": {
+          "sub": 2.2,
+          "tr": 3.2,
+          "eb": 0.0
+        },
+        "active_tfidf_greedy": {
+          "sub": 29.9,
+          "tr": 31.6,
+          "eb": 32.1
+        },
+        "active_tfidf_aperture": {
+          "sub": 28.7,
+          "tr": 32.0,
+          "eb": 30.8
+        },
+        "active_greedy": {
+          "sub": 73.7,
+          "tr": 70.7,
+          "eb": 87.1
+        },
+        "active_ea_soft_holder": {
+          "sub": 60.7,
+          "tr": 54.4,
+          "eb": 64.2
+        }
+      }
+    }
+  }
+}
