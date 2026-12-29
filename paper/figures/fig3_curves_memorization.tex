@@ -2,28 +2,26 @@
 \begin{tikzpicture}
 \begin{axis}[
   name=ax3A,
-  width=0.52\textwidth,
-  height=6.4cm,
+  width=0.50\textwidth,
+  height=6.5cm,
   xmin=2, xmax=102,
   ymin=10, ymax=103,
   xtick={5,15,25,50,75,100},
   ytick={20,40,60,80,100},
   tick label style={font=\fontsize{7}{8}\selectfont},
-  xlabel={\fontsize{7.5}{8.5}\selectfont Screening Cutoff $K$ (records read)},
-  ylabel={\fontsize{7.5}{8.5}\selectfont Test-25 Mean Score (\%)},
-  title={\fontsize{8.2}{9.2}\selectfont\bfseries (A) Unknown-Budget Curves (Breadth vs. Depth)},
-  title style={yshift=-2pt},
+  xlabel={\fontsize{7.4}{8.4}\selectfont Screening Cutoff $K$ (records read)},
+  ylabel={\fontsize{7.4}{8.4}\selectfont Test-25 Mean Score (\%)},
+  title={\fontsize{8.0}{9.0}\selectfont\bfseries (A) Unknown-Budget Curves (Breadth vs.\ Depth)},
+  title style={yshift=-1pt},
   axis lines*=left,
   grid=major,
   grid style={black!10, line width=0.4pt},
-  legend style={at={(0.98,0.04)}, anchor=south east, font=\fontsize{6.3}{7.2}\selectfont, draw=black!20, fill=white, fill opacity=0.92, inner sep=2pt},
+  legend style={at={(0.98,0.04)}, anchor=south east, font=\fontsize{6.2}{7.1}\selectfont, draw=black!20, fill=white, fill opacity=0.92, inner sep=2pt},
 ]
-  % Shaded Early Breadth window K=5..20
   \fill[colBlue!7] (axis cs:5,10) rectangle (axis cs:20,103);
   \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont\bfseries, text=colBlue!80!black] at (axis cs:12.5,101.5) {Early};
-  % Group annotations in clean open space
-  \node[anchor=west, font=\fontsize{6.1}{7}\selectfont\itshape, text=black!75, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt] at (axis cs:22,85.0) {Top bundle: $\ge 1$ trial per stratum};
-  \node[anchor=west, font=\fontsize{6.1}{7}\selectfont\itshape, text=black!75, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:42,57) {Bottom bundle: Mean stratum recall ($\ge 3$)};
+  \node[anchor=west, font=\fontsize{6.0}{6.8}\selectfont\itshape, text=black!75, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt] at (axis cs:22,85.0) {Top bundle: $\ge 1$ trial per stratum};
+  \node[anchor=west, font=\fontsize{6.0}{6.8}\selectfont\itshape, text=black!75, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:42,57) {Bottom bundle: Mean stratum recall ($\ge 3$)};
     \addplot[color=colGray, solid, line width=1.2pt] coordinates {(5,59.59) (10,77.67) (15,85.39) (20,90.40) (25,92.42) (40,96.63) (50,97.99) (75,99.00) (100,99.00)};
   \addlegendentry{Stage-1 alone}
   \addplot[color=colBlue, solid, line width=1.35pt] coordinates {(5,64.45) (10,78.65) (15,88.70) (20,93.18) (25,94.00) (40,97.53) (50,98.00) (75,99.00) (100,99.00)};
@@ -45,45 +43,40 @@
   name=ax3B,
   at={(ax3A.south east)},
   anchor=south west,
-  xshift=1.15cm,
-  width=0.42\textwidth,
-  height=6.4cm,
-  xmin=0.45, xmax=4.35,
-  ymin=10, ymax=112,
-  xtick={1.4, 3.4},
-  xticklabels={{\shortstack{Pre-cutoff Cochrane\\($n=9$, 9/9 familiar)}},{\shortstack{Post-cutoff PMC\\($n=16$, 0/16 familiar)}}},
-  xticklabel style={font=\fontsize{6.8}{7.6}\selectfont, align=center},
+  xshift=1.08cm,
+  width=0.45\textwidth,
+  height=6.5cm,
+  xmin=0.45, xmax=4.55,
+  ymin=8, ymax=112,
+  xtick={1, 2, 3, 4},
+  xticklabels={{\shortstack{Active TF-IDF\\Greedy\\(clicks)}},{\shortstack{Active TF-IDF\\Aperture\\(clicks)}},{\shortstack{Stage-1 LLM\\Alone\\(zero-FB)}},{\shortstack{LLM + Active\\LR Hybrid\\(both)}}},
+  xticklabel style={font=\fontsize{6.2}{7.0}\selectfont, align=center},
   ytick={20,40,60,80,100},
   yticklabel style={font=\fontsize{7}{8}\selectfont},
-  ylabel={\fontsize{7.5}{8.5}\selectfont Per-Review Primary $\mathrm{AvgK\ Sub}_{\ge 3}$ (\%)},
-  title={\fontsize{8.2}{9.2}\selectfont\bfseries (B) Memorization Gap \& Hybrid Gain},
-  title style={yshift=-2pt},
+  ylabel={\fontsize{7.4}{8.4}\selectfont Per-Review Primary $\mathrm{AvgK\ Sub}_{\ge 3}$ (\%)},
+  title={\fontsize{8.0}{9.0}\selectfont\bfseries (B) Information-Regime Decomposition ($N=25$)},
+  title style={yshift=-1pt},
   axis lines*=left,
   ymajorgrids=true,
   grid style={black!10, line width=0.4pt},
-  legend style={at={(0.03,0.04)}, anchor=south west, font=\fontsize{6.5}{7.4}\selectfont, draw=black!20, fill=white, fill opacity=0.92, inner sep=2pt},
 ]
-  \draw[black!18, densely dotted, line width=0.7pt] (axis cs:2.4,10) -- (axis cs:2.4,112);
+  \draw[black!18, densely dotted, line width=0.7pt] (axis cs:2.5,8) -- (axis cs:2.5,112);
 
-  \addplot[only marks, mark=*, mark size=2.1pt, color=colGray!85!black, fill=colGray!75] coordinates {(0.840,75.01) (0.880,75.42) (0.920,82.78) (0.960,85.76) (1.000,86.20) (1.040,90.28) (1.080,91.75) (1.120,97.50) (1.160,99.00)};
-  \addlegendentry{Stage-1 alone (3-pass)}
-  \addplot[only marks, mark=triangle*, mark size=2.4pt, color=colPurple, fill=colPurple!85] coordinates {(1.640,73.17) (1.680,85.76) (1.720,86.04) (1.760,87.26) (1.800,91.38) (1.840,91.78) (1.880,94.44) (1.920,100.00) (1.960,100.00)};
-  \addlegendentry{Hybrid LLM + Active LR}
+  \addplot[only marks, mark=*, mark size=1.9pt, color=colAmber!90!black, fill=colAmber!70] coordinates {(0.800,12.46) (0.817,20.21) (0.833,25.15) (0.850,27.56) (0.867,29.84) (0.883,29.94) (0.900,36.85) (0.917,38.97) (0.933,39.12) (0.950,46.69) (0.967,47.91) (0.983,55.03) (1.000,55.19) (1.017,59.33) (1.033,62.33) (1.050,64.06) (1.067,70.17) (1.083,71.10) (1.100,71.20) (1.117,71.94) (1.133,74.71) (1.150,78.79) (1.167,78.88) (1.183,81.81) (1.200,93.79)};
+  \addplot[only marks, mark=*, mark size=1.9pt, color=colBlue, fill=colBlue!75] coordinates {(1.800,13.08) (1.817,25.07) (1.833,28.68) (1.850,29.06) (1.867,29.54) (1.883,30.27) (1.900,41.90) (1.917,47.20) (1.933,47.48) (1.950,47.98) (1.967,51.07) (1.983,56.10) (2.000,57.08) (2.017,60.80) (2.033,66.55) (2.050,67.59) (2.067,71.16) (2.083,72.90) (2.100,73.92) (2.117,78.19) (2.133,78.27) (2.150,78.78) (2.167,82.00) (2.183,83.75) (2.200,99.83)};
+  \addplot[only marks, mark=*, mark size=1.9pt, color=colGray!90!black, fill=colGray!75] coordinates {(2.800,14.74) (2.817,59.01) (2.833,59.05) (2.850,64.44) (2.867,64.58) (2.883,69.91) (2.900,70.70) (2.917,70.84) (2.933,71.33) (2.950,72.32) (2.967,72.38) (2.983,75.01) (3.000,75.42) (3.017,79.17) (3.033,80.95) (3.050,82.78) (3.067,84.07) (3.083,85.76) (3.100,86.20) (3.117,90.28) (3.133,91.75) (3.150,97.50) (3.167,99.00) (3.183,100.00) (3.200,100.00)};
+  \addplot[only marks, mark=triangle*, mark size=2.2pt, color=colPurple, fill=colPurple!80] coordinates {(3.800,22.04) (3.817,61.11) (3.833,64.48) (3.850,66.87) (3.867,68.52) (3.883,73.17) (3.900,73.71) (3.917,73.84) (3.933,74.81) (3.950,75.00) (3.967,75.00) (3.983,83.33) (4.000,83.38) (4.017,85.76) (4.033,85.91) (4.050,86.04) (4.067,86.27) (4.083,87.26) (4.100,91.38) (4.117,91.78) (4.133,94.44) (4.150,100.00) (4.167,100.00) (4.183,100.00) (4.200,100.00)};
 
-  \addplot[only marks, mark=*, mark size=2.1pt, color=colGray!85!black, fill=colGray!75, forget plot] coordinates {(2.840,14.74) (2.861,59.01) (2.883,59.05) (2.904,64.44) (2.925,64.58) (2.947,69.91) (2.968,70.70) (2.989,70.84) (3.011,71.33) (3.032,72.32) (3.053,72.38) (3.075,79.17) (3.096,80.95) (3.117,84.07) (3.139,100.00) (3.160,100.00)};
-  \addplot[only marks, mark=triangle*, mark size=2.4pt, color=colPurple, fill=colPurple!85, forget plot] coordinates {(3.640,22.04) (3.661,61.11) (3.683,64.48) (3.704,66.87) (3.725,68.52) (3.747,73.71) (3.768,73.84) (3.789,74.81) (3.811,75.00) (3.832,75.00) (3.853,83.33) (3.875,83.38) (3.896,85.91) (3.917,86.27) (3.939,100.00) (3.960,100.00)};
+  \draw[colAmber!95!black, line width=1.6pt] (axis cs:0.72,53.72) -- (axis cs:1.28,53.72);
+  \node[anchor=south, font=\fontsize{6.3}{7}\selectfont\bfseries, text=colAmber!90!black, fill=white, inner sep=1pt] at (axis cs:1.0,103.5) {53.7\%};
 
-  % Mean horizontal ticks + clean top summary labels (zero dot overlap)
-  \draw[colGray!90!black, line width=1.6pt] (axis cs:0.76,87.08) -- (axis cs:1.24,87.08);
-  \node[anchor=south, font=\fontsize{6.3}{7}\selectfont\bfseries, text=colGray!90!black, fill=white, inner sep=1pt] at (axis cs:1.0,103.5) {87.1\%};
+  \draw[colBlue, line width=1.6pt] (axis cs:1.72,56.73) -- (axis cs:2.28,56.73);
+  \node[anchor=south, font=\fontsize{6.3}{7}\selectfont\bfseries, text=colBlue, fill=white, inner sep=1pt] at (axis cs:2.0,103.5) {56.7\%};
 
-  \draw[colPurple, line width=1.6pt] (axis cs:1.56,89.98) -- (axis cs:2.04,89.98);
-  \node[anchor=south, font=\fontsize{6.3}{7}\selectfont\bfseries, text=colPurple, fill=white, inner sep=1pt] at (axis cs:1.8,103.5) {90.0\%};
+  \draw[colGray!90!black, line width=1.6pt] (axis cs:2.72,76.69) -- (axis cs:3.28,76.69);
+  \node[anchor=south, font=\fontsize{6.3}{7}\selectfont\bfseries, text=colGray!90!black, fill=white, inner sep=1pt] at (axis cs:3.0,103.5) {76.7\%};
 
-  \draw[colGray!90!black, line width=1.6pt] (axis cs:2.76,70.84) -- (axis cs:3.24,70.84);
-  \node[anchor=south, font=\fontsize{6.3}{7}\selectfont\bfseries, text=colGray!90!black, fill=white, inner sep=1pt] at (axis cs:3.0,103.5) {70.8\%};
-
-  \draw[colPurple, line width=1.6pt] (axis cs:3.56,74.64) -- (axis cs:4.04,74.64);
-  \node[anchor=south, font=\fontsize{6.3}{7}\selectfont\bfseries, text=colPurple, fill=white, inner sep=1pt] at (axis cs:3.8,103.5) {74.6\%};
+  \draw[colPurple, line width=1.6pt] (axis cs:3.72,80.16) -- (axis cs:4.28,80.16);
+  \node[anchor=south, font=\fontsize{6.3}{7}\selectfont\bfseries, text=colPurple, fill=white, inner sep=1pt] at (axis cs:4.0,103.5) {80.2\%};
 \end{axis}
 \end{tikzpicture}
