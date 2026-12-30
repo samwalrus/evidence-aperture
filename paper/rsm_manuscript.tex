@@ -13,8 +13,6 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
 \usepackage[super,comma,sort&compress]{natbib}
 \usepackage{caption}
 \usepackage{setspace}
@@ -98,12 +96,13 @@
 % ============================================================================
 \thispagestyle{plain}
 \begin{center}
-  {\footnotesize\color{colTeal}\textbf{PREPRINT --- 29 DECEMBER 2026}}\\[8pt]
+  {\footnotesize\color{colTeal}\textbf{PREPRINT --- 30 DECEMBER 2026}}\\[8pt]
   {\LARGE\bfseries\color{colNavy} Evidence Aperture: Which Clinical Subgroups Are Missed When Prioritized Screening Stops Early? A Pre-Registered Evaluation Across 25 Systematic Reviews}\\[12pt]
   {\large Samuel R. Neaves$^{1,*}$ and Caleb Webber$^{1}$}\\[6pt]
   {\small\color{colGray}
     $^{1}$UK Dementia Research Institute at Cardiff University, Cardiff, United Kingdom\\
-    $^{*}$Correspondence: Samuel R. Neaves ([correspondence email to be inserted]); ORCID: \href{https://orcid.org/0000-0002-4064-3794}{\texttt{0000-0002-4064-3794}} (S.R.N.), \href{https://orcid.org/0000-0001-8063-7674}{\texttt{0000-0001-8063-7674}} (C.W.)\\[4pt]
+    $^{*}$Correspondence: Samuel R. Neaves (\href{mailto:neavess@cardiff.ac.uk}{\texttt{neavess@cardiff.ac.uk}}); Co-author: Caleb Webber (\href{mailto:webberc4@cardiff.ac.uk}{\texttt{webberc4@cardiff.ac.uk}})\\
+    ORCID: \href{https://orcid.org/0000-0002-4064-3794}{\texttt{0000-0002-4064-3794}} (S.R.N.), \href{https://orcid.org/0000-0001-8063-7674}{\texttt{0000-0001-8063-7674}} (C.W.)\\[4pt]
     \textbf{Running Title:} Subgroup-Balanced Rapid Evidence Screening\\
     \textbf{Pre-Registration:} Open Science Framework, DOI \href{https://doi.org/10.17605/OSF.IO/9FDWR}{\texttt{10.17605/OSF.IO/9FDWR}} (registered 28 Dec 2026, 13:48:55 UTC; Git tag \texttt{v1.3-pre-test-lock})\\
     \textbf{Code, Benchmark, \& Corrections Log:} \url{https://github.com/samwalrus/evidence-aperture}
@@ -143,7 +142,7 @@ When prioritized citation screening stops under tight, uncertain budgets, rankin
   \item Post-hoc controls quantified an any-tag gain ($+2.40$) inside optimistic oracle-tag bounds, and cross-family \texttt{Qwen2.5-14B} tagging showed Early Breadth increases with published strata names only ($+5.47$ turn-taking, $+6.97$ \texttt{xQuAD}; no clear Primary change; none surviving Benjamini--Hochberg FDR), while an additive-relevance H{\"o}lder ablation removed Aperture's Primary drop under conservative tagger abstention.
 \end{itemize}
 
-\textbf{Potential impact for evidence synthesis readers}
+\textbf{Potential impact for Research Synthesis Methods readers}
 \begin{itemize}[leftmargin=14pt, itemsep=1pt, topsep=2pt]
   \item Practitioners obtain a held-out empirical regime map: pair frozen LLM priors with active human screening when feedback is available, expand queries rather than relying on bare title TF-IDF in offline lexical workflows, prefer additive \texttt{xQuAD} or turn-taking with a general turn when static breadth is desired under conservative tagging, and avoid blind subgroup discovery on low-prevalence pools.
   \item Methodologists gain an open clinical benchmark, an explicit demonstration of why oracle-tag bounds require permuted and any-tag controls, and transparent reporting of match-mode limits, multiple testing, and metadata-assisted LLM recognition probes.
@@ -270,9 +269,11 @@ Eight registered arms necessarily consume reference labels and are therefore com
   \item \textbf{Optimistic oracle-relevant-tag bounds and post-hoc controls:} \texttt{declared\_aperture\_correct\_tags\_bound} and \texttt{declared\_turn\_taking\_correct\_tags\_bound} replace tags with ground-truth strata \emph{only on relevant papers} while retaining noisy 8B tags on irrelevant papers. Because ground-truth strata exist only for in-pool studies, this construction introduces \emph{partial relevance leakage}: in the Stage-1 top-200, 100.0\% of relevant papers receive one clean tag (0.0\% multi-tagged) versus 69.6\% of irrelevant papers tagged in the saved top-200 set (6.3\% multi-tagged, diluted by row normalization). We therefore label this family the \textbf{oracle-relevant-tag bound (optimistic)} and add two explicitly \emph{post-hoc} zero-API controls: \texttt{oracle\_bound\_id\_shuffled} (permutes whole column vectors across oracle-tagged papers within 5-point score bands, preserving the exact set of tagged papers and band-level tag-count distribution---not individual per-paper tag counts---while destroying stratum identity) and \texttt{oracle\_bound\_any\_tag} (collapses all oracle tags to one binary ``has any tag'' facet). Even when comparing \texttt{oracle\_aperture} against \texttt{oracle\_turn\_taking} under shared oracle tags, the two algorithms can still exploit tag-presence signal differently; we therefore report $+2.28$ strictly as their \emph{contrast under shared oracle information} rather than claiming complete leak cancellation.
 \end{itemize}
 
-\subsection{Pre-Registration, Cryptographic Hash Lock, Power, and Inference}
+\subsection{Pre-Registration, Cryptographic Hash Lock, Reproducibility, and Inference}
 
-Before scoring any Test review, the unified runner (\texttt{experiments/run\_locked\_protocol.py}) was rehearsed on Dev-6, all code and artifacts were frozen at Git tag \texttt{v1.3-pre-test-lock} (commit \texttt{ad122d9}, \textbf{28 December 2026, 13:25:39 UTC}), and \texttt{PROTOCOL\_LOCK.md} was publicly timestamped on OSF (\textbf{13:48:55 UTC}; DOI \href{https://doi.org/10.17605/OSF.IO/9FDWR}{\texttt{10.17605/OSF.IO/9FDWR}}\citep{neaves2026osf}). Four physically separated stages then executed with zero post-lock code changes: (1) \texttt{score} (3 uniform passes + 25 metadata-assisted recognition probes); (2) \texttt{tag} (offline local 8B tagging reading zero labels); (3) \texttt{rank} (generating all 19 zero-label static rankings across 20 fixed seeds 42--61, committed at \texttt{6506502} at \textbf{20:31:35 UTC} with \texttt{test25\_lock\_manifest.json} storing \textbf{130 artifact SHA-256 hashes}---5 core files plus 25 each of pools, scores, honest tags, published tags, and clinical tables---and 5 prompt hashes); and (4) single-shot \texttt{evaluate} (committed at \texttt{0d21882} at \textbf{22:52:13 UTC}), which programmatically re-hashed 104 of those files before joining labels once (pool lists and the provenance file are hashed at \texttt{rank} and not re-hashed at \texttt{evaluate}; independent checks verify 130/130 hashes match committed files). Empty-diff Git verification commands and all descriptive/post-hoc clarifications are recorded in a dated log (\texttt{CORRECTIONS\_AND\_POSTHOC\_LOG.md}).
+Study design, contamination probing, computational reproducibility, and disclosure follow \emph{Research Synthesis Methods} guidance for evaluations of generative AI in systematic reviews.\citep{farotimi2026genai} Before scoring any Test review, the unified runner (\texttt{experiments/run\_locked\_protocol.py}) was rehearsed on Dev-6, all code and artifacts were frozen at Git tag \texttt{v1.3-pre-test-lock} (commit \texttt{ad122d9}, \textbf{28 December 2026, 13:25:39 UTC}), and \texttt{PROTOCOL\_LOCK.md} was publicly timestamped on OSF (\textbf{13:48:55 UTC}; DOI \href{https://doi.org/10.17605/OSF.IO/9FDWR}{\texttt{10.17605/OSF.IO/9FDWR}}\citep{neaves2026osf}). Four physically separated stages then executed with zero post-lock code changes: (1) \texttt{score} (3 uniform passes + 25 metadata-assisted recognition probes); (2) \texttt{tag} (offline local 8B tagging reading zero labels); (3) \texttt{rank} (generating all 19 zero-label static rankings across 20 fixed seeds 42--61, committed at \texttt{6506502} at \textbf{20:31:35 UTC} with \texttt{test25\_lock\_manifest.json} storing \textbf{130 artifact SHA-256 hashes}---5 core files plus 25 each of pools, scores, honest tags, published tags, and clinical tables---and 5 prompt hashes); and (4) single-shot \texttt{evaluate} (committed at \texttt{0d21882} at \textbf{22:52:13 UTC}), which programmatically re-hashed 104 of those files before joining labels once (pool lists and the provenance file are hashed at \texttt{rank} and not re-hashed at \texttt{evaluate}; independent checks verify 130/130 hashes match committed files). Empty-diff Git verification commands and all descriptive/post-hoc clarifications are recorded in a dated log (\texttt{CORRECTIONS\_AND\_POSTHOC\_LOG.md}).
+
+\textbf{Seeds and computational environment.} Every stochastic step uses explicit fixed seeds (\texttt{np.random.default\_rng}): Stage-1 batch shuffling (\texttt{shuffle\_seed = 2000 + pass\_idx} for passes 0--2), static and active ranking tie-breaks and 5-point score-band shuffles (seeds \texttt{42--61}), fair active-TF-IDF starter draws (\texttt{7000 + seed}), and 10,000-resample paired bootstraps (\texttt{seed = 2026}). Cloud Stage-1 scoring ran via the Gemini Developer API (\texttt{gemini-3.5-flash-lite}, \texttt{temperature=0.0}, batch size 50, accessed 28 December 2026); all offline tagging, dense encoding, and ranking ran on an Apple M3 Max workstation (36~GB unified memory, macOS 15.0 arm64) under Python 3.12.9 (\texttt{numpy 2.5.5}, \texttt{scipy 1.18.1}, \texttt{scikit-learn 1.7.2}, \texttt{pysubgroup 2.0.0}, \texttt{mlx 0.33.0}, \texttt{mlx-lm 0.32.2}, \texttt{torch 2.16.0}, \texttt{transformers 5.27.1}; complete seed and environment specification in Supplementary Appendix~A3).
 
 Inference treats the \textbf{review} ($N=25$) as the independent unit, averaging over 20 seeds within review and computing paired two-sided 95\% $t$-confidence intervals ($\mathrm{df}=24$). Three pre-registered decision rules governed confirmatory conclusions:
 \begin{enumerate}[leftmargin=18pt, itemsep=2pt]
@@ -363,7 +364,7 @@ Table~\ref{tab:test25_short} summarizes the registered primary contrasts and key
 
 \begin{figure}[t]
   \centering
-  \input{figures/fig1_forest_2x2.tex}
+  \includegraphics[width=\textwidth]{figures/fig1_forest_2x2.pdf}
   \caption{Pre-registered Test-25 paired effect sizes and 95\% $t$-CIs ($N=25$, 20 seeds), grouped by information regime ([Zero-FB], [Clicks], [Oracle], plus post-hoc controls). \textbf{(A)} Primary $\mathrm{AvgK\ Sub}_{\ge 3}$ with dashed zero line and amber $+5.0$-point \texttt{GO} threshold. \textbf{(B)} Early Breadth ($K \in \{5,10,15,20\}$). $^\dagger$Confirmatory candidate; $^\ddagger$vs.\ \texttt{tfidf\_alone}; $^\S$vs.\ \texttt{active\_tfidf\_greedy}; all other rows vs.\ \texttt{stage1\_alone}.}
   \label{fig:forest}
 \end{figure}
@@ -371,6 +372,8 @@ Table~\ref{tab:test25_short} summarizes the registered primary contrasts and key
 \textbf{No zero-feedback method beat \texttt{stage1\_alone} on the Primary outcome.} Uniform 3-pass \texttt{stage1\_alone} scored $76.69\%$ Primary $\mathrm{AvgK\ Sub}_{\ge 3}$, $77.00\%$ overall study recall, and $78.26\%$ Early Breadth. Zero-feedback \texttt{declared\_aperture\_holder} (honest facets, local 8B tags) scored $76.31\%$ Primary ($-0.38$ points, 95\% CI $[-2.30, +1.55]$, bootstrap $[-2.29, +1.32]$, Wilcoxon $p=0.870$) and $75.83\%$ study recall ($-1.17$ $[-3.25, +0.91]$). In a post-hoc weighting decomposition restricting equally weighted study recall strictly to studies inside $\ge 3$-study strata, Aperture scored $-1.29$ $[-3.33, +0.76]$ vs.\ $-0.38$ under equal-strata weighting (difference $+0.91$ $[-0.23, +2.05]$), showing a small non-significant tilt toward smaller strata offset by lower overall retrieval. Because the Primary upper confidence bound ($+1.55$) sits well below $+5.0$, the confirmatory verdict is \textbf{\texttt{NO\_WORTHWHILE\_GAIN}}.
 
 Plain \texttt{declared\_turn\_taking\_plus\_gen} ($77.26\%$, $+0.57$ $[-0.89, +2.04]$) and calibrated \texttt{declared\_xquad} ($77.30\%$, $+0.61$ $[-0.58, +1.80]$) also crossed zero without Aperture's study-recall dip (paired Aperture minus \texttt{turn\_taking\_plus\_gen}: $-0.95$ $[-2.38, +0.48]$), triggering the Turn-Taking clause (\texttt{False}) in favor of plain turn-taking as simpler. On descriptive $\mathrm{SmMiss25}$ (7 small strata across 6 reviews), \texttt{turn\_taking\_plus\_gen} ($1.55$ missed) also outperformed Aperture ($2.00$, vs.\ $3.75$ for \texttt{stage1\_alone}). Post-hoc sensitivity over $\gamma \in \{0.25, 0.50, 0.75\}$ and $\beta \in \{0.00, 0.08, 0.25\}$ moved locked 8B Primary recall by at most $0.39$ points ($76.10\%$--$76.49\%$; Supplementary Table~S3).
+
+\textbf{Established screening workload metrics.} Complementing subgroup coverage per \emph{Research Synthesis Methods} evaluation guidance\citep{farotimi2026genai} (full breakdown in Supplementary Table~S5; \texttt{paper/rsm\_compliance\_metrics.json}), frozen \texttt{stage1\_alone} achieved study-level precision of 38.6\% at $K=25$ (paper precision 42.0\%, pooled number needed to read [NNR] 2.59 records/study, 58.7\% study recall), 27.2\% at $K=50$ (NNR 3.67, 79.5\% recall), and 16.5\% at $K=100$ (NNR 6.06, 92.8\% recall while inspecting 8.7\% of the median 1,146-record pool). Honest \texttt{declared\_aperture\_holder}, \texttt{turn\_taking\_plus\_gen}, and \texttt{xquad} preserved nearly identical NNRs (2.57--2.69 at $K=25$; 6.06--6.15 at $K=100$), whereas static \texttt{ea\_soft\_holder\_0fb} worsened early NNR to 3.01 ($K=25$) and title-only \texttt{tfidf\_alone} required 21.55--23.15 records per study.
 
 On \textbf{Early Breadth}, \texttt{declared\_aperture\_holder} rose in 15 of 25 reviews ($81.24\%$ vs.\ $78.26\%$, $+2.98$ $[-3.05, +9.02]$, sign-test $p=0.424$, Wilcoxon $p=0.144$), failing the attribution rule against \texttt{stage1\_alone} (41.6\% power for a $+5.32$-point true effect). Aperture beat the score-band \texttt{id\_shuffled} control on Primary ($+2.04$ $[+0.30, +3.78]$, $p=0.030$) and Early Breadth ($+5.49$ $[+1.11, +9.88]$, $p=0.014$).
 
@@ -388,7 +391,7 @@ To examine why zero-feedback diversification stalled on top of 3-pass LLM screen
 
 \begin{figure}[t]
   \centering
-  \input{figures/fig2_tagger_mechanism.tex}
+  \includegraphics[width=\textwidth]{figures/fig2_tagger_mechanism.pdf}
   \caption{Tagging-quality diagnostics and post-hoc oracle-tag controls on Test-25 ($N=25$). \textbf{(A)} Per-review \texttt{Llama-3.1-8B} exact multi-label accuracy across all in-pool relevant papers versus published-name Aperture minus \texttt{stage1\_alone} (Spearman $\rho=0.27, p=0.20$; Pearson $r=0.45, p=0.023$ depends on high-leverage outlier \texttt{PMC13358839}, red diamond; omitting it gives $r=0.29, p=0.165$, dotted). \textbf{(B)} Optimistic oracle-relevant-tag bound alongside post-hoc permuted and any-tag controls: \texttt{oracle\_any\_tag} gains $+2.40$ points on Primary ($+1.03$ on Early Breadth), while the shared-oracle contrast between Aperture and turn-taking is $+2.28$ Primary ($+0.71$ EB).}
   \label{fig:tagger}
 \end{figure}
@@ -441,7 +444,7 @@ Table~\ref{tab:subsets} summarizes all seven pre-registered subsets plus the pos
 
 \begin{figure}[t]
   \centering
-  \input{figures/fig3_curves_memorization.tex}
+  \includegraphics[width=\textwidth]{figures/fig3_curves_memorization.pdf}
   \caption{Unknown-budget prefix profiles and information-regime decomposition on Test-25 ($N=25$). \textbf{(A)} Mean cutoff curves across $K \in \{5,10,15,20,25,40,50,75,100\}$ from frozen rankings: top bundle shows first-exemplar breadth ($\ge 1$ study/stratum, shaded Early Breadth window); bottom bundle shows $\ge 3$-study mean stratum recall. \textbf{(B)} Per-review Primary $\mathrm{AvgK\ Sub}_{\ge 3}$ separating lexical active screening (\texttt{active\_tfidf\_greedy} 53.7\%, \texttt{active\_tfidf\_aperture} 56.7\%), zero-feedback LLM prior (\texttt{stage1\_alone} 76.7\%), and cold-start LLM + per-paper simulated clicks (\texttt{active\_greedy} 80.2\%).}
   \label{fig:curves}
 \end{figure}
@@ -581,9 +584,9 @@ Five limitations define clear follow-up work:
 Across 25 OSF-pre-registered, hash-locked clinical systematic reviews, whole-stratum omission under 3-pass LLM screening was concentrated at tight cutoffs (78.0\% at $K=5$, 42.8\% at $K=10$, falling to 4.0\% at $K=100$). On the registered primary outcome ($K \in \{25,50,100\}$), zero-feedback declared-facet Evidence Aperture with local 8B tags yielded \texttt{NO\_WORTHWHILE\_GAIN} ($76.3\%$ vs.\ $76.7\%$; $-0.38$ $[-2.30, +1.55]$), plain turn-taking matched it more simply, and blind DSSD degraded recall even against cadence-matched batch-10 greedy. Simulated human click feedback lifted the frozen LLM prior from $76.7\%$ to $80.2\%$ ($+3.48$); static lexical gains ($+5.08$) proved to be retrieval effects exceeded by flat query expansion ($+15.04$), whereas active TF-IDF retained a $+3.01$-point lift. Post-hoc cross-family \texttt{Qwen2.5-14B} tagging showed exploratory Early Breadth increases with published strata names only (none surviving Benjamini--Hochberg FDR), while an additive-relevance H{\"o}lder ablation removed Equation~\eqref{eq:aperture}'s Primary drop under conservative tagger abstention. Together, \texttt{ccby\_v1}, the unknown-budget coverage framework, and this empirical regime map provide a transparent foundation for rapid-review screening methods.
 
 % ============================================================================
-% BACK-MATTER STATEMENTS (CRediT, Financial Support, Data Availability, AI)
+% BACK-MATTER STATEMENTS (CRediT, Funding, Ethics, Competing Interests, Data, AI)
 % ============================================================================
-\section*{Acknowledgements}
+\section*{Acknowledgments}
 The authors thank the open-access systematic review authors and Cochrane/Europe PMC contributors whose \texttt{CC-BY-4.0} publications enabled \texttt{ccby\_v1}, and acknowledge iterative independent technical audits during development and post-test revision that directly motivated the score-band and any-tag oracle controls, query-expansion and cadence-matched ablations, multiplicity checks, and link-verification audit.
 
 \section*{Author Contributions (CRediT)}
@@ -591,16 +594,21 @@ The authors thank the open-access systematic review authors and Cochrane/Europe 
 \textbf{Caleb Webber:} Funding acquisition, Supervision, Writing -- review \& editing.
 
 \section*{Financial Support}
-This work is supported by the UK Dementia Research Institute [award number to be inserted], through UK DRI Ltd, principally funded by the UK Medical Research Council. Cloud API scoring costs on the Gemini API were self-funded by S.R.N.; all local tagging and ranking experiments ran on personal Apple Silicon hardware.
+This work is supported by the UK Dementia Research Institute [grant/award code to be inserted], through UK DRI Ltd, principally funded by the UK Medical Research Council. Cloud API scoring costs on the Gemini API were self-funded by S.R.N.; all local tagging and ranking experiments ran on personal Apple Silicon hardware.
+
+\section*{Ethics Approval, Patient Consent, and Permissions}
+Not applicable. This methodological study analyzes exclusively publicly available, previously published \texttt{CC-BY-4.0} systematic reviews and PubMed bibliographic metadata (titles and abstracts fetched locally via NCBI E-utilities without redistribution) and involves no human participants, animal experiments, clinical trial registration, or identifiable patient data. All figures and tables are original works created programmatically by the authors; no third-party copyrighted figures are reproduced.
 
 \section*{Competing Interests}
-The authors declare no financial or non-financial competing interests.
+The authors declare none.
 
 \section*{Data Availability Statement}
-Software, scripts, and tests are released under the MIT license, and benchmark metadata and documentation (\texttt{benchmarks/ccby\_v1/}, \texttt{benchmarks/synth\_realistic\_v1/}) are released under \texttt{CC-BY-4.0} (root \texttt{LICENSE}) at \url{https://github.com/samwalrus/evidence-aperture} (interactive companion: \url{https://samwalrus.github.io/evidence-aperture/}). The pre-registered protocol is archived on OSF at \url{https://doi.org/10.17605/OSF.IO/9FDWR} (28 Dec 2026, 13:48:55 UTC; Git tag \texttt{v1.3-pre-test-lock}, commit \texttt{ad122d9}, 13:25:39 UTC; ranking freeze \texttt{6506502}, 20:31:35 UTC; evaluation results \texttt{0d21882}, 22:52:13 UTC). All post-hoc diagnostics, ablations, empty-diff audit commands, and descriptive clarifications are archived in \texttt{CORRECTIONS\_AND\_POSTHOC\_LOG.md}, \texttt{paper/round7\_diagnostics.json}, \texttt{paper/POSTHOC\_TAGGER\_PROTOCOL.md}, \texttt{paper/posthoc\_tagger\_results.json}, \texttt{paper/item9\_neuro\_summary.json}, and \texttt{paper/merged\_revision\_audit.json}. No PubMed abstract text is redistributed; a standalone E-utilities fetch script reproduces all 31 pools locally from locked PMIDs.
+Software, scripts, and tests are released under the MIT license, and benchmark metadata and documentation (\texttt{benchmarks/ccby\_v1/}, \texttt{benchmarks/synth\_realistic\_v1/}) are released under \texttt{CC-BY-4.0} (root \texttt{LICENSE}) at \url{https://github.com/samwalrus/evidence-aperture} (frozen submission archive: [Zenodo DOI to be minted upon submission]; interactive companion: \url{https://samwalrus.github.io/evidence-aperture/}). The pre-registered protocol is archived on OSF at \url{https://doi.org/10.17605/OSF.IO/9FDWR} (28 Dec 2026, 13:48:55 UTC; Git tag \texttt{v1.3-pre-test-lock}, commit \texttt{ad122d9}, 13:25:39 UTC; ranking freeze \texttt{6506502}, 20:31:35 UTC; evaluation results \texttt{0d21882}, 22:52:13 UTC). All post-hoc diagnostics, ablations, workload metrics, empty-diff audit commands, and descriptive clarifications are archived in \texttt{CORRECTIONS\_AND\_POSTHOC\_LOG.md}, \texttt{paper/round7\_diagnostics.json}, \texttt{paper/POSTHOC\_TAGGER\_PROTOCOL.md}, \texttt{paper/posthoc\_tagger\_results.json}, \texttt{paper/item9\_neuro\_summary.json}, \texttt{paper/merged\_revision\_audit.json}, and \texttt{paper/rsm\_compliance\_metrics.json}. No PubMed abstract text is redistributed; a standalone E-utilities fetch script reproduces all 31 pools locally from locked PMIDs.
 
 \section*{Use of Artificial Intelligence}
-In accordance with editorial transparency policies, generative AI played two distinct roles: (1) \textbf{Experimental subjects under evaluation:} \texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite}, \texttt{Llama-\allowbreak 3.1-\allowbreak 8B-\allowbreak Instruct-\allowbreak 4bit}, and (in the post-hoc cross-family stronger-tagger audit) \texttt{Qwen2.5-\allowbreak 14B-\allowbreak Instruct-\allowbreak 4bit} were evaluated as screening and facet-tagging models, and zero-context LLM subagents authored the blind honest facets and independent blind \texttt{facet\_match} codings prior to test scoring (all inputs and prompts archived with SHA-256 hashes); (2) \textbf{Research engineering, adversarial audit, and drafting assistance:} AI assistants (Google Antigravity/Gemini, Anthropic Claude, and OpenAI ChatGPT) assisted with software engineering, pre-registration and post-test technical peer audits, figure generation, and manuscript editing. The human authors take full responsibility for study design, OSF registration, verification of all tests (38/38 passing), cryptographic hash checks (130/130 verified), reference verification, statistical calculations, and final manuscript content.
+In accordance with Cambridge University Press and \emph{Research Synthesis Methods} policies,\citep{farotimi2026genai} generative AI played two distinct, fully disclosed roles between 23 and 30 December 2026:
+(1)~\textbf{Experimental subjects under evaluation:} \texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite} (accessed via Google Gemini Developer API on 28 December 2026, \texttt{temperature=0.0}, unmodified), \texttt{mlx-community/Llama-\allowbreak 3.1-\allowbreak 8B-\allowbreak Instruct-\allowbreak 4bit}, and post-hoc \texttt{mlx-community/Qwen2.5-\allowbreak 14B-\allowbreak Instruct-\allowbreak 4bit} (open-weight models accessed via Hugging Face and executed locally with \texttt{mlx-lm 0.32.2}, unmodified) were evaluated as screening and facet-tagging models; zero-context LLM subagents authored the blind honest facets and independent blind \texttt{facet\_match} codings prior to test scoring. All prompts and inputs are archived with SHA-256 hashes in \texttt{experiments/run\_locked\_protocol.py}, \texttt{test25\_lock\_manifest.json}, and \texttt{paper/POSTHOC\_TAGGER\_PROTOCOL.md}. Source inputs comprised exclusively \texttt{CC-BY-4.0} open-access review texts and publicly accessible PubMed metadata fetched locally under NCBI E-utilities terms (no copyrighted third-party full texts were uploaded to external APIs).
+(2)~\textbf{Research engineering, adversarial audit, and drafting assistance:} Commercial AI assistants (Google Antigravity/Gemini, Anthropic Claude, and OpenAI ChatGPT; accessed via standard web/IDE interfaces, 23--30 December 2026) assisted with software engineering, pre-registration and post-test technical peer audits, vector figure plotting scripts, and manuscript editing. All three manuscript figures are programmatic standalone vector PDFs generated directly from locked JSON outputs; no AI-generated decorative imagery was used. The human authors retain full accountability for study design, OSF registration, verification of all tests (38/38 passing), cryptographic hash checks (130/130 verified), reference verification, statistical calculations, and final manuscript content.
 
 % ============================================================================
 % REFERENCES (AMA / Vancouver style)
@@ -610,174 +618,5 @@ In accordance with editorial transparency policies, generative AI played two dis
 \bibliographystyle{vancouver}
 \bibliography{references}
 }
-
-% ============================================================================
-% SUPPLEMENTARY MATERIAL
-% ============================================================================
-\clearpage
-\appendix
-\setcounter{table}{0}
-\renewcommand{\thetable}{S\arabic{table}}
-\section*{Supplementary Material}
-\addcontentsline{toc}{section}{Supplementary Material}
-
-\subsection*{Appendix A1: Mathematical Properties and Domain Boundaries of $U_{q^*,\gamma}$}
-
-For a single disjoint partition of $T_+$ relevant in-pool studies into $m$ strata of sizes $n_g$ ($\sum_g n_g = T_+$) and declared simplex target $q^* = (q^*_1,\dots,q^*_m)$ ($q^*_g > 0$), Equation~\eqref{eq:ru} defines
-\[
-  U_{q^*,\gamma}(S_k) \;=\;
-  \frac{\sum_{g=1}^{m} (q^*_g)^{1-\gamma}\, x_g(S_k)^{\gamma}}
-       {\sum_{g=1}^{m} (q^*_g)^{1-\gamma}\, n_g^{\gamma}}, \qquad \gamma \in (0, 1],
-\]
-and integrates its piecewise-linear interpolation $\widetilde{U}_{q^*,\gamma}(r)$ across $\big(k/N, U_{q^*,\gamma}(S_k)\big)$ over a prior density $p(r)$ on $r \in (0,1]$.
-
-\begin{enumerate}[leftmargin=18pt, itemsep=2pt]
-  \item \textbf{Continuous unconstrained allocation optimum (and capacity cap):} Treating $x_g \in \mathbb{R}_{\ge 0}$ as continuous and ignoring integer and stratum-capacity constraints ($x_g \le n_g$), maximizing $\sum_g (q^*_g)^{1-\gamma} x_g^\gamma$ subject to $\sum_g x_g = K$ ($\gamma \in (0,1)$) via Lagrange multipliers yields $(q^*_g)^{1-\gamma}\gamma x_g^{\gamma-1} = \lambda$, hence $x_g^* = K q^*_g$. When capacity constraints $0 \le x_g \le n_g$ are active, the KKT optimum caps saturated strata at $x_g^* = n_g$ and allocates remaining finds proportionally to $q^*_g$ among unsaturated strata. Parameterizing $q^*_g \propto n_g^\alpha$ ($\alpha \in [0,1]$) unifies equal ($\alpha=0$), square-root tempered ($\alpha=0.5$), and proportional ($\alpha=1$) targets in one monotone submodular family.
-  \item \textbf{Rate-weighted expected recall at $\gamma=1$:} Setting $\gamma=1$ gives $(q^*_g)^0 = 1$, so $U_{q^*,1}(S_k) = (\sum_g x_g(S_k))/T_+ = \mathrm{TPR}(S_k)$ identically for every $q^*$, and $\mathrm{rU}_{q^*,1}(p) = \int_0^1 \widetilde{\mathrm{TPR}}(r)\, p(r)\, dr$, extending rate-weighted expected recall (inspired by Millard, Flach, and Higgins\citep{millard2014rauc}) to clinical strata.
-  \item \textbf{R{\'e}nyi divergence factorization ($\alpha=1$):} Writing $\hat{q}_g = x_g / K$ and $q^*_g = n_g / T_+$, the denominator simplifies to $T_+^\gamma$, yielding
-  \[
-    U_{q^*,\gamma}(S_k) \;=\; \left(\frac{K}{T_+}\right)^{\!\gamma} \sum_{g=1}^{m} (q^*_g)^{1-\gamma}\hat{q}_g^{\gamma} \;=\; \mathrm{Recall}(S_k)^{\gamma}\exp\!\Big(-(1-\gamma)\,D_\gamma(\hat{q}\,\Vert\,q^*)\Big),
-  \]
-  where $D_\gamma$ is the R{\'e}nyi divergence of order $\gamma$ (Bhattacharyya coefficient at $\gamma=0.5$).
-  \item \textbf{Partition-dependence boundary:} Under proportional targets ($\alpha=1$), the \emph{target mass} $q^*_g = n_g/T_+$ is additive across sub-strata, whereas equal ($\alpha=0$) and tempered ($\alpha=0.5$) target masses increase when a stratum is split. Raw power-sum utility $U_{q^*,\gamma}$ itself is \emph{not} partition-invariant for $\gamma < 1$: for example, two studies with one found score $1^{0.5}/2^{0.5} = 0.707$ as one stratum versus $(0.5^{0.5}\cdot 1^{0.5})/(2\cdot 0.5^{0.5}\cdot 1^{0.5}) = 0.500$ as two singletons. For overlapping multi-facet annotations ($\sum_g x_g \ne K$), $U_{q^*,\gamma}$ is normalized per facet and averaged across facets.
-\end{enumerate}
-
-\subsection*{Appendix A2: Complete 27-Arm Results, Robustness Checks, Ablations, and Domain Spotlight}
-
-Table~\ref{tab:supp_all27} provides all 27 pre-registered Test-25 arms plus post-hoc controls and ablations. Table~\ref{tab:supp_boot} pairs headline $t$-intervals with 10,000-resample paired bootstrap CIs and two-sided Wilcoxon $p$-values. Table~\ref{tab:supp_sens} gives locked 8B hyperparameter sensitivity and the full \texttt{Qwen2.5-14B} untagged-floor $\beta$-sweep and additive H{\"o}lder ablation. Table~\ref{tab:supp_neuro} presents all three neurodegeneration reviews in the 11 untouched 2026 reviews.
-
-\begin{table}[ht]
-\centering
-\caption{Complete Test-25 results across all 27 pre-registered arms plus post-hoc controls and ablations ($N=25$, 20 seeds/review; paired 95\% $t$-CIs).}
-\label{tab:supp_all27}
-\scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llcccccc@{}}
-\toprule
-\textbf{Method} & \textbf{Info / Lock} & \textbf{Primary $\mathrm{Sub}_{\ge 3}$} & \textbf{$\Delta$ Primary [95\% CI]} & \textbf{$\mathrm{AvgK\ Study}$} & \textbf{Early Br.} & \textbf{$\Delta$ EB [95\% CI]} & \textbf{$\mathrm{rU}_{\alpha\text{-nDCG}}^{\ge 3}$} \\
-\midrule
-\multicolumn{8}{@{}l}{\textit{\textbf{A. Strong 3-Pass LLM Zero-Feedback Confirmatory Arm, Rivals, Controls, \& Blind DSSD (Comparator: \texttt{stage1\_alone}; locked)}}} \\
-\texttt{stage1\_alone} (\texttt{gemini-3.5-flash-lite}, 3p) & Zero-FB / Lock & 76.7\% & --- & 77.0\% & 78.3\% & --- & 0.8648 \\
-\textbf{\texttt{declared\_aperture\_holder}} (honest, 8B)$^\dagger$ & Zero-FB / Lock & 76.3\% & $-0.4$ $[-2.3, +1.6]$ & 75.8\% & 81.2\% & $+3.0$ $[-3.0, +9.0]$ & 0.8677 \\
-\texttt{declared\_aperture\_andcg} (honest, 8B) & Zero-FB / Lock & 75.8\% & $-0.9$ $[-3.0, +1.1]$ & 75.4\% & 81.5\% & $+3.3$ $[-3.3, +9.8]$ & 0.8668 \\
-\texttt{declared\_turn\_taking\_plus\_gen} & Zero-FB / Lock & 77.3\% & $+0.6$ $[-0.9, +2.0]$ & 77.3\% & 79.4\% & $+1.2$ $[-3.0, +5.3]$ & 0.8705 \\
-\texttt{declared\_turn\_taking\_facets\_only} & Zero-FB / Lock & 76.5\% & $-0.2$ $[-1.8, +1.4]$ & 76.2\% & 79.7\% & $+1.4$ $[-3.6, +6.4]$ & 0.8660 \\
-\texttt{declared\_xquad} (calibrated, $\lambda=0.5$) & Zero-FB / Lock & 77.3\% & $+0.6$ $[-0.6, +1.8]$ & 77.4\% & 80.5\% & $+2.3$ $[-3.4, +8.0]$ & 0.8686 \\
-\texttt{declared\_per\_facet\_medcpt\_rr} & Zero-FB / Lock & 74.8\% & $-1.9$ $[-3.9, +0.1]$ & 74.5\% & 73.9\% & $-4.3$ $[-10.7, +2.1]$ & 0.8393 \\
-\texttt{declared\_aperture\_id\_shuffled} (5-pt ctrl) & Zero-FB / Lock & 74.3\% & $-2.4$ $[-3.9, -0.9]$ & 74.2\% & 75.8\% & $-2.5$ $[-6.0, +1.0]$ & 0.8535 \\
-\texttt{declared\_aperture\_any\_tag} (ctrl) & Zero-FB / Lock & 76.5\% & $-0.2$ $[-1.3, +0.8]$ & 76.4\% & 76.4\% & $-1.9$ $[-5.4, +1.6]$ & 0.8640 \\
-\texttt{declared\_aperture\_full\_shuffled} (ctrl) & Zero-FB / Lock & 69.7\% & $-7.0$ $[-8.5, -5.5]$ & 69.8\% & 76.7\% & $-1.5$ $[-4.6, +1.6]$ & 0.8411 \\
-\texttt{declared\_aperture\_published\_llm\_tagged} (8B) & Zero-FB / Lock & 74.9\% & $-1.8$ $[-4.5, +0.9]$ & 74.9\% & 82.4\% & $+4.1$ $[-1.6, +9.7]$ & 0.8681 \\
-\texttt{declared\_turn\_taking\_published\_llm\_tagged} (8B) & Zero-FB / Lock & 76.5\% & $-0.2$ $[-1.8, +1.4]$ & 76.7\% & 82.5\% & $+4.2$ $[-1.3, +9.8]$ & 0.8662 \\
-\texttt{declared\_xquad\_published\_llm\_tagged} (8B) & Zero-FB / Lock & 76.8\% & $+0.1$ $[-0.8, +1.0]$ & 76.9\% & 82.6\% & $+4.4$ $[-0.2, +8.9]$ & 0.8696 \\
-\texttt{ea\_soft\_holder\_0fb} (blind DSSD, static) & Zero-FB / Lock & 71.2\% & $-5.5$ $[-7.7, -3.3]$ & 71.9\% & 77.2\% & $-1.1$ $[-7.4, +5.2]$ & 0.8468 \\
-\texttt{pysubgroup\_dssd\_rr\_0fb} (static \texttt{ps.DSSD}) & Zero-FB / Lock & 71.5\% & $-5.2$ $[-7.1, -3.2]$ & 71.7\% & 73.5\% & $-4.8$ $[-10.4, +0.9]$ & 0.8408 \\
-\midrule
-\multicolumn{8}{@{}l}{\textit{\textbf{B. Static Lexical TF-IDF \& Post-Hoc Query Expansion (Comparator: \texttt{tfidf\_alone})}}} \\
-\texttt{tfidf\_alone} (title TF-IDF) & Zero-FB / Lock & 18.4\% & --- & 18.3\% & 16.7\% & --- & 0.3177 \\
-\texttt{tfidf\_lex\_turn\_taking\_plus\_gen} & Zero-FB / Lock & 21.3\% & $+2.9$ $[+0.1, +5.7]$ & 21.3\% & 20.8\% & $+4.2$ $[+0.2, +8.1]$ & 0.3737 \\
-\texttt{tfidf\_lex\_aperture\_holder} & Zero-FB / Lock & 23.5\% & $+5.1$ $[+1.8, +8.4]$ & 23.8\% & 20.3\% & $+3.7$ $[+0.6, +6.8]$ & 0.4009 \\
-\texttt{tfidf\_per\_facet\_rr} & Zero-FB / Lock & 21.8\% & $+3.4$ $[+0.3, +6.4]$ & 21.4\% & 19.3\% & $+2.7$ $[-1.7, +7.1]$ & 0.3756 \\
-\texttt{tfidf\_expanded\_query\_alone} (\emph{post-hoc, flat}) & Zero-FB / Post-hoc & 33.5\% & $+15.0$ $[+8.6, +21.5]$ & 32.5\% & 37.6\% & $+20.9$ $[+11.3, +30.5]$ & 0.5370 \\
-\midrule
-\multicolumn{8}{@{}l}{\textit{\textbf{C. Simulated Human-Click Interactive Arms (Evaluate-Time \& Post-Hoc Cadence Match)}}} \\
-\texttt{active\_tfidf\_greedy} (1 rel + 5 irrel seeds) & Clicks / Eval & 53.7\% & --- & 53.8\% & 46.0\% & --- & 0.6710 \\
-\texttt{active\_tfidf\_aperture} (vs.\ \texttt{active\_tfidf\_greedy}) & Clicks / Eval & 56.7\% & $+3.0$ $[+0.8, +5.2]$ & 56.4\% & 50.4\% & $+4.5$ $[-0.1, +9.0]$ & 0.7043 \\
-\texttt{click\_yield\_aperture\_honest} (vs.\ \texttt{stage1\_alone}) & Clicks / Eval & 75.2\% & $-1.5$ $[-3.6, +0.6]$ & 75.2\% & 78.3\% & $+0.1$ $[-5.2, +5.3]$ & 0.8555 \\
-\texttt{active\_greedy} (per-paper LR; vs.\ \texttt{stage1}) & Clicks / Eval & 80.2\% & $+3.5$ $[+1.4, +5.6]$ & 80.0\% & 78.3\% & $+0.1$ $[-1.1, +1.2]$ & 0.8772 \\
-\texttt{active\_greedy\_batch10} (\emph{post-hoc, every 10}; vs.\ \texttt{s1}) & Clicks / Post-hoc & 79.2\% & $+2.5$ $[+0.6, +4.4]$ & 79.4\% & 78.9\% & $+0.6$ $[-0.9, +2.1]$ & 0.8753 \\
-\texttt{active\_pysubgroup\_dssd} (every 10; vs.\ \texttt{stage1}) & Clicks / Eval & 75.4\% & $-1.3$ $[-3.7, +1.1]$ & 75.3\% & 75.5\% & $-2.8$ $[-8.3, +2.8]$ & 0.8634 \\
-\texttt{active\_ea\_soft\_holder} (every 10; vs.\ \texttt{stage1}) & Clicks / Eval & 73.8\% & $-2.9$ $[-5.5, -0.3]$ & 74.2\% & 75.8\% & $-2.4$ $[-9.2, +4.4]$ & 0.8493 \\
-\midrule
-\multicolumn{8}{@{}l}{\textit{\textbf{D. Optimistic Oracle-Relevant-Tag Bounds \& Post-Hoc Controls (Comparator: \texttt{stage1\_alone})}}} \\
-\texttt{oracle\_bound\_id\_shuffled} (\emph{post-hoc ctrl}) & Oracle / Post-hoc & 77.8\% & $+1.1$ $[-0.3, +2.6]$ & 77.9\% & 79.5\% & $+1.3$ $[-0.2, +2.7]$ & --- \\
-\texttt{oracle\_bound\_any\_tag} (\emph{post-hoc ctrl}) & Oracle / Post-hoc & 79.1\% & $+2.4$ $[+1.3, +3.5]$ & 79.4\% & 79.3\% & $+1.0$ $[+0.4, +1.7]$ & --- \\
-\texttt{declared\_turn\_taking\_correct\_tags\_bound} & Oracle / Eval & 79.5\% & $+2.8$ $[+1.3, +4.2]$ & 79.1\% & 88.7\% & $+10.5$ $[+5.3, +15.6]$ & 0.8877 \\
-\texttt{declared\_aperture\_correct\_tags\_bound} & Oracle / Eval & 81.7\% & $+5.1$ $[+3.4, +6.7]$ & 80.8\% & 89.5\% & $+11.2$ $[+5.9, +16.5]$ & 0.8996 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table}[ht]
-\centering
-\caption{Distribution-free robustness checks (paired $t$-CI, 10,000-resample paired bootstrap 95\% CI, and two-sided Wilcoxon signed-rank $p$) across key Test-25 contrasts ($N=25$).}
-\label{tab:supp_boot}
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-\textbf{Paired Contrast (Percentage Points)} & \textbf{Mean} & \textbf{Paired $t$ 95\% CI} & \textbf{Bootstrap 95\% CI} & \textbf{Wilcoxon $p$} \\
-\midrule
-\texttt{declared\_aperture\_holder} $-$ \texttt{stage1\_alone} (Primary) & $-0.38$ & $[-2.30, +1.55]$ & $[-2.29, +1.32]$ & 0.8697 \\
-\texttt{declared\_aperture\_holder} $-$ \texttt{stage1\_alone} (Early Breadth) & $+2.98$ & $[-3.05, +9.02]$ & $[-2.78, +8.51]$ & 0.1442 \\
-\texttt{declared\_aperture\_holder} $-$ \texttt{id\_shuffled} (Primary) & $+2.04$ & $[+0.30, +3.78]$ & $[+0.42, +3.66]$ & 0.0301 \\
-\texttt{declared\_aperture\_holder} $-$ \texttt{id\_shuffled} (Early Breadth) & $+5.49$ & $[+1.11, +9.88]$ & $[+1.33, +9.51]$ & 0.0137 \\
-\texttt{tfidf\_lex\_aperture\_holder} $-$ \texttt{tfidf\_alone} (Primary) & $+5.08$ & $[+1.79, +8.37]$ & $[+2.55, +8.55]$ & $<0.0001$ \\
-\texttt{tfidf\_lex\_aperture\_holder} $-$ \texttt{tfidf\_expanded\_query\_alone} (Primary) & $-9.96$ & $[-14.50, -5.41]$ & $[-14.18, -5.71]$ & 0.0002 \\
-\texttt{active\_tfidf\_aperture} $-$ \texttt{active\_tfidf\_greedy} (Primary) & $+3.01$ & $[+0.82, +5.20]$ & $[+1.01, +5.10]$ & 0.0051 \\
-\texttt{active\_greedy} $-$ \texttt{stage1\_alone} (Primary; simulated clicks) & $+3.48$ & $[+1.38, +5.57]$ & $[+1.54, +5.48]$ & 0.0042 \\
-\texttt{active\_greedy\_batch10} $-$ \texttt{stage1\_alone} (Primary; every 10) & $+2.48$ & $[+0.55, +4.40]$ & $[+0.72, +4.34]$ & 0.0254 \\
-\texttt{active\_pysubgroup\_dssd} $-$ \texttt{active\_greedy\_batch10} (Primary) & $-3.78$ & $[-5.79, -1.76]$ & $[-5.69, -1.96]$ & 0.0005 \\
-\texttt{active\_ea\_soft\_holder} $-$ \texttt{active\_greedy\_batch10} (Primary) & $-5.37$ & $[-7.47, -3.26]$ & $[-7.39, -3.48]$ & $<0.0001$ \\
-\midrule
-\texttt{oracle\_bound\_any\_tag} $-$ \texttt{stage1\_alone} (Primary, any-tag ctrl) & $+2.40$ & $[+1.33, +3.47]$ & $[+1.48, +3.47]$ & $<0.0001$ \\
-\texttt{oracle\_aperture} $-$ \texttt{oracle\_turn\_taking} (Primary, shared oracle) & $+2.28$ & $[+1.07, +3.49]$ & $[+1.27, +3.49]$ & 0.0001 \\
-\texttt{oracle\_aperture} $-$ \texttt{oracle\_any\_tag} (Primary) & $+2.65$ & $[+1.34, +3.97]$ & $[+1.51, +3.91]$ & 0.0001 \\
-\texttt{oracle\_aperture} $-$ \texttt{oracle\_id\_shuffled} (Primary) & $+3.92$ & $[+2.22, +5.61]$ & $[+2.40, +5.51]$ & $<0.0001$ \\
-\texttt{oracle\_aperture} $-$ \texttt{oracle\_id\_shuffled} (Early Breadth) & $+9.93$ & $[+4.53, +15.34]$ & $[+5.26, +15.30]$ & 0.0005 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table}[ht]
-\centering
-\caption{Post-hoc hyperparameter sensitivity (locked \texttt{Llama-3.1-8B} honest tags) and full untagged-floor $\beta$-sweep vs.\ additive-relevance H{\"o}lder ablation under \texttt{Qwen2.5-14B} tags ($N=25$, 20 seeds).}
-\label{tab:supp_sens}
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-\textbf{Tagger, Facet Set, \& Scoring Variant} & \textbf{Primary $\mathrm{Sub}_{\ge 3}$} & \textbf{$\Delta$ Primary vs.\ \texttt{stage1} [95\% CI]} & \textbf{Early Breadth} & \textbf{$\Delta$ EB vs.\ \texttt{stage1} [95\% CI]} \\
-\midrule
-\multicolumn{5}{@{}l}{\textit{\textbf{A. Locked \texttt{Llama-3.1-8B} Honest Tags: $(\gamma, \beta)$ Sensitivity in Equation~\eqref{eq:aperture}}}} \\
-$\gamma = 0.25,\; \beta = 0.08$ & 76.10\% & $-0.59$ $[-2.55, +1.37]$ & 81.22\% & $+2.96$ $[-3.06, +8.99]$ \\
-\textbf{$\gamma = 0.50,\; \beta = 0.08$ (locked default)} & \textbf{76.31\%} & \textbf{$-0.38$ $[-2.30, +1.55]$} & \textbf{81.24\%} & \textbf{$+2.98$ $[-3.05, +9.02]$} \\
-$\gamma = 0.75,\; \beta = 0.08$ & 76.49\% & $-0.20$ $[-2.05, +1.66]$ & 80.53\% & $+2.27$ $[-4.13, +8.66]$ \\
-$\gamma = 0.50,\; \beta = 0.00$ / $\beta = 0.25$ & 76.26\% / 76.20\% & $-0.43$ / $-0.49$ & 81.22\% / 81.19\% & $+2.96$ / $+2.93$ \\
-\midrule
-\multicolumn{5}{@{}l}{\textit{\textbf{B. Post-Hoc \texttt{Qwen2.5-14B} Honest Tags: Multiplicative $\beta$-Sweep vs.\ Additive H{\"o}lder}}} \\
-Multiplicative $\beta = 0.00$ / $0.08$ (locked) & 74.99\% / 74.89\% & $-1.69$ / $-1.79$ $[-5.03, +1.44]$ & 82.65\% / 82.43\% & $+4.39$ / $+4.17$ $[-1.49, +9.83]$ \\
-Multiplicative $\beta = 0.25$ / $0.50$ / $1.00$ & 75.07\% / 75.22\% / 75.23\% & $-1.62$ / $-1.47$ / $-1.46$ & 82.56\% / 82.43\% / 82.34\% & $+4.30$ / $+4.17$ / $+4.08$ \\
-Additive H{\"o}lder $w = 0.30$ / $w = 0.50$ & \textbf{77.56\%} / 76.87\% & $+0.87$ $[-0.73, +2.48]$ / $+0.19$ & 82.28\% / 81.83\% & $+4.02$ $[-0.95, +9.00]$ / $+3.57$ \\
-\midrule
-\multicolumn{5}{@{}l}{\textit{\textbf{C. Post-Hoc \texttt{Qwen2.5-14B} Published Strata Names: Multiplicative $\beta$-Sweep vs.\ Additive H{\"o}lder}}} \\
-Multiplicative $\beta = 0.00$ / $0.08$ (locked) & 74.06\% / 75.42\% & $-2.63$ / $-1.27$ $[-5.22, +2.68]$ & 84.42\% / 84.44\% & $+6.16$ / $+6.18$ $[-1.23, +13.60]$ \\
-Multiplicative $\beta = 0.25$ / $0.50$ / $1.00$ & 75.37\% / 75.50\% / 75.62\% & $-1.31$ / $-1.18$ / $-1.07$ & 84.61\% / 84.72\% / 84.77\% & $+6.35$ / $+6.46$ / $+6.51$ \\
-Additive H{\"o}lder $w = 0.30$ / $w = 0.50$ & \textbf{77.67\%} / 76.91\% & $+0.99$ $[-1.03, +3.00]$ / $+0.22$ & \textbf{84.93\%} / 84.72\% & $+6.67$ $[+0.52, +12.82]$ / $+6.46$ \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table}[ht]
-\centering
-\caption{Domain spotlight across neurodegeneration reviews (\texttt{paper/item9\_neuro\_summary.json}; 20 seeds/review; Primary $\mathrm{AvgK\ Sub}_{\ge 3}$ / Early Breadth in \%). Selection rule: three of the 11 untouched 2026 reviews are neurodegeneration reviews and all three are shown.}
-\label{tab:supp_neuro}
-\scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lccccccccc@{}}
-\toprule
-\textbf{Untouched 2026 Neurodegeneration Review} & \textbf{Pool / St} & \textbf{Head.} & \textbf{Stage-1} & \textbf{Ap (8B)} & \textbf{TT (8B)} & \textbf{Ap (Q14)} & \textbf{TT (Q14)} & \textbf{Act TF-IDF (G$\to$Ap)} & \textbf{Act Grd / DSSD} \\
-\midrule
-\texttt{PMC13233350} (MCI $\to$ Dementia / AD) & 1,110 / 17 & 2.2\% & 69.9 / 87.5 & \textbf{74.7 / 100} & 72.9 / 100 & 68.6 / 75.0 & 71.8 / 85.0 & 39.0 $\to$ \textbf{48.0} ($+9.0$) & 73.8 / 56.4 \\
-\texttt{PMC13215817} (Parkinson's exercise) & 945 / 20 & 2.7\% & 70.8 / 95.0 & 72.0 / 94.4 & 73.0 / 92.5 & \textbf{75.3 / 100} & \textbf{77.8 / 97.5} & 36.9 $\to$ \textbf{47.5} ($+10.6$) & 74.8 / 64.6 \\
-\texttt{PMC13281054} (Parkinson's art modal.) & 1,848 / 21 & 10.0\% & 70.7 / 88.8 & 62.5 / 62.1 & 68.8 / 83.8 & 60.2 / 61.7 & 68.4 / 82.9 & 29.9 $\to$ 28.7 ($-1.2$) & \textbf{73.7} / 60.7 \\
-\bottomrule
-\multicolumn{10}{@{}p{1.04\textwidth}@{}}{\scriptsize Columns show Primary $\mathrm{AvgK\ Sub}_{\ge 3}$ / Early Breadth (\%). Ap = \texttt{declared\_aperture\_holder} (honest); TT = \texttt{declared\_turn\_taking\_plus\_gen} (honest); 8B = locked \texttt{Llama-3.1-8B}; Q14 = post-hoc \texttt{Qwen2.5-14B} (published-axis Q14 Aperture: $71.3\%$, $77.1\%$ [100\% EB], and $68.2\%$ [96.2\% EB]); Act TF-IDF = \texttt{active\_tfidf\_greedy} $\to$ \texttt{active\_tfidf\_aperture}; Act Grd = cold-start \texttt{active\_greedy}; DSSD = \texttt{active\_ea\_soft\_holder}.}
-\end{tabular}}
-\end{table}
 
 \end{document}
