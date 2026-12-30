@@ -105,7 +105,7 @@ For a **single disjoint partition** $`G = \{g_1, \dots, g_m\}`$ (one facet at a 
    *Answers:* **"Have we built depth across subgroups matching target $`q^*`$ as budget grows?"**
    * **Exact properties (per disjoint facet):**
      - Unique interior optimum at $K$ finds is $`x_g = K \cdot q_g^*`$ for every $`\gamma \in (0, 1)`$ (zero small-group size inversion).
-     - Exact `rAUC` nesting at $`\gamma = 1`$ for every target $`q^*`$.
+     - Reduces to rate-weighted expected recall at $`\gamma = 1`$ for every target $`q^*`$ (extending Millard et al., 2014 to clinical strata).
      - Exact Rényi/Bhattacharyya factorization when $`q_g^* = n_g / N_+`$: $`(\text{Recall})^\gamma \cdot \exp(-(1-\gamma)\, D_\gamma(\hat{q} \Vert q^*))`$.
    * **Important caveats:**
      - **Partition dependence:** Tempered ($`q_g^* \propto p_g^{0.5}`$) and equal ($`q_g^* = 1/m`$) targets depend on how categories are split (splitting a large group increases its combined share); only proportional ($`q_g^* = p_g`$) is partition-invariant.
@@ -271,7 +271,7 @@ An audit of all 38 CLEF TAR 2019 Intervention Cochrane reviews found **`0 / 38` 
 * **Original 20-Review TF-IDF Baseline Diagnostic (`dev_6_probed` + `test_14_unseen_by_llm`; `10 seeds/review`, `experiments/run_ccby_benchmark_diagnostic.py`, which excludes `test_2026_untouched` by default; `worst_ge3` strictly counts qualifying $\ge 3$-trial strata):**
   * **Primary unknown-budget composite (`K_avg(25,50,100)`):** `greedy_max` reaches `55.2%` trial recall `[45.6, 64.1]` and `53.0%` `sub_ge3` `[43.3, 62.3]` (`55.1%` pre vs `50.9%` post), versus `protocol+greedy` (`48.2%`) and `protocol_tfidf` (`37.4%`).
   * **At fixed human budgets (`greedy_max`):** `K=25`: `sub_ge3 = 28.9%` (`worst_ge3 < 25%` in `14/20`); `K=50`: `52.8%` (`55.3%` pre vs `50.2%` post; `worst_ge3 < 25%` in `8/20`); `K=100`: `77.4%` (`5/20`). At relative budgets: `5%` → `55.8%` `sub_ge3` (`worst_ge3 < 25%` in `7/20`); `10%` → `78.8%` (`3/20`).
-* **20-Review Title-Only Recognition Probe Scored Against Included Trials:**
+* **20-Review Metadata-Assisted Recognition Probe Scored Against Included Trials:**
   * `pre_cutoff` (2022–2024 Cochrane): `flash_lite` self-reported familiar on `2/10` (`CD015207`: `2/26` truth trials matched; `CD012623`: `1/10` matched); `flash` self-reported familiar on `2/10` (`CD015207`: `8/26` matched; `CD004065`: `15/41` matched). `post_cutoff` (2025–2026): `0/10` familiar / `0` recalled trials for both models. *(Caveat: this tests review-level recognition only and does not rule out primary-trial memorization, since post-cutoff reviews mostly cite pre-cutoff trials.)*
 * **Dev-6 Single-Pass `flash_lite` Probe (`9,985 / 10,000` repaired pool records scored; PMID-only score maps committed under `benchmarks/ccby_v1/dev_flash_lite_scores/`, recomputed via `experiments/rescore_dev_llm_summary.py`):**
 
@@ -326,8 +326,8 @@ An audit of all 38 CLEF TAR 2019 Intervention Cochrane reviews found **`0 / 38` 
 | `declared_aperture_full_shuffled` *(reference: top-200 shuffle)* | 62.9% | `-7.8 [-14.4, -1.2]` | 63.6% | 73.6% | `+0.5 [-5.3, +6.3]` | 0.8041 |
 | `declared_aperture_published_llm_tagged` *(published names, 8B tags)* | 71.4% | `+0.7 [-2.4, +3.8]` | 70.5% | 82.0% | `+8.8 [-2.7, +20.3]` | 0.8387 |
 | `declared_xquad_published_llm_tagged` *(published names, 8B tags)* | 71.4% | `+0.7 [-1.8, +3.3]` | 71.6% | 82.4% | `+9.3 [-2.5, +21.0]` | 0.8393 |
-| **`declared_aperture_correct_tags_bound`** *(true upper bound)* | **75.9%** | `+5.3 [-4.4, +15.0]` | **73.2%** | **88.5%** | `+15.3 [-1.9, +32.5]` | **0.8815** |
-| `declared_turn_taking_correct_tags_bound` *(true upper bound)* | 74.8% | `+4.1 [-4.7, +13.0]` | 72.1% | 83.4% | `+10.3 [-2.8, +23.4]` | 0.8697 |
+| **`declared_aperture_correct_tags_bound`** *(optimistic oracle bound)* | **75.9%** | `+5.3 [-4.4, +15.0]` | **73.2%** | **88.5%** | `+15.3 [-1.9, +32.5]` | **0.8815** |
+| `declared_turn_taking_correct_tags_bound` *(optimistic oracle bound)* | 74.8% | `+4.1 [-4.7, +13.0]` | 72.1% | 83.4% | `+10.3 [-2.8, +23.4]` | 0.8697 |
 | `tfidf_alone` *(static weak 2×2: title TF-IDF, zero LLM)* | 19.4% | ref | 19.2% | 15.6% | ref | 0.3639 |
 | `tfidf_lex_turn_taking_plus_gen` *(static lexical facets)* | 26.2% | `+6.9 [-7.3, +21.0]` | 26.0% | 28.8% | `+13.2 [-7.2, +33.6]` | 0.4388 |
 | `tfidf_lex_aperture_holder` *(static lexical facets)*\* | 27.2% | `+7.8 [-10.5, +26.2]` | 28.3% | 29.2% | `+13.5 [-7.8, +34.9]` | 0.4666 |
@@ -463,16 +463,16 @@ Executed strictly per [`benchmarks/ccby_v1/PROTOCOL_LOCK.md`](benchmarks/ccby_v1
 
 | Facet Set & Tagger (Saved Top-200 Rel / Irrel Tagged) | Method | Primary `Sub >=3` | `Δ Prim vs S1` [95% CI] | `Early Breadth` | `Δ EB vs S1` [95% CI] | Unadj. Wilc. $`p`$ (EB) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Honest · `Qwen2.5-14B`** (88.6% / 60.2%) | `aperture_holder` ($`\beta=0.08`$) | 74.89% | `-1.79 [-5.03, +1.44]` | 82.43% | `+4.17 [-1.49, +9.83]` | 0.132 |
+| **Honest · `Qwen2.5-14B`** (88.9% / 61.0%) | `aperture_holder` ($`\beta=0.08`$) | 74.89% | `-1.79 [-5.03, +1.44]` | 82.43% | `+4.17 [-1.49, +9.83]` | 0.132 |
 | | `turn_taking_plus_gen` | 76.82% | `+0.14 [-1.61, +1.89]` | 78.92% | `+0.66 [-4.35, +5.67]` | 0.903 |
 | | `xquad` (calibrated) | 77.15% | `+0.46 [-0.71, +1.63]` | 82.44% | `+4.18 [-0.63, +8.99]` | 0.097 |
 | | `any_tag` (ctrl) | 74.83% | `-1.85 [-5.07, +1.37]` | 77.34% | `-0.92 [-5.03, +3.19]` | 0.256 |
 | | *Additive Hölder (`w=0.30`, X1)* | 77.56% | `+0.87 [-0.73, +2.48]` | 82.28% | `+4.02 [-0.95, +9.00]` | 0.108 |
-| **Published · `Qwen2.5-14B`** (saved-200 acc 69.9%, med 75.0%; 83.4% / 53.4%) | `aperture_holder` ($`\beta=0.08`$) | 75.42% | `-1.27 [-5.22, +2.68]` | 84.44% | `+6.18 [-1.23, +13.60]` | 0.056 |
-| | `turn_taking_plus_gen` | 76.91% | `+0.22 [-1.32, +1.77]` | 83.73% | `+5.47 [+0.20, +10.74]` | 0.020 (BH $`q=0.196`$) |
+| **Published · `Qwen2.5-14B`** (saved-200 acc 69.9%, med 75.0%; 83.7% / 54.0%) | `aperture_holder` ($`\beta=0.08`$) | 75.42% | `-1.27 [-5.22, +2.68]` | 84.44% | `+6.18 [-1.23, +13.60]` | 0.056 |
+| | `turn_taking_plus_gen` | 76.91% | `+0.22 [-1.32, +1.77]` | 83.73% | `+5.47 [+0.20, +10.74]` | 0.020 ($`q_{40}=0.196, q_{44}=0.173`$) |
 | | `xquad` (calibrated) | 77.39% | `+0.70 [-0.34, +1.74]` | 85.23% | `+6.97 [+0.09, +13.86]` | 0.052 |
 | | `any_tag` (ctrl) | 74.98% | `-1.70 [-5.27, +1.86]` | 79.42% | `+1.16 [-2.88, +5.20]` | 0.093 |
-| | *Additive Hölder (`w=0.30`, X1)* | 77.67% | `+0.99 [-1.03, +3.00]` | 84.93% | `+6.67 [+0.52, +12.82]` | 0.018 (unadj.) |
+| | *Additive Hölder (`w=0.30`, X1)* | 77.67% | `+0.99 [-1.03, +3.00]` | 84.93% | `+6.67 [+0.52, +12.82]` | 0.018 ($`q_{44}=0.173`$) |
 
 #### 5. Worked Meta-Analytic Reanalysis & UK DRI Neurodegeneration Spotlight ([`paper/item9_neuro_summary.json`](paper/item9_neuro_summary.json), [`paper/merged_revision_audit.json`](paper/merged_revision_audit.json))
 * **Worked DerSimonian–Laird reanalysis (`PMC13610895` vs `PMC13739964` — illustrative only, does not estimate prevalence):**
