@@ -39,7 +39,7 @@
   citecolor=colBlue,
   urlcolor=colBlue,
   pdftitle={Evidence Aperture: Which Clinical Subgroups Are Missed When Prioritized Screening Stops Early? A Pre-Registered Evaluation Across 25 Systematic Reviews},
-  pdfauthor={Samuel R. Neaves}
+  pdfauthor={Samuel R. Neaves, Caleb Webber}
 }
 
 \captionsetup{
@@ -100,10 +100,10 @@
 \begin{center}
   {\footnotesize\color{colTeal}\textbf{PREPRINT --- 29 DECEMBER 2026}}\\[8pt]
   {\LARGE\bfseries\color{colNavy} Evidence Aperture: Which Clinical Subgroups Are Missed When Prioritized Screening Stops Early? A Pre-Registered Evaluation Across 25 Systematic Reviews}\\[12pt]
-  {\large Samuel R. Neaves$^{1,*}$}\\[6pt]
+  {\large Samuel R. Neaves$^{1,*}$ and Caleb Webber$^{1}$}\\[6pt]
   {\small\color{colGray}
     $^{1}$UK Dementia Research Institute at Cardiff University, Cardiff, United Kingdom\\
-    $^{*}$Correspondence: Samuel R. Neaves ([correspondence email to be inserted]); ORCID: \href{https://orcid.org/0000-0002-4064-3794}{\texttt{0000-0002-4064-3794}}\\[4pt]
+    $^{*}$Correspondence: Samuel R. Neaves ([correspondence email to be inserted]); ORCID: \href{https://orcid.org/0000-0002-4064-3794}{\texttt{0000-0002-4064-3794}} (S.R.N.), \href{https://orcid.org/0000-0001-8063-7674}{\texttt{0000-0001-8063-7674}} (C.W.)\\[4pt]
     \textbf{Running Title:} Subgroup-Balanced Rapid Evidence Screening\\
     \textbf{Pre-Registration:} Open Science Framework, DOI \href{https://doi.org/10.17605/OSF.IO/9FDWR}{\texttt{10.17605/OSF.IO/9FDWR}} (registered 28 Dec 2026, 13:48:55 UTC; Git tag \texttt{v1.3-pre-test-lock})\\
     \textbf{Code, Benchmark, \& Corrections Log:} \url{https://github.com/samwalrus/evidence-aperture}
@@ -584,22 +584,23 @@ Across 25 OSF-pre-registered, hash-locked clinical systematic reviews, whole-str
 % BACK-MATTER STATEMENTS (CRediT, Financial Support, Data Availability, AI)
 % ============================================================================
 \section*{Acknowledgements}
-The author thanks the open-access systematic review authors and Cochrane/Europe PMC contributors whose \texttt{CC-BY-4.0} publications enabled \texttt{ccby\_v1}, and acknowledges iterative independent technical audits during development and post-test revision that directly motivated the score-band and any-tag oracle controls, query-expansion and cadence-matched ablations, multiplicity checks, and link-verification audit.
+The authors thank the open-access systematic review authors and Cochrane/Europe PMC contributors whose \texttt{CC-BY-4.0} publications enabled \texttt{ccby\_v1}, and acknowledge iterative independent technical audits during development and post-test revision that directly motivated the score-band and any-tag oracle controls, query-expansion and cadence-matched ablations, multiplicity checks, and link-verification audit.
 
 \section*{Author Contributions (CRediT)}
 \textbf{Samuel R. Neaves:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization, Project administration.
+\textbf{Caleb Webber:} Funding acquisition, Supervision, Writing -- review \& editing.
 
 \section*{Financial Support}
-This work is supported by the UK Dementia Research Institute [award number to be inserted], through UK DRI Ltd, principally funded by the UK Medical Research Council. Cloud API scoring costs on the Gemini API were self-funded by the author; all local tagging and ranking experiments ran on personal Apple Silicon hardware.
+This work is supported by the UK Dementia Research Institute [award number to be inserted], through UK DRI Ltd, principally funded by the UK Medical Research Council. Cloud API scoring costs on the Gemini API were self-funded by S.R.N.; all local tagging and ranking experiments ran on personal Apple Silicon hardware.
 
 \section*{Competing Interests}
-The author declares no financial or non-financial competing interests.
+The authors declare no financial or non-financial competing interests.
 
 \section*{Data Availability Statement}
 Software, scripts, and tests are released under the MIT license, and benchmark metadata and documentation (\texttt{benchmarks/ccby\_v1/}, \texttt{benchmarks/synth\_realistic\_v1/}) are released under \texttt{CC-BY-4.0} (root \texttt{LICENSE}) at \url{https://github.com/samwalrus/evidence-aperture} (interactive companion: \url{https://samwalrus.github.io/evidence-aperture/}). The pre-registered protocol is archived on OSF at \url{https://doi.org/10.17605/OSF.IO/9FDWR} (28 Dec 2026, 13:48:55 UTC; Git tag \texttt{v1.3-pre-test-lock}, commit \texttt{ad122d9}, 13:25:39 UTC; ranking freeze \texttt{6506502}, 20:31:35 UTC; evaluation results \texttt{0d21882}, 22:52:13 UTC). All post-hoc diagnostics, ablations, empty-diff audit commands, and descriptive clarifications are archived in \texttt{CORRECTIONS\_AND\_POSTHOC\_LOG.md}, \texttt{paper/round7\_diagnostics.json}, \texttt{paper/POSTHOC\_TAGGER\_PROTOCOL.md}, \texttt{paper/posthoc\_tagger\_results.json}, \texttt{paper/item9\_neuro\_summary.json}, and \texttt{paper/merged\_revision\_audit.json}. No PubMed abstract text is redistributed; a standalone E-utilities fetch script reproduces all 31 pools locally from locked PMIDs.
 
 \section*{Use of Artificial Intelligence}
-In accordance with editorial transparency policies, generative AI played two distinct roles: (1) \textbf{Experimental subjects under evaluation:} \texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite}, \texttt{Llama-\allowbreak 3.1-\allowbreak 8B-\allowbreak Instruct-\allowbreak 4bit}, and (in the post-hoc cross-family stronger-tagger audit) \texttt{Qwen2.5-\allowbreak 14B-\allowbreak Instruct-\allowbreak 4bit} were evaluated as screening and facet-tagging models, and zero-context LLM subagents authored the blind honest facets and independent blind \texttt{facet\_match} codings prior to test scoring (all inputs and prompts archived with SHA-256 hashes); (2) \textbf{Research engineering, adversarial audit, and drafting assistance:} AI assistants (Google Antigravity/Gemini, Anthropic Claude, and OpenAI ChatGPT) assisted with software engineering, pre-registration and post-test technical peer audits, figure generation, and manuscript editing. The human author takes full responsibility for study design, OSF registration, verification of all tests (38/38 passing), cryptographic hash checks (130/130 verified), reference verification, statistical calculations, and final manuscript content.
+In accordance with editorial transparency policies, generative AI played two distinct roles: (1) \textbf{Experimental subjects under evaluation:} \texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite}, \texttt{Llama-\allowbreak 3.1-\allowbreak 8B-\allowbreak Instruct-\allowbreak 4bit}, and (in the post-hoc cross-family stronger-tagger audit) \texttt{Qwen2.5-\allowbreak 14B-\allowbreak Instruct-\allowbreak 4bit} were evaluated as screening and facet-tagging models, and zero-context LLM subagents authored the blind honest facets and independent blind \texttt{facet\_match} codings prior to test scoring (all inputs and prompts archived with SHA-256 hashes); (2) \textbf{Research engineering, adversarial audit, and drafting assistance:} AI assistants (Google Antigravity/Gemini, Anthropic Claude, and OpenAI ChatGPT) assisted with software engineering, pre-registration and post-test technical peer audits, figure generation, and manuscript editing. The human authors take full responsibility for study design, OSF registration, verification of all tests (38/38 passing), cryptographic hash checks (130/130 verified), reference verification, statistical calculations, and final manuscript content.
 
 % ============================================================================
 % REFERENCES (AMA / Vancouver style)
